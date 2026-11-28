@@ -21,6 +21,7 @@ import { liftFrames } from "./frame.mjs";
 import { footageScene } from "./footage.mjs";
 import { portraitScene } from "./portrait.mjs";
 import { shotScene } from "./shot.mjs";
+import { picturesCache, restorePictures, storePictures } from "./pictures.mjs";
 import { REPO, config, die, dropsIn, unbalancedTags, flairCss, musicBed, norm, round, seedFor, themeCss, videoDir, recordStep, missingLocalFiles } from "./lib.mjs";
 import { resolveMoods } from "./moods.mjs";
 import { sfxTrack } from "./sfx.mjs";
@@ -135,9 +136,18 @@ function captions() {
 
 // scenes.html: its styles, its script, and its sections.
 const src = readFileSync(join(dir, "scenes.html"), "utf8");
+const pictures = picturesCache();
+const stalePictures = [];
+if (pictures) { // generated pictures outlive the worktree (D112): keep what is here, bring back what is not
+  storePictures(pictures, dir);
+  const { restored, stale } = restorePictures(pictures, dir);
+  if (restored.length) console.log(`restored ${restored.length} generated picture(s) from ${pictures}`);
+  stalePictures.push(...stale);
+}
 { // a picture a scene draws that is not here (a generated image is not committed, D87) would render as nothing
   const missing = missingLocalFiles(src, dir);
-  if (missing.length) die(`scenes.html draws files that are not here (a generated image is not committed: make it again from its prompt):\n  ${missing.join("\n  ")}`);
+  const why = (m) => stalePictures.find((s) => join("assets", s.picture) === m)?.why;
+  if (missing.length) die(`scenes.html draws files that are not here (a generated image is not committed: make it again from its prompt):\n  ${missing.map((m) => why(m) ? `${m} (kept, but not restored: ${why(m)})` : m).join("\n  ")}`);
 }
 const { moods, fonts: moodFonts, warnings: moodWarnings } = resolveMoods(cfg, timing, src, theme, dir);
 for (const w of moodWarnings) console.warn(w);
