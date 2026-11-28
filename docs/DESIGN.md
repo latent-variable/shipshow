@@ -1553,9 +1553,8 @@ The key already holds everything that makes a take what it is (text, voice bytes
 re-voices only the new one (it re-voiced every later one in the scene before). Drama 3's D83 continuity is unchanged: a line's
 `after` and `anchor` come from the video's order, never from what was restored, and the `.turns.npz` they are read from comes with
 each take. **Costs.** Entries are never pruned (a take is some hundreds of kilobytes; the folder is the person's to trash). A Kokoro
-take stored before it is levelled carries an empty `.lvl` and is levelled on its next restore. Generated pictures (#157) are left
-out: nothing keys them (the GPU box's pictures are made by a skill's own commands, not by `build`), so there is nothing to address
-them by without a new mechanism. **Tested.** `test/pipeline.test.mjs`: with fake workers that write a different take each time, a
+take stored before it is levelled carries an empty `.lvl` and is levelled on its next restore. Generated pictures have their own
+cache (D112). **Tested.** `test/pipeline.test.mjs`: with fake workers that write a different take each time, a
 fresh checkout (no `assets/`) voices nothing and has every take byte for byte; an edited sentence voices only itself; an inserted one
 likewise; another speed misses; `off` voices all; a Drama line voiced again after a restore is told the same `after` and `anchor`
 turns as in the old checkout. The first and third fail with the lookup removed. The three test files that run `voice.mjs` set the
@@ -1592,6 +1591,28 @@ this viewer would not know) a major, as before, and the reverse (a term they use
 frame lifter keeps its own void-element set because its boundary walk also treats `base` and `param` as void; cue
 walking and reading-time measurement retain their existing 12-tag behavior. **Why.** The copies in `meme.mjs`,
 `measure.mjs` and the other HTML readers had drifted, so a matching rule could change in one place and not the others.
+
+### D112. A video's generated pictures outlive its worktree: a picture cache checked against the recipe (2026-11-28)
+**Decision.** The picture tools (`~/.agents/bin/gpubox`, `localimg`) write `<picture>.key` beside every picture they make: the
+request, and each input file (an `@file` prompt, an image to edit, a reference) by its path inside its git checkout and its
+sha256. `bin/build.mjs` starts by copying every keyed picture in the video's `assets/` (outside `voice/`, `vendor/`, `theme/`) into
+`~/.cache/shipshow/pictures/<video's path in the repo>/` (`SHIPSHOW_PICTURES_CACHE` moves it, `off` turns it off), then copies
+back each kept picture the checkout lacks whose inputs all still hash the same here (`bin/pictures.mjs`). An input that is a
+picture of the same video waits for that picture's own restore, so an edit comes back after its source. A changed or missing
+committed input means the picture was re-prompted or dropped: it stays in the cache and is not restored, and the "not here"
+refusal names why. A file outside any checkout (a downloaded reference) cannot be compared, so it does not block. Copies only,
+the key last; nothing deleted. **Why.** Each edit to a merged video starts in a fresh worktree with an empty `assets/`:
+weight-space regenerated six GPU-box pictures twice for a few changed lines (#157). The recipe is already committed (each
+video's `generated/*.txt` prompts), so the picture's inputs are the address, and a hash of them is what tells a kept picture from
+a stale one; caching by file name alone would bring back a picture made from an older prompt. The cache is a folder on each
+person's machine, never the repo, since shipshow is for anyone making their own videos; pointing the variable at a synced folder
+shares it across one person's machines. **Costs.** A picture made before its tool wrote keys, a `gpubox fetch` re-attach, or one
+made by hand has no key and is not kept: make it again once and it is. A new seed with the same prompt is the same recipe, so the
+cache keeps whichever was in the checkout at the last build. Entries are never pruned. **Tested.** `test/pictures.test.mjs`: a
+fresh checkout gets back a prompt-made picture and an edit of it byte for byte, with their keys; a re-prompted picture and its
+edit are not restored and the reason names the prompt file; a take's plain-text `.key` is never kept; a real `build` of a video
+whose `assets/gen` was retired restores its picture and succeeds, and refuses with the reason once the prompt changes. The build
+case fails with the build hook removed.
 
 ## Behaviour
 
