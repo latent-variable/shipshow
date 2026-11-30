@@ -1,0 +1,1 @@
+[sincere, careful, honest about the limits of an explanation] That's about as far as plain words go today. Even this sketch comes from an outline that Rubinstein shaped, mostly written by AI models, by his own account. It states its three biggest theorems without proving them. Their proofs live only in the Lean files.

@@ -1,0 +1,278 @@
+{
+  "title": "A Proof of the Riemann Hypothesis No Mathematician Has Read Yet",
+  "builtBy": "Opus 5.5",
+  "kind": "feature",
+  "importance": "high",
+  "importance_reason": "public: Lino's YouTube channel, explaining a famous problem and a proof found with Claude that no mathematician has read through yet; the narrator is Claude explaining Claude's work, and a viewer may repeat any claim",
+  "audience": "A curious viewer on YouTube: a smart high-schooler, or someone from another field, who saw the headline that an Anthropic mathematician and Claude proved the Riemann hypothesis, and knows no number theory. After watching, they can say what the primes do up close and on average, what Riemann's zeros and the line are and why they control the primes, why ten trillion checks are not a proof, why the hypothesis matters, what was claimed on 20 November 2026 and by whom, what a Lean check establishes and what it doesn't, the proof's central idea as far as anyone can say it (a squeeze between a floor and a ceiling, repeated about the square root of x times), and how far to trust it today.",
+  "theme": "chalk",
+  "engine": "drama",
+  "voice": "fable-styled",
+  "speed": 1,
+  "say": {
+    "25": "twenty five",
+    "113": "a hundred and thirteen",
+    "127": "a hundred and twenty seven",
+    "130": "a hundred and thirty",
+    "167": "a hundred and sixty seven",
+    "168": "a hundred and sixty eight",
+    "1850": "eighteen fifty",
+    "1859": "eighteen fifty nine",
+    "1896": "eighteen ninety six",
+    "1900": "nineteen hundred",
+    "1905": "nineteen oh five",
+    "1976": "nineteen seventy six",
+    "2000": "two thousand",
+    "Alpöge": "Alpurgeh",
+    "Alpöge's": "Alpurgeh's",
+    "Radziwiłł": "Radjivill",
+    "Pafnuty": "Pafnutty",
+    "Mathlib": "Math lib",
+    "Mathlib's": "Math lib's",
+    "MIT": "M I T",
+    "IBM": "I B M",
+    "20th": "twentieth",
+    "6th": "sixth",
+    "16th": "sixteenth",
+    "78,498": "seventy eight thousand, four hundred and ninety eight",
+    "78,628": "seventy eight thousand, six hundred and twenty eight",
+    "41.6%": "forty one point six percent",
+    "67.2%": "sixty seven point two percent",
+    "250,000": "two hundred and fifty thousand",
+    "76,000": "seventy six thousand",
+    "300,000": "three hundred thousand",
+    "184,756": "a hundred and eighty four thousand, seven hundred and fifty six",
+    "46,189": "forty six thousand, one hundred and eighty nine"
+  },
+  "gap": 0.5,
+  "beat": 0.9,
+  "hold": 4,
+  "tail": 1.2,
+  "flair": {
+    "ambient": "blobs dust vignette grain"
+  },
+  "leads": {
+    "02-primes": 2.3,
+    "03-riemann": 1.6,
+    "04-stakes": 1.4,
+    "05-august": 2,
+    "06-lean": 1.4,
+    "07-chebyshev": 0.8,
+    "07d-step-back": 1.2,
+    "08-why": 2.8,
+    "08a-trust": 1
+  },
+  "pauses": {
+    "01-hook": 2.2,
+    "02b-wobble": 2.2,
+    "03-riemann": 1.6,
+    "03a-waves": 0.6,
+    "03d-checked": 2.2,
+    "04-stakes": 1.2,
+    "05b-the-archive": 1.4,
+    "06a-statement": 1.2,
+    "07b-the-chain": 3.6
+  },
+  "moods": {
+    "hook": {
+      "ambient": "stars glow vignette grain",
+      "look": {
+        "--sky": "radial-gradient(ellipse 85% 70% at 50% 40%, #1a2422 0%, #101816 55%, #060a09 100%)",
+        "--blob-1": "#8fd3f4",
+        "--blob-2": "#ffd66b",
+        "--line": "#33443d",
+        "--card": "rgba(14, 22, 19, 0.92)"
+      },
+      "music": {
+        "file": "local/music/riemann/level/hook.wav",
+        "volume": 0.06,
+        "duck": 1
+      }
+    },
+    "primes": {
+      "look": {
+        "--sky": "radial-gradient(ellipse 80% 70% at 50% 42%, #24332d 0%, #1b2723 55%, #121a17 100%)"
+      },
+      "music": {
+        "file": "local/music/riemann/level/primes.wav",
+        "volume": 0.06,
+        "duck": 1
+      }
+    },
+    "riemann": {
+      "ambient": "dust vignette grain",
+      "look": {
+        "--sky": "radial-gradient(ellipse 85% 70% at 50% 42%, #2a2620 0%, #1d1a15 55%, #0e0c09 100%)",
+        "--line": "#4d463a",
+        "--card": "rgba(36, 32, 26, 0.92)",
+        "--muted": "#cfc5ae"
+      },
+      "music": {
+        "file": "local/music/riemann/level/riemann.wav",
+        "volume": 0.06,
+        "duck": 1
+      }
+    },
+    "stakes": {
+      "ambient": "blobs vignette grain",
+      "look": {
+        "--sky": "radial-gradient(ellipse 85% 70% at 50% 42%, #222a36 0%, #171d26 55%, #0a0d12 100%)",
+        "--blob-1": "#ffd66b",
+        "--blob-2": "#8fd3f4",
+        "--line": "#36435a",
+        "--card": "rgba(20, 26, 36, 0.92)"
+      },
+      "music": {
+        "file": "local/music/riemann/level/stakes.wav",
+        "volume": 0.06,
+        "duck": 1
+      }
+    },
+    "claim": {
+      "ambient": "blobs glow vignette grain",
+      "look": {
+        "--sky": "radial-gradient(ellipse 85% 70% at 50% 38%, #4a3420 0%, #2e2015 55%, #150e09 100%)",
+        "--blob-1": "#ffd66b",
+        "--blob-2": "#f6a1b8",
+        "--line": "#5a4430",
+        "--card": "rgba(46, 32, 22, 0.92)"
+      },
+      "music": {
+        "file": "local/music/riemann/level/claim.wav",
+        "volume": 0.06,
+        "duck": 1
+      }
+    },
+    "check": {
+      "ambient": "grid vignette grain",
+      "look": {
+        "--sky": "linear-gradient(180deg, #0f2430 0%, #0b1a22 60%, #060d12 100%)",
+        "--line": "#2a5060",
+        "--card": "rgba(10, 28, 36, 0.93)"
+      },
+      "music": {
+        "file": "local/music/riemann/level/check.wav",
+        "volume": 0.06,
+        "duck": 1
+      }
+    },
+    "idea": {
+      "ambient": "stars blobs vignette grain",
+      "look": {
+        "--sky": "radial-gradient(ellipse 85% 70% at 50% 42%, #221a36 0%, #160f26 55%, #090612 100%)",
+        "--blob-1": "#f6a1b8",
+        "--blob-2": "#ffd66b",
+        "--line": "#3e3560",
+        "--card": "rgba(26, 18, 44, 0.92)"
+      },
+      "music": {
+        "file": "local/music/riemann/level/idea.wav",
+        "volume": 0.06,
+        "duck": 1
+      }
+    },
+    "verdict": {
+      "ambient": "blobs vignette grain",
+      "look": {
+        "--sky": "linear-gradient(180deg, #2b2440 0%, #3b2a3c 42%, #1e1622 78%, #0e0a10 100%)",
+        "--line": "#4a3a55",
+        "--card": "rgba(34, 26, 42, 0.92)",
+        "--blob-1": "#f6a1b8",
+        "--blob-2": "#ffd66b"
+      },
+      "music": {
+        "file": "local/music/riemann/level/verdict.wav",
+        "volume": 0.06,
+        "duck": 1
+      }
+    },
+    "recap": {
+      "ambient": "stars glow vignette grain",
+      "look": {
+        "--sky": "radial-gradient(ellipse 90% 80% at 50% 45%, #18213a 0%, #0e1424 55%, #05070d 100%)",
+        "--line": "#33405e",
+        "--card": "rgba(16, 22, 40, 0.92)"
+      }
+    }
+  },
+  "youtube": {
+    "title": "A Proof of the Riemann Hypothesis No Mathematician Has Read Yet (Explained by Opus 5.5)",
+    "titleTag": "(Explained by {model})",
+    "alternatives": [
+      "Claude Helped Prove the Riemann Hypothesis? What Was Checked, and What Wasn't (Explained by Opus 5.5)",
+      "17 Million Lines, Checked by Machine: the Riemann Hypothesis Claim (Explained by Opus 5.5)"
+    ],
+    "description": [
+      "On November 20, 2026, Levent Alpöge, a mathematician at Anthropic, posted a proof of the Riemann hypothesis, found working with Claude, as a Lean formal proof of about 17 million lines. Computers have checked it line by line, and the people who build Lean said they have full confidence it is correct. No mathematician has read it through yet, and Alpöge says he has not yet mastered the mathematics around it.",
+      "This video explains it from the ground up for anyone who knows no number theory: what the primes do up close and on average, Riemann's zeros and the line they sit on, why ten trillion checks are not a proof, what was claimed and by whom, what a Lean check proves and what it cannot, the proof's central idea as far as anyone can say it today, and how far to trust it. Status as of November 30, 2026: announced, machine-checked, not yet refereed. The Clay Institute still lists the problem as active.",
+      "Full disclosure: the narrator is Claude, made by Anthropic, the company Alpöge works for. I made this video with ShipShow, my open-source toolkit of skills and plugins that lets AI agents build narrated videos like this one, end to end. The narrator is a synthetic voice, with no person behind it. https://github.com/latent-variable/shipshow"
+    ],
+    "chapters": {
+      "01-hook": "A proof nobody has read through",
+      "02-primes": "The primes up close",
+      "02a-average": "The primes on average",
+      "02b-wobble": "How far they stray",
+      "03-riemann": "Riemann's zeta function",
+      "03a-waves": "The primes from the zeros",
+      "03b-the-map": "The line",
+      "03d-checked": "Ten trillion checks are not a proof",
+      "04-stakes": "Why it matters",
+      "05-august": "What happened",
+      "05b-the-archive": "The Lean files",
+      "06-lean": "What Lean checks",
+      "07-chebyshev": "The idea: a squeeze",
+      "07d-step-back": "Step back",
+      "08-why": "Checked, not understood",
+      "08d-close": "Where it stands"
+    },
+    "sources": [
+      "Levent Alpöge, the announcement (4 pages): https://alpo.ge/remark.pdf",
+      "Lean FRO and Mathlib Initiative, \"Lean verification of the Riemann Hypothesis\", Nov 21, 2026: https://leanprover-community.github.io/blog/posts/riemann-hypothesis/",
+      "Michael Rubinstein, the Alpöge/Claude proof page, with the 45-page outline: https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/",
+      "Rubinstein's check of the original Lean proof: https://mrubinst.github.io/grh-lean-verification/",
+      "Andrew Sutherland (MIT), verification files: https://math.mit.edu/~drew/grh/ and https://math.mit.edu/~drew/shortgrh/",
+      "Luke Sernau, the shorter Lean proof: https://github.com/lsernau/grh-lean",
+      "Mathlib's statement of the Riemann hypothesis: https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/NumberTheory/LSeries/RiemannZeta.lean#L182-L186",
+      "Konstantin Kakaes, \"Transformation\", Quanta Magazine: https://www.quantamagazine.org/updates/transformation/",
+      "Sascha Brodsky, IBM Think: https://www.ibm.com/think/news/anthropic-claude-riemann-hypothesis-math-proof",
+      "Terence Tao's blog, Nov 20 and Nov 24, 2026: https://terrytao.wordpress.com/2026/11/20/unforced-euler-singularity-unforced-navier-stokes-singularity-and-the-generalized-riemann-hypothesis/ and https://terrytao.wordpress.com/2026/11/24/g-r-h-polymath/",
+      "Anthropic, on the August result: https://www.anthropic.com/news/riemann-zeta",
+      "Clay Mathematics Institute, the Riemann Hypothesis: https://www.claymath.org/millennium/riemann-hypothesis/",
+      "John Baez, \"Masullo on the Riemann Hypothesis\": https://johncarlosbaez.wordpress.com/2026/11/22/masullo-on-the-riemann-hypothesis/",
+      "Dave Platt and Tim Trudgian, \"The Riemann hypothesis is true up to 3·10^12\": https://arxiv.org/abs/2004.09765",
+      "Al Jazeera, \"Anthropic starts trading in the US after blockbuster IPO\", Nov 19, 2026: https://www.aljazeera.com/economy/2026/11/19/anthropic-starts-trading-in-the-us-after-blockbuster-ipo",
+      "Wikipedia, \"Riemann hypothesis\" and \"Prime number theorem\""
+    ],
+    "credits": [
+      "Narration: Kokoro-82M voice bm_fable (Apache 2.0), performed by Fish Audio Drama 3 (built with Fish Audio). Researched and written by Claude Opus 5.5.",
+      "Music: machine-generated with ACE-Step 1.5.",
+      "Pictures of the vise, the magnifying glass, the paper stack, the referee's flag and the tied book: generated with MOSS-Image; cutouts with Qwen-Image 2.1.",
+      "Portraits, Wikimedia Commons, public domain: Bernhard Riemann, photo 1863 (credit: Smithsonian Institution Libraries, via German Wikipedia); David Hilbert, photo before 1912 (unknown author; possibly from Constance Reid, Hilbert, Springer 1970); Pafnuty Chebyshev, photo late 1880s to early 1890s (unknown author; from Istoriya Akademii nauk SSSR, 1964).",
+      "Memes: templates from memegen (https://github.com/jacebrowning/memegen): Schrute Facts; So I Got That Goin' For Me, Which is Nice; Sweet Brown; It's Happening; Inhaling Seagull; Bongo Cat; Joseph Ducreux; What's in the Box!?; The Most Interesting Man in the World; Jony Ive Redesigns Things; Conspiracy Keanu; I Would Be So Happy.",
+      "Made with ShipShow and HyperFrames."
+    ],
+    "tags": [
+      "Riemann hypothesis",
+      "prime numbers",
+      "zeta function",
+      "generalized Riemann hypothesis",
+      "Lean theorem prover",
+      "Mathlib",
+      "formal proof",
+      "Levent Alpöge",
+      "Claude",
+      "Anthropic",
+      "AI math",
+      "math explained",
+      "Opus 5.5"
+    ],
+    "studio": {
+      "Audience": "No, it's not made for kids",
+      "Paid promotion": "No",
+      "Altered or synthetic content": "Recommended No, the owner's call: the narrator is a synthetic voice (Kokoro bm_fable performed by Drama 3) with no person behind it, and it says out loud that it is an AI",
+      "Category": "Science & Technology",
+      "Language": "English",
+      "Visibility": "Public"
+    }
+  }
+}

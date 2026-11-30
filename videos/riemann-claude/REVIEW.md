@@ -1,0 +1,247 @@
+# Review: riemann-claude
+
+Plan: `thorough` (importance high: public, on Lino's channel; the narrator is Claude explaining a proof found with Claude). Critics:
+accuracy, clarity, pacing, sync, visuals, consistency, engagement, novelty and grounding (06a shows Mathlib and Lean excerpts); at most 3
+rounds; until no blocking or objective major finding is left. Every critic is a fresh agent that never saw the build. The owner's bar
+for this one: exceed videos/kakeya-every-dimension (critics.md).
+
+## Round 1: 0 blocking, 46 major; nine critics, all Sonnet (the first cut, 17:04)
+
+| Critic | Verdict | Blocking / major / minor |
+|---|---|---|
+| accuracy | fail | 0 / 5 / 8 |
+| clarity | fail | 0 / 8 / 3 |
+| consistency | fail | 0 / 2 / 4 |
+| engagement | fail | 0 / 10 / 2 |
+| grounding | pass | 0 / 0 / 4 |
+| novelty | fail | 0 / 5 / 3 |
+| pacing | fail | 0 / 7 / 2 |
+| sync | fail | 0 / 4 / 4 |
+| visuals | fail | 0 / 5 / 4 |
+
+The orchestrator set the priorities: accuracy first, then length (about 15 minutes, cut words, not breathing room), engagement and
+novelty, visuals and sync, pacing, consistency. What changed (script rewritten to about 2,060 words from 2,300; 26 scenes from 23):
+
+- **Accuracy, all of it.** Lean no longer "refuses" a skipped step: the check lists every axiom a theorem rests on, a skipped step would
+  add one, and there were none (voice and screen, 06; A2). 04 says "a form of randomness", the source's words. 05a says Alpöge steered to
+  the situation that matched a toy setting where two ideas had already come together (A3). 03 adds that the sum works only far enough
+  east and the function is extended to the whole map (W1, read from WK). The close says "not yet ... a version people can read" (A5).
+  Minors: Rubinstein's outline is "shaped" by him and "mostly written by AI models, by his own account"; the 76,149 figure is "lines of
+  code"; the portrait captions give each photo's date as its Commons page does, and sources.md has each page's author and licence;
+  "decades ago" is gone with the Stepanov detail; the hook says "what he says is a proof" and "what was claimed, and what was checked";
+  05a says "by the timeline in his note"; "he amused himself and hit 250,000 pages" (A9). The Tao quote is cut, so accuracy-8 is moot.
+- **Length.** pacing-9's list: 05b no longer re-tells the 17 million lines and keeps the 250,000 pages as one quick gag; 03b's obvious-zero
+  aside is one clause; 07b's descendant detail is cut; the 940-page attempt is a clause; Tao is cut (Radziwiłł and Maynard stay); the
+  joint statement stays (its own short scene, 06b) and the Sernau rewrite moves to the new recap as one sentence; 05a and 04 are trimmed
+  and 04a is gone. 07a's jargon is out of the voice (no "theta lifts", "slopes of special functions", "differentiating whole numbers").
+- **Clarity.** 03 bridges the sum to the primes (Euler's product, W2) and introduces the map before 03b. 02b drops the slowly growing
+  factor and shows the numbers instead: about 1,000 allowed, 100,000 would be wild, 130 real. 07 ties the squeeze to the hypothesis
+  (Landau 1905: a one-sided cap is enough, if tight enough, R9), says "about a million" for 4^10, and keeps floor and ceiling meaning the
+  same; 07a says its floor works differently (R10). 03c draws the two waves on one chart with a legend clear of the curves. 06a says "half
+  a step east" and gives the definition risk its own line and chip. 04 has two concrete consequences (von Koch, Miller 1976; W3, W4) in
+  place of most of 04a, plus the 167 years against six weeks bar drawn to scale (C13).
+- **Engagement and novelty.** Five new memes on templates no earlier video used (Nice in 02b, Inhaling Seagull in 05b, Most Interesting
+  Man in 07b, Jony Ive in 07d, Conspiracy Keanu in 08b), six in all. A new "step back" scene (07d) before act 8 says what happened, at
+  scale, with Maynard's "historic milestone". Three act openings break the card: 05 cold-opens on "20 November" in its silent lead, 07
+  opens on the empty vise with no card and a 0.8 s lead, and 08 opens on Radziwiłł's words in a 3.5 s hush with the card after them. Only
+  the hook asks "So ...?"; 03d, 06, 07 and 08 open on statements. The close no longer calls back to the hook: it says what was claimed,
+  checked and not yet done, and ends on what comes next. One deliberate drop to silence (the music cuts for 2 s on "No mathematician has
+  read it through"). Each act has its own sky (warmer for 05, a cool grid for 06, dusk for 08, night stars for 07d) and 04 its own bed.
+- **Visuals and sync.** The wall of Lean lines and the magnifying glass are on screen from the first word. Chart labels are legends clear
+  of the curves (02a, 03a, 03c). Supporting text is at least 28 px; the code block is 30 px with padding and a 28 px gutter label. Act 8
+  has real objects: a book tied shut ("why it's true: not yet read") and a calendar for the timing; 06 has a large centred chess board and
+  a red referee's flag for "skip a step". Sync: 41.6% and 67.2% land on their words; the code is up from 06a's first word; the Lean files
+  are on screen from 05b's first sentence; Riemann's card lands on "Riemann"; 08b's chip says "checked partly with Claude" with Claude
+  Code as its source line; the 08 "why" item has its own word; source lines are dimmer.
+- **Pacing.** Quote cards are cut to the spoken phrase (hook, 03, 07b); the hook's two closing questions are one card; 06a, 07a and 08
+  are split (06a and 06b; 07a and 07b; 08 and 08a); pauses inside acts are cut so scene gaps are about 1.8 s, except after a meme; act
+  changes are 0.8 to 3.5 s of lead; the turns pacing-6 lists are separate lines, so each gets a beat; the tail is 4 s.
+- **Consistency.** "Kernel" for the independent programs, "checker" only for Lean; green only for checked or proved (04's stamp, 07's
+  floor and the 08d "Claimed" are not green); coral only for caveats and open problems (the floor, ceiling and "a joke" are not coral);
+  blue only for the smooth curve and the average (Claude's chips are neutral); "a mathematician at Anthropic" everywhere; "the Lean
+  files" for the archive; one number form per scene; dates as day and month inside the 2026 story.
+- **Grounding minors.** The outline quote ends in "…"; Radziwiłł's card says "in an email, quoted by Quanta Magazine"; sources.md marks
+  IB as read with curl for the quotes used.
+
+Declined, with reasons:
+- **engagement-2, cutting back to the 17-million-line object at 250 s and 370 s.** It would add time while the video is being cut to
+  15 minutes; the new roadmap line at the start of 02 ("two pictures: how the primes wobble, and one line on a map") does the job of
+  telling the viewer what the background buys.
+- **clarity-1, dropping "costs" from 07b.** The square root needs its reason, and "each step adds costs that grow faster" is plain words
+  with the curve drawn on the word; without it "the best length is the square root" is an assertion.
+- **novelty-5, a literal zoom-out in 02a.** The staircase grows on its word and the counts are now large counters; a zoom from a strip
+  of numbers would add a scene's worth of time. Act 8's beats now each have their own layout (a quote, a list beside a book, a stack of
+  chips with a meme, a calendar, three lines).
+- **grounding-4 (minor, optional).** The PDF text read for 2.5 gives √X; the card says the same.
+- **engagement-1's 8 to 12 memes.** Five new ones, six in all, at the beats it lists where a meme lands a point already made; the
+  orchestrator's range was five to eight.
+
+## Round 2: 0 blocking, 16 major; eight critics, all Sonnet (the 15:12 cut)
+
+| Critic | Verdict | Blocking / major / minor |
+|---|---|---|
+| accuracy | fail | 0 / 1 / 11 |
+| clarity | pass | 0 / 0 / 6 |
+| consistency | fail | 0 / 1 / 3 |
+| engagement | fail | 0 / 3 / 4 |
+| novelty | fail | 0 / 2 / 5 |
+| pacing | fail | 0 / 5 / 1 |
+| sync | pass | 0 / 0 / 5 |
+| visuals | fail | 0 / 2 / 5 |
+
+Grounding passed in round 1 and was not re-run; the code excerpt changed (now lines 185 to 186 of Mathlib's RiemannZeta.lean at the same
+commit, with the docstring of line 182 quoted in a chip), so it goes back to grounding in the final round. What changed (28 scenes,
+906 s, 15:06):
+
+- **Accuracy.** The 08c calendar starts on Wed 18 November (C15). "Alpöge posts his claimed proof". "Open for 167 years" in 04 and 07d,
+  never "stood". 07d says "compiled by machines on the day they were posted" (Sutherland's compile, before noon on 20 Nov). 08 says "as
+  quoted by Quanta Magazine" on voice and screen. 08a keeps Maynard's hedge: "it looks like it will take quite a lot of work to really
+  gain that understanding". 07a says "divisible by the primes it wants to control", without "exactly". 07 and 07a say "I couldn't find a
+  plain account", not "nobody can yet say". 07 says the proof "builds on a squeeze" that goes back to Chebyshev. 02b says "on the scale of
+  the square root" and "about a thousand". The portrait credits: `bin/portrait.mjs` drops hidden spans from a Commons credit and clips a
+  long one at a word, with a test (D57), so review/credits.txt reads cleanly for Riemann, Hilbert and Chebyshev.
+- **Consistency.** The part cards run one to five with no gaps (the primes, 1859, the stakes, the checker, checked not understood). Blue
+  only for the smooth curve: the 167-year bar, the 67.2% bar and 05a's quote are neutral; 07b's squeeze chips and gain line are gold.
+  "Ten trillion" is written the same way in 03d and 07d.
+- **Visuals.** The map's label is "extended everywhere", clear of the axis. The meme backdrop is a gradient that fades out over the last
+  160 px, with no hard band. Both web crops end on a full sentence (`data-lines="0"`). The code block is 28 px within 1,700 px and the vise
+  notes sit 290 px out from the jaws, both inside title-safe.
+- **Engagement.** Twelve memes, one or more in every act, two of them moving (It's Happening in 05a, Bongo Cat on the kernels in 06), with Kramer as a still
+  in 07a; new ones also land in 04 (Ain't Nobody Got Time), 07 (a trick from 1850), 08d (a version people can read). The tether
+  line "That's where the seventeen million lines come from." closes 04 over the wall, at about 6.6 minutes. Holds over 8.5 s are down
+  from eleven to three.
+- **Novelty.** Entrances moved off pop, fade and up: chips grow or slide from a side, the Miller test and the gain line draw, chips
+  highlight, and the share of the three is now about 55% (167 of 303), from 86%. 02 lights each prime on its own word and shows 114 to 126 as a staggered row
+  under the grid; 02a's counts thin out along one number line, revealed as the voice reaches 100, 1,000 and a million.
+- **Pacing.** In-act silences are under 3 s (08 to 08a 2.8 s, 07b to 07c 2.4 s); act changes are 5.3 s at most. 07b's punchline and 08b's
+  disclosure are their own lines, so each gets a beat. 07-chebyshev is split into the story (07-chebyshev) and the squeeze (07-squeeze);
+  03 into Riemann's machine (03-riemann) and the sum and the map (03-sum-and-map). The hook's card now shows its two questions at
+  "claimed" and its last one at "worth", 06a's chips land as the voice reaches them, and 04's six-week bar lands on "timeline".
+- **Sync.** The 07b meme lands on its own word ("adds", the second time), not over the curve's first clause; 08b's chip lands on "help";
+  08d's ledger rows land on their words.
+
+Accepted at the cap, with reasons:
+- **pacing-r2-1, the speaking rate.** Lino chose the voice and its speed (fable-styled on Drama 3 at 1.0), so the speed stays. Unhurried
+  directions on 01, 03d, 06a and 08d barely moved the rate: syllables a minute went 278 to 272, 284 to 278, 284 to 290 and 276 to 263.
+  This is the voice's natural pace; the room between lines is what we can give, and in-act gaps are kept at about 1.8 s.
+
+Declined, with reasons:
+- **visuals-r2-6, the seagull smudge.** It is in the template's own art, not our text.
+- **clarity-r2-4, why the chain's square root is the hypothesis's square root.** The outline says the exponent one half comes from the
+  chain length; saying more would be filling in the proof's idea beyond the sources.
+- **clarity-r2-1, 07a held on faith.** No source we can cite says what the quantity is; the scene says so out loud.
+- **novelty-r2-5, moving or dropping the 07b meme.** It is the one meme in the squeeze act; its cue moved to "adds", away from the clause
+  the curve draws on.
+- **visuals-r2-4, chips stacked high in 08b and 08c.** Each frame holds one object (a stack of claims, the lanes, a calendar) placed for
+  the captions below; spreading them would cost the reading order.
+- **novelty-r2-4, quote cards in a row.** Each is a person's own words, which the sources hold; they now alternate with the book, the
+  lanes, a meme and the calendar.
+
+## Round 3 (the cap): 0 blocking, 11 major; nine critics, all Sonnet (the 15:06 cut)
+
+| Critic | Verdict | Blocking / major / minor |
+|---|---|---|
+| accuracy | fail | 0 / 1 / 4 |
+| clarity | fail | 0 / 1 / 4 |
+| consistency | pass | 0 / 0 / 1 |
+| engagement | fail | 0 / 1 / 4 |
+| grounding | pass | 0 / 0 / 1 |
+| novelty | fail | 0 / 2 / 3 |
+| pacing | fail | 0 / 3 / 1 |
+| sync | pass | 0 / 0 / 3 |
+| visuals | fail | 0 / 3 / 3 |
+
+This was the last round the plan allows, so the fixes below were not judged by a fresh critic. The orchestrator sends the claims this
+pass added or changed to one fresh accuracy critic (the floor). What changed (28 scenes, 952 s, 15:52):
+
+- **Accuracy (floor).** accuracy-r3-1: the 08b meme no longer says the narrator is the AI that found the proof. It reads "what if the
+  narrator / is a Claude too", which the sources hold (Alpöge worked with Claude, 1.2; the narrator is Claude, A14) without naming the
+  model he used. r3-2: 07d names both editions in like units: "a readable one of about 300,000 lines of code, and a compact one of about
+  76,000", with each bar's lines in all on screen and the bars drawn to scale by lines in all (5.2, SU2); the meme says "76 thousand lines
+  of code". r3-3: 03a's chip says "zeros used, each with its mirror image" (C7, C18). r3-4: 07a says "a stronger, higher-dimensional
+  form", without "far" (R10). r3-5: 08b says "the mathematicians checking it" (A18) and 08d "a full proof people can read" (A19).
+  grounding-r3-1: the Clay row in sources.md lists the one capture shown.
+- **Clarity.** clarity-r3-1: 07-squeeze performs the squeeze. The floor lands on "Divisible"; "In fact, it's exactly four times their
+  product" shows 184,756 = 4 × 46,189 (C8). The ceiling lands on "bigger", with its reason said and shown: "that's how many ways there
+  are to choose any number of things out of twenty", 2²⁰ = 1,048,576 (C16). Then "The floor is made of the primes, and the ceiling
+  isn't" (C17), and a meter on a ten-times scale: a chip for each prime over ten lifts the floor a decade, the seventh pushes it through
+  the ceiling line and turns coral, and it snaps back to six as the voice says "So there can't be more than six" (there are four). "Or
+  too big" is gone. clarity-r3-3: 03-sum-and-map drops a point with its two distances on "every point is so far east and so far north".
+- **Engagement.** engagement-r3-1: every meme stays up for its reading time, about 1.5 s plus three words a second plus half a second:
+  Nice now lands on "If", the start of 02b's last line, and Dwight on "somewhere", inside 03d's last sentence, each held to its scene's
+  end with a 2.2 s pause after the scene; Ain't Nobody Got Time lands on "years" and leaves before "six weeks"; It's Happening lands on
+  "proof" and holds to "the work"; Bongo Cat lands on "core" and holds to "accepted"; Ducreux lands on "1850"; the 07a meme on
+  "couldn't"; Jony Ive holds to "IBM"; the 07b meme lands on "else" with a 3.6 s beat after the scene; I Would Be So Happy has a beat
+  before the last line. The Kramer template, whose empty middle panel showed white, is replaced by What's in the Box!? (visuals-r3-2).
+- **Visuals.** visuals-r3-1: a pop-up meme's dim now runs to the frame's bottom edge at 0.93, one flat colour, so no band shows and the
+  scene behind reads as texture (visuals-r3-5); the wipe left each scene window clipped at its bottom edge, so the scenes that hold a meme lift that clip once the wipe is done. visuals-r3-3: the punch-ins on 02's row, 06's chip and 06a's chip are gone, and 07a's stamp sits on
+  the vise, so its bottom row is two chips inside the margins. visuals-r3-6: the loupe fades before it reaches the wall's edge.
+- **Novelty.** novelty-r3-1: 08b is a reveal. The top of the chip stack is a dashed blank, "explained by: ?"; the voice says "One name
+  keeps turning up in this story", fills the stack (Alpöge at Anthropic, a proof found with Claude, checks run with Claude's help), the
+  meme asks the question, and on "Claude" in "the one explaining all this to you is Claude, made by Anthropic" the blank slams to
+  "explained by Claude: me". "Full disclosure", "I'm an AI too" and "which is exactly why" are gone. novelty-r3-2: act 8 keeps one
+  announcement, "Here's where it stands." 08a opens on the list ("Every step follows from the ones before it"), 08c on the lanes, and
+  the calendar arrives in the silence before "Alpöge posted the day after", with "Then there's the timing" cut.
+- **Pacing.** pacing-r3-1: 06a's chip is cut to the words the voice says ("… worth a million dollars") and 06a, 03-riemann and the hook
+  get a pause after them (1.2, 1.6 and 2.2 s), so the code, the Euler card and the closing questions are read before the cut; the hook's
+  quote lands on "says". pacing-r3-2: a blank line, so a real beat, now sits before "The Riemann hypothesis says they all do" and "Every
+  last one" (03b), before "Five days later" (07d), around 08b's reveal, before 08c's Clay line and before 08d's last line.
+- **Consistency and sync.** consistency-r3-1: 03-sum-and-map's region, edge and labels are neutral; pink is only the zero. sync-r3-1: the
+  floor and ceiling land as each bound is described. sync-r3-2: 04's six-weeks bar lands on "six", after the meme has gone. sync-r3-3:
+  the 07b meme lands on "else". sync-r2-2: the primes in 02's grid turn gold only on their own words.
+
+## Every finding at the cap
+
+Each finding from every round is fixed, accepted or declined. "Fixed" for rounds 1 and 2 is as the next round's critics recorded it.
+
+**Round 1.** Fixed: accuracy 1 to 7, 9, 10, 12, 13 (8 moot, the Tao quote is cut; 11 fixed in round 2); clarity 1 to 8, 10, 11 (9 by
+round 3); consistency 1 to 6; engagement 1 to 10 and 12 (1 by twelve memes, 2 by the tether line, 5 by the stillness cuts, 9 by a sky
+for each act); grounding 1 to 3; novelty 1 to 5, 7, 8; pacing 2 to 9 (7 with the splits in round 2); sync 1 to 7; visuals 1, 2, 4 to 7.
+Accepted: pacing-1, the rate (see round 2); engagement-11, the close ends on a still line by design, the last thing the viewer reads;
+novelty-6, the Dwight meme restates its point, which is what a punchline does; sync-8, source lines name sources the voice does not;
+visuals-3, a few mono sublines measure about 26 to 28 px, against a 28 px floor; visuals-8 and 9, see visuals-r3-4. Declined: grounding-4
+and the round-1 declines above.
+
+**Round 2.** Fixed: accuracy r2-1 to r2-11; clarity r2-2, r2-3, r2-5; consistency r2-1 to r2-3; engagement r2-1, r2-2, r2-4, r2-6;
+novelty r2-1, r2-2, r2-4; pacing r2-2, r2-3, r2-5 (in this pass); sync r2-2 (in this pass) to r2-4; visuals r2-1, r2-2 and r2-5 (in this
+pass), r2-4 (closed by its critic). Accepted: pacing r2-1 (above); pacing r2-4 and engagement r2-3, see pacing-r3-3 and engagement-r3-5;
+engagement r2-5, one chalk theme with a sky and a bed for each act is the channel's look; novelty r2-3, see novelty-r3-3; novelty r2-6,
+not metronomic by its critic's own count; sync r2-1, the empty vise is the act's opening picture, a lead of a few seconds; clarity r2-1.
+Declined: clarity r2-4, novelty r2-5, visuals r2-3 (see visuals-r3-4), visuals r2-6, as above.
+
+**Round 3.** Fixed: accuracy-r3-1 to r3-5; grounding-r3-1; clarity-r3-1, r3-3; consistency-r3-1; engagement-r3-1; novelty-r3-1, r3-2;
+pacing-r3-1, r3-2; sync-r3-1 to r3-3; visuals-r3-1 to r3-3, r3-5, r3-6. Accepted, each with its reason:
+- **pacing-r3-3, splitting 04 and 06.** 04 now has a meme and two beats inside it and turns its picture every few seconds (stillness
+  under 8 s); 06 turns four times (board, stair, flag, people). A split costs a re-voice and two new sections for a change of label.
+  08c lost its two announcements and is shorter.
+- **pacing-r3-4, in-act pauses of 2.4 to 3 s.** Its critic calls them fine under the owner's note to let it breathe.
+- **clarity-r3-2, the bridge from the squeeze to the hypothesis.** Landau's result is given as known, with its source; drawing the wobble
+  wedge again would add a scene to the longest act.
+- **clarity-r3-4.** (a) "Random the way coin tosses are" is not in the sources, so the video does not say it; (b) "a generalized version"
+  is a term held for a while, and 08c pays it off with the lanes.
+- **clarity-r3-5, symbols.** The voice never needs them; the screen keeps "s" and "m" as labels beside words.
+- **engagement-r3-2 and novelty-r3-3, the hedge said three times.** The accuracy floor asked for the narrator's honest limit; 07 says it
+  of the whole proof, 07a of one quantity, 07c of where plain words stop. Each is a different fact.
+- **engagement-r3-3, no meme in 03.** 03 has the act's strongest pictures (the waves climbing the staircase, the zeros on the line); a
+  meme there would add time to a video now near 16 minutes.
+- **engagement-r3-4, Ain't Nobody Got Time repeats a template.** One repeat in twelve.
+- **engagement-r3-5, a tether in 03d.** 04 now ends on the wall of lines; a second tether costs time.
+- **novelty-r3-4, three memes in the idea act.** Ducreux moved to "1850", before the worked example; each of the three lands a
+  different point.
+- **novelty-r3-5, the ledger close.** It answers the title, as critics.md asks, and the book from 08a comes back above it.
+- **visuals-r3-4, web crops.** The capture keeps whole lines (`data-lines`), so the Clay crop starts with the previous sentence's last
+  word and the IBM line runs one word past the highlight; the highlight marks exactly the words the voice says.
+
+## Accuracy re-check of the final pass: pass, 0 blocking, 0 major, 1 minor (Sonnet)
+
+A fresh accuracy critic checked only the claims this pass added or changed (review/round-3/critic-accuracy-recheck.json). It found
+accuracy-r3-1 to r3-5 fixed. Its one minor, accuracy-r3rc-1, was the 07d meme setting "17 million lines" against "76 thousand lines of
+code". **Fixed:** the meme now reads "17 million lines" / "113 thousand lines", so both sides count lines in all (17,374,215 and
+112,827; sources.md Memes table, 5.2, SU2), while the voice and chips keep the lines-of-code figures. Also fixed after the re-check: in
+03-sum-and-map, "so far east" sits above its dashed line, clear of the boundary of "the sum works here", and "so far north" sits clear
+of the dashed drop line.
+
+## Status: done
+
+The floor passed: accuracy (re-check, 0 blocking, 0 major) and grounding (round 3, pass). The plan's cap of three rounds is reached;
+every open finding from every round is fixed, accepted or declined above, each with its reason. Final length 952 s (15:52).

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>riemann-claude thumbnail</title>
+<style>
+  /* The YouTube thumbnail, 1280 by 720 (bin/package.mjs renders it). The video's own pictures: the wall of lines from 01 (CSS,
+     an illustration of the archive's size, never its text) and the magnifying glass (assets/art/loupe.png, MOSS-Image from
+     art/loupe.txt, cut out with Qwen-Image; sources.md, *Generated pictures*). The words are the hook: the proof's size
+     (17,374,215 lines, 1.1) and that no mathematician has read it through (4.7, 4.21). The title carries the topic. */
+  @font-face { font-family: "Anton"; src: url("../../kit/fonts/anton-latin-400-normal.woff2") format("woff2"); }
+  html, body { margin: 0; width: 1280px; height: 720px; overflow: hidden; background: #0b1210; position: relative; }
+  .wall { position: absolute; inset: 0; opacity: 0.9;
+    background:
+      repeating-linear-gradient(to bottom, transparent 0 11px, #0b1210 11px 15px),
+      repeating-linear-gradient(90deg, rgba(185, 197, 189, 0.32) 0 46px, transparent 46px 54px, rgba(143, 211, 244, 0.3) 54px 88px, transparent 88px 98px, rgba(185, 197, 189, 0.2) 98px 190px, transparent 190px 236px); }
+  .vig { position: absolute; inset: 0; background: radial-gradient(90% 90% at 28% 50%, transparent 25%, rgba(5, 9, 8, 0.92) 85%); }
+  .loupe { position: absolute; left: -10px; top: 70px; width: 600px; filter: drop-shadow(0 14px 30px rgba(0, 0, 0, 0.8)); transform: rotate(-8deg); }
+  .w { position: absolute; right: 50px; text-align: right; font-family: "Anton", sans-serif; text-transform: uppercase; color: #fff;
+    white-space: nowrap; line-height: 0.92; text-shadow: 0 0 2px #000, 0 6px 0 rgba(0, 0, 0, 0.55), 0 10px 40px rgba(0, 0, 0, 0.85); }
+  .hi { color: #ffd66b; }
+  .zeta { position: absolute; left: 175px; top: 215px; font-family: Georgia, serif; font-size: 190px; color: #f6a1b8; text-shadow: 0 0 30px rgba(246, 161, 184, 0.6); }
+</style>
+</head>
+<body>
+  <div class="wall"></div>
+  <div class="vig"></div>
+  <div class="zeta">ζ</div>
+  <img class="loupe" src="assets/art/loupe.png" alt="">
+  <div class="w" style="top: 70px; font-size: 150px">17 million<br>lines</div>
+  <div class="w hi" style="top: 400px; font-size: 128px">read through:<br>not yet</div>
+</body>
+</html>

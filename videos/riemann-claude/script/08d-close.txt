@@ -1,0 +1,5 @@
+[clear and unhurried, summing up, steady, leaving room between the three] Here's where it stands. Claimed: a proof of the Riemann hypothesis, and of its generalized version for one family. Checked: every line, by machines, against the real statement. Not yet: a mathematician reading it through, or a full proof people can read.
+
+[warm and slow, looking forward, quietly hopeful] Mathematicians have already called, on Terence Tao's blog, for a group effort to write one. Alpöge writes that his intuition insists it will be massively simplified.
+
+[warm and slow, quietly hopeful, the last line] When it is, we may finally learn why it's true.

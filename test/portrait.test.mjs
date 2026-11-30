@@ -99,6 +99,12 @@ test("build accepts public domain and CC BY-SA, copies the picture, and draws th
 test("the credit strips tags and entities from the artist, and a public-domain file with no artist credits Commons", () => {
   assert.equal(stripHtml('<a href="x">A &amp; B</a><br/> &quot;C&quot; &#233; &#x41;'), 'A & B "C" é A');
   assert.equal(stripHtml("<script>alert(1)</script>Safe"), "Safe");
+  // Commons hides a duplicate in a display:none span; the credit must not read "Unknown authorUnknown author".
+  assert.equal(stripHtml('Unknown author<span style="display: none;">Unknown author</span>'), "Unknown author");
+  // A public-domain file with no author falls back to its credit, cut at a word, not mid-word.
+  const long = "http://www.sil.si.edu/digitalcollections/hst/scientific-identity/explore.htm according to the German Wikipedia.";
+  const line = creditFor({ Artist: "", Credit: long, LicenseShortName: "Public domain", License: "pd" }).line;
+  assert.ok(line.endsWith("explore.htm … · public domain"), line);
   assert.equal(creditFor({ Artist: "", Credit: "", LicenseShortName: "Public domain", License: "pd" }).line, "Photo: Wikimedia Commons · public domain");
   assert.equal(creditFor({ Artist: "X", LicenseShortName: "CC0", License: "cc0" }).line, "Photo: X · CC0");
 });

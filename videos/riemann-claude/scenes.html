@@ -1,0 +1,1014 @@
+<style>
+  /* Layout only: colour, type and motion come from the chalk theme's tokens and each act's mood. One meaning per colour:
+     gold (--accent) is the primes, and the ceiling of a squeeze; blue (--accent-2) is the smooth curve and the average; pink
+     (--accent-3) is the zeros and their waves; green (--good) is only what is proved or has passed a check; coral (--bad) is
+     only a caveat, something open or a problem; white and grey are neutral, and so are claims, people and opinions. Math is
+     set in Fraunces. Every supporting line is at least 28 px. The chart paths are written by art/fill.py from
+     art/numbers.json: edit the numbers or the plot boxes there, never the d attributes here. */
+  .stage { position: absolute; inset: 40px var(--pad) 20px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 28px; }
+  .row { display: flex; gap: 30px; align-items: center; justify-content: center; }
+  .col { display: flex; flex-direction: column; gap: 20px; }
+  .phase { position: absolute; inset: 0; }
+  .card { background: var(--card); border: var(--border) solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 24px 34px; }
+  .tag { font-family: var(--font-mono); font-size: 30px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+  .src { font-family: var(--font-mono); font-size: 28px; color: var(--muted); opacity: 0.8; line-height: 1.3; }
+  .big { font-family: var(--font-display); font-weight: 600; letter-spacing: var(--display-tracking); line-height: 1.28; }
+  .center { text-align: center; }
+  #p08da .big > span { display: inline-block; vertical-align: top; }
+  #p08da .big > span:last-child { max-width: 1300px; }
+  .math { font-family: "Fraunces", var(--font-display); font-weight: 600; white-space: nowrap; line-height: 1.5; }
+  .math i { font-style: italic; }
+  .math sup { font-size: 0.6em; vertical-align: 0.75em; line-height: 0; }
+  .frac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; line-height: 1.35; margin: 0 0.1em; }
+  .frac > span:first-child { border-bottom: 0.06em solid currentColor; padding: 0 0.15em; }
+  .chip { display: inline-block; padding: 14px 26px; background: var(--card); border: var(--border) solid var(--line); border-radius: 14px; font-size: 38px; font-weight: 700; white-space: nowrap; }
+  .chip small { display: block; font-family: var(--font-mono); font-size: 28px; font-weight: 400; color: var(--muted); margin-top: 6px; }
+  .chip.gold { border-color: var(--accent); color: var(--accent); }
+  .chip.blue { border-color: var(--accent-2); color: var(--accent-2); }
+  .chip.pink { border-color: var(--accent-3); color: var(--accent-3); }
+  .chip.good { border-color: var(--good); color: var(--good); }
+  .chip.bad { border-color: var(--bad); color: var(--bad); }
+  .stamp { display: inline-block; padding: 8px 26px; border: 6px solid var(--muted); border-radius: 10px; color: var(--ink); font-family: var(--font-mono); font-weight: 700; font-size: 42px; letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap; transform: rotate(-4deg); background: rgba(10, 16, 13, 0.88); }
+  .stamp.bad { border-color: var(--bad); color: var(--bad); }
+  .col > .stamp, .col > .chip { align-self: flex-start; }
+  .quote { font-family: var(--font-display); font-size: 54px; line-height: 1.22; max-width: 1450px; }
+  .quote small { display: block; margin-top: 18px; font-family: var(--font-mono); font-size: 28px; color: var(--muted); }
+  .stage svg { flex: none; overflow: visible; }
+  svg text { font-family: var(--font-mono); fill: var(--muted); font-size: 30px; }
+  svg .lbl { font-family: var(--font); font-weight: 800; fill: var(--ink); font-size: 34px; }
+  svg .ax { stroke: var(--muted); stroke-width: 3; fill: none; }
+  .stage { --portrait-height: 380px; }
+  .stage .ss-portrait { position: relative; inset: auto; margin: 0; max-width: 420px; flex: none; font-size: 40px; }
+  .stage .ss-portrait figcaption small { font-size: 28px; }
+  .namecard { width: 380px; min-height: 220px; border: 8px solid var(--frame); border-radius: 8px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; background: var(--card); padding: 22px 18px; flex: none; }
+  .namecard b { font-family: var(--font-display); font-size: 42px; line-height: 1.15; }
+  .namecard small { font-size: 28px; color: var(--muted); margin-top: 12px; line-height: 1.25; }
+  .stage .ss-shot { position: relative; inset: auto; margin: 0; }
+  .stage .ss-code { font-size: 34px; padding: 26px 34px; max-width: 1600px; }
+  .stage .ss-code::before { font-size: 28px; margin-bottom: 12px; }
+  .ss-meme { --meme-height: 680px; }
+  .meme-wrap { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+  /* The dim behind a pop-up meme runs to the frame's bottom edge, under the caption strip, so no lighter band shows. */
+  .meme-wrap.pop { z-index: 6; }
+  .meme-wrap.pop::before { content: ""; position: absolute; left: 0; right: 0; top: 0; bottom: -180px; z-index: -1; background: rgba(8, 13, 11, 0.93); }
+  .counter { font-family: var(--font-display); font-size: 110px; color: var(--ink); line-height: 1.32; }
+  .undr { font-family: var(--font-mono); font-size: 30px; color: var(--muted); letter-spacing: 0.04em; margin-top: 4px; text-align: center; }
+  /* A new act opens on its own card while its music and look arrive alone (video.json leads). Acts 05, 07 and 08 open differently. */
+  .chapter { position: absolute; inset: 0; z-index: 5; background: var(--sky, var(--bg)); -webkit-mask-image: linear-gradient(to bottom, #000 74%, transparent 100%); mask-image: linear-gradient(to bottom, #000 74%, transparent 100%); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 26px; text-align: center; }
+  .chapter .kicker { font-family: var(--font-mono); font-size: 40px; letter-spacing: 0.32em; text-transform: uppercase; color: var(--muted); }
+  .chapter .title { font-family: var(--font-display); font-size: 150px; line-height: 1.3; color: var(--accent); }
+  .chapter .rule { width: 520px; height: 6px; border-radius: 3px; background: var(--accent-3); transform-origin: center; }
+
+  /* The wall of lines: an illustration of the Lean files' size, never their text. */
+  .wall { position: relative; width: 1500px; height: 360px; border-radius: 14px; overflow: hidden; background: var(--code-bg); border: var(--border) solid var(--line); }
+  .wall .lines { position: absolute; inset: 0; opacity: 0.75;
+    background:
+      repeating-linear-gradient(to bottom, transparent 0 9px, rgba(10, 16, 13, 1) 9px 12px),
+      repeating-linear-gradient(90deg, rgba(185, 197, 189, 0.35) 0 38px, transparent 38px 44px, rgba(143, 211, 244, 0.32) 44px 70px, transparent 70px 78px, rgba(185, 197, 189, 0.22) 78px 150px, transparent 150px 190px); }
+  .wall .done { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(168, 230, 163, 0.28), rgba(168, 230, 163, 0.14)); transform-origin: left center; transform: scaleX(0); }
+  .wall .loupe { position: absolute; top: 20px; left: 0; width: 310px; height: 310px; }
+
+  .grid140 { display: grid; grid-template-columns: repeat(14, 84px); gap: 8px; }
+  .grid140 > div { height: 48px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-family: var(--font-mono); font-size: 28px; color: var(--muted); background: rgba(242, 240, 230, 0.04); border: 1.5px solid transparent; }
+  .grid140 > div.p { color: var(--muted); }
+  .gapmark { position: absolute; border: 4px dashed var(--muted); border-radius: 10px; }
+
+  .vise { position: relative; flex: none; }
+  .vise svg { position: absolute; inset: 0; }
+  .workpiece { position: absolute; display: flex; align-items: center; justify-content: center; text-align: center; border-radius: 10px; font-family: var(--font-display); font-weight: 600; color: #1a1406; background: linear-gradient(180deg, #ffe49a, #f2c14e); box-shadow: 0 0 40px rgba(255, 214, 107, 0.55); }
+  .jawlabel { position: absolute; font-size: 36px; font-weight: 800; line-height: 1.2; width: 330px; white-space: normal; }
+  .jawlabel small { display: block; font-family: var(--font-mono); font-size: 28px; font-weight: 400; color: var(--muted); }
+  .jawlabel.floor { color: var(--ink); }
+  .jawlabel.ceiling { color: var(--accent); }
+
+  .lane { display: grid; grid-template-columns: 120px 900px 220px; align-items: center; gap: 20px; }
+  .lane .digit { font-family: var(--font-mono); font-size: 40px; color: var(--accent); text-align: right; }
+  .lane .bar { height: 44px; border-radius: 8px; background: rgba(255, 214, 107, 0.75); transform-origin: left center; }
+  .lane .n { font-family: var(--font-mono); font-size: 34px; color: var(--ink); }
+  .bars { display: flex; align-items: flex-end; gap: 90px; height: 520px; }
+  .bars .b { width: 200px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+  .bars .fill { width: 200px; border-radius: 10px 10px 0 0; transform-origin: bottom center; }
+  .stair { display: flex; flex-direction: column-reverse; gap: 8px; width: 680px; }
+  .stair > div { padding: 12px 18px; border-radius: 10px; background: var(--card); border: 1.5px solid var(--line); font-family: var(--font-mono); font-size: 30px; color: var(--ink); text-align: center; }
+  .stair > .axiom { border-color: var(--good); color: var(--good); }
+  .board { display: grid; grid-template-columns: repeat(8, 80px); grid-template-rows: repeat(8, 80px); border: 8px solid var(--frame); border-radius: 6px; flex: none; }
+  .board > div { display: flex; align-items: center; justify-content: center; font-size: 64px; color: #1b1b1b; }
+  .list { display: flex; flex-direction: column; gap: 22px; }
+  .list > div { font-size: 40px; font-weight: 700; display: flex; gap: 18px; align-items: baseline; }
+  .list .ok { color: var(--good); font-family: var(--font-mono); }
+  .timeline { position: relative; width: 1500px; height: 120px; }
+  .cal { display: grid; grid-template-columns: repeat(7, 150px); gap: 10px; }
+  .cal > div { height: 130px; border-radius: 12px; background: var(--card); border: 1.5px solid var(--line); padding: 12px 16px; font-family: var(--font-mono); font-size: 28px; color: var(--muted); }
+  .cal > div b { display: block; font-family: var(--font-display); font-size: 48px; color: var(--ink); }
+  .cal > div.on { border-color: var(--accent); }
+</style>
+
+<!-- 01: the hook. The wall of Lean lines and the magnifying glass are there from the first word. -->
+<section data-scene="01-hook" data-mood="hook">
+  <div class="phase" id="p01a">
+    <div class="stage" style="gap: 24px">
+      <div class="row" style="gap: 30px">
+        <div class="chip" data-cue="+0.3" data-anim="left">20 November 2026</div>
+        <div class="chip gold" data-cue="prime" data-anim="grow">about the prime numbers</div>
+      </div>
+      <div class="wall"><div class="lines"></div><div class="done" id="done01"></div><img class="loupe" id="loupe01" src="assets/art/loupe.png" alt=""></div>
+      <div class="row" style="gap: 60px; align-items: flex-start">
+        <div><div class="counter center" data-cue="167" data-anim="count">167 years</div><div class="undr" data-cue="167" data-anim="fade">1859 → 2026</div></div>
+        <div><div class="counter center" data-cue="seventeen" data-anim="count">17,374,215</div><div class="undr" data-cue="seventeen" data-anim="fade">lines of Lean, in 175,187 files</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="phase" id="p01b">
+    <div class="stage" style="gap: 26px">
+      <div class="wall" style="height: 300px"><div class="lines"></div><div class="done" id="done01b" style="transform: scaleX(1)"></div></div>
+      <div class="row">
+        <div class="chip good" data-cue="Computers" data-anim="right">✓ every line checked by computer</div>
+        <div class="chip bad" data-cue="read" data-anim="left" data-drop="2">read through by a mathematician: not yet</div>
+      </div>
+    </div>
+  </div>
+  <div class="phase" id="p01c">
+    <div class="stage">
+      <div class="row">
+        <div class="namecard" data-cue="man" data-anim="up"><b>Levent Alpöge</b><small>a mathematician at Anthropic</small></div>
+        <div class="chip" data-cue="Claude" data-anim="grow">working with Claude, an AI</div>
+      </div>
+      <div class="card quote" data-cue="says#2" data-anim="up">“… before having mastered a massive neighbourhood around its mathematics.”<small>Levent Alpöge, alpo.ge/remark.pdf, p. 2</small></div>
+    </div>
+  </div>
+  <div class="phase" id="p01d">
+    <div class="stage">
+      <div class="big center" style="font-size: 92px" data-cue="claimed" data-anim="up">What was claimed?<br>What was checked?</div>
+      <div class="big center" style="font-size: 64px; color: var(--accent)" data-cue="worth" data-anim="up">What is a proof worth, unread?</div>
+    </div>
+  </div>
+</section>
+
+<!-- 02: two pictures to come; what a prime is; up close they look random. -->
+<section data-scene="02-primes" data-mood="primes">
+  <div class="chapter" data-cue="+0.0" data-anim="fade"><div class="kicker" data-cue="+0.2" data-anim="fade">part one</div><div class="title" data-cue="+0.4" data-anim="up">The primes</div><div class="rule" data-cue="+0.8" data-anim="grow"></div></div>
+  <div class="phase" id="p02x">
+    <div class="stage" style="gap: 40px">
+      <div class="tag" data-cue="pictures" data-anim="fade">two pictures</div>
+      <div class="row" style="gap: 60px">
+        <div class="chip gold" data-cue="wobble" data-anim="right">how the primes wobble</div>
+        <div class="chip pink" data-cue="line" data-anim="left">one line on a map</div>
+      </div>
+    </div>
+  </div>
+  <div class="phase" id="p02a">
+    <div class="stage" style="gap: 22px">
+      <div class="row" style="gap: 40px">
+        <div class="chip" data-cue="Six" data-anim="left">6 = 2 × 3 <small>not a prime</small></div>
+        <div class="chip gold" data-cue="Seven" data-anim="right">7 <small>a prime</small></div>
+      </div>
+      <div style="position: relative">
+        <div class="grid140" id="grid02" data-cue="So" data-anim="fade"></div>
+        <div class="gapmark" id="twin02" data-cue="side" data-anim="grow" style="border-color: var(--accent-2)"></div>
+        <div class="gapmark" id="gap02" data-cue="113" data-anim="grow"></div>
+        <i class="mk" id="mk02r" data-cue="random" data-anim="fade"></i>
+        <i class="mk" id="mk02two" data-cue="two#3" data-anim="fade"></i><i class="mk" id="mk02three" data-cue="three#2" data-anim="fade"></i><i class="mk" id="mk02five" data-cue="five" data-anim="fade"></i><i class="mk" id="mk02eleven" data-cue="eleven" data-anim="fade"></i><i class="mk" id="mk02thirteen" data-cue="thirteen" data-anim="fade"></i>
+      </div>
+      <div class="row" style="gap: 8px" data-cue="row" data-anim="stagger">
+        <div class="chip" style="font-size: 30px; padding: 8px 10px; border-style: dashed; border-color: var(--muted)">114</div><div class="chip" style="font-size: 30px; padding: 8px 10px; border-style: dashed; border-color: var(--muted)">115</div><div class="chip" style="font-size: 30px; padding: 8px 10px; border-style: dashed; border-color: var(--muted)">116</div><div class="chip" style="font-size: 30px; padding: 8px 10px; border-style: dashed; border-color: var(--muted)">117</div><div class="chip" style="font-size: 30px; padding: 8px 10px; border-style: dashed; border-color: var(--muted)">118</div><div class="chip" style="font-size: 30px; padding: 8px 10px; border-style: dashed; border-color: var(--muted)">119</div><div class="chip" style="font-size: 30px; padding: 8px 10px; border-style: dashed; border-color: var(--muted)">120</div><div class="chip" style="font-size: 30px; padding: 8px 10px; border-style: dashed; border-color: var(--muted)">121</div><div class="chip" style="font-size: 30px; padding: 8px 10px; border-style: dashed; border-color: var(--muted)">122</div><div class="chip" style="font-size: 30px; padding: 8px 10px; border-style: dashed; border-color: var(--muted)">123</div><div class="chip" style="font-size: 30px; padding: 8px 10px; border-style: dashed; border-color: var(--muted)">124</div><div class="chip" style="font-size: 30px; padding: 8px 10px; border-style: dashed; border-color: var(--muted)">125</div><div class="chip" style="font-size: 30px; padding: 8px 10px; border-style: dashed; border-color: var(--muted)">126</div>
+      </div>
+    </div>
+  </div>
+  <div class="phase" id="p02b">
+    <div class="stage">
+      <figure class="ss-shot" data-shot="https://www.claymath.org/millennium/riemann-hypothesis/" data-find="The distribution of such prime numbers among all natural numbers does not follow any regular pattern" data-lines="0" data-width="1000" data-cue="Clay" data-anim="up"></figure>
+    </div>
+  </div>
+</section>
+
+<!-- 02a: the count, the staircase, the smooth curve (C1, C2). -->
+<section data-scene="02a-average">
+  <div class="phase" id="p02aa">
+    <div class="stage" style="gap: 40px">
+      <!-- Every prime up to 1,000 as a tick on one number line (C1): the ticks visibly thin out to the right. A clip reveals it to 100, then to 1,000. -->
+      <svg width="1560" height="160" viewBox="-30 -20 1560 160" data-cue="+0.2" data-anim="fade">
+        <defs><clipPath id="nlclip"><rect id="nlrect" x="-10" y="-20" width="0" height="120"/></clipPath></defs>
+        <line class="ax" x1="0" y1="80" x2="1500" y2="80"/>
+        <path data-fill="ticks1000" d="M3.0,48 V112 M4.5,48 V112 M7.5,48 V112 M10.5,48 V112 M16.5,48 V112 M19.5,48 V112 M25.5,48 V112 M28.5,48 V112 M34.5,48 V112 M43.5,48 V112 M46.5,48 V112 M55.5,48 V112 M61.5,48 V112 M64.5,48 V112 M70.5,48 V112 M79.5,48 V112 M88.5,48 V112 M91.5,48 V112 M100.5,48 V112 M106.5,48 V112 M109.5,48 V112 M118.5,48 V112 M124.5,48 V112 M133.5,48 V112 M145.5,48 V112 M151.5,48 V112 M154.5,48 V112 M160.5,48 V112 M163.5,48 V112 M169.5,48 V112 M190.5,48 V112 M196.5,48 V112 M205.5,48 V112 M208.5,48 V112 M223.5,48 V112 M226.5,48 V112 M235.5,48 V112 M244.5,48 V112 M250.5,48 V112 M259.5,48 V112 M268.5,48 V112 M271.5,48 V112 M286.5,48 V112 M289.5,48 V112 M295.5,48 V112 M298.5,48 V112 M316.5,48 V112 M334.5,48 V112 M340.5,48 V112 M343.5,48 V112 M349.5,48 V112 M358.5,48 V112 M361.5,48 V112 M376.5,48 V112 M385.5,48 V112 M394.5,48 V112 M403.5,48 V112 M406.5,48 V112 M415.5,48 V112 M421.5,48 V112 M424.5,48 V112 M439.5,48 V112 M460.5,48 V112 M466.5,48 V112 M469.5,48 V112 M475.5,48 V112 M496.5,48 V112 M505.5,48 V112 M520.5,48 V112 M523.5,48 V112 M529.5,48 V112 M538.5,48 V112 M550.5,48 V112 M559.5,48 V112 M568.5,48 V112 M574.5,48 V112 M583.5,48 V112 M595.5,48 V112 M601.5,48 V112 M613.5,48 V112 M628.5,48 V112 M631.5,48 V112 M646.5,48 V112 M649.5,48 V112 M658.5,48 V112 M664.5,48 V112 M673.5,48 V112 M685.5,48 V112 M691.5,48 V112 M694.5,48 V112 M700.5,48 V112 M718.5,48 V112 M730.5,48 V112 M736.5,48 V112 M748.5,48 V112 M754.5,48 V112 M763.5,48 V112 M781.5,48 V112 M784.5,48 V112 M811.5,48 V112 M820.5,48 V112 M835.5,48 V112 M844.5,48 V112 M853.5,48 V112 M856.5,48 V112 M865.5,48 V112 M880.5,48 V112 M889.5,48 V112 M898.5,48 V112 M901.5,48 V112 M910.5,48 V112 M919.5,48 V112 M925.5,48 V112 M928.5,48 V112 M946.5,48 V112 M961.5,48 V112 M964.5,48 V112 M970.5,48 V112 M979.5,48 V112 M988.5,48 V112 M991.5,48 V112 M1009.5,48 V112 M1015.5,48 V112 M1024.5,48 V112 M1036.5,48 V112 M1051.5,48 V112 M1063.5,48 V112 M1078.5,48 V112 M1090.5,48 V112 M1099.5,48 V112 M1108.5,48 V112 M1114.5,48 V112 M1126.5,48 V112 M1135.5,48 V112 M1141.5,48 V112 M1153.5,48 V112 M1159.5,48 V112 M1180.5,48 V112 M1195.5,48 V112 M1213.5,48 V112 M1216.5,48 V112 M1231.5,48 V112 M1234.5,48 V112 M1240.5,48 V112 M1243.5,48 V112 M1258.5,48 V112 M1279.5,48 V112 M1285.5,48 V112 M1288.5,48 V112 M1294.5,48 V112 M1315.5,48 V112 M1321.5,48 V112 M1324.5,48 V112 M1330.5,48 V112 M1360.5,48 V112 M1366.5,48 V112 M1378.5,48 V112 M1393.5,48 V112 M1405.5,48 V112 M1411.5,48 V112 M1420.5,48 V112 M1429.5,48 V112 M1450.5,48 V112 M1456.5,48 V112 M1465.5,48 V112 M1474.5,48 V112 M1486.5,48 V112 M1495.5,48 V112" stroke="var(--accent)" stroke-width="2.5" clip-path="url(#nlclip)"/>
+        <text x="0" y="125">0</text><text x="150" y="125" text-anchor="middle">100</text><text x="750" y="125" text-anchor="middle">500</text><text x="1500" y="125" text-anchor="end">1,000</text>
+      </svg>
+      <div class="row" style="gap: 90px; align-items: flex-start">
+        <div><div class="counter center" style="color: var(--accent)" data-cue="hundred" data-anim="count">25</div><div class="undr" data-cue="hundred" data-anim="fade">primes up to 100</div></div>
+        <div><div class="counter center" style="color: var(--accent)" data-cue="thousand" data-anim="count">168</div><div class="undr" data-cue="thousand" data-anim="fade">up to 1,000</div></div>
+        <div><div class="counter center" style="color: var(--accent)" data-cue="million" data-anim="count">78,498</div><div class="undr" data-cue="million" data-anim="fade">up to 1,000,000</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="phase" id="p02ab">
+    <div class="stage" style="flex-direction: row; gap: 60px">
+      <svg width="1150" height="640" viewBox="-30 -20 1150 640" data-cue="staircase" data-anim="fade">
+        <line class="ax" x1="0" y1="560" x2="1100" y2="560"/><line class="ax" x1="0" y1="0" x2="0" y2="560"/>
+        <text x="1100" y="604" text-anchor="end">counting up to 1,000</text>
+        <text x="0" y="604">0</text><text x="550" y="604" text-anchor="middle">500</text>
+        <path id="stair02a" data-fill="stair1000" d="M0.0,560.0 L5.5,560.0 L5.5,550.7 L11.0,550.7 L11.0,547.6 L16.5,547.6 L16.5,541.3 L22.0,541.3 L22.0,535.1 L27.5,535.1 L27.5,532.0 L33.0,532.0 L33.0,528.9 L38.5,528.9 L38.5,525.8 L44.0,525.8 L44.0,522.7 L49.5,522.7 L49.5,516.4 L55.0,516.4 L55.0,513.3 L60.5,513.3 L60.5,510.2 L66.0,510.2 L66.0,507.1 L71.5,507.1 L71.5,504.0 L77.0,504.0 L77.0,500.9 L82.5,500.9 L82.5,494.7 L88.0,494.7 L88.0,491.6 L93.5,491.6 L93.5,488.4 L99.0,488.4 L99.0,485.3 L104.5,485.3 L104.5,485.3 L110.0,485.3 L110.0,482.2 L115.5,482.2 L115.5,476.0 L121.0,476.0 L121.0,469.8 L126.5,469.8 L126.5,466.7 L132.0,466.7 L132.0,466.7 L137.5,466.7 L137.5,466.7 L143.0,466.7 L143.0,463.6 L148.5,463.6 L148.5,460.4 L154.0,460.4 L154.0,454.2 L159.5,454.2 L159.5,454.2 L165.0,454.2 L165.0,451.1 L170.5,451.1 L170.5,448.0 L176.0,448.0 L176.0,444.9 L181.5,444.9 L181.5,441.8 L187.0,441.8 L187.0,438.7 L192.5,438.7 L192.5,435.6 L198.0,435.6 L198.0,432.4 L203.5,432.4 L203.5,429.3 L209.0,429.3 L209.0,429.3 L214.5,429.3 L214.5,423.1 L220.0,423.1 L220.0,416.9 L225.5,416.9 L225.5,416.9 L231.0,416.9 L231.0,416.9 L236.5,416.9 L236.5,413.8 L242.0,413.8 L242.0,413.8 L247.5,413.8 L247.5,410.7 L253.0,410.7 L253.0,404.4 L258.5,404.4 L258.5,401.3 L264.0,401.3 L264.0,398.2 L269.5,398.2 L269.5,395.1 L275.0,395.1 L275.0,395.1 L280.5,395.1 L280.5,392.0 L286.0,392.0 L286.0,388.9 L291.5,388.9 L291.5,385.8 L297.0,385.8 L297.0,382.7 L302.5,382.7 L302.5,379.6 L308.0,379.6 L308.0,376.4 L313.5,376.4 L313.5,370.2 L319.0,370.2 L319.0,370.2 L324.5,370.2 L324.5,367.1 L330.0,367.1 L330.0,367.1 L335.5,367.1 L335.5,367.1 L341.0,367.1 L341.0,364.0 L346.5,364.0 L346.5,357.8 L352.0,357.8 L352.0,354.7 L357.5,354.7 L357.5,354.7 L363.0,354.7 L363.0,354.7 L368.5,354.7 L368.5,351.6 L374.0,351.6 L374.0,348.4 L379.5,348.4 L379.5,348.4 L385.0,348.4 L385.0,342.2 L390.5,342.2 L390.5,339.1 L396.0,339.1 L396.0,336.0 L401.5,336.0 L401.5,336.0 L407.0,336.0 L407.0,332.9 L412.5,332.9 L412.5,329.8 L418.0,329.8 L418.0,326.7 L423.5,326.7 L423.5,323.6 L429.0,323.6 L429.0,320.4 L434.5,320.4 L434.5,320.4 L440.0,320.4 L440.0,317.3 L445.5,317.3 L445.5,314.2 L451.0,314.2 L451.0,311.1 L456.5,311.1 L456.5,311.1 L462.0,311.1 L462.0,308.0 L467.5,308.0 L467.5,304.9 L473.0,304.9 L473.0,304.9 L478.5,304.9 L478.5,298.7 L484.0,298.7 L484.0,295.6 L489.5,295.6 L489.5,292.4 L495.0,292.4 L495.0,289.3 L500.5,289.3 L500.5,289.3 L506.0,289.3 L506.0,286.2 L511.5,286.2 L511.5,280.0 L517.0,280.0 L517.0,276.9 L522.5,276.9 L522.5,276.9 L528.0,276.9 L528.0,273.8 L533.5,273.8 L533.5,273.8 L539.0,273.8 L539.0,270.7 L544.5,270.7 L544.5,267.6 L550.0,267.6 L550.0,264.4 L555.5,264.4 L555.5,261.3 L561.0,261.3 L561.0,258.2 L566.5,258.2 L566.5,258.2 L572.0,258.2 L572.0,258.2 L577.5,258.2 L577.5,252.0 L583.0,252.0 L583.0,252.0 L588.5,252.0 L588.5,252.0 L594.0,252.0 L594.0,252.0 L599.5,252.0 L599.5,248.9 L605.0,248.9 L605.0,245.8 L610.5,245.8 L610.5,245.8 L616.0,245.8 L616.0,242.7 L621.5,242.7 L621.5,239.6 L627.0,239.6 L627.0,236.4 L632.5,236.4 L632.5,233.3 L638.0,233.3 L638.0,230.2 L643.5,230.2 L643.5,230.2 L649.0,230.2 L649.0,227.1 L654.5,227.1 L654.5,224.0 L660.0,224.0 L660.0,220.9 L665.5,220.9 L665.5,217.8 L671.0,217.8 L671.0,214.7 L676.5,214.7 L676.5,211.6 L682.0,211.6 L682.0,205.3 L687.5,205.3 L687.5,205.3 L693.0,205.3 L693.0,205.3 L698.5,205.3 L698.5,202.2 L704.0,202.2 L704.0,202.2 L709.5,202.2 L709.5,196.0 L715.0,196.0 L715.0,192.9 L720.5,192.9 L720.5,189.8 L726.0,189.8 L726.0,186.7 L731.5,186.7 L731.5,183.6 L737.0,183.6 L737.0,183.6 L742.5,183.6 L742.5,180.4 L748.0,180.4 L748.0,177.3 L753.5,177.3 L753.5,174.2 L759.0,174.2 L759.0,174.2 L764.5,174.2 L764.5,171.1 L770.0,171.1 L770.0,171.1 L775.5,171.1 L775.5,168.0 L781.0,168.0 L781.0,164.9 L786.5,164.9 L786.5,164.9 L792.0,164.9 L792.0,161.8 L797.5,161.8 L797.5,161.8 L803.0,161.8 L803.0,158.7 L808.5,158.7 L808.5,155.6 L814.0,155.6 L814.0,152.4 L819.5,152.4 L819.5,149.3 L825.0,149.3 L825.0,149.3 L830.5,149.3 L830.5,146.2 L836.0,146.2 L836.0,143.1 L841.5,143.1 L841.5,140.0 L847.0,140.0 L847.0,136.9 L852.5,136.9 L852.5,133.8 L858.0,133.8 L858.0,133.8 L863.5,133.8 L863.5,133.8 L869.0,133.8 L869.0,130.7 L874.5,130.7 L874.5,130.7 L880.0,130.7 L880.0,127.6 L885.5,127.6 L885.5,127.6 L891.0,127.6 L891.0,124.4 L896.5,124.4 L896.5,121.3 L902.0,121.3 L902.0,121.3 L907.5,121.3 L907.5,115.1 L913.0,115.1 L913.0,108.9 L918.5,108.9 L918.5,108.9 L924.0,108.9 L924.0,105.8 L929.5,105.8 L929.5,105.8 L935.0,105.8 L935.0,105.8 L940.5,105.8 L940.5,102.7 L946.0,102.7 L946.0,96.4 L951.5,96.4 L951.5,93.3 L957.0,93.3 L957.0,93.3 L962.5,93.3 L962.5,93.3 L968.0,93.3 L968.0,90.2 L973.5,90.2 L973.5,84.0 L979.0,84.0 L979.0,80.9 L984.5,80.9 L984.5,80.9 L990.0,80.9 L990.0,80.9 L995.5,80.9 L995.5,80.9 L1001.0,80.9 L1001.0,77.8 L1006.5,77.8 L1006.5,74.7 L1012.0,74.7 L1012.0,71.6 L1017.5,71.6 L1017.5,71.6 L1023.0,71.6 L1023.0,68.4 L1028.5,68.4 L1028.5,68.4 L1034.0,68.4 L1034.0,65.3 L1039.5,65.3 L1039.5,62.2 L1045.0,62.2 L1045.0,59.1 L1050.5,59.1 L1050.5,56.0 L1056.0,56.0 L1056.0,56.0 L1061.5,56.0 L1061.5,56.0 L1067.0,56.0 L1067.0,52.9 L1072.5,52.9 L1072.5,49.8 L1078.0,49.8 L1078.0,46.7 L1083.5,46.7 L1083.5,43.6 L1089.0,43.6 L1089.0,43.6 L1094.5,43.6 L1094.5,40.4 L1100.0,40.4 L1100.0,37.3" fill="none" stroke="var(--accent)" stroke-width="5" stroke-linejoin="round"/>
+        <path id="li02a" data-fill="li1000" d="M11.0,540.8 L16.5,534.6 L22.0,529.2 L27.5,524.2 L33.0,519.5 L38.5,515.0 L44.0,510.7 L49.5,506.6 L55.0,502.5 L60.5,498.6 L66.0,494.8 L71.5,491.0 L77.0,487.3 L82.5,483.7 L88.0,480.1 L93.5,476.6 L99.0,473.1 L104.5,469.7 L110.0,466.3 L115.5,462.9 L121.0,459.6 L126.5,456.3 L132.0,453.0 L137.5,449.8 L143.0,446.6 L148.5,443.4 L154.0,440.3 L159.5,437.1 L165.0,434.0 L170.5,430.9 L176.0,427.8 L181.5,424.8 L187.0,421.7 L192.5,418.7 L198.0,415.7 L203.5,412.7 L209.0,409.7 L214.5,406.8 L220.0,403.9 L225.5,400.9 L231.0,398.0 L236.5,395.1 L242.0,392.2 L247.5,389.3 L253.0,386.5 L258.5,383.6 L264.0,380.8 L269.5,377.9 L275.0,375.1 L280.5,372.3 L286.0,369.5 L291.5,366.7 L297.0,363.9 L302.5,361.1 L308.0,358.4 L313.5,355.6 L319.0,352.9 L324.5,350.1 L330.0,347.4 L335.5,344.7 L341.0,342.0 L346.5,339.3 L352.0,336.6 L357.5,333.9 L363.0,331.2 L368.5,328.5 L374.0,325.8 L379.5,323.2 L385.0,320.5 L390.5,317.9 L396.0,315.2 L401.5,312.6 L407.0,309.9 L412.5,307.3 L418.0,304.7 L423.5,302.1 L429.0,299.4 L434.5,296.9 L440.0,294.2 L445.5,291.7 L451.0,289.1 L456.5,286.5 L462.0,283.9 L467.5,281.3 L473.0,278.8 L478.5,276.2 L484.0,273.7 L489.5,271.1 L495.0,268.6 L500.5,266.0 L506.0,263.5 L511.5,260.9 L517.0,258.4 L522.5,255.9 L528.0,253.3 L533.5,250.8 L539.0,248.3 L544.5,245.8 L550.0,243.3 L555.5,240.8 L561.0,238.3 L566.5,235.8 L572.0,233.3 L577.5,230.8 L583.0,228.4 L588.5,225.9 L594.0,223.4 L599.5,221.0 L605.0,218.5 L610.5,216.0 L616.0,213.5 L621.5,211.1 L627.0,208.6 L632.5,206.2 L638.0,203.7 L643.5,201.3 L649.0,198.9 L654.5,196.4 L660.0,194.0 L665.5,191.6 L671.0,189.1 L676.5,186.7 L682.0,184.3 L687.5,181.9 L693.0,179.4 L698.5,177.1 L704.0,174.6 L709.5,172.2 L715.0,169.8 L720.5,167.4 L726.0,165.0 L731.5,162.6 L737.0,160.3 L742.5,157.9 L748.0,155.5 L753.5,153.1 L759.0,150.7 L764.5,148.3 L770.0,145.9 L775.5,143.6 L781.0,141.2 L786.5,138.8 L792.0,136.5 L797.5,134.1 L803.0,131.8 L808.5,129.4 L814.0,127.0 L819.5,124.7 L825.0,122.3 L830.5,120.0 L836.0,117.6 L841.5,115.3 L847.0,112.9 L852.5,110.6 L858.0,108.3 L863.5,105.9 L869.0,103.6 L874.5,101.3 L880.0,98.9 L885.5,96.6 L891.0,94.3 L896.5,92.0 L902.0,89.7 L907.5,87.3 L913.0,85.0 L918.5,82.7 L924.0,80.4 L929.5,78.1 L935.0,75.8 L940.5,73.5 L946.0,71.2 L951.5,68.9 L957.0,66.6 L962.5,64.3 L968.0,62.0 L973.5,59.7 L979.0,57.4 L984.5,55.1 L990.0,52.8 L995.5,50.5 L1001.0,48.3 L1006.5,46.0 L1012.0,43.7 L1017.5,41.4 L1023.0,39.1 L1028.5,36.9 L1034.0,34.6 L1039.5,32.3 L1045.0,30.1 L1050.5,27.8 L1056.0,25.5 L1061.5,23.2 L1067.0,21.0 L1072.5,18.7 L1078.0,16.5 L1083.5,14.2 L1089.0,11.9 L1094.5,9.7 L1100.0,7.4" fill="none" stroke="var(--accent-2)" stroke-width="5" data-cue="curve" data-anim="draw"/>
+        <text class="lbl" x="30" y="30" style="fill: var(--accent)">― primes so far</text>
+        <text class="lbl" x="30" y="76" style="fill: var(--accent-2)" data-cue="curve" data-anim="fade">― the smooth curve: the average</text>
+      </svg>
+      <div class="col">
+        <div class="chip" data-cue="six" data-anim="grow">to 1,000 <small>1 in 6 is prime</small></div>
+        <div class="chip" data-cue="thirteen" data-anim="right">to 1,000,000 <small>1 in 13 is prime</small></div>
+        <div class="chip blue" data-cue="1896" data-anim="left">prime number theorem <small>proved 1896</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 02b: the wobble, and the hypothesis in plain words (C3). -->
+<section data-scene="02b-wobble">
+  <div class="phase" id="p02ba">
+    <div class="stage">
+      <div class="row" style="gap: 80px; align-items: flex-start">
+        <div data-cue="expects" data-anim="up"><div class="counter center" style="color: var(--accent-2)">78,628</div><div class="undr">the curve's estimate</div></div>
+        <div data-cue="real#2" data-anim="up"><div class="counter center" style="color: var(--accent)">78,498</div><div class="undr">the real count</div></div>
+      </div>
+      <div class="chip" data-cue="fewer" data-anim="fade" style="font-size: 44px">about 130 fewer</div>
+    </div>
+  </div>
+  <div class="phase" id="p02bb">
+    <div class="stage" style="gap: 16px">
+      <div class="big center" style="font-size: 60px" data-cue="question" data-anim="up">How far can the primes stray from their average?</div>
+      <svg width="1150" height="460" viewBox="0 -20 1300 520" data-cue="stray" data-anim="fade">
+        <line class="ax" x1="0" y1="240" x2="1300" y2="240"/>
+        <path data-fill="root+" d="M0.0,240.0 L3.2,229.1 L6.5,224.6 L9.8,221.1 L13.0,218.2 L16.2,215.6 L19.5,213.3 L22.8,211.1 L26.0,209.1 L29.2,207.3 L32.5,205.5 L35.8,203.8 L39.0,202.2 L42.2,200.7 L45.5,199.2 L48.8,197.7 L52.0,196.4 L55.3,195.0 L58.5,193.7 L61.8,192.4 L65.0,191.2 L68.2,190.0 L71.5,188.8 L74.8,187.7 L78.0,186.6 L81.2,185.5 L84.5,184.4 L87.8,183.3 L91.0,182.3 L94.2,181.3 L97.5,180.2 L100.8,179.3 L104.0,178.3 L107.2,177.3 L110.5,176.4 L113.7,175.5 L117.0,174.5 L120.2,173.6 L123.5,172.8 L126.8,171.9 L130.0,171.0 L133.2,170.1 L136.5,169.3 L139.8,168.5 L143.0,167.6 L146.2,166.8 L149.5,166.0 L152.8,165.2 L156.0,164.4 L159.2,163.6 L162.5,162.9 L165.8,162.1 L169.0,161.3 L172.2,160.6 L175.5,159.8 L178.8,159.1 L182.0,158.4 L185.2,157.6 L188.5,156.9 L191.8,156.2 L195.0,155.5 L198.2,154.8 L201.5,154.1 L204.8,153.4 L208.0,152.7 L211.2,152.0 L214.5,151.4 L217.8,150.7 L221.0,150.0 L224.2,149.4 L227.5,148.7 L230.8,148.1 L234.0,147.4 L237.2,146.8 L240.5,146.2 L243.8,145.5 L247.0,144.9 L250.2,144.3 L253.5,143.7 L256.8,143.0 L260.0,142.4 L263.2,141.8 L266.5,141.2 L269.8,140.6 L273.0,140.0 L276.2,139.4 L279.5,138.8 L282.8,138.2 L286.0,137.7 L289.2,137.1 L292.5,136.5 L295.8,135.9 L299.0,135.4 L302.2,134.8 L305.5,134.2 L308.8,133.7 L312.0,133.1 L315.2,132.6 L318.5,132.0 L321.8,131.5 L325.0,130.9 L328.2,130.4 L331.5,129.8 L334.8,129.3 L338.0,128.7 L341.2,128.2 L344.5,127.7 L347.8,127.2 L351.0,126.6 L354.2,126.1 L357.5,125.6 L360.8,125.1 L364.0,124.5 L367.2,124.0 L370.5,123.5 L373.7,123.0 L377.0,122.5 L380.2,122.0 L383.5,121.5 L386.8,121.0 L390.0,120.5 L393.2,120.0 L396.5,119.5 L399.8,119.0 L403.0,118.5 L406.2,118.0 L409.5,117.5 L412.8,117.1 L416.0,116.6 L419.2,116.1 L422.5,115.6 L425.8,115.1 L429.0,114.7 L432.2,114.2 L435.5,113.7 L438.8,113.2 L442.0,112.8 L445.3,112.3 L448.5,111.8 L451.7,111.4 L455.0,110.9 L458.2,110.5 L461.5,110.0 L464.8,109.5 L468.0,109.1 L471.2,108.6 L474.5,108.2 L477.8,107.7 L481.0,107.3 L484.2,106.8 L487.5,106.4 L490.8,105.9 L494.0,105.5 L497.2,105.1 L500.5,104.6 L503.8,104.2 L507.0,103.7 L510.2,103.3 L513.5,102.9 L516.8,102.4 L520.0,102.0 L523.2,101.6 L526.5,101.1 L529.8,100.7 L533.0,100.3 L536.2,99.9 L539.5,99.4 L542.8,99.0 L546.0,98.6 L549.2,98.2 L552.5,97.8 L555.8,97.3 L559.0,96.9 L562.2,96.5 L565.5,96.1 L568.8,95.7 L572.0,95.3 L575.2,94.9 L578.5,94.5 L581.8,94.0 L585.0,93.6 L588.2,93.2 L591.5,92.8 L594.8,92.4 L598.0,92.0 L601.2,91.6 L604.5,91.2 L607.8,90.8 L611.0,90.4 L614.2,90.0 L617.5,89.6 L620.8,89.2 L624.0,88.8 L627.2,88.4 L630.5,88.1 L633.8,87.7 L637.0,87.3 L640.2,86.9 L643.5,86.5 L646.8,86.1 L650.0,85.7 L653.2,85.3 L656.5,85.0 L659.7,84.6 L663.0,84.2 L666.2,83.8 L669.5,83.4 L672.8,83.0 L676.0,82.7 L679.2,82.3 L682.5,81.9 L685.8,81.5 L689.0,81.2 L692.2,80.8 L695.5,80.4 L698.8,80.0 L702.0,79.7 L705.2,79.3 L708.5,78.9 L711.8,78.6 L715.0,78.2 L718.2,77.8 L721.5,77.5 L724.8,77.1 L728.0,76.7 L731.2,76.4 L734.5,76.0 L737.8,75.6 L741.0,75.3 L744.2,74.9 L747.5,74.6 L750.8,74.2 L754.0,73.8 L757.2,73.5 L760.5,73.1 L763.8,72.8 L767.0,72.4 L770.2,72.1 L773.5,71.7 L776.8,71.3 L780.0,71.0 L783.2,70.6 L786.5,70.3 L789.8,69.9 L793.0,69.6 L796.3,69.2 L799.5,68.9 L802.8,68.6 L806.0,68.2 L809.3,67.9 L812.5,67.5 L815.7,67.2 L819.0,66.8 L822.2,66.5 L825.5,66.1 L828.7,65.8 L832.0,65.5 L835.2,65.1 L838.5,64.8 L841.8,64.4 L845.0,64.1 L848.2,63.8 L851.5,63.4 L854.8,63.1 L858.0,62.7 L861.2,62.4 L864.5,62.1 L867.8,61.7 L871.0,61.4 L874.2,61.1 L877.5,60.7 L880.8,60.4 L884.0,60.1 L887.2,59.8 L890.5,59.4 L893.8,59.1 L897.0,58.8 L900.2,58.4 L903.5,58.1 L906.8,57.8 L910.0,57.5 L913.2,57.1 L916.5,56.8 L919.8,56.5 L923.0,56.2 L926.2,55.8 L929.5,55.5 L932.8,55.2 L936.0,54.9 L939.2,54.5 L942.5,54.2 L945.8,53.9 L949.0,53.6 L952.2,53.3 L955.5,52.9 L958.8,52.6 L962.0,52.3 L965.3,52.0 L968.5,51.7 L971.8,51.4 L975.0,51.0 L978.2,50.7 L981.5,50.4 L984.7,50.1 L988.0,49.8 L991.2,49.5 L994.5,49.2 L997.8,48.9 L1001.0,48.5 L1004.2,48.2 L1007.5,47.9 L1010.8,47.6 L1014.0,47.3 L1017.2,47.0 L1020.5,46.7 L1023.8,46.4 L1027.0,46.1 L1030.2,45.8 L1033.5,45.5 L1036.8,45.2 L1040.0,44.9 L1043.2,44.5 L1046.5,44.2 L1049.8,43.9 L1053.0,43.6 L1056.2,43.3 L1059.5,43.0 L1062.8,42.7 L1066.0,42.4 L1069.2,42.1 L1072.5,41.8 L1075.8,41.5 L1079.0,41.2 L1082.2,40.9 L1085.5,40.6 L1088.8,40.3 L1092.0,40.0 L1095.2,39.7 L1098.5,39.4 L1101.8,39.1 L1105.0,38.8 L1108.2,38.6 L1111.5,38.3 L1114.8,38.0 L1118.0,37.7 L1121.2,37.4 L1124.5,37.1 L1127.8,36.8 L1131.0,36.5 L1134.2,36.2 L1137.5,35.9 L1140.8,35.6 L1144.0,35.3 L1147.2,35.0 L1150.5,34.7 L1153.8,34.5 L1157.0,34.2 L1160.2,33.9 L1163.5,33.6 L1166.8,33.3 L1170.0,33.0 L1173.2,32.7 L1176.5,32.4 L1179.8,32.2 L1183.0,31.9 L1186.2,31.6 L1189.5,31.3 L1192.8,31.0 L1196.0,30.7 L1199.2,30.4 L1202.5,30.2 L1205.8,29.9 L1209.0,29.6 L1212.2,29.3 L1215.5,29.0 L1218.8,28.7 L1222.0,28.5 L1225.2,28.2 L1228.5,27.9 L1231.8,27.6 L1235.0,27.3 L1238.2,27.1 L1241.5,26.8 L1244.8,26.5 L1248.0,26.2 L1251.2,25.9 L1254.5,25.7 L1257.8,25.4 L1261.0,25.1 L1264.2,24.8 L1267.5,24.6 L1270.8,24.3 L1274.0,24.0 L1277.2,23.7 L1280.5,23.5 L1283.8,23.2 L1287.0,22.9 L1290.2,22.6 L1293.5,22.4 L1296.8,22.1 L1300.0,21.8" fill="none" stroke="var(--muted)" stroke-width="4" stroke-dasharray="12 10" id="rootp" style="opacity: 0"/>
+        <path data-fill="root-" d="M0.0,240.0 L3.2,250.9 L6.5,255.4 L9.8,258.9 L13.0,261.8 L16.2,264.4 L19.5,266.7 L22.8,268.9 L26.0,270.9 L29.2,272.7 L32.5,274.5 L35.8,276.2 L39.0,277.8 L42.2,279.3 L45.5,280.8 L48.8,282.3 L52.0,283.6 L55.3,285.0 L58.5,286.3 L61.8,287.6 L65.0,288.8 L68.2,290.0 L71.5,291.2 L74.8,292.3 L78.0,293.4 L81.2,294.5 L84.5,295.6 L87.8,296.7 L91.0,297.7 L94.2,298.7 L97.5,299.8 L100.8,300.7 L104.0,301.7 L107.2,302.7 L110.5,303.6 L113.7,304.5 L117.0,305.5 L120.2,306.4 L123.5,307.2 L126.8,308.1 L130.0,309.0 L133.2,309.9 L136.5,310.7 L139.8,311.5 L143.0,312.4 L146.2,313.2 L149.5,314.0 L152.8,314.8 L156.0,315.6 L159.2,316.4 L162.5,317.1 L165.8,317.9 L169.0,318.7 L172.2,319.4 L175.5,320.2 L178.8,320.9 L182.0,321.6 L185.2,322.4 L188.5,323.1 L191.8,323.8 L195.0,324.5 L198.2,325.2 L201.5,325.9 L204.8,326.6 L208.0,327.3 L211.2,328.0 L214.5,328.6 L217.8,329.3 L221.0,330.0 L224.2,330.6 L227.5,331.3 L230.8,331.9 L234.0,332.6 L237.2,333.2 L240.5,333.8 L243.8,334.5 L247.0,335.1 L250.2,335.7 L253.5,336.3 L256.8,337.0 L260.0,337.6 L263.2,338.2 L266.5,338.8 L269.8,339.4 L273.0,340.0 L276.2,340.6 L279.5,341.2 L282.8,341.8 L286.0,342.3 L289.2,342.9 L292.5,343.5 L295.8,344.1 L299.0,344.6 L302.2,345.2 L305.5,345.8 L308.8,346.3 L312.0,346.9 L315.2,347.4 L318.5,348.0 L321.8,348.5 L325.0,349.1 L328.2,349.6 L331.5,350.2 L334.8,350.7 L338.0,351.3 L341.2,351.8 L344.5,352.3 L347.8,352.8 L351.0,353.4 L354.2,353.9 L357.5,354.4 L360.8,354.9 L364.0,355.5 L367.2,356.0 L370.5,356.5 L373.7,357.0 L377.0,357.5 L380.2,358.0 L383.5,358.5 L386.8,359.0 L390.0,359.5 L393.2,360.0 L396.5,360.5 L399.8,361.0 L403.0,361.5 L406.2,362.0 L409.5,362.5 L412.8,362.9 L416.0,363.4 L419.2,363.9 L422.5,364.4 L425.8,364.9 L429.0,365.3 L432.2,365.8 L435.5,366.3 L438.8,366.8 L442.0,367.2 L445.3,367.7 L448.5,368.2 L451.7,368.6 L455.0,369.1 L458.2,369.5 L461.5,370.0 L464.8,370.5 L468.0,370.9 L471.2,371.4 L474.5,371.8 L477.8,372.3 L481.0,372.7 L484.2,373.2 L487.5,373.6 L490.8,374.1 L494.0,374.5 L497.2,374.9 L500.5,375.4 L503.8,375.8 L507.0,376.3 L510.2,376.7 L513.5,377.1 L516.8,377.6 L520.0,378.0 L523.2,378.4 L526.5,378.9 L529.8,379.3 L533.0,379.7 L536.2,380.1 L539.5,380.6 L542.8,381.0 L546.0,381.4 L549.2,381.8 L552.5,382.2 L555.8,382.7 L559.0,383.1 L562.2,383.5 L565.5,383.9 L568.8,384.3 L572.0,384.7 L575.2,385.1 L578.5,385.5 L581.8,386.0 L585.0,386.4 L588.2,386.8 L591.5,387.2 L594.8,387.6 L598.0,388.0 L601.2,388.4 L604.5,388.8 L607.8,389.2 L611.0,389.6 L614.2,390.0 L617.5,390.4 L620.8,390.8 L624.0,391.2 L627.2,391.6 L630.5,391.9 L633.8,392.3 L637.0,392.7 L640.2,393.1 L643.5,393.5 L646.8,393.9 L650.0,394.3 L653.2,394.7 L656.5,395.0 L659.7,395.4 L663.0,395.8 L666.2,396.2 L669.5,396.6 L672.8,397.0 L676.0,397.3 L679.2,397.7 L682.5,398.1 L685.8,398.5 L689.0,398.8 L692.2,399.2 L695.5,399.6 L698.8,400.0 L702.0,400.3 L705.2,400.7 L708.5,401.1 L711.8,401.4 L715.0,401.8 L718.2,402.2 L721.5,402.5 L724.8,402.9 L728.0,403.3 L731.2,403.6 L734.5,404.0 L737.8,404.4 L741.0,404.7 L744.2,405.1 L747.5,405.4 L750.8,405.8 L754.0,406.2 L757.2,406.5 L760.5,406.9 L763.8,407.2 L767.0,407.6 L770.2,407.9 L773.5,408.3 L776.8,408.7 L780.0,409.0 L783.2,409.4 L786.5,409.7 L789.8,410.1 L793.0,410.4 L796.3,410.8 L799.5,411.1 L802.8,411.4 L806.0,411.8 L809.3,412.1 L812.5,412.5 L815.7,412.8 L819.0,413.2 L822.2,413.5 L825.5,413.9 L828.7,414.2 L832.0,414.5 L835.2,414.9 L838.5,415.2 L841.8,415.6 L845.0,415.9 L848.2,416.2 L851.5,416.6 L854.8,416.9 L858.0,417.3 L861.2,417.6 L864.5,417.9 L867.8,418.3 L871.0,418.6 L874.2,418.9 L877.5,419.3 L880.8,419.6 L884.0,419.9 L887.2,420.2 L890.5,420.6 L893.8,420.9 L897.0,421.2 L900.2,421.6 L903.5,421.9 L906.8,422.2 L910.0,422.5 L913.2,422.9 L916.5,423.2 L919.8,423.5 L923.0,423.8 L926.2,424.2 L929.5,424.5 L932.8,424.8 L936.0,425.1 L939.2,425.5 L942.5,425.8 L945.8,426.1 L949.0,426.4 L952.2,426.7 L955.5,427.1 L958.8,427.4 L962.0,427.7 L965.3,428.0 L968.5,428.3 L971.8,428.6 L975.0,429.0 L978.2,429.3 L981.5,429.6 L984.7,429.9 L988.0,430.2 L991.2,430.5 L994.5,430.8 L997.8,431.1 L1001.0,431.5 L1004.2,431.8 L1007.5,432.1 L1010.8,432.4 L1014.0,432.7 L1017.2,433.0 L1020.5,433.3 L1023.8,433.6 L1027.0,433.9 L1030.2,434.2 L1033.5,434.5 L1036.8,434.8 L1040.0,435.1 L1043.2,435.5 L1046.5,435.8 L1049.8,436.1 L1053.0,436.4 L1056.2,436.7 L1059.5,437.0 L1062.8,437.3 L1066.0,437.6 L1069.2,437.9 L1072.5,438.2 L1075.8,438.5 L1079.0,438.8 L1082.2,439.1 L1085.5,439.4 L1088.8,439.7 L1092.0,440.0 L1095.2,440.3 L1098.5,440.6 L1101.8,440.9 L1105.0,441.2 L1108.2,441.4 L1111.5,441.7 L1114.8,442.0 L1118.0,442.3 L1121.2,442.6 L1124.5,442.9 L1127.8,443.2 L1131.0,443.5 L1134.2,443.8 L1137.5,444.1 L1140.8,444.4 L1144.0,444.7 L1147.2,445.0 L1150.5,445.3 L1153.8,445.5 L1157.0,445.8 L1160.2,446.1 L1163.5,446.4 L1166.8,446.7 L1170.0,447.0 L1173.2,447.3 L1176.5,447.6 L1179.8,447.8 L1183.0,448.1 L1186.2,448.4 L1189.5,448.7 L1192.8,449.0 L1196.0,449.3 L1199.2,449.6 L1202.5,449.8 L1205.8,450.1 L1209.0,450.4 L1212.2,450.7 L1215.5,451.0 L1218.8,451.3 L1222.0,451.5 L1225.2,451.8 L1228.5,452.1 L1231.8,452.4 L1235.0,452.7 L1238.2,452.9 L1241.5,453.2 L1244.8,453.5 L1248.0,453.8 L1251.2,454.1 L1254.5,454.3 L1257.8,454.6 L1261.0,454.9 L1264.2,455.2 L1267.5,455.4 L1270.8,455.7 L1274.0,456.0 L1277.2,456.3 L1280.5,456.5 L1283.8,456.8 L1287.0,457.1 L1290.2,457.4 L1293.5,457.6 L1296.8,457.9 L1300.0,458.2" fill="none" stroke="var(--muted)" stroke-width="4" stroke-dasharray="12 10" id="rootm" style="opacity: 0"/>
+        <path data-fill="wobble" d="M3.2,237.2 L6.5,236.7 L9.8,235.5 L13.0,236.3 L16.2,235.2 L19.5,235.1 L22.8,235.5 L26.0,234.2 L29.2,234.6 L32.5,234.4 L35.8,233.6 L39.0,233.0 L42.2,233.1 L45.5,234.3 L48.8,233.8 L52.0,233.5 L55.3,235.4 L58.5,234.1 L61.8,231.3 L65.0,232.7 L68.2,231.7 L71.5,232.0 L74.8,233.9 L78.0,234.4 L81.2,232.4 L84.5,230.7 L87.8,232.2 L91.0,229.0 L94.2,231.9 L97.5,231.5 L100.8,231.0 L104.0,231.4 L107.2,232.9 L110.5,231.1 L113.7,230.0 L117.0,230.3 L120.2,231.0 L123.5,231.8 L126.8,231.8 L130.0,231.8 L133.2,232.9 L136.5,231.5 L139.8,230.1 L143.0,230.9 L146.2,229.5 L149.5,228.3 L152.8,228.4 L156.0,228.7 L159.2,230.3 L162.5,230.0 L165.8,228.5 L169.0,230.0 L172.2,229.0 L175.5,228.4 L178.8,231.6 L182.0,230.9 L185.2,231.2 L188.5,228.9 L191.8,229.3 L195.0,230.2 L198.2,231.8 L201.5,231.3 L204.8,231.5 L208.0,229.8 L211.2,228.4 L214.5,228.3 L217.8,228.5 L221.0,225.8 L224.2,226.8 L227.5,226.7 L230.8,226.9 L234.0,229.4 L237.2,226.9 L240.5,227.3 L243.8,230.1 L247.0,230.2 L250.2,228.7 L253.5,228.4 L256.8,228.4 L260.0,228.6 L263.2,227.8 L266.5,226.0 L269.8,227.2 L273.0,229.8 L276.2,229.6 L279.5,229.5 L282.8,227.6 L286.0,229.1 L289.2,228.4 L292.5,228.2 L295.8,228.0 L299.0,230.7 L302.2,230.2 L305.5,228.8 L308.8,225.3 L312.0,225.4 L315.2,226.9 L318.5,227.3 L321.8,226.5 L325.0,229.1 L328.2,228.6 L331.5,227.4 L334.8,227.2 L338.0,226.8 L341.2,224.6 L344.5,225.2 L347.8,226.7 L351.0,227.8 L354.2,229.3 L357.5,227.0 L360.8,227.5 L364.0,225.9 L367.2,228.7 L370.5,228.7 L373.7,226.1 L377.0,225.0 L380.2,225.3 L383.5,223.9 L386.8,222.2 L390.0,220.4 L393.2,220.0 L396.5,223.9 L399.8,224.8 L403.0,222.9 L406.2,221.6 L409.5,223.0 L412.8,224.0 L416.0,226.8 L419.2,227.0 L422.5,227.6 L425.8,228.5 L429.0,228.6 L432.2,229.5 L435.5,228.3 L438.8,228.9 L442.0,226.8 L445.3,228.5 L448.5,228.0 L451.7,227.8 L455.0,229.2 L458.2,230.3 L461.5,231.0 L464.8,227.6 L468.0,228.6 L471.2,227.7 L474.5,227.2 L477.8,228.2 L481.0,225.2 L484.2,223.2 L487.5,223.5 L490.8,224.4 L494.0,224.9 L497.2,221.5 L500.5,223.2 L503.8,222.9 L507.0,222.6 L510.2,225.2 L513.5,226.9 L516.8,225.0 L520.0,226.3 L523.2,222.9 L526.5,220.8 L529.8,219.4 L533.0,221.9 L536.2,222.7 L539.5,221.9 L542.8,220.6 L546.0,222.5 L549.2,221.4 L552.5,223.2 L555.8,221.7 L559.0,222.6 L562.2,224.4 L565.5,226.7 L568.8,226.1 L572.0,224.5 L575.2,224.9 L578.5,229.2 L581.8,225.2 L585.0,223.7 L588.2,225.0 L591.5,222.1 L594.8,223.3 L598.0,220.3 L601.2,218.1 L604.5,220.0 L607.8,217.7 L611.0,220.0 L614.2,222.5 L617.5,222.9 L620.8,222.8 L624.0,223.7 L627.2,224.1 L630.5,222.6 L633.8,221.5 L637.0,223.1 L640.2,222.2 L643.5,223.4 L646.8,223.9 L650.0,225.1 L653.2,223.9 L656.5,223.2 L659.7,224.0 L663.0,223.3 L666.2,220.8 L669.5,223.6 L672.8,224.7 L676.0,225.4 L679.2,226.5 L682.5,225.6 L685.8,227.9 L689.0,226.4 L692.2,225.8 L695.5,225.0 L698.8,225.8 L702.0,224.0 L705.2,224.1 L708.5,223.6 L711.8,221.6 L715.0,222.4 L718.2,222.6 L721.5,223.3 L724.8,221.5 L728.0,221.1 L731.2,220.3 L734.5,220.3 L737.8,219.1 L741.0,219.3 L744.2,221.4 L747.5,220.8 L750.8,221.8 L754.0,222.6 L757.2,222.3 L760.5,222.3 L763.8,225.0 L767.0,224.8 L770.2,222.6 L773.5,224.1 L776.8,224.5 L780.0,223.7 L783.2,224.6 L786.5,224.8 L789.8,225.1 L793.0,226.3 L796.3,225.7 L799.5,225.1 L802.8,228.5 L806.0,226.4 L809.3,225.9 L812.5,226.3 L815.7,223.6 L819.0,222.0 L822.2,222.4 L825.5,222.6 L828.7,223.0 L832.0,218.6 L835.2,217.1 L838.5,218.2 L841.8,218.3 L845.0,220.7 L848.2,217.9 L851.5,219.3 L854.8,218.5 L858.0,217.7 L861.2,218.2 L864.5,219.4 L867.8,218.9 L871.0,217.5 L874.2,218.5 L877.5,218.5 L880.8,217.8 L884.0,219.5 L887.2,220.8 L890.5,218.8 L893.8,220.5 L897.0,221.2 L900.2,219.9 L903.5,219.7 L906.8,220.6 L910.0,217.8 L913.2,218.1 L916.5,220.8 L919.8,219.8 L923.0,222.3 L926.2,223.0 L929.5,221.0 L932.8,220.6 L936.0,218.2 L939.2,220.5 L942.5,222.2 L945.8,222.1 L949.0,222.3 L952.2,221.8 L955.5,221.1 L958.8,221.1 L962.0,222.7 L965.3,220.7 L968.5,217.2 L971.8,215.5 L975.0,215.5 L978.2,216.7 L981.5,217.8 L984.7,214.6 L988.0,215.8 L991.2,217.0 L994.5,217.3 L997.8,218.7 L1001.0,219.5 L1004.2,220.3 L1007.5,219.7 L1010.8,218.8 L1014.0,218.9 L1017.2,220.6 L1020.5,219.3 L1023.8,218.8 L1027.0,219.2 L1030.2,220.5 L1033.5,220.7 L1036.8,221.8 L1040.0,221.2 L1043.2,221.4 L1046.5,221.2 L1049.8,221.5 L1053.0,220.4 L1056.2,221.8 L1059.5,220.8 L1062.8,220.2 L1066.0,220.1 L1069.2,220.6 L1072.5,222.9 L1075.8,224.1 L1079.0,222.5 L1082.2,224.8 L1085.5,223.6 L1088.8,222.2 L1092.0,221.5 L1095.2,222.3 L1098.5,221.8 L1101.8,220.7 L1105.0,220.2 L1108.2,219.8 L1111.5,218.5 L1114.8,219.6 L1118.0,218.7 L1121.2,222.0 L1124.5,220.5 L1127.8,221.8 L1131.0,223.4 L1134.2,223.4 L1137.5,220.6 L1140.8,222.5 L1144.0,222.7 L1147.2,223.5 L1150.5,222.3 L1153.8,222.8 L1157.0,223.1 L1160.2,223.0 L1163.5,222.7 L1166.8,223.0 L1170.0,220.8 L1173.2,220.3 L1176.5,220.0 L1179.8,222.1 L1183.0,225.8 L1186.2,225.5 L1189.5,220.7 L1192.8,220.0 L1196.0,221.3 L1199.2,221.7 L1202.5,223.3 L1205.8,223.7 L1209.0,223.9 L1212.2,222.4 L1215.5,223.8 L1218.8,221.0 L1222.0,220.8 L1225.2,222.4 L1228.5,223.1 L1231.8,220.1 L1235.0,219.3 L1238.2,219.6 L1241.5,219.1 L1244.8,216.3 L1248.0,216.0 L1251.2,217.4 L1254.5,218.6 L1257.8,216.8 L1261.0,217.4 L1264.2,220.8 L1267.5,220.3 L1270.8,217.2 L1274.0,215.6 L1277.2,214.7 L1280.5,213.3 L1283.8,214.2 L1287.0,212.4 L1290.2,212.6 L1293.5,212.2 L1296.8,212.6 L1300.0,211.7" fill="none" stroke="var(--accent)" stroke-width="5" data-cue="stray" data-anim="draw"/>
+        <text x="1300" y="300" text-anchor="end">counting up to 1,000,000</text>
+        <text class="lbl" x="0" y="-2" id="rootlbl" style="fill: var(--ink); opacity: 0">allowed: about the square root, 1,000 at a million</text>
+        <text class="lbl" x="700" y="180" style="fill: var(--accent)" data-cue="130#2" data-anim="fade">the real wobble: 130</text>
+        <text class="mk" data-cue="square" data-anim="fade">.</text>
+      </svg>
+      <div class="row" style="gap: 40px">
+        <div class="chip bad" data-cue="wild" data-anim="grow">a wobble of 100,000 <small>would be wild</small></div>
+      </div>
+    </div>
+  </div>
+  <div class="meme-wrap pop" data-overlap="ok" data-cue="If" data-anim="pop"><figure class="ss-meme" data-meme="nice"><span>the wobble at a million: 130</span><span>so I got that goin' for me</span></figure></div>
+</section>
+
+<!-- 03: Riemann, the machine, the sum and the product, the map, the formula (6.4, V8, WK). -->
+<section data-scene="03-riemann" data-mood="riemann">
+  <div class="chapter" data-cue="+0.0" data-anim="fade"><div class="kicker" data-cue="+0.2" data-anim="fade">part two</div><div class="title" data-cue="+0.4" data-anim="up">1859</div><div class="rule" data-cue="+0.8" data-anim="grow"></div></div>
+  <div class="phase" id="p03a">
+    <div class="stage" style="flex-direction: row; gap: 60px">
+      <figure class="ss-portrait ss-portrait-gray" data-commons="File:Georg Friedrich Bernhard Riemann.jpeg" data-cue="Riemann" data-anim="pop"><figcaption>Bernhard Riemann<small>photo, 1863</small></figcaption></figure>
+      <div class="col" style="gap: 26px; align-items: center">
+        <svg width="760" height="190" viewBox="0 0 760 190" data-cue="machine" data-anim="fade">
+          <line x1="20" y1="100" x2="250" y2="100" stroke="var(--ink)" stroke-width="5"/><polygon points="250,86 276,100 250,114" fill="var(--ink)"/>
+          <rect x="280" y="30" width="200" height="140" rx="18" fill="var(--card)" stroke="var(--accent-3)" stroke-width="5"/>
+          <text x="380" y="125" text-anchor="middle" style="font-family: Fraunces, serif; font-size: 80px; fill: var(--accent-3)">ζ</text>
+          <line x1="484" y1="100" x2="714" y2="100" stroke="var(--ink)" stroke-width="5"/><polygon points="714,86 740,100 714,114" fill="var(--ink)"/>
+          <text class="lbl" x="120" y="70" text-anchor="middle">a number in</text><text class="lbl" x="610" y="70" text-anchor="middle">a number out</text>
+        </svg>
+        <div class="math" style="font-size: 60px" data-cue="adds" data-anim="up">ζ(<i>s</i>) = <span class="frac"><span>1</span><span>1<sup><i>s</i></sup></span></span> + <span class="frac"><span>1</span><span>2<sup><i>s</i></sup></span></span> + <span class="frac"><span>1</span><span>3<sup><i>s</i></sup></span></span> + …</div>
+        <div class="chip pink" data-cue="zeta" data-anim="left">the zeta function</div>
+        <div class="math" style="font-size: 50px; color: var(--accent)" data-cue="Euler" data-anim="up">= <span class="frac"><span>1</span><span>1 − 2<sup>−<i>s</i></sup></span></span> × <span class="frac"><span>1</span><span>1 − 3<sup>−<i>s</i></sup></span></span> × <span class="frac"><span>1</span><span>1 − 5<sup>−<i>s</i></sup></span></span> × …</div>
+        <div class="src" data-cue="product" data-anim="fade">a product over all the primes (Euler)</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 03-sum-and-map: the map, a zero, the formula in words (W1, 6.4). -->
+<section data-scene="03-sum-and-map">
+  <div class="phase" id="p03b">
+    <div class="stage" style="flex-direction: row; gap: 60px">
+      <svg width="900" height="700" viewBox="0 0 900 700" data-cue="sum" data-anim="fade">
+        <rect x="0" y="0" width="900" height="640" fill="var(--ink)" fill-opacity="0.05" data-cue="extend" data-anim="fade"/>
+        <rect x="560" y="0" width="340" height="640" fill="var(--ink)" fill-opacity="0.13"/>
+        <line class="ax" x1="0" y1="320" x2="900" y2="320"/><line class="ax" x1="450" y1="0" x2="450" y2="640"/>
+        <line x1="560" y1="0" x2="560" y2="640" stroke="var(--muted)" stroke-width="3" stroke-dasharray="10 8"/>
+        <text class="lbl" x="890" y="40" text-anchor="end" style="fill: var(--ink)">the sum works here</text>
+        <text class="lbl" x="890" y="360" text-anchor="end" data-cue="east" data-anim="fade">east →</text>
+        <text class="lbl" x="440" y="40" text-anchor="end" data-cue="north" data-anim="fade">↑ north</text>
+        <text class="lbl" x="20" y="620" style="fill: var(--ink)" data-cue="extend" data-anim="fade">extended everywhere</text>
+        <g data-cue="point" data-anim="fade">
+          <line x1="450" y1="170" x2="700" y2="170" stroke="var(--ink)" stroke-width="3" stroke-dasharray="8 8"/>
+          <line x1="700" y1="320" x2="700" y2="170" stroke="var(--ink)" stroke-width="3" stroke-dasharray="8 8"/>
+          <circle cx="700" cy="170" r="14" fill="var(--ink)"/>
+          <text x="580" y="138">so far east</text>
+          <text x="722" y="262">so far north</text>
+        </g>
+      </svg>
+      <div class="col" style="width: 560px">
+        <div class="chip" data-cue="complex" data-anim="grow">a point on the map <small>a complex number</small></div>
+        <div class="chip pink" data-cue="zero" data-anim="right">a zero <small>where ζ comes out to 0</small></div>
+      </div>
+    </div>
+  </div>
+  <div class="phase" id="p03c">
+    <div class="stage" style="gap: 34px">
+      <div class="tag" data-cue="formula" data-anim="fade">Riemann's exact formula, in words</div>
+      <div class="row" style="gap: 24px">
+        <div class="chip gold" data-cue="formula" data-anim="left">count of primes</div>
+        <div class="big" style="font-size: 60px" data-cue="formula" data-anim="fade">=</div>
+        <div class="chip blue" data-cue="smooth" data-anim="grow">the smooth curve</div>
+        <div class="big" style="font-size: 60px" data-cue="wave" data-anim="fade">+</div>
+        <div class="chip pink" data-cue="wave" data-anim="right">a wave for every zero</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 03a: Riemann's formula with more and more zeros climbs the real staircase (C7). It builds in one continuous motion. -->
+<section data-scene="03a-waves">
+  <div class="stage" style="gap: 18px">
+    <div class="row" style="gap: 30px">
+      <div class="chip pink" id="zcount" data-cue="Watch" data-anim="fade">zeros used, each with its mirror image: <span style="display: inline-grid; text-align: left"><span class="zn" style="grid-area: 1 / 1">0</span><span class="zn" style="grid-area: 1 / 1; opacity: 0">3</span><span class="zn" style="grid-area: 1 / 1; opacity: 0">10</span><span class="zn" style="grid-area: 1 / 1; opacity: 0">30</span><span class="zn" style="grid-area: 1 / 1; opacity: 0">100</span></span></div>
+    </div>
+    <svg width="1400" height="600" viewBox="0 -10 1400 610" data-cue="Watch" data-anim="fade">
+      <line class="ax" x1="0" y1="531" x2="1400" y2="531"/>
+      <text x="0" y="580">2</text><text x="700" y="580" text-anchor="middle">31</text><text x="1400" y="580" text-anchor="end">60</text>
+      <path data-fill="stair60" d="M0.0,530.5 L0.0,530.5 L0.0,501.1 L24.1,501.1 L24.1,471.6 L72.4,471.6 L72.4,442.1 L120.7,442.1 L120.7,412.6 L217.2,412.6 L217.2,383.2 L265.5,383.2 L265.5,353.7 L362.1,353.7 L362.1,324.2 L410.3,324.2 L410.3,294.7 L506.9,294.7 L506.9,265.3 L651.7,265.3 L651.7,235.8 L700.0,235.8 L700.0,206.3 L844.8,206.3 L844.8,176.8 L941.4,176.8 L941.4,147.4 L989.7,147.4 L989.7,117.9 L1086.2,117.9 L1086.2,88.4 L1231.0,88.4 L1231.0,58.9 L1375.9,58.9 L1375.9,29.5 L1400.0,29.5" fill="none" stroke="var(--accent)" stroke-width="7" stroke-linejoin="round" style="opacity: 0.95"/>
+      <path id="wave03" data-fill="w0" d="M0.0,520.6 L2.4,516.3 L4.8,512.5 L7.2,509.0 L9.7,505.9 L12.1,503.0 L14.5,500.3 L16.9,497.8 L19.3,495.4 L21.7,493.2 L24.1,491.0 L26.6,488.9 L29.0,486.9 L31.4,485.0 L33.8,483.2 L36.2,481.4 L38.6,479.6 L41.0,477.9 L43.4,476.3 L45.9,474.6 L48.3,473.0 L50.7,471.5 L53.1,470.0 L55.5,468.5 L57.9,467.0 L60.3,465.5 L62.8,464.1 L65.2,462.7 L67.6,461.3 L70.0,459.9 L72.4,458.6 L74.8,457.2 L77.2,455.9 L79.7,454.6 L82.1,453.3 L84.5,452.0 L86.9,450.7 L89.3,449.4 L91.7,448.2 L94.1,447.0 L96.6,445.7 L99.0,444.5 L101.4,443.3 L103.8,442.1 L106.2,440.9 L108.6,439.7 L111.0,438.6 L113.4,437.4 L115.9,436.2 L118.3,435.1 L120.7,433.9 L123.1,432.8 L125.5,431.6 L127.9,430.5 L130.3,429.4 L132.8,428.3 L135.2,427.2 L137.6,426.1 L140.0,425.0 L142.4,423.9 L144.8,422.8 L147.2,421.7 L149.7,420.6 L152.1,419.6 L154.5,418.5 L156.9,417.5 L159.3,416.4 L161.7,415.3 L164.1,414.3 L166.6,413.3 L169.0,412.2 L171.4,411.2 L173.8,410.1 L176.2,409.1 L178.6,408.1 L181.0,407.1 L183.4,406.0 L185.9,405.0 L188.3,404.0 L190.7,403.0 L193.1,402.0 L195.5,401.0 L197.9,400.0 L200.3,399.0 L202.8,398.0 L205.2,397.0 L207.6,396.0 L210.0,395.1 L212.4,394.1 L214.8,393.1 L217.2,392.1 L219.7,391.1 L222.1,390.2 L224.5,389.2 L226.9,388.3 L229.3,387.3 L231.7,386.3 L234.1,385.4 L236.6,384.4 L239.0,383.5 L241.4,382.5 L243.8,381.6 L246.2,380.6 L248.6,379.7 L251.0,378.7 L253.4,377.8 L255.9,376.9 L258.3,375.9 L260.7,375.0 L263.1,374.1 L265.5,373.1 L267.9,372.2 L270.3,371.3 L272.8,370.4 L275.2,369.4 L277.6,368.5 L280.0,367.6 L282.4,366.7 L284.8,365.8 L287.2,364.9 L289.7,363.9 L292.1,363.1 L294.5,362.1 L296.9,361.2 L299.3,360.3 L301.7,359.4 L304.1,358.5 L306.6,357.6 L309.0,356.7 L311.4,355.8 L313.8,355.0 L316.2,354.1 L318.6,353.2 L321.0,352.3 L323.4,351.4 L325.9,350.5 L328.3,349.6 L330.7,348.7 L333.1,347.9 L335.5,347.0 L337.9,346.1 L340.3,345.2 L342.8,344.4 L345.2,343.5 L347.6,342.6 L350.0,341.7 L352.4,340.9 L354.8,340.0 L357.2,339.1 L359.7,338.3 L362.1,337.4 L364.5,336.6 L366.9,335.7 L369.3,334.8 L371.7,334.0 L374.1,333.1 L376.6,332.3 L379.0,331.4 L381.4,330.5 L383.8,329.7 L386.2,328.8 L388.6,328.0 L391.0,327.1 L393.4,326.3 L395.9,325.4 L398.3,324.6 L400.7,323.7 L403.1,322.9 L405.5,322.1 L407.9,321.2 L410.3,320.4 L412.8,319.6 L415.2,318.7 L417.6,317.9 L420.0,317.0 L422.4,316.2 L424.8,315.4 L427.2,314.5 L429.7,313.7 L432.1,312.9 L434.5,312.0 L436.9,311.2 L439.3,310.4 L441.7,309.6 L444.1,308.7 L446.6,307.9 L449.0,307.1 L451.4,306.3 L453.8,305.4 L456.2,304.6 L458.6,303.8 L461.0,303.0 L463.4,302.2 L465.9,301.3 L468.3,300.5 L470.7,299.7 L473.1,298.9 L475.5,298.1 L477.9,297.3 L480.3,296.4 L482.8,295.7 L485.2,294.8 L487.6,294.0 L490.0,293.2 L492.4,292.4 L494.8,291.6 L497.2,290.8 L499.7,290.0 L502.1,289.2 L504.5,288.4 L506.9,287.6 L509.3,286.8 L511.7,286.0 L514.1,285.2 L516.6,284.4 L519.0,283.6 L521.4,282.8 L523.8,282.0 L526.2,281.2 L528.6,280.4 L531.0,279.6 L533.4,278.8 L535.9,278.0 L538.3,277.2 L540.7,276.4 L543.1,275.6 L545.5,274.8 L547.9,274.0 L550.3,273.3 L552.8,272.5 L555.2,271.7 L557.6,270.9 L560.0,270.1 L562.4,269.3 L564.8,268.5 L567.2,267.8 L569.7,267.0 L572.1,266.2 L574.5,265.4 L576.9,264.6 L579.3,263.8 L581.7,263.1 L584.1,262.3 L586.6,261.5 L589.0,260.7 L591.4,260.0 L593.8,259.2 L596.2,258.4 L598.6,257.6 L601.0,256.9 L603.4,256.1 L605.9,255.3 L608.3,254.5 L610.7,253.8 L613.1,253.0 L615.5,252.2 L617.9,251.4 L620.3,250.7 L622.8,249.9 L625.2,249.1 L627.6,248.4 L630.0,247.6 L632.4,246.8 L634.8,246.1 L637.2,245.3 L639.7,244.5 L642.1,243.8 L644.5,243.0 L646.9,242.2 L649.3,241.5 L651.7,240.7 L654.1,240.0 L656.6,239.2 L659.0,238.4 L661.4,237.7 L663.8,236.9 L666.2,236.2 L668.6,235.4 L671.0,234.6 L673.4,233.9 L675.9,233.1 L678.3,232.4 L680.7,231.6 L683.1,230.9 L685.5,230.1 L687.9,229.4 L690.3,228.6 L692.8,227.9 L695.2,227.1 L697.6,226.4 L700.0,225.6 L702.4,224.9 L704.8,224.1 L707.2,223.4 L709.7,222.6 L712.1,221.8 L714.5,221.1 L716.9,220.4 L719.3,219.6 L721.7,218.9 L724.1,218.1 L726.6,217.4 L729.0,216.6 L731.4,215.9 L733.8,215.2 L736.2,214.4 L738.6,213.7 L741.0,212.9 L743.4,212.2 L745.9,211.4 L748.3,210.7 L750.7,210.0 L753.1,209.2 L755.5,208.5 L757.9,207.7 L760.3,207.0 L762.8,206.3 L765.2,205.5 L767.6,204.8 L770.0,204.0 L772.4,203.3 L774.8,202.6 L777.2,201.8 L779.7,201.1 L782.1,200.4 L784.5,199.7 L786.9,198.9 L789.3,198.2 L791.7,197.4 L794.1,196.7 L796.6,196.0 L799.0,195.3 L801.4,194.5 L803.8,193.8 L806.2,193.1 L808.6,192.3 L811.0,191.6 L813.4,190.9 L815.9,190.1 L818.3,189.4 L820.7,188.7 L823.1,188.0 L825.5,187.2 L827.9,186.5 L830.3,185.8 L832.8,185.1 L835.2,184.3 L837.6,183.6 L840.0,182.9 L842.4,182.2 L844.8,181.4 L847.2,180.7 L849.7,180.0 L852.1,179.3 L854.5,178.6 L856.9,177.8 L859.3,177.1 L861.7,176.4 L864.1,175.7 L866.6,175.0 L869.0,174.2 L871.4,173.5 L873.8,172.8 L876.2,172.1 L878.6,171.4 L881.0,170.7 L883.4,169.9 L885.9,169.2 L888.3,168.5 L890.7,167.8 L893.1,167.1 L895.5,166.3 L897.9,165.6 L900.3,164.9 L902.8,164.2 L905.2,163.5 L907.6,162.8 L910.0,162.1 L912.4,161.4 L914.8,160.7 L917.2,159.9 L919.7,159.2 L922.1,158.5 L924.5,157.8 L926.9,157.1 L929.3,156.4 L931.7,155.7 L934.1,155.0 L936.6,154.3 L939.0,153.6 L941.4,152.9 L943.8,152.1 L946.2,151.4 L948.6,150.7 L951.0,150.0 L953.4,149.3 L955.9,148.6 L958.3,147.9 L960.7,147.2 L963.1,146.5 L965.5,145.8 L967.9,145.1 L970.3,144.4 L972.8,143.7 L975.2,143.0 L977.6,142.3 L980.0,141.6 L982.4,140.9 L984.8,140.1 L987.2,139.5 L989.7,138.8 L992.1,138.1 L994.5,137.3 L996.9,136.7 L999.3,136.0 L1001.7,135.3 L1004.1,134.5 L1006.6,133.9 L1009.0,133.2 L1011.4,132.5 L1013.8,131.8 L1016.2,131.1 L1018.6,130.4 L1021.0,129.7 L1023.4,129.0 L1025.9,128.3 L1028.3,127.6 L1030.7,126.9 L1033.1,126.2 L1035.5,125.5 L1037.9,124.8 L1040.3,124.1 L1042.8,123.4 L1045.2,122.7 L1047.6,122.0 L1050.0,121.3 L1052.4,120.6 L1054.8,120.0 L1057.2,119.3 L1059.7,118.6 L1062.1,117.9 L1064.5,117.2 L1066.9,116.5 L1069.3,115.8 L1071.7,115.1 L1074.1,114.4 L1076.6,113.7 L1079.0,113.1 L1081.4,112.4 L1083.8,111.7 L1086.2,111.0 L1088.6,110.3 L1091.0,109.6 L1093.4,108.9 L1095.9,108.2 L1098.3,107.5 L1100.7,106.9 L1103.1,106.2 L1105.5,105.5 L1107.9,104.8 L1110.3,104.1 L1112.8,103.4 L1115.2,102.7 L1117.6,102.1 L1120.0,101.4 L1122.4,100.7 L1124.8,100.0 L1127.2,99.3 L1129.7,98.6 L1132.1,98.0 L1134.5,97.3 L1136.9,96.6 L1139.3,95.9 L1141.7,95.2 L1144.1,94.6 L1146.6,93.9 L1149.0,93.2 L1151.4,92.5 L1153.8,91.8 L1156.2,91.1 L1158.6,90.5 L1161.0,89.8 L1163.4,89.1 L1165.9,88.4 L1168.3,87.7 L1170.7,87.1 L1173.1,86.4 L1175.5,85.7 L1177.9,85.0 L1180.3,84.4 L1182.8,83.7 L1185.2,83.0 L1187.6,82.3 L1190.0,81.6 L1192.4,81.0 L1194.8,80.3 L1197.2,79.6 L1199.7,79.0 L1202.1,78.3 L1204.5,77.6 L1206.9,76.9 L1209.3,76.2 L1211.7,75.6 L1214.1,74.9 L1216.6,74.2 L1219.0,73.5 L1221.4,72.9 L1223.8,72.2 L1226.2,71.5 L1228.6,70.9 L1231.0,70.2 L1233.4,69.5 L1235.9,68.9 L1238.3,68.2 L1240.7,67.5 L1243.1,66.8 L1245.5,66.2 L1247.9,65.5 L1250.3,64.8 L1252.8,64.1 L1255.2,63.5 L1257.6,62.8 L1260.0,62.1 L1262.4,61.5 L1264.8,60.8 L1267.2,60.1 L1269.7,59.5 L1272.1,58.8 L1274.5,58.1 L1276.9,57.5 L1279.3,56.8 L1281.7,56.1 L1284.1,55.5 L1286.6,54.8 L1289.0,54.1 L1291.4,53.5 L1293.8,52.8 L1296.2,52.1 L1298.6,51.5 L1301.0,50.8 L1303.4,50.1 L1305.9,49.5 L1308.3,48.8 L1310.7,48.1 L1313.1,47.5 L1315.5,46.8 L1317.9,46.2 L1320.3,45.5 L1322.8,44.8 L1325.2,44.2 L1327.6,43.5 L1330.0,42.8 L1332.4,42.2 L1334.8,41.5 L1337.2,40.9 L1339.7,40.2 L1342.1,39.5 L1344.5,38.9 L1346.9,38.2 L1349.3,37.5 L1351.7,36.9 L1354.1,36.2 L1356.6,35.6 L1359.0,34.9 L1361.4,34.2 L1363.8,33.6 L1366.2,32.9 L1368.6,32.3 L1371.0,31.6 L1373.4,30.9 L1375.9,30.3 L1378.3,29.6 L1380.7,29.0 L1383.1,28.3 L1385.5,27.6 L1387.9,27.0 L1390.3,26.3 L1392.8,25.7 L1395.2,25.0 L1397.6,24.4 L1400.0,23.7" fill="none" stroke="var(--accent-3)" stroke-width="6" data-cue="smooth" data-anim="draw"/>
+      <text class="lbl" x="20" y="40" style="fill: var(--accent)">― the primes up to 60</text>
+      <text class="lbl" x="20" y="86" style="fill: var(--accent-3)" data-cue="smooth" data-anim="fade">― Riemann's formula, with its waves</text>
+    </svg>
+    <svg width="0" height="0" style="position: absolute"><path id="w3" data-fill="w3" d="M0.0,525.0 L2.4,517.0 L4.8,513.8 L7.2,513.0 L9.7,513.3 L12.1,514.3 L14.5,515.4 L16.9,514.9 L19.3,511.0 L21.7,503.5 L24.1,493.9 L26.6,485.0 L29.0,479.2 L31.4,477.4 L33.8,479.1 L36.2,482.4 L38.6,485.5 L41.0,487.0 L43.4,486.3 L45.9,483.9 L48.3,480.8 L50.7,478.1 L53.1,476.4 L55.5,475.9 L57.9,476.3 L60.3,476.9 L62.8,476.8 L65.2,475.5 L67.6,472.6 L70.0,468.3 L72.4,462.8 L74.8,456.8 L77.2,451.1 L79.7,446.3 L82.1,442.8 L84.5,440.8 L86.9,440.3 L89.3,441.2 L91.7,442.9 L94.1,445.0 L96.6,447.1 L99.0,448.7 L101.4,449.5 L103.8,449.4 L106.2,448.2 L108.6,446.1 L111.0,443.3 L113.4,440.0 L115.9,436.4 L118.3,432.7 L120.7,429.3 L123.1,426.2 L125.5,423.7 L127.9,421.5 L130.3,419.9 L132.8,418.7 L135.2,417.8 L137.6,417.3 L140.0,416.9 L142.4,416.6 L144.8,416.3 L147.2,416.0 L149.7,415.6 L152.1,415.1 L154.5,414.6 L156.9,414.1 L159.3,413.6 L161.7,413.1 L164.1,412.7 L166.6,412.3 L169.0,412.1 L171.4,412.0 L173.8,412.0 L176.2,412.0 L178.6,412.2 L181.0,412.4 L183.4,412.5 L185.9,412.7 L188.3,412.7 L190.7,412.7 L193.1,412.4 L195.5,412.1 L197.9,411.5 L200.3,410.7 L202.8,409.8 L205.2,408.7 L207.6,407.4 L210.0,405.9 L212.4,404.4 L214.8,402.7 L217.2,400.9 L219.7,399.1 L222.1,397.2 L224.5,395.3 L226.9,393.4 L229.3,391.6 L231.7,389.8 L234.1,387.9 L236.6,386.2 L239.0,384.4 L241.4,382.7 L243.8,381.0 L246.2,379.4 L248.6,377.7 L251.0,376.1 L253.4,374.4 L255.9,372.8 L258.3,371.2 L260.7,369.6 L263.1,368.0 L265.5,366.4 L267.9,364.9 L270.3,363.4 L272.8,361.9 L275.2,360.5 L277.6,359.1 L280.0,357.8 L282.4,356.7 L284.8,355.6 L287.2,354.6 L289.7,353.8 L292.1,353.1 L294.5,352.5 L296.9,352.0 L299.3,351.7 L301.7,351.4 L304.1,351.3 L306.6,351.3 L309.0,351.4 L311.4,351.5 L313.8,351.7 L316.2,352.0 L318.6,352.2 L321.0,352.5 L323.4,352.7 L325.9,352.9 L328.3,353.0 L330.7,353.1 L333.1,353.0 L335.5,352.9 L337.9,352.6 L340.3,352.2 L342.8,351.6 L345.2,350.8 L347.6,349.9 L350.0,348.9 L352.4,347.7 L354.8,346.3 L357.2,344.8 L359.7,343.2 L362.1,341.4 L364.5,339.5 L366.9,337.6 L369.3,335.5 L371.7,333.3 L374.1,331.2 L376.6,329.0 L379.0,326.7 L381.4,324.5 L383.8,322.3 L386.2,320.2 L388.6,318.1 L391.0,316.0 L393.4,314.0 L395.9,312.2 L398.3,310.4 L400.7,308.8 L403.1,307.2 L405.5,305.8 L407.9,304.5 L410.3,303.3 L412.8,302.3 L415.2,301.3 L417.6,300.5 L420.0,299.8 L422.4,299.2 L424.8,298.8 L427.2,298.4 L429.7,298.1 L432.1,297.8 L434.5,297.7 L436.9,297.5 L439.3,297.5 L441.7,297.4 L444.1,297.4 L446.6,297.4 L449.0,297.4 L451.4,297.3 L453.8,297.3 L456.2,297.2 L458.6,297.1 L461.0,296.9 L463.4,296.7 L465.9,296.5 L468.3,296.2 L470.7,295.8 L473.1,295.4 L475.5,294.9 L477.9,294.3 L480.3,293.7 L482.8,293.0 L485.2,292.3 L487.6,291.5 L490.0,290.6 L492.4,289.8 L494.8,288.8 L497.2,287.9 L499.7,286.9 L502.1,285.9 L504.5,284.9 L506.9,283.9 L509.3,282.8 L511.7,281.8 L514.1,280.8 L516.6,279.8 L519.0,278.8 L521.4,277.8 L523.8,276.9 L526.2,276.0 L528.6,275.1 L531.0,274.3 L533.4,273.6 L535.9,272.9 L538.3,272.2 L540.7,271.6 L543.1,271.0 L545.5,270.5 L547.9,270.1 L550.3,269.7 L552.8,269.4 L555.2,269.1 L557.6,268.8 L560.0,268.6 L562.4,268.4 L564.8,268.3 L567.2,268.2 L569.7,268.2 L572.1,268.1 L574.5,268.1 L576.9,268.1 L579.3,268.1 L581.7,268.1 L584.1,268.1 L586.6,268.1 L589.0,268.1 L591.4,268.0 L593.8,268.0 L596.2,267.9 L598.6,267.8 L601.0,267.7 L603.4,267.5 L605.9,267.3 L608.3,267.0 L610.7,266.7 L613.1,266.3 L615.5,265.9 L617.9,265.5 L620.3,264.9 L622.8,264.4 L625.2,263.8 L627.6,263.1 L630.0,262.3 L632.4,261.5 L634.8,260.7 L637.2,259.8 L639.7,258.8 L642.1,257.8 L644.5,256.7 L646.9,255.7 L649.3,254.5 L651.7,253.3 L654.1,252.1 L656.6,250.9 L659.0,249.6 L661.4,248.2 L663.8,246.9 L666.2,245.5 L668.6,244.1 L671.0,242.7 L673.4,241.3 L675.9,239.9 L678.3,238.5 L680.7,237.1 L683.1,235.7 L685.5,234.3 L687.9,232.9 L690.3,231.5 L692.8,230.2 L695.2,228.8 L697.6,227.5 L700.0,226.2 L702.4,225.0 L704.8,223.8 L707.2,222.6 L709.7,221.4 L712.1,220.3 L714.5,219.2 L716.9,218.2 L719.3,217.2 L721.7,216.2 L724.1,215.3 L726.6,214.4 L729.0,213.6 L731.4,212.8 L733.8,212.0 L736.2,211.3 L738.6,210.6 L741.0,210.0 L743.4,209.4 L745.9,208.9 L748.3,208.3 L750.7,207.8 L753.1,207.3 L755.5,206.9 L757.9,206.5 L760.3,206.1 L762.8,205.8 L765.2,205.5 L767.6,205.2 L770.0,204.9 L772.4,204.6 L774.8,204.3 L777.2,204.1 L779.7,203.8 L782.1,203.6 L784.5,203.4 L786.9,203.2 L789.3,203.0 L791.7,202.7 L794.1,202.5 L796.6,202.2 L799.0,202.0 L801.4,201.7 L803.8,201.5 L806.2,201.2 L808.6,200.9 L811.0,200.6 L813.4,200.3 L815.9,199.9 L818.3,199.6 L820.7,199.2 L823.1,198.8 L825.5,198.4 L827.9,197.9 L830.3,197.4 L832.8,196.9 L835.2,196.4 L837.6,195.9 L840.0,195.3 L842.4,194.7 L844.8,194.1 L847.2,193.4 L849.7,192.7 L852.1,192.0 L854.5,191.3 L856.9,190.5 L859.3,189.8 L861.7,189.0 L864.1,188.1 L866.6,187.3 L869.0,186.4 L871.4,185.5 L873.8,184.6 L876.2,183.7 L878.6,182.7 L881.0,181.8 L883.4,180.8 L885.9,179.8 L888.3,178.8 L890.7,177.8 L893.1,176.7 L895.5,175.7 L897.9,174.6 L900.3,173.5 L902.8,172.5 L905.2,171.4 L907.6,170.3 L910.0,169.2 L912.4,168.1 L914.8,167.0 L917.2,165.9 L919.7,164.8 L922.1,163.7 L924.5,162.6 L926.9,161.5 L929.3,160.4 L931.7,159.3 L934.1,158.2 L936.6,157.1 L939.0,156.0 L941.4,154.9 L943.8,153.9 L946.2,152.8 L948.6,151.7 L951.0,150.6 L953.4,149.6 L955.9,148.6 L958.3,147.5 L960.7,146.5 L963.1,145.5 L965.5,144.5 L967.9,143.5 L970.3,142.5 L972.8,141.5 L975.2,140.6 L977.6,139.6 L980.0,138.7 L982.4,137.7 L984.8,136.8 L987.2,135.9 L989.7,135.0 L992.1,134.1 L994.5,133.2 L996.9,132.3 L999.3,131.4 L1001.7,130.5 L1004.1,129.7 L1006.6,128.8 L1009.0,128.0 L1011.4,127.1 L1013.8,126.3 L1016.2,125.5 L1018.6,124.7 L1021.0,123.9 L1023.4,123.1 L1025.9,122.3 L1028.3,121.5 L1030.7,120.7 L1033.1,119.9 L1035.5,119.2 L1037.9,118.4 L1040.3,117.6 L1042.8,116.9 L1045.2,116.1 L1047.6,115.4 L1050.0,114.6 L1052.4,113.9 L1054.8,113.1 L1057.2,112.4 L1059.7,111.6 L1062.1,110.9 L1064.5,110.2 L1066.9,109.5 L1069.3,108.7 L1071.7,108.0 L1074.1,107.3 L1076.6,106.6 L1079.0,105.9 L1081.4,105.2 L1083.8,104.5 L1086.2,103.7 L1088.6,103.0 L1091.0,102.3 L1093.4,101.7 L1095.9,100.9 L1098.3,100.2 L1100.7,99.6 L1103.1,98.9 L1105.5,98.2 L1107.9,97.5 L1110.3,96.8 L1112.8,96.1 L1115.2,95.5 L1117.6,94.8 L1120.0,94.1 L1122.4,93.5 L1124.8,92.8 L1127.2,92.2 L1129.7,91.5 L1132.1,90.9 L1134.5,90.2 L1136.9,89.6 L1139.3,89.0 L1141.7,88.3 L1144.1,87.7 L1146.6,87.1 L1149.0,86.5 L1151.4,85.9 L1153.8,85.3 L1156.2,84.6 L1158.6,84.1 L1161.0,83.5 L1163.4,82.9 L1165.9,82.3 L1168.3,81.8 L1170.7,81.2 L1173.1,80.6 L1175.5,80.1 L1177.9,79.5 L1180.3,79.0 L1182.8,78.4 L1185.2,77.9 L1187.6,77.4 L1190.0,76.8 L1192.4,76.3 L1194.8,75.8 L1197.2,75.3 L1199.7,74.8 L1202.1,74.3 L1204.5,73.8 L1206.9,73.3 L1209.3,72.9 L1211.7,72.4 L1214.1,71.9 L1216.6,71.4 L1219.0,71.0 L1221.4,70.5 L1223.8,70.0 L1226.2,69.6 L1228.6,69.1 L1231.0,68.7 L1233.4,68.2 L1235.9,67.8 L1238.3,67.3 L1240.7,66.9 L1243.1,66.5 L1245.5,66.1 L1247.9,65.6 L1250.3,65.2 L1252.8,64.8 L1255.2,64.3 L1257.6,63.9 L1260.0,63.5 L1262.4,63.0 L1264.8,62.6 L1267.2,62.2 L1269.7,61.7 L1272.1,61.3 L1274.5,60.8 L1276.9,60.4 L1279.3,59.9 L1281.7,59.5 L1284.1,59.1 L1286.6,58.6 L1289.0,58.2 L1291.4,57.7 L1293.8,57.2 L1296.2,56.8 L1298.6,56.3 L1301.0,55.8 L1303.4,55.4 L1305.9,54.9 L1308.3,54.4 L1310.7,53.9 L1313.1,53.4 L1315.5,52.9 L1317.9,52.4 L1320.3,51.8 L1322.8,51.3 L1325.2,50.8 L1327.6,50.3 L1330.0,49.7 L1332.4,49.2 L1334.8,48.6 L1337.2,48.0 L1339.7,47.5 L1342.1,46.9 L1344.5,46.3 L1346.9,45.7 L1349.3,45.1 L1351.7,44.5 L1354.1,43.9 L1356.6,43.3 L1359.0,42.7 L1361.4,42.1 L1363.8,41.4 L1366.2,40.8 L1368.6,40.1 L1371.0,39.4 L1373.4,38.8 L1375.9,38.1 L1378.3,37.4 L1380.7,36.8 L1383.1,36.0 L1385.5,35.3 L1387.9,34.7 L1390.3,33.9 L1392.8,33.2 L1395.2,32.5 L1397.6,31.8 L1400.0,31.0"/><path id="w10" data-fill="w10" d="M0.0,541.8 L2.4,520.6 L4.8,520.3 L7.2,514.1 L9.7,509.5 L12.1,513.4 L14.5,511.1 L16.9,509.2 L19.3,513.6 L21.7,509.9 L24.1,493.7 L26.6,480.0 L29.0,477.2 L31.4,478.4 L33.8,476.2 L36.2,472.9 L38.6,472.3 L41.0,474.1 L43.4,475.0 L45.9,474.1 L48.3,472.7 L50.7,471.9 L53.1,472.0 L55.5,472.6 L57.9,473.9 L60.3,475.9 L62.8,477.5 L65.2,477.2 L67.6,473.8 L70.0,467.4 L72.4,459.3 L74.8,451.9 L77.2,446.8 L79.7,444.9 L82.1,445.8 L84.5,448.2 L86.9,450.7 L89.3,452.2 L91.7,451.9 L94.1,450.4 L96.6,448.1 L99.0,446.4 L101.4,445.8 L103.8,446.5 L106.2,448.1 L108.6,449.5 L111.0,449.7 L113.4,447.7 L115.9,443.5 L118.3,437.6 L120.7,430.9 L123.1,424.7 L125.5,419.7 L127.9,416.6 L130.3,415.2 L132.8,414.9 L135.2,415.1 L137.6,415.2 L140.0,414.8 L142.4,413.7 L144.8,412.2 L147.2,410.9 L149.7,410.0 L152.1,409.8 L154.5,410.3 L156.9,411.5 L159.3,412.9 L161.7,414.3 L164.1,415.3 L166.6,415.6 L169.0,415.3 L171.4,414.5 L173.8,413.5 L176.2,412.4 L178.6,411.5 L181.0,411.0 L183.4,411.1 L185.9,411.8 L188.3,412.8 L190.7,414.1 L193.1,415.5 L195.5,416.6 L197.9,417.4 L200.3,417.5 L202.8,416.9 L205.2,415.4 L207.6,413.2 L210.0,410.2 L212.4,406.5 L214.8,402.4 L217.2,398.1 L219.7,393.8 L222.1,389.8 L224.5,386.4 L226.9,383.7 L229.3,381.9 L231.7,381.1 L234.1,381.2 L236.6,381.9 L239.0,383.3 L241.4,384.9 L243.8,386.5 L246.2,387.8 L248.6,388.5 L251.0,388.3 L253.4,387.3 L255.9,385.4 L258.3,382.6 L260.7,379.0 L263.1,375.0 L265.5,370.7 L267.9,366.5 L270.3,362.5 L272.8,359.0 L275.2,356.1 L277.6,354.0 L280.0,352.6 L282.4,352.0 L284.8,351.9 L287.2,352.3 L289.7,353.0 L292.1,353.8 L294.5,354.6 L296.9,355.3 L299.3,355.7 L301.7,356.0 L304.1,355.9 L306.6,355.6 L309.0,355.2 L311.4,354.7 L313.8,354.3 L316.2,353.9 L318.6,353.7 L321.0,353.7 L323.4,353.9 L325.9,354.3 L328.3,354.8 L330.7,355.3 L333.1,355.8 L335.5,356.1 L337.9,356.1 L340.3,355.8 L342.8,355.1 L345.2,354.0 L347.6,352.4 L350.0,350.4 L352.4,348.1 L354.8,345.4 L357.2,342.6 L359.7,339.8 L362.1,336.9 L364.5,334.3 L366.9,331.8 L369.3,329.8 L371.7,328.0 L374.1,326.7 L376.6,325.7 L379.0,325.1 L381.4,324.8 L383.8,324.7 L386.2,324.7 L388.6,324.8 L391.0,324.7 L393.4,324.6 L395.9,324.2 L398.3,323.5 L400.7,322.4 L403.1,321.0 L405.5,319.2 L407.9,317.1 L410.3,314.7 L412.8,312.0 L415.2,309.2 L417.6,306.3 L420.0,303.5 L422.4,300.8 L424.8,298.2 L427.2,296.0 L429.7,294.1 L432.1,292.5 L434.5,291.4 L436.9,290.6 L439.3,290.3 L441.7,290.4 L444.1,290.8 L446.6,291.4 L449.0,292.3 L451.4,293.3 L453.8,294.4 L456.2,295.4 L458.6,296.4 L461.0,297.3 L463.4,298.0 L465.9,298.5 L468.3,298.7 L470.7,298.6 L473.1,298.2 L475.5,297.6 L477.9,296.7 L480.3,295.6 L482.8,294.3 L485.2,292.8 L487.6,291.1 L490.0,289.4 L492.4,287.7 L494.8,285.9 L497.2,284.1 L499.7,282.4 L502.1,280.9 L504.5,279.4 L506.9,277.9 L509.3,276.7 L511.7,275.5 L514.1,274.5 L516.6,273.6 L519.0,272.8 L521.4,272.1 L523.8,271.4 L526.2,270.8 L528.6,270.3 L531.0,269.8 L533.4,269.3 L535.9,268.8 L538.3,268.3 L540.7,267.8 L543.1,267.3 L545.5,266.9 L547.9,266.4 L550.3,266.0 L552.8,265.6 L555.2,265.2 L557.6,264.8 L560.0,264.5 L562.4,264.3 L564.8,264.2 L567.2,264.1 L569.7,264.1 L572.1,264.1 L574.5,264.3 L576.9,264.5 L579.3,264.8 L581.7,265.1 L584.1,265.5 L586.6,265.9 L589.0,266.2 L591.4,266.6 L593.8,267.0 L596.2,267.4 L598.6,267.6 L601.0,267.8 L603.4,268.0 L605.9,268.0 L608.3,268.0 L610.7,267.8 L613.1,267.6 L615.5,267.2 L617.9,266.7 L620.3,266.1 L622.8,265.4 L625.2,264.6 L627.6,263.8 L630.0,262.8 L632.4,261.8 L634.8,260.7 L637.2,259.5 L639.7,258.4 L642.1,257.2 L644.5,255.9 L646.9,254.7 L649.3,253.4 L651.7,252.2 L654.1,250.9 L656.6,249.6 L659.0,248.4 L661.4,247.1 L663.8,245.8 L666.2,244.5 L668.6,243.2 L671.0,241.9 L673.4,240.6 L675.9,239.2 L678.3,237.8 L680.7,236.3 L683.1,234.8 L685.5,233.3 L687.9,231.7 L690.3,230.1 L692.8,228.4 L695.2,226.7 L697.6,224.9 L700.0,223.1 L702.4,221.3 L704.8,219.5 L707.2,217.7 L709.7,215.9 L712.1,214.2 L714.5,212.4 L716.9,210.8 L719.3,209.1 L721.7,207.6 L724.1,206.2 L726.6,204.9 L729.0,203.7 L731.4,202.6 L733.8,201.7 L736.2,200.9 L738.6,200.3 L741.0,199.8 L743.4,199.5 L745.9,199.3 L748.3,199.2 L750.7,199.3 L753.1,199.6 L755.5,199.9 L757.9,200.4 L760.3,200.9 L762.8,201.5 L765.2,202.2 L767.6,202.9 L770.0,203.7 L772.4,204.4 L774.8,205.2 L777.2,205.9 L779.7,206.6 L782.1,207.2 L784.5,207.7 L786.9,208.2 L789.3,208.6 L791.7,208.8 L794.1,208.9 L796.6,208.9 L799.0,208.8 L801.4,208.5 L803.8,208.1 L806.2,207.6 L808.6,207.0 L811.0,206.2 L813.4,205.3 L815.9,204.3 L818.3,203.2 L820.7,202.1 L823.1,200.8 L825.5,199.5 L827.9,198.2 L830.3,196.8 L832.8,195.4 L835.2,194.1 L837.6,192.7 L840.0,191.3 L842.4,190.0 L844.8,188.7 L847.2,187.5 L849.7,186.4 L852.1,185.3 L854.5,184.3 L856.9,183.4 L859.3,182.5 L861.7,181.8 L864.1,181.1 L866.6,180.6 L869.0,180.1 L871.4,179.7 L873.8,179.3 L876.2,179.1 L878.6,178.8 L881.0,178.7 L883.4,178.6 L885.9,178.4 L888.3,178.3 L890.7,178.3 L893.1,178.2 L895.5,178.1 L897.9,177.9 L900.3,177.7 L902.8,177.5 L905.2,177.2 L907.6,176.8 L910.0,176.4 L912.4,175.9 L914.8,175.3 L917.2,174.6 L919.7,173.8 L922.1,173.0 L924.5,172.0 L926.9,170.9 L929.3,169.8 L931.7,168.6 L934.1,167.2 L936.6,165.8 L939.0,164.3 L941.4,162.8 L943.8,161.1 L946.2,159.5 L948.6,157.7 L951.0,156.0 L953.4,154.2 L955.9,152.4 L958.3,150.6 L960.7,148.8 L963.1,147.0 L965.5,145.2 L967.9,143.4 L970.3,141.7 L972.8,140.1 L975.2,138.4 L977.6,136.9 L980.0,135.3 L982.4,133.9 L984.8,132.5 L987.2,131.2 L989.7,130.0 L992.1,128.9 L994.5,127.8 L996.9,126.8 L999.3,125.9 L1001.7,125.0 L1004.1,124.2 L1006.6,123.5 L1009.0,122.8 L1011.4,122.2 L1013.8,121.7 L1016.2,121.2 L1018.6,120.7 L1021.0,120.3 L1023.4,119.9 L1025.9,119.5 L1028.3,119.2 L1030.7,118.9 L1033.1,118.5 L1035.5,118.2 L1037.9,117.9 L1040.3,117.5 L1042.8,117.2 L1045.2,116.8 L1047.6,116.4 L1050.0,116.0 L1052.4,115.5 L1054.8,115.1 L1057.2,114.5 L1059.7,114.0 L1062.1,113.4 L1064.5,112.8 L1066.9,112.1 L1069.3,111.5 L1071.7,110.7 L1074.1,110.0 L1076.6,109.2 L1079.0,108.4 L1081.4,107.5 L1083.8,106.7 L1086.2,105.8 L1088.6,105.0 L1091.0,104.0 L1093.4,103.1 L1095.9,102.2 L1098.3,101.3 L1100.7,100.4 L1103.1,99.5 L1105.5,98.6 L1107.9,97.8 L1110.3,96.9 L1112.8,96.1 L1115.2,95.2 L1117.6,94.5 L1120.0,93.7 L1122.4,93.0 L1124.8,92.3 L1127.2,91.6 L1129.7,90.9 L1132.1,90.3 L1134.5,89.7 L1136.9,89.2 L1139.3,88.7 L1141.7,88.2 L1144.1,87.7 L1146.6,87.3 L1149.0,86.9 L1151.4,86.5 L1153.8,86.2 L1156.2,85.8 L1158.6,85.5 L1161.0,85.1 L1163.4,84.9 L1165.9,84.6 L1168.3,84.3 L1170.7,84.0 L1173.1,83.7 L1175.5,83.4 L1177.9,83.1 L1180.3,82.8 L1182.8,82.5 L1185.2,82.1 L1187.6,81.8 L1190.0,81.4 L1192.4,81.1 L1194.8,80.6 L1197.2,80.2 L1199.7,79.8 L1202.1,79.3 L1204.5,78.8 L1206.9,78.3 L1209.3,77.8 L1211.7,77.3 L1214.1,76.7 L1216.6,76.1 L1219.0,75.5 L1221.4,74.9 L1223.8,74.2 L1226.2,73.6 L1228.6,72.9 L1231.0,72.3 L1233.4,71.6 L1235.9,70.9 L1238.3,70.2 L1240.7,69.6 L1243.1,68.9 L1245.5,68.2 L1247.9,67.6 L1250.3,66.9 L1252.8,66.3 L1255.2,65.7 L1257.6,65.0 L1260.0,64.5 L1262.4,63.9 L1264.8,63.3 L1267.2,62.8 L1269.7,62.3 L1272.1,61.8 L1274.5,61.4 L1276.9,60.9 L1279.3,60.5 L1281.7,60.1 L1284.1,59.8 L1286.6,59.4 L1289.0,59.1 L1291.4,58.8 L1293.8,58.6 L1296.2,58.3 L1298.6,58.1 L1301.0,57.9 L1303.4,57.6 L1305.9,57.4 L1308.3,57.2 L1310.7,57.1 L1313.1,56.9 L1315.5,56.7 L1317.9,56.5 L1320.3,56.3 L1322.8,56.1 L1325.2,55.9 L1327.6,55.6 L1330.0,55.4 L1332.4,55.1 L1334.8,54.8 L1337.2,54.5 L1339.7,54.1 L1342.1,53.7 L1344.5,53.3 L1346.9,52.9 L1349.3,52.4 L1351.7,51.8 L1354.1,51.3 L1356.6,50.7 L1359.0,50.0 L1361.4,49.3 L1363.8,48.5 L1366.2,47.7 L1368.6,46.9 L1371.0,46.0 L1373.4,45.1 L1375.9,44.2 L1378.3,43.1 L1380.7,42.1 L1383.1,41.0 L1385.5,39.9 L1387.9,38.7 L1390.3,37.5 L1392.8,36.3 L1395.2,35.0 L1397.6,33.7 L1400.0,32.4"/><path id="w30" data-fill="w30" d="M0.0,520.7 L2.4,509.0 L4.8,508.3 L7.2,515.3 L9.7,520.7 L12.1,518.6 L14.5,518.0 L16.9,513.1 L19.3,506.2 L21.7,508.4 L24.1,490.5 L26.6,474.0 L29.0,476.4 L31.4,475.6 L33.8,478.5 L36.2,479.3 L38.6,479.4 L41.0,477.5 L43.4,476.9 L45.9,479.4 L48.3,475.8 L50.7,471.7 L53.1,476.6 L55.5,478.2 L57.9,475.6 L60.3,476.4 L62.8,475.7 L65.2,474.8 L67.6,478.8 L70.0,477.3 L72.4,462.1 L74.8,446.6 L77.2,444.4 L79.7,448.4 L82.1,447.7 L84.5,445.6 L86.9,446.5 L89.3,446.3 L91.7,443.7 L94.1,443.2 L96.6,445.2 L99.0,445.2 L101.4,443.8 L103.8,444.6 L106.2,445.9 L108.6,444.0 L111.0,441.6 L113.4,443.5 L115.9,446.4 L118.3,441.9 L120.7,428.7 L123.1,415.9 L125.5,411.4 L127.9,413.3 L130.3,414.9 L132.8,414.0 L135.2,414.0 L137.6,416.8 L140.0,419.8 L142.4,419.5 L144.8,416.2 L147.2,413.2 L149.7,412.7 L152.1,413.6 L154.5,414.0 L156.9,414.0 L159.3,415.1 L161.7,417.8 L164.1,420.1 L166.6,419.8 L169.0,416.6 L171.4,413.0 L173.8,411.6 L176.2,412.9 L178.6,415.2 L181.0,416.1 L183.4,415.1 L185.9,413.4 L188.3,412.6 L190.7,413.2 L193.1,414.2 L195.5,414.1 L197.9,412.9 L200.3,411.7 L202.8,412.0 L205.2,414.1 L207.6,416.6 L210.0,417.2 L212.4,414.3 L214.8,407.7 L217.2,399.1 L219.7,390.9 L222.1,385.0 L224.5,382.1 L226.9,381.8 L229.3,382.8 L231.7,384.1 L234.1,384.9 L236.6,385.0 L239.0,384.5 L241.4,383.7 L243.8,383.1 L246.2,382.9 L248.6,383.5 L251.0,384.7 L253.4,386.1 L255.9,386.9 L258.3,385.9 L260.7,382.7 L263.1,377.0 L265.5,369.8 L267.9,362.4 L270.3,356.4 L272.8,352.7 L275.2,351.5 L277.6,352.4 L280.0,354.2 L282.4,355.7 L284.8,356.2 L287.2,355.6 L289.7,354.5 L292.1,353.4 L294.5,352.9 L296.9,353.3 L299.3,354.2 L301.7,355.2 L304.1,355.8 L306.6,355.6 L309.0,354.8 L311.4,353.8 L313.8,353.2 L316.2,353.2 L318.6,354.1 L321.0,355.5 L323.4,357.0 L325.9,358.0 L328.3,358.1 L330.7,357.3 L333.1,355.9 L335.5,354.4 L337.9,353.3 L340.3,353.0 L342.8,353.6 L345.2,354.8 L347.6,356.0 L350.0,356.6 L352.4,356.0 L354.8,353.9 L357.2,350.3 L359.7,345.6 L362.1,340.3 L364.5,335.0 L366.9,330.4 L369.3,326.7 L371.7,324.2 L374.1,322.7 L376.6,322.2 L379.0,322.3 L381.4,322.9 L383.8,323.7 L386.2,324.6 L388.6,325.4 L391.0,326.2 L393.4,326.7 L395.9,326.8 L398.3,326.2 L400.7,324.8 L403.1,322.5 L405.5,319.2 L407.9,315.2 L410.3,310.6 L412.8,305.9 L415.2,301.5 L417.6,297.7 L420.0,294.9 L422.4,293.1 L424.8,292.4 L427.2,292.5 L429.7,293.1 L432.1,294.0 L434.5,294.8 L436.9,295.4 L439.3,295.5 L441.7,295.3 L444.1,294.9 L446.6,294.3 L449.0,293.8 L451.4,293.4 L453.8,293.4 L456.2,293.5 L458.6,293.9 L461.0,294.4 L463.4,294.9 L465.9,295.4 L468.3,295.7 L470.7,295.8 L473.1,295.9 L475.5,295.9 L477.9,296.1 L480.3,296.3 L482.8,296.7 L485.2,297.2 L487.6,297.6 L490.0,297.9 L492.4,297.7 L494.8,296.9 L497.2,295.3 L499.7,292.9 L502.1,289.7 L504.5,285.8 L506.9,281.4 L509.3,276.7 L511.7,272.2 L514.1,268.1 L516.6,264.7 L519.0,262.2 L521.4,260.8 L523.8,260.3 L526.2,260.8 L528.6,262.0 L531.0,263.7 L533.4,265.6 L535.9,267.4 L538.3,268.8 L540.7,269.7 L543.1,269.9 L545.5,269.5 L547.9,268.5 L550.3,267.1 L552.8,265.4 L555.2,263.6 L557.6,261.9 L560.0,260.6 L562.4,259.8 L564.8,259.6 L567.2,259.9 L569.7,260.8 L572.1,262.1 L574.5,263.7 L576.9,265.4 L579.3,267.1 L581.7,268.6 L584.1,269.8 L586.6,270.5 L589.0,270.7 L591.4,270.5 L593.8,269.7 L596.2,268.7 L598.6,267.4 L601.0,265.9 L603.4,264.6 L605.9,263.3 L608.3,262.3 L610.7,261.7 L613.1,261.5 L615.5,261.6 L617.9,262.1 L620.3,262.9 L622.8,263.8 L625.2,264.7 L627.6,265.4 L630.0,265.9 L632.4,266.1 L634.8,265.7 L637.2,264.9 L639.7,263.4 L642.1,261.5 L644.5,259.1 L646.9,256.3 L649.3,253.4 L651.7,250.3 L654.1,247.3 L656.6,244.5 L659.0,242.1 L661.4,240.1 L663.8,238.6 L666.2,237.6 L668.6,237.0 L671.0,236.9 L673.4,237.1 L675.9,237.4 L678.3,237.8 L680.7,238.1 L683.1,238.2 L685.5,237.9 L687.9,237.1 L690.3,235.9 L692.8,234.1 L695.2,231.9 L697.6,229.2 L700.0,226.1 L702.4,222.8 L704.8,219.4 L707.2,216.0 L709.7,212.8 L712.1,209.8 L714.5,207.2 L716.9,205.1 L719.3,203.4 L721.7,202.3 L724.1,201.7 L726.6,201.5 L729.0,201.6 L731.4,202.1 L733.8,202.7 L736.2,203.5 L738.6,204.3 L741.0,205.1 L743.4,205.7 L745.9,206.2 L748.3,206.5 L750.7,206.6 L753.1,206.6 L755.5,206.3 L757.9,206.0 L760.3,205.6 L762.8,205.3 L765.2,204.9 L767.6,204.6 L770.0,204.4 L772.4,204.3 L774.8,204.3 L777.2,204.5 L779.7,204.8 L782.1,205.2 L784.5,205.6 L786.9,206.1 L789.3,206.6 L791.7,207.1 L794.1,207.5 L796.6,207.8 L799.0,208.1 L801.4,208.3 L803.8,208.4 L806.2,208.4 L808.6,208.3 L811.0,208.1 L813.4,207.8 L815.9,207.4 L818.3,207.0 L820.7,206.4 L823.1,205.7 L825.5,205.0 L827.9,204.1 L830.3,203.0 L832.8,201.8 L835.2,200.5 L837.6,199.0 L840.0,197.3 L842.4,195.4 L844.8,193.4 L847.2,191.2 L849.7,189.0 L852.1,186.7 L854.5,184.4 L856.9,182.2 L859.3,180.1 L861.7,178.1 L864.1,176.3 L866.6,174.8 L869.0,173.6 L871.4,172.8 L873.8,172.2 L876.2,172.1 L878.6,172.2 L881.0,172.7 L883.4,173.4 L885.9,174.4 L888.3,175.5 L890.7,176.7 L893.1,177.9 L895.5,179.1 L897.9,180.1 L900.3,180.9 L902.8,181.5 L905.2,181.9 L907.6,181.9 L910.0,181.6 L912.4,180.9 L914.8,179.9 L917.2,178.6 L919.7,177.0 L922.1,175.2 L924.5,173.2 L926.9,171.1 L929.3,168.9 L931.7,166.8 L934.1,164.6 L936.6,162.5 L939.0,160.5 L941.4,158.7 L943.8,157.1 L946.2,155.6 L948.6,154.3 L951.0,153.1 L953.4,152.1 L955.9,151.1 L958.3,150.3 L960.7,149.4 L963.1,148.6 L965.5,147.7 L967.9,146.7 L970.3,145.6 L972.8,144.4 L975.2,143.0 L977.6,141.5 L980.0,139.9 L982.4,138.0 L984.8,136.1 L987.2,134.0 L989.7,132.0 L992.1,129.8 L994.5,127.7 L996.9,125.6 L999.3,123.7 L1001.7,121.8 L1004.1,120.2 L1006.6,118.7 L1009.0,117.4 L1011.4,116.4 L1013.8,115.6 L1016.2,115.1 L1018.6,114.8 L1021.0,114.7 L1023.4,114.8 L1025.9,115.1 L1028.3,115.5 L1030.7,116.1 L1033.1,116.7 L1035.5,117.3 L1037.9,117.9 L1040.3,118.4 L1042.8,118.8 L1045.2,119.2 L1047.6,119.3 L1050.0,119.3 L1052.4,119.2 L1054.8,118.8 L1057.2,118.2 L1059.7,117.5 L1062.1,116.6 L1064.5,115.5 L1066.9,114.3 L1069.3,112.9 L1071.7,111.5 L1074.1,109.9 L1076.6,108.3 L1079.0,106.7 L1081.4,105.1 L1083.8,103.5 L1086.2,101.9 L1088.6,100.5 L1091.0,99.1 L1093.4,97.7 L1095.9,96.5 L1098.3,95.3 L1100.7,94.3 L1103.1,93.3 L1105.5,92.5 L1107.9,91.8 L1110.3,91.0 L1112.8,90.5 L1115.2,89.9 L1117.6,89.4 L1120.0,89.0 L1122.4,88.6 L1124.8,88.2 L1127.2,87.9 L1129.7,87.7 L1132.1,87.4 L1134.5,87.1 L1136.9,86.9 L1139.3,86.7 L1141.7,86.6 L1144.1,86.5 L1146.6,86.4 L1149.0,86.4 L1151.4,86.4 L1153.8,86.4 L1156.2,86.6 L1158.6,86.7 L1161.0,87.0 L1163.4,87.3 L1165.9,87.6 L1168.3,88.0 L1170.7,88.4 L1173.1,88.8 L1175.5,89.3 L1177.9,89.7 L1180.3,90.2 L1182.8,90.5 L1185.2,90.9 L1187.6,91.2 L1190.0,91.4 L1192.4,91.6 L1194.8,91.6 L1197.2,91.5 L1199.7,91.3 L1202.1,90.9 L1204.5,90.4 L1206.9,89.7 L1209.3,88.9 L1211.7,88.0 L1214.1,86.9 L1216.6,85.6 L1219.0,84.2 L1221.4,82.8 L1223.8,81.1 L1226.2,79.5 L1228.6,77.7 L1231.0,75.9 L1233.4,74.1 L1235.9,72.2 L1238.3,70.4 L1240.7,68.6 L1243.1,66.8 L1245.5,65.1 L1247.9,63.5 L1250.3,62.0 L1252.8,60.7 L1255.2,59.4 L1257.6,58.3 L1260.0,57.4 L1262.4,56.5 L1264.8,55.9 L1267.2,55.4 L1269.7,55.0 L1272.1,54.8 L1274.5,54.7 L1276.9,54.8 L1279.3,55.0 L1281.7,55.2 L1284.1,55.6 L1286.6,56.0 L1289.0,56.5 L1291.4,57.0 L1293.8,57.6 L1296.2,58.2 L1298.6,58.7 L1301.0,59.2 L1303.4,59.7 L1305.9,60.2 L1308.3,60.7 L1310.7,61.0 L1313.1,61.3 L1315.5,61.5 L1317.9,61.7 L1320.3,61.7 L1322.8,61.7 L1325.2,61.6 L1327.6,61.4 L1330.0,61.2 L1332.4,60.8 L1334.8,60.4 L1337.2,59.9 L1339.7,59.3 L1342.1,58.7 L1344.5,58.0 L1346.9,57.2 L1349.3,56.4 L1351.7,55.5 L1354.1,54.6 L1356.6,53.6 L1359.0,52.6 L1361.4,51.5 L1363.8,50.4 L1366.2,49.3 L1368.6,48.1 L1371.0,46.8 L1373.4,45.5 L1375.9,44.2 L1378.3,42.8 L1380.7,41.4 L1383.1,39.9 L1385.5,38.3 L1387.9,36.8 L1390.3,35.1 L1392.8,33.5 L1395.2,31.8 L1397.6,30.1 L1400.0,28.3"/><path id="w100" data-fill="w100" d="M0.0,534.4 L2.4,516.2 L4.8,511.9 L7.2,508.5 L9.7,512.5 L12.1,514.1 L14.5,513.1 L16.9,507.9 L19.3,509.0 L21.7,508.9 L24.1,493.2 L26.6,478.7 L29.0,478.9 L31.4,479.5 L33.8,478.7 L36.2,476.7 L38.6,477.8 L41.0,476.6 L43.4,478.2 L45.9,475.1 L48.3,476.0 L50.7,477.8 L53.1,476.8 L55.5,477.5 L57.9,477.0 L60.3,476.5 L62.8,476.2 L65.2,475.3 L67.6,475.7 L70.0,474.8 L72.4,459.8 L74.8,445.1 L77.2,444.8 L79.7,446.7 L82.1,447.2 L84.5,446.0 L86.9,445.8 L89.3,446.0 L91.7,445.1 L94.1,444.8 L96.6,444.7 L99.0,444.6 L101.4,445.6 L103.8,445.5 L106.2,445.3 L108.6,444.7 L111.0,444.2 L113.4,444.9 L115.9,443.3 L118.3,446.7 L120.7,429.6 L123.1,412.1 L125.5,417.0 L127.9,415.4 L130.3,417.1 L132.8,415.1 L135.2,415.2 L137.6,414.0 L140.0,414.8 L142.4,416.7 L144.8,415.1 L147.2,411.2 L149.7,415.3 L152.1,414.0 L154.5,415.6 L156.9,414.8 L159.3,414.6 L161.7,413.4 L164.1,412.4 L166.6,417.6 L169.0,414.3 L171.4,412.2 L173.8,416.1 L176.2,415.7 L178.6,414.3 L181.0,414.1 L183.4,414.6 L185.9,415.4 L188.3,415.3 L190.7,414.4 L193.1,414.0 L195.5,413.9 L197.9,414.0 L200.3,414.4 L202.8,413.6 L205.2,413.5 L207.6,414.2 L210.0,413.0 L212.4,415.0 L214.8,414.9 L217.2,399.5 L219.7,382.9 L222.1,383.0 L224.5,386.4 L226.9,383.8 L229.3,384.3 L231.7,385.7 L234.1,383.6 L236.6,384.0 L239.0,385.5 L241.4,384.0 L243.8,384.2 L246.2,385.6 L248.6,384.0 L251.0,383.6 L253.4,385.7 L255.9,384.4 L258.3,383.0 L260.7,386.5 L263.1,384.4 L265.5,369.2 L267.9,354.6 L270.3,352.8 L272.8,356.0 L275.2,355.3 L277.6,353.9 L280.0,355.1 L282.4,355.4 L284.8,354.2 L287.2,354.3 L289.7,355.3 L292.1,354.8 L294.5,354.1 L296.9,354.7 L299.3,355.0 L301.7,354.1 L304.1,353.7 L306.6,354.4 L309.0,354.5 L311.4,353.7 L313.8,353.8 L316.2,354.7 L318.6,354.6 L321.0,353.8 L323.4,353.9 L325.9,354.5 L328.3,354.3 L330.7,354.2 L333.1,355.5 L335.5,356.9 L337.9,355.6 L340.3,352.9 L342.8,352.9 L345.2,355.8 L347.6,357.3 L350.0,355.2 L352.4,353.4 L354.8,355.4 L357.2,357.2 L359.7,351.9 L362.1,339.1 L364.5,326.9 L366.9,322.4 L369.3,324.3 L371.7,326.2 L374.1,325.0 L376.6,323.2 L379.0,323.5 L381.4,324.8 L383.8,324.8 L386.2,323.7 L388.6,323.7 L391.0,325.3 L393.4,326.3 L395.9,325.0 L398.3,323.1 L400.7,323.8 L403.1,326.6 L405.5,327.0 L407.9,321.0 L410.3,309.8 L412.8,299.0 L415.2,293.7 L417.6,293.9 L420.0,296.0 L422.4,296.6 L424.8,295.4 L427.2,294.3 L429.7,294.5 L432.1,295.4 L434.5,295.7 L436.9,295.3 L439.3,294.9 L441.7,295.1 L444.1,295.6 L446.6,295.6 L449.0,295.0 L451.4,294.4 L453.8,294.6 L456.2,295.2 L458.6,295.6 L461.0,295.5 L463.4,295.1 L465.9,295.2 L468.3,295.8 L470.7,296.3 L473.1,296.0 L475.5,295.0 L477.9,294.2 L480.3,294.3 L482.8,295.2 L485.2,295.9 L487.6,295.5 L490.0,294.4 L492.4,293.8 L494.8,294.8 L497.2,296.9 L499.7,298.1 L502.1,295.9 L504.5,289.3 L506.9,279.8 L509.3,270.6 L511.7,264.6 L514.1,262.8 L516.6,264.1 L519.0,266.1 L521.4,267.2 L523.8,266.8 L526.2,265.8 L528.6,265.0 L531.0,264.9 L533.4,264.9 L535.9,264.7 L538.3,264.1 L540.7,263.8 L543.1,264.5 L545.5,266.0 L547.9,267.9 L550.3,268.9 L552.8,268.3 L555.2,266.3 L557.6,263.9 L560.0,262.3 L562.4,262.4 L564.8,263.8 L567.2,265.6 L569.7,266.9 L572.1,266.9 L574.5,265.9 L576.9,264.6 L579.3,263.8 L581.7,263.6 L584.1,264.1 L586.6,264.8 L589.0,265.6 L591.4,266.2 L593.8,266.9 L596.2,267.4 L598.6,267.8 L601.0,267.7 L603.4,266.8 L605.9,265.3 L608.3,263.6 L610.7,262.6 L613.1,262.5 L615.5,263.6 L617.9,265.2 L620.3,266.8 L622.8,267.6 L625.2,267.4 L627.6,266.4 L630.0,265.4 L632.4,265.0 L634.8,265.6 L637.2,267.0 L639.7,268.4 L642.1,268.8 L644.5,267.2 L646.9,263.3 L649.3,257.3 L651.7,250.1 L654.1,242.8 L656.6,236.9 L659.0,233.2 L661.4,231.9 L663.8,232.6 L666.2,234.5 L668.6,236.3 L671.0,237.3 L673.4,237.0 L675.9,235.8 L678.3,234.5 L680.7,233.8 L683.1,234.2 L685.5,235.8 L687.9,237.7 L690.3,238.7 L692.8,237.8 L695.2,234.3 L697.6,228.4 L700.0,221.2 L702.4,214.1 L704.8,208.5 L707.2,205.4 L709.7,204.8 L712.1,206.1 L714.5,208.0 L716.9,209.4 L719.3,209.6 L721.7,208.4 L724.1,206.3 L726.6,204.3 L729.0,202.9 L731.4,202.6 L733.8,203.3 L736.2,204.4 L738.6,205.5 L741.0,206.1 L743.4,206.1 L745.9,205.7 L748.3,205.2 L750.7,205.0 L753.1,205.3 L755.5,206.0 L757.9,206.8 L760.3,207.3 L762.8,207.5 L765.2,207.1 L767.6,206.5 L770.0,205.9 L772.4,205.6 L774.8,205.7 L777.2,206.2 L779.7,206.8 L782.1,207.4 L784.5,207.6 L786.9,207.3 L789.3,206.8 L791.7,206.1 L794.1,205.7 L796.6,205.8 L799.0,206.2 L801.4,206.9 L803.8,207.6 L806.2,208.0 L808.6,207.9 L811.0,207.3 L813.4,206.4 L815.9,205.5 L818.3,204.9 L820.7,204.8 L823.1,205.4 L825.5,206.5 L827.9,207.7 L830.3,208.6 L832.8,208.6 L835.2,207.5 L837.6,205.1 L840.0,201.3 L842.4,196.6 L844.8,191.3 L847.2,186.0 L849.7,181.3 L852.1,177.5 L854.5,175.0 L856.9,173.8 L859.3,173.8 L861.7,174.6 L864.1,175.9 L866.6,177.1 L869.0,178.1 L871.4,178.4 L873.8,178.2 L876.2,177.5 L878.6,176.5 L881.0,175.7 L883.4,175.1 L885.9,175.1 L888.3,175.5 L890.7,176.3 L893.1,177.3 L895.5,178.0 L897.9,178.4 L900.3,178.2 L902.8,177.6 L905.2,176.6 L907.6,175.6 L910.0,174.9 L912.4,174.6 L914.8,174.9 L917.2,175.8 L919.7,177.0 L922.1,178.2 L924.5,179.1 L926.9,179.3 L929.3,178.6 L931.7,176.8 L934.1,174.0 L936.6,170.4 L939.0,166.1 L941.4,161.7 L943.8,157.3 L946.2,153.3 L948.6,149.9 L951.0,147.3 L953.4,145.5 L955.9,144.5 L958.3,144.3 L960.7,144.7 L963.1,145.7 L965.5,147.0 L967.9,148.5 L970.3,149.7 L972.8,150.4 L975.2,150.4 L977.6,149.5 L980.0,147.5 L982.4,144.5 L984.8,140.7 L987.2,136.3 L989.7,131.7 L992.1,127.1 L994.5,123.1 L996.9,119.8 L999.3,117.4 L1001.7,116.0 L1004.1,115.5 L1006.6,115.7 L1009.0,116.4 L1011.4,117.2 L1013.8,118.0 L1016.2,118.6 L1018.6,118.9 L1021.0,118.8 L1023.4,118.5 L1025.9,118.0 L1028.3,117.5 L1030.7,117.1 L1033.1,116.9 L1035.5,116.8 L1037.9,117.0 L1040.3,117.2 L1042.8,117.4 L1045.2,117.5 L1047.6,117.5 L1050.0,117.5 L1052.4,117.3 L1054.8,117.1 L1057.2,117.1 L1059.7,117.2 L1062.1,117.7 L1064.5,118.2 L1066.9,118.9 L1069.3,119.4 L1071.7,119.6 L1074.1,119.2 L1076.6,118.0 L1079.0,115.8 L1081.4,112.6 L1083.8,108.6 L1086.2,103.9 L1088.6,98.9 L1091.0,94.1 L1093.4,89.7 L1095.9,86.2 L1098.3,83.9 L1100.7,82.7 L1103.1,82.8 L1105.5,83.9 L1107.9,85.6 L1110.3,87.7 L1112.8,89.8 L1115.2,91.4 L1117.6,92.5 L1120.0,92.8 L1122.4,92.4 L1124.8,91.4 L1127.2,90.1 L1129.7,88.7 L1132.1,87.4 L1134.5,86.4 L1136.9,85.9 L1139.3,85.8 L1141.7,86.0 L1144.1,86.5 L1146.6,87.2 L1149.0,87.7 L1151.4,88.2 L1153.8,88.4 L1156.2,88.5 L1158.6,88.5 L1161.0,88.4 L1163.4,88.4 L1165.9,88.6 L1168.3,88.9 L1170.7,89.3 L1173.1,89.8 L1175.5,90.2 L1177.9,90.4 L1180.3,90.4 L1182.8,90.0 L1185.2,89.2 L1187.6,88.2 L1190.0,87.2 L1192.4,86.2 L1194.8,85.4 L1197.2,85.1 L1199.7,85.3 L1202.1,85.9 L1204.5,87.0 L1206.9,88.4 L1209.3,89.7 L1211.7,90.7 L1214.1,91.2 L1216.6,91.0 L1219.0,89.8 L1221.4,87.7 L1223.8,84.7 L1226.2,81.0 L1228.6,76.9 L1231.0,72.6 L1233.4,68.5 L1235.9,64.8 L1238.3,61.7 L1240.7,59.4 L1243.1,57.8 L1245.5,56.9 L1247.9,56.6 L1250.3,56.7 L1252.8,57.0 L1255.2,57.4 L1257.6,57.7 L1260.0,58.0 L1262.4,58.1 L1264.8,58.0 L1267.2,57.9 L1269.7,57.7 L1272.1,57.6 L1274.5,57.6 L1276.9,57.7 L1279.3,57.8 L1281.7,58.0 L1284.1,58.2 L1286.6,58.4 L1289.0,58.5 L1291.4,58.5 L1293.8,58.4 L1296.2,58.2 L1298.6,58.0 L1301.0,57.9 L1303.4,57.8 L1305.9,57.8 L1308.3,58.0 L1310.7,58.3 L1313.1,58.7 L1315.5,59.0 L1317.9,59.4 L1320.3,59.6 L1322.8,59.6 L1325.2,59.4 L1327.6,59.0 L1330.0,58.4 L1332.4,57.9 L1334.8,57.3 L1337.2,56.9 L1339.7,56.8 L1342.1,57.0 L1344.5,57.5 L1346.9,58.4 L1349.3,59.4 L1351.7,60.5 L1354.1,61.4 L1356.6,62.1 L1359.0,62.2 L1361.4,61.7 L1363.8,60.5 L1366.2,58.4 L1368.6,55.6 L1371.0,52.2 L1373.4,48.3 L1375.9,44.2 L1378.3,40.1 L1380.7,36.4 L1383.1,33.1 L1385.5,30.6 L1387.9,28.8 L1390.3,27.8 L1392.8,27.6 L1395.2,27.9 L1397.6,28.7 L1400.0,29.7"/></svg>
+    <i class="mk" id="mk3" data-cue="three" data-anim="fade"></i><i class="mk" id="mk10" data-cue="Ten" data-anim="fade"></i><i class="mk" id="mk30" data-cue="Thirty" data-anim="fade"></i><i class="mk" id="mk100" data-cue="hundred" data-anim="fade"></i>
+    <div class="big center" style="font-size: 72px; color: var(--accent-3)" data-cue="written" data-anim="up">The primes are written in the zeros.</div>
+  </div>
+</section>
+
+<!-- 03b: the obvious zeros, the strip, the line. Heights from mpmath (C6). -->
+<section data-scene="03b-the-map">
+  <div class="stage" style="flex-direction: row; gap: 50px; align-items: center">
+    <svg width="1060" height="840" viewBox="-60 -30 1060 840" data-cue="+0.1" data-anim="fade">
+      <!-- 1 unit east = 110 px, 1 unit north = 12.5 px; origin at (720, 760). -->
+      <line class="ax" x1="0" y1="760" x2="960" y2="760"/><line class="ax" x1="720" y1="0" x2="720" y2="780"/>
+      <text class="lbl" x="960" y="800" text-anchor="end">east →</text>
+      <text class="lbl" x="700" y="20" text-anchor="end">↑ north</text>
+      <g data-cue="obvious" data-anim="stagger"><circle cx="500" cy="760" r="14" fill="var(--muted)"/><circle cx="280" cy="760" r="14" fill="var(--muted)"/><circle cx="60" cy="760" r="14" fill="var(--muted)"/></g>
+      <text x="500" y="805" text-anchor="middle" data-cue="obvious" data-anim="fade">−2</text><text x="280" y="805" text-anchor="middle" data-cue="obvious" data-anim="fade">−4</text><text x="60" y="805" text-anchor="middle" data-cue="obvious" data-anim="fade">−6</text>
+      <text class="lbl" x="280" y="720" text-anchor="middle" style="fill: var(--muted)" data-cue="west" data-anim="fade">the obvious zeros</text>
+      <rect x="720" y="0" width="110" height="760" fill="var(--accent-3)" fill-opacity="0.14" data-cue="strip" data-anim="fade"/>
+      <line id="line03" x1="775" y1="0" x2="775" y2="760" stroke="var(--accent-3)" stroke-width="5" stroke-dasharray="16 10" data-cue="line" data-anim="fade"/>
+      <circle cx="775" cy="583.3" r="13" fill="var(--accent-3)" data-cue="fourteen" data-anim="pop"/><text x="850" y="593" data-cue="fourteen" data-anim="fade">14.1</text>
+      <circle cx="775" cy="497.2" r="13" fill="var(--accent-3)" data-cue="twenty" data-anim="pop"/><text x="850" y="507" data-cue="twenty" data-anim="fade">21.0</text>
+      <circle cx="775" cy="447.4" r="13" fill="var(--accent-3)" data-cue="twenty#2" data-anim="pop"/><text x="850" y="457" data-cue="twenty#2" data-anim="fade">25.0</text>
+      <circle cx="775" cy="379.7" r="13" fill="var(--accent-3)" data-cue="thirty" data-anim="pop"/><text x="850" y="389" data-cue="thirty" data-anim="fade">30.4</text>
+      <circle cx="775" cy="348.3" r="13" fill="var(--accent-3)" data-cue="thirty#2" data-anim="pop"/><text x="850" y="358" data-cue="thirty#2" data-anim="fade">32.9</text>
+      <g data-cue="ever" data-anim="stagger"><circle cx="775" cy="290" r="11" fill="var(--accent-3)"/><circle cx="775" cy="248.6" r="11" fill="var(--accent-3)"/><circle cx="775" cy="218.5" r="11" fill="var(--accent-3)"/><circle cx="775" cy="160" r="11" fill="var(--accent-3)"/><circle cx="775" cy="137.8" r="11" fill="var(--accent-3)"/><circle cx="775" cy="80" r="11" fill="var(--accent-3)"/><circle cx="775" cy="40" r="11" fill="var(--accent-3)"/></g>
+      <text x="775" y="-8" text-anchor="middle" data-cue="half" data-anim="fade">½</text>
+    </svg>
+    <div class="col" style="width: 580px">
+      <div class="chip pink" data-cue="interesting" data-anim="left">the interesting zeros <small>in a narrow strip</small></div>
+      <div class="chip pink" data-cue="half" data-anim="grow">all on one line <small>half a step east: real part ½</small></div>
+      <div class="chip" style="font-size: 44px" data-cue="Every#2" data-anim="fade">all of them?</div>
+    </div>
+  </div>
+</section>
+
+<!-- 03c: why the line is the wobble. Illustration: a wave growing like x^(1/2) against one like x^(3/4) (C10). -->
+<section data-scene="03c-why-the-line">
+  <div class="stage" style="gap: 18px">
+    <svg width="1300" height="480" viewBox="0 -20 1300 480" data-cue="wave" data-anim="fade">
+      <line class="ax" x1="0" y1="220" x2="1300" y2="220"/>
+      <path data-fill="env-half" d="M0.0,217.7 L6.5,216.0 L13.0,214.8 L19.5,213.9 L26.1,213.1 L32.6,212.3 L39.1,211.7 L45.6,211.0 L52.1,210.5 L58.6,209.9 L65.2,209.4 L71.7,208.9 L78.2,208.4 L84.7,208.0 L91.2,207.5 L97.7,207.1 L104.3,206.7 L110.8,206.3 L117.3,205.9 L123.8,205.5 L130.3,205.2 L136.8,204.8 L143.4,204.5 L149.9,204.1 L156.4,203.8 L162.9,203.5 L169.4,203.1 L175.9,202.8 L182.5,202.5 L189.0,202.2 L195.5,201.9 L202.0,201.6 L208.5,201.3 L215.0,201.0 L221.6,200.8 L228.1,200.5 L234.6,200.2 L241.1,199.9 L247.6,199.7 L254.1,199.4 L260.7,199.2 L267.2,198.9 L273.7,198.6 L280.2,198.4 L286.7,198.2 L293.2,197.9 L299.7,197.7 L306.3,197.4 L312.8,197.2 L319.3,197.0 L325.8,196.7 L332.3,196.5 L338.8,196.3 L345.4,196.0 L351.9,195.8 L358.4,195.6 L364.9,195.4 L371.4,195.2 L377.9,195.0 L384.5,194.7 L391.0,194.5 L397.5,194.3 L404.0,194.1 L410.5,193.9 L417.0,193.7 L423.6,193.5 L430.1,193.3 L436.6,193.1 L443.1,192.9 L449.6,192.7 L456.1,192.5 L462.7,192.3 L469.2,192.1 L475.7,191.9 L482.2,191.7 L488.7,191.5 L495.2,191.4 L501.8,191.2 L508.3,191.0 L514.8,190.8 L521.3,190.6 L527.8,190.4 L534.3,190.3 L540.9,190.1 L547.4,189.9 L553.9,189.7 L560.4,189.5 L566.9,189.4 L573.4,189.2 L579.9,189.0 L586.5,188.8 L593.0,188.7 L599.5,188.5 L606.0,188.3 L612.5,188.2 L619.0,188.0 L625.6,187.8 L632.1,187.7 L638.6,187.5 L645.1,187.3 L651.6,187.2 L658.1,187.0 L664.7,186.8 L671.2,186.7 L677.7,186.5 L684.2,186.4 L690.7,186.2 L697.2,186.0 L703.8,185.9 L710.3,185.7 L716.8,185.6 L723.3,185.4 L729.8,185.3 L736.3,185.1 L742.9,185.0 L749.4,184.8 L755.9,184.7 L762.4,184.5 L768.9,184.3 L775.4,184.2 L782.0,184.0 L788.5,183.9 L795.0,183.8 L801.5,183.6 L808.0,183.5 L814.5,183.3 L821.1,183.2 L827.6,183.0 L834.1,182.9 L840.6,182.7 L847.1,182.6 L853.6,182.4 L860.2,182.3 L866.7,182.2 L873.2,182.0 L879.7,181.9 L886.2,181.7 L892.7,181.6 L899.2,181.5 L905.8,181.3 L912.3,181.2 L918.8,181.0 L925.3,180.9 L931.8,180.8 L938.3,180.6 L944.9,180.5 L951.4,180.4 L957.9,180.2 L964.4,180.1 L970.9,180.0 L977.4,179.8 L984.0,179.7 L990.5,179.6 L997.0,179.4 L1003.5,179.3 L1010.0,179.2 L1016.5,179.0 L1023.1,178.9 L1029.6,178.8 L1036.1,178.6 L1042.6,178.5 L1049.1,178.4 L1055.6,178.3 L1062.2,178.1 L1068.7,178.0 L1075.2,177.9 L1081.7,177.7 L1088.2,177.6 L1094.7,177.5 L1101.3,177.4 L1107.8,177.2 L1114.3,177.1 L1120.8,177.0 L1127.3,176.9 L1133.8,176.7 L1140.4,176.6 L1146.9,176.5 L1153.4,176.4 L1159.9,176.2 L1166.4,176.1 L1172.9,176.0 L1179.4,175.9 L1186.0,175.8 L1192.5,175.6 L1199.0,175.5 L1205.5,175.4 L1212.0,175.3 L1218.5,175.2 L1225.1,175.0 L1231.6,174.9 L1238.1,174.8 L1244.6,174.7 L1251.1,174.6 L1257.6,174.4 L1264.2,174.3 L1270.7,174.2 L1277.2,174.1 L1283.7,174.0 L1290.2,173.9 L1296.7,173.7" fill="none" stroke="var(--accent-3)" stroke-width="3" stroke-dasharray="10 8" data-cue="square" data-anim="fade"/>
+      <path data-fill="wave-half" d="M0.0,217.7 L1.6,217.6 L3.3,223.0 L4.9,216.6 L6.5,223.9 L8.1,218.2 L9.8,216.6 L11.4,223.7 L13.0,223.8 L14.7,217.2 L16.3,214.4 L17.9,218.6 L19.5,224.4 L21.2,226.2 L22.8,222.9 L24.4,217.3 L26.1,213.5 L27.7,213.4 L29.3,216.9 L31.0,221.9 L32.6,226.1 L34.2,227.8 L35.8,226.8 L37.5,223.4 L39.1,218.9 L40.7,214.8 L42.4,212.0 L44.0,211.2 L45.6,212.5 L47.2,215.4 L48.9,219.3 L50.5,223.3 L52.1,226.7 L53.8,229.0 L55.4,229.8 L57.0,229.2 L58.6,227.2 L60.3,224.2 L61.9,220.7 L63.5,217.1 L65.2,213.8 L66.8,211.2 L68.4,209.6 L70.1,209.0 L71.7,209.5 L73.3,211.0 L74.9,213.3 L76.6,216.2 L78.2,219.4 L79.8,222.6 L81.5,225.7 L83.1,228.3 L84.7,230.3 L86.3,231.7 L88.0,232.3 L89.6,232.0 L91.2,231.1 L92.9,229.5 L94.5,227.4 L96.1,224.8 L97.7,222.0 L99.4,219.1 L101.0,216.2 L102.6,213.5 L104.3,211.1 L105.9,209.2 L107.5,207.7 L109.1,206.7 L110.8,206.3 L112.4,206.5 L114.0,207.1 L115.7,208.3 L117.3,209.9 L118.9,211.9 L120.6,214.2 L122.2,216.7 L123.8,219.3 L125.4,221.9 L127.1,224.4 L128.7,226.8 L130.3,229.0 L132.0,231.0 L133.6,232.6 L135.2,233.9 L136.8,234.7 L138.5,235.2 L140.1,235.3 L141.7,235.0 L143.4,234.3 L145.0,233.3 L146.6,231.9 L148.2,230.3 L149.9,228.4 L151.5,226.3 L153.1,224.1 L154.8,221.8 L156.4,219.5 L158.0,217.1 L159.6,214.9 L161.3,212.7 L162.9,210.7 L164.5,208.8 L166.2,207.2 L167.8,205.8 L169.4,204.7 L171.1,203.8 L172.7,203.2 L174.3,202.9 L175.9,202.9 L177.6,203.2 L179.2,203.7 L180.8,204.5 L182.5,205.6 L184.1,206.8 L185.7,208.3 L187.3,209.9 L189.0,211.7 L190.6,213.6 L192.2,215.6 L193.9,217.7 L195.5,219.8 L197.1,221.9 L198.7,223.9 L200.4,226.0 L202.0,227.9 L203.6,229.7 L205.3,231.5 L206.9,233.0 L208.5,234.5 L210.2,235.7 L211.8,236.8 L213.4,237.7 L215.0,238.3 L216.7,238.8 L218.3,239.1 L219.9,239.1 L221.6,239.0 L223.2,238.7 L224.8,238.1 L226.4,237.4 L228.1,236.5 L229.7,235.4 L231.3,234.2 L233.0,232.9 L234.6,231.4 L236.2,229.8 L237.8,228.2 L239.5,226.4 L241.1,224.6 L242.7,222.8 L244.4,220.9 L246.0,219.1 L247.6,217.2 L249.2,215.3 L250.9,213.5 L252.5,211.8 L254.1,210.1 L255.8,208.5 L257.4,207.0 L259.0,205.6 L260.7,204.3 L262.3,203.1 L263.9,202.0 L265.5,201.1 L267.2,200.3 L268.8,199.7 L270.4,199.2 L272.1,198.9 L273.7,198.7 L275.3,198.6 L276.9,198.7 L278.6,198.9 L280.2,199.3 L281.8,199.8 L283.5,200.5 L285.1,201.3 L286.7,202.2 L288.3,203.2 L290.0,204.3 L291.6,205.5 L293.2,206.8 L294.9,208.2 L296.5,209.6 L298.1,211.1 L299.7,212.7 L301.4,214.3 L303.0,215.9 L304.6,217.6 L306.3,219.2 L307.9,220.9 L309.5,222.6 L311.2,224.2 L312.8,225.9 L314.4,227.5 L316.0,229.1 L317.7,230.6 L319.3,232.0 L320.9,233.4 L322.6,234.8 L324.2,236.0 L325.8,237.2 L327.4,238.3 L329.1,239.3 L330.7,240.2 L332.3,241.0 L334.0,241.8 L335.6,242.4 L337.2,242.9 L338.8,243.3 L340.5,243.6 L342.1,243.8 L343.7,243.9 L345.4,243.9 L347.0,243.8 L348.6,243.5 L350.3,243.2 L351.9,242.8 L353.5,242.3 L355.1,241.7 L356.8,241.0 L358.4,240.2 L360.0,239.3 L361.7,238.4 L363.3,237.4 L364.9,236.3 L366.5,235.1 L368.2,233.9 L369.8,232.7 L371.4,231.3 L373.1,230.0 L374.7,228.6 L376.3,227.2 L377.9,225.7 L379.6,224.3 L381.2,222.8 L382.8,221.3 L384.5,219.8 L386.1,218.3 L387.7,216.8 L389.3,215.3 L391.0,213.8 L392.6,212.4 L394.2,211.0 L395.9,209.6 L397.5,208.2 L399.1,206.9 L400.8,205.6 L402.4,204.4 L404.0,203.2 L405.6,202.1 L407.3,201.1 L408.9,200.0 L410.5,199.1 L412.2,198.2 L413.8,197.4 L415.4,196.7 L417.0,196.0 L418.7,195.4 L420.3,194.9 L421.9,194.4 L423.6,194.0 L425.2,193.7 L426.8,193.5 L428.4,193.4 L430.1,193.3 L431.7,193.3 L433.3,193.4 L435.0,193.5 L436.6,193.7 L438.2,194.0 L439.8,194.4 L441.5,194.8 L443.1,195.3 L444.7,195.9 L446.4,196.6 L448.0,197.2 L449.6,198.0 L451.3,198.8 L452.9,199.7 L454.5,200.6 L456.1,201.6 L457.8,202.6 L459.4,203.6 L461.0,204.7 L462.7,205.9 L464.3,207.0 L465.9,208.2 L467.5,209.5 L469.2,210.7 L470.8,212.0 L472.4,213.3 L474.1,214.6 L475.7,215.9 L477.3,217.2 L478.9,218.6 L480.6,219.9 L482.2,221.3 L483.8,222.6 L485.5,223.9 L487.1,225.3 L488.7,226.6 L490.4,227.9 L492.0,229.2 L493.6,230.4 L495.2,231.7 L496.9,232.9 L498.5,234.1 L500.1,235.2 L501.8,236.4 L503.4,237.4 L505.0,238.5 L506.6,239.5 L508.3,240.5 L509.9,241.4 L511.5,242.3 L513.2,243.2 L514.8,244.0 L516.4,244.7 L518.0,245.4 L519.7,246.1 L521.3,246.7 L522.9,247.3 L524.6,247.8 L526.2,248.2 L527.8,248.6 L529.4,248.9 L531.1,249.2 L532.7,249.5 L534.3,249.6 L536.0,249.8 L537.6,249.8 L539.2,249.9 L540.9,249.8 L542.5,249.7 L544.1,249.6 L545.7,249.4 L547.4,249.1 L549.0,248.8 L550.6,248.5 L552.3,248.1 L553.9,247.6 L555.5,247.1 L557.1,246.6 L558.8,246.0 L560.4,245.4 L562.0,244.7 L563.7,244.0 L565.3,243.3 L566.9,242.5 L568.5,241.6 L570.2,240.8 L571.8,239.9 L573.4,239.0 L575.1,238.0 L576.7,237.0 L578.3,236.0 L579.9,235.0 L581.6,233.9 L583.2,232.8 L584.8,231.7 L586.5,230.6 L588.1,229.4 L589.7,228.3 L591.4,227.1 L593.0,226.0 L594.6,224.8 L596.2,223.6 L597.9,222.4 L599.5,221.2 L601.1,220.0 L602.8,218.8 L604.4,217.6 L606.0,216.4 L607.6,215.2 L609.3,214.0 L610.9,212.8 L612.5,211.7 L614.2,210.5 L615.8,209.4 L617.4,208.3 L619.0,207.1 L620.7,206.0 L622.3,205.0 L623.9,203.9 L625.6,202.9 L627.2,201.9 L628.8,200.9 L630.5,199.9 L632.1,199.0 L633.7,198.1 L635.3,197.2 L637.0,196.4 L638.6,195.6 L640.2,194.8 L641.9,194.0 L643.5,193.3 L645.1,192.6 L646.7,192.0 L648.4,191.4 L650.0,190.8 L651.6,190.2 L653.3,189.7 L654.9,189.3 L656.5,188.8 L658.1,188.4 L659.8,188.1 L661.4,187.8 L663.0,187.5 L664.7,187.3 L666.3,187.1 L667.9,186.9 L669.5,186.8 L671.2,186.7 L672.8,186.6 L674.4,186.6 L676.1,186.7 L677.7,186.7 L679.3,186.9 L681.0,187.0 L682.6,187.2 L684.2,187.4 L685.8,187.7 L687.5,188.0 L689.1,188.3 L690.7,188.7 L692.4,189.1 L694.0,189.5 L695.6,190.0 L697.2,190.5 L698.9,191.0 L700.5,191.6 L702.1,192.1 L703.8,192.8 L705.4,193.4 L707.0,194.1 L708.6,194.8 L710.3,195.5 L711.9,196.3 L713.5,197.1 L715.2,197.9 L716.8,198.7 L718.4,199.6 L720.1,200.5 L721.7,201.3 L723.3,202.3 L724.9,203.2 L726.6,204.1 L728.2,205.1 L729.8,206.1 L731.5,207.1 L733.1,208.1 L734.7,209.1 L736.3,210.1 L738.0,211.1 L739.6,212.2 L741.2,213.2 L742.9,214.3 L744.5,215.4 L746.1,216.4 L747.7,217.5 L749.4,218.6 L751.0,219.7 L752.6,220.7 L754.3,221.8 L755.9,222.9 L757.5,223.9 L759.1,225.0 L760.8,226.1 L762.4,227.1 L764.0,228.2 L765.7,229.2 L767.3,230.3 L768.9,231.3 L770.6,232.3 L772.2,233.3 L773.8,234.3 L775.4,235.3 L777.1,236.2 L778.7,237.2 L780.3,238.1 L782.0,239.1 L783.6,240.0 L785.2,240.8 L786.8,241.7 L788.5,242.6 L790.1,243.4 L791.7,244.2 L793.4,245.0 L795.0,245.8 L796.6,246.5 L798.2,247.3 L799.9,248.0 L801.5,248.6 L803.1,249.3 L804.8,249.9 L806.4,250.6 L808.0,251.1 L809.6,251.7 L811.3,252.2 L812.9,252.7 L814.5,253.2 L816.2,253.7 L817.8,254.1 L819.4,254.5 L821.1,254.9 L822.7,255.3 L824.3,255.6 L825.9,255.9 L827.6,256.1 L829.2,256.4 L830.8,256.6 L832.5,256.8 L834.1,256.9 L835.7,257.1 L837.3,257.2 L839.0,257.2 L840.6,257.3 L842.2,257.3 L843.9,257.3 L845.5,257.2 L847.1,257.2 L848.7,257.1 L850.4,257.0 L852.0,256.8 L853.6,256.6 L855.3,256.4 L856.9,256.2 L858.5,255.9 L860.2,255.7 L861.8,255.4 L863.4,255.0 L865.0,254.7 L866.7,254.3 L868.3,253.9 L869.9,253.5 L871.6,253.0 L873.2,252.5 L874.8,252.1 L876.4,251.5 L878.1,251.0 L879.7,250.4 L881.3,249.9 L883.0,249.3 L884.6,248.6 L886.2,248.0 L887.8,247.3 L889.5,246.7 L891.1,246.0 L892.7,245.3 L894.4,244.5 L896.0,243.8 L897.6,243.0 L899.2,242.2 L900.9,241.5 L902.5,240.6 L904.1,239.8 L905.8,239.0 L907.4,238.2 L909.0,237.3 L910.7,236.4 L912.3,235.6 L913.9,234.7 L915.5,233.8 L917.2,232.9 L918.8,232.0 L920.4,231.0 L922.1,230.1 L923.7,229.2 L925.3,228.3 L926.9,227.3 L928.6,226.4 L930.2,225.4 L931.8,224.5 L933.5,223.5 L935.1,222.5 L936.7,221.6 L938.3,220.6 L940.0,219.7 L941.6,218.7 L943.2,217.7 L944.9,216.8 L946.5,215.8 L948.1,214.9 L949.7,213.9 L951.4,213.0 L953.0,212.0 L954.6,211.1 L956.3,210.1 L957.9,209.2 L959.5,208.3 L961.2,207.4 L962.8,206.5 L964.4,205.6 L966.0,204.7 L967.7,203.8 L969.3,202.9 L970.9,202.0 L972.6,201.2 L974.2,200.3 L975.8,199.5 L977.4,198.7 L979.1,197.9 L980.7,197.1 L982.3,196.3 L984.0,195.5 L985.6,194.7 L987.2,194.0 L988.8,193.3 L990.5,192.6 L992.1,191.8 L993.7,191.2 L995.4,190.5 L997.0,189.8 L998.6,189.2 L1000.3,188.6 L1001.9,188.0 L1003.5,187.4 L1005.1,186.8 L1006.8,186.2 L1008.4,185.7 L1010.0,185.2 L1011.7,184.7 L1013.3,184.2 L1014.9,183.7 L1016.5,183.3 L1018.2,182.8 L1019.8,182.4 L1021.4,182.0 L1023.1,181.7 L1024.7,181.3 L1026.3,181.0 L1027.9,180.7 L1029.6,180.4 L1031.2,180.1 L1032.8,179.8 L1034.5,179.6 L1036.1,179.4 L1037.7,179.2 L1039.3,179.0 L1041.0,178.9 L1042.6,178.7 L1044.2,178.6 L1045.9,178.5 L1047.5,178.4 L1049.1,178.4 L1050.8,178.3 L1052.4,178.3 L1054.0,178.3 L1055.6,178.4 L1057.3,178.4 L1058.9,178.5 L1060.5,178.6 L1062.2,178.7 L1063.8,178.8 L1065.4,178.9 L1067.0,179.1 L1068.7,179.3 L1070.3,179.5 L1071.9,179.7 L1073.6,179.9 L1075.2,180.2 L1076.8,180.4 L1078.4,180.7 L1080.1,181.0 L1081.7,181.4 L1083.3,181.7 L1085.0,182.1 L1086.6,182.4 L1088.2,182.8 L1089.8,183.2 L1091.5,183.7 L1093.1,184.1 L1094.7,184.6 L1096.4,185.0 L1098.0,185.5 L1099.6,186.0 L1101.3,186.6 L1102.9,187.1 L1104.5,187.6 L1106.1,188.2 L1107.8,188.8 L1109.4,189.4 L1111.0,190.0 L1112.7,190.6 L1114.3,191.2 L1115.9,191.9 L1117.5,192.5 L1119.2,193.2 L1120.8,193.8 L1122.4,194.5 L1124.1,195.2 L1125.7,195.9 L1127.3,196.6 L1128.9,197.4 L1130.6,198.1 L1132.2,198.9 L1133.8,199.6 L1135.5,200.4 L1137.1,201.1 L1138.7,201.9 L1140.4,202.7 L1142.0,203.5 L1143.6,204.3 L1145.2,205.1 L1146.9,205.9 L1148.5,206.7 L1150.1,207.6 L1151.8,208.4 L1153.4,209.2 L1155.0,210.0 L1156.6,210.9 L1158.3,211.7 L1159.9,212.6 L1161.5,213.4 L1163.2,214.3 L1164.8,215.1 L1166.4,216.0 L1168.0,216.9 L1169.7,217.7 L1171.3,218.6 L1172.9,219.4 L1174.6,220.3 L1176.2,221.2 L1177.8,222.0 L1179.4,222.9 L1181.1,223.7 L1182.7,224.6 L1184.3,225.4 L1186.0,226.3 L1187.6,227.1 L1189.2,228.0 L1190.9,228.8 L1192.5,229.7 L1194.1,230.5 L1195.7,231.4 L1197.4,232.2 L1199.0,233.0 L1200.6,233.8 L1202.3,234.7 L1203.9,235.5 L1205.5,236.3 L1207.1,237.1 L1208.8,237.9 L1210.4,238.6 L1212.0,239.4 L1213.7,240.2 L1215.3,241.0 L1216.9,241.7 L1218.5,242.5 L1220.2,243.2 L1221.8,243.9 L1223.4,244.7 L1225.1,245.4 L1226.7,246.1 L1228.3,246.8 L1229.9,247.5 L1231.6,248.2 L1233.2,248.8 L1234.8,249.5 L1236.5,250.1 L1238.1,250.8 L1239.7,251.4 L1241.4,252.0 L1243.0,252.6 L1244.6,253.2 L1246.2,253.8 L1247.9,254.4 L1249.5,255.0 L1251.1,255.5 L1252.8,256.0 L1254.4,256.6 L1256.0,257.1 L1257.6,257.6 L1259.3,258.1 L1260.9,258.5 L1262.5,259.0 L1264.2,259.5 L1265.8,259.9 L1267.4,260.3 L1269.0,260.7 L1270.7,261.1 L1272.3,261.5 L1273.9,261.9 L1275.6,262.2 L1277.2,262.6 L1278.8,262.9 L1280.5,263.2 L1282.1,263.5 L1283.7,263.8 L1285.3,264.1 L1287.0,264.3 L1288.6,264.6 L1290.2,264.8 L1291.9,265.0 L1293.5,265.2 L1295.1,265.4 L1296.7,265.6 L1298.4,265.8 L1300.0,265.9" fill="none" stroke="var(--accent-3)" stroke-width="5" data-cue="wave" data-anim="draw"/>
+      <path data-fill="env-east" d="M0.0,217.7 L6.5,214.7 L13.0,212.3 L19.5,210.0 L26.1,208.0 L32.6,206.0 L39.1,204.1 L45.6,202.3 L52.1,200.6 L58.6,198.9 L65.2,197.3 L71.7,195.7 L78.2,194.1 L84.7,192.6 L91.2,191.1 L97.7,189.6 L104.3,188.1 L110.8,186.7 L117.3,185.3 L123.8,183.9 L130.3,182.5 L136.8,181.1 L143.4,179.8 L149.9,178.4 L156.4,177.1 L162.9,175.8 L169.4,174.5 L175.9,173.2 L182.5,172.0 L189.0,170.7 L195.5,169.5 L202.0,168.2 L208.5,167.0 L215.0,165.8 L221.6,164.6 L228.1,163.4 L234.6,162.2 L241.1,161.0 L247.6,159.8 L254.1,158.6 L260.7,157.5 L267.2,156.3 L273.7,155.2 L280.2,154.0 L286.7,152.9 L293.2,151.8 L299.7,150.6 L306.3,149.5 L312.8,148.4 L319.3,147.3 L325.8,146.2 L332.3,145.1 L338.8,144.0 L345.4,143.0 L351.9,141.9 L358.4,140.8 L364.9,139.7 L371.4,138.7 L377.9,137.6 L384.5,136.6 L391.0,135.5 L397.5,134.5 L404.0,133.4 L410.5,132.4 L417.0,131.4 L423.6,130.3 L430.1,129.3 L436.6,128.3 L443.1,127.3 L449.6,126.3 L456.1,125.2 L462.7,124.2 L469.2,123.2 L475.7,122.2 L482.2,121.2 L488.7,120.2 L495.2,119.3 L501.8,118.3 L508.3,117.3 L514.8,116.3 L521.3,115.3 L527.8,114.4 L534.3,113.4 L540.9,112.4 L547.4,111.5 L553.9,110.5 L560.4,109.5 L566.9,108.6 L573.4,107.6 L579.9,106.7 L586.5,105.7 L593.0,104.8 L599.5,103.8 L606.0,102.9 L612.5,102.0 L619.0,101.0 L625.6,100.1 L632.1,99.2 L638.6,98.2 L645.1,97.3 L651.6,96.4 L658.1,95.5 L664.7,94.5 L671.2,93.6 L677.7,92.7 L684.2,91.8 L690.7,90.9 L697.2,90.0 L703.8,89.1 L710.3,88.2 L716.8,87.3 L723.3,86.4 L729.8,85.5 L736.3,84.6 L742.9,83.7 L749.4,82.8 L755.9,81.9 L762.4,81.0 L768.9,80.1 L775.4,79.2 L782.0,78.4 L788.5,77.5 L795.0,76.6 L801.5,75.7 L808.0,74.8 L814.5,74.0 L821.1,73.1 L827.6,72.2 L834.1,71.4 L840.6,70.5 L847.1,69.6 L853.6,68.8 L860.2,67.9 L866.7,67.0 L873.2,66.2 L879.7,65.3 L886.2,64.5 L892.7,63.6 L899.2,62.8 L905.8,61.9 L912.3,61.1 L918.8,60.2 L925.3,59.4 L931.8,58.5 L938.3,57.7 L944.9,56.8 L951.4,56.0 L957.9,55.2 L964.4,54.3 L970.9,53.5 L977.4,52.7 L984.0,51.8 L990.5,51.0 L997.0,50.2 L1003.5,49.3 L1010.0,48.5 L1016.5,47.7 L1023.1,46.8 L1029.6,46.0 L1036.1,45.2 L1042.6,44.4 L1049.1,43.6 L1055.6,42.7 L1062.2,41.9 L1068.7,41.1 L1075.2,40.3 L1081.7,39.5 L1088.2,38.7 L1094.7,37.9 L1101.3,37.0 L1107.8,36.2 L1114.3,35.4 L1120.8,34.6 L1127.3,33.8 L1133.8,33.0 L1140.4,32.2 L1146.9,31.4 L1153.4,30.6 L1159.9,29.8 L1166.4,29.0 L1172.9,28.2 L1179.4,27.4 L1186.0,26.6 L1192.5,25.8 L1199.0,25.0 L1205.5,24.2 L1212.0,23.4 L1218.5,22.7 L1225.1,21.9 L1231.6,21.1 L1238.1,20.3 L1244.6,19.5 L1251.1,18.7 L1257.6,17.9 L1264.2,17.2 L1270.7,16.4 L1277.2,15.6 L1283.7,14.8 L1290.2,14.0 L1296.7,13.3" fill="none" stroke="#ff6a5c" stroke-width="3" stroke-dasharray="10 8" data-cue="faster" data-anim="fade"/>
+      <path data-fill="wave-east" d="M0.0,217.7 L1.6,217.3 L3.3,223.6 L4.9,215.7 L6.5,225.2 L8.1,217.5 L9.8,215.2 L11.4,225.3 L13.0,225.6 L14.7,215.8 L16.3,211.3 L17.9,217.7 L19.5,227.2 L21.2,230.3 L22.8,224.8 L24.4,215.5 L26.1,208.7 L27.7,208.5 L29.3,214.5 L31.0,223.3 L32.6,231.0 L34.2,234.5 L35.8,232.6 L37.5,226.4 L39.1,218.0 L40.7,210.0 L42.4,204.5 L44.0,202.9 L45.6,205.2 L47.2,210.9 L48.9,218.5 L50.5,226.6 L52.1,233.6 L53.8,238.4 L55.4,240.2 L57.0,239.0 L58.6,235.0 L60.3,228.9 L61.9,221.5 L63.5,213.8 L65.2,206.7 L66.8,201.1 L68.4,197.5 L70.1,196.1 L71.7,197.1 L73.3,200.2 L74.9,205.2 L76.6,211.5 L78.2,218.6 L79.8,225.9 L81.5,232.8 L83.1,238.8 L84.7,243.6 L86.3,246.7 L88.0,248.2 L89.6,247.8 L91.2,245.8 L92.9,242.1 L94.5,237.2 L96.1,231.3 L97.7,224.7 L99.4,217.8 L101.0,211.0 L102.6,204.5 L104.3,198.8 L105.9,193.9 L107.5,190.2 L109.1,187.8 L110.8,186.7 L112.4,186.9 L114.0,188.5 L115.7,191.3 L117.3,195.2 L118.9,200.0 L120.6,205.6 L122.2,211.7 L123.8,218.1 L125.4,224.7 L127.1,231.1 L128.7,237.2 L130.3,242.9 L132.0,247.8 L133.6,252.1 L135.2,255.4 L136.8,257.7 L138.5,259.1 L140.1,259.4 L141.7,258.7 L143.4,257.1 L145.0,254.5 L146.6,251.0 L148.2,246.8 L149.9,241.9 L151.5,236.6 L153.1,230.8 L154.8,224.8 L156.4,218.6 L158.0,212.4 L159.6,206.4 L161.3,200.6 L162.9,195.1 L164.5,190.1 L166.2,185.6 L167.8,181.8 L169.4,178.6 L171.1,176.2 L172.7,174.5 L174.3,173.6 L175.9,173.4 L177.6,174.1 L179.2,175.5 L180.8,177.6 L182.5,180.3 L184.1,183.8 L185.7,187.7 L187.3,192.2 L189.0,197.1 L190.6,202.3 L192.2,207.8 L193.9,213.6 L195.5,219.4 L197.1,225.2 L198.7,231.0 L200.4,236.7 L202.0,242.2 L203.6,247.5 L205.3,252.4 L206.9,256.9 L208.5,261.0 L210.2,264.7 L211.8,267.8 L213.4,270.4 L215.0,272.5 L216.7,273.9 L218.3,274.8 L219.9,275.1 L221.6,274.7 L223.2,273.9 L224.8,272.4 L226.4,270.4 L228.1,267.9 L229.7,264.9 L231.3,261.5 L233.0,257.6 L234.6,253.4 L236.2,248.8 L237.8,244.0 L239.5,238.9 L241.1,233.6 L242.7,228.2 L244.4,222.7 L246.0,217.2 L247.6,211.7 L249.2,206.2 L250.9,200.8 L252.5,195.6 L254.1,190.5 L255.8,185.7 L257.4,181.1 L259.0,176.8 L260.7,172.8 L262.3,169.2 L263.9,166.0 L265.5,163.1 L267.2,160.7 L268.8,158.6 L270.4,157.1 L272.1,155.9 L273.7,155.2 L275.3,155.0 L276.9,155.2 L278.6,155.8 L280.2,156.9 L281.8,158.3 L283.5,160.2 L285.1,162.5 L286.7,165.2 L288.3,168.2 L290.0,171.6 L291.6,175.2 L293.2,179.2 L294.9,183.4 L296.5,187.8 L298.1,192.4 L299.7,197.2 L301.4,202.2 L303.0,207.3 L304.6,212.4 L306.3,217.6 L307.9,222.9 L309.5,228.1 L311.2,233.3 L312.8,238.5 L314.4,243.5 L316.0,248.5 L317.7,253.3 L319.3,258.0 L320.9,262.4 L322.6,266.7 L324.2,270.7 L325.8,274.5 L327.4,278.1 L329.1,281.4 L330.7,284.4 L332.3,287.0 L334.0,289.4 L335.6,291.5 L337.2,293.2 L338.8,294.6 L340.5,295.7 L342.1,296.4 L343.7,296.8 L345.4,296.8 L347.0,296.5 L348.6,295.9 L350.3,295.0 L351.9,293.7 L353.5,292.1 L355.1,290.2 L356.8,288.0 L358.4,285.6 L360.0,282.8 L361.7,279.8 L363.3,276.6 L364.9,273.1 L366.5,269.4 L368.2,265.5 L369.8,261.4 L371.4,257.2 L373.1,252.8 L374.7,248.2 L376.3,243.6 L377.9,238.9 L379.6,234.0 L381.2,229.2 L382.8,224.2 L384.5,219.3 L386.1,214.3 L387.7,209.4 L389.3,204.4 L391.0,199.6 L392.6,194.7 L394.2,190.0 L395.9,185.4 L397.5,180.8 L399.1,176.4 L400.8,172.1 L402.4,167.9 L404.0,164.0 L405.6,160.2 L407.3,156.5 L408.9,153.1 L410.5,149.9 L412.2,146.8 L413.8,144.0 L415.4,141.5 L417.0,139.1 L418.7,137.0 L420.3,135.2 L421.9,133.5 L423.6,132.2 L425.2,131.1 L426.8,130.2 L428.4,129.6 L430.1,129.3 L431.7,129.2 L433.3,129.4 L435.0,129.8 L436.6,130.5 L438.2,131.4 L439.8,132.6 L441.5,134.0 L443.1,135.7 L444.7,137.5 L446.4,139.6 L448.0,141.9 L449.6,144.5 L451.3,147.2 L452.9,150.1 L454.5,153.2 L456.1,156.4 L457.8,159.9 L459.4,163.5 L461.0,167.2 L462.7,171.1 L464.3,175.1 L465.9,179.2 L467.5,183.4 L469.2,187.8 L470.8,192.2 L472.4,196.6 L474.1,201.2 L475.7,205.8 L477.3,210.4 L478.9,215.1 L480.6,219.7 L482.2,224.4 L483.8,229.1 L485.5,233.8 L487.1,238.5 L488.7,243.1 L490.4,247.6 L492.0,252.2 L493.6,256.6 L495.2,261.0 L496.9,265.3 L498.5,269.6 L500.1,273.7 L501.8,277.7 L503.4,281.6 L505.0,285.4 L506.6,289.0 L508.3,292.5 L509.9,295.9 L511.5,299.1 L513.2,302.2 L514.8,305.1 L516.4,307.9 L518.0,310.5 L519.7,312.9 L521.3,315.1 L522.9,317.1 L524.6,319.0 L526.2,320.7 L527.8,322.2 L529.4,323.5 L531.1,324.6 L532.7,325.5 L534.3,326.2 L536.0,326.8 L537.6,327.1 L539.2,327.2 L540.9,327.2 L542.5,326.9 L544.1,326.5 L545.7,325.9 L547.4,325.1 L549.0,324.0 L550.6,322.9 L552.3,321.5 L553.9,320.0 L555.5,318.2 L557.1,316.4 L558.8,314.3 L560.4,312.1 L562.0,309.7 L563.7,307.2 L565.3,304.5 L566.9,301.7 L568.5,298.8 L570.2,295.7 L571.8,292.5 L573.4,289.1 L575.1,285.7 L576.7,282.1 L578.3,278.5 L579.9,274.7 L581.6,270.9 L583.2,266.9 L584.8,262.9 L586.5,258.8 L588.1,254.7 L589.7,250.5 L591.4,246.2 L593.0,241.9 L594.6,237.6 L596.2,233.2 L597.9,228.8 L599.5,224.4 L601.1,219.9 L602.8,215.5 L604.4,211.1 L606.0,206.6 L607.6,202.2 L609.3,197.8 L610.9,193.5 L612.5,189.1 L614.2,184.8 L615.8,180.6 L617.4,176.4 L619.0,172.2 L620.7,168.1 L622.3,164.1 L623.9,160.1 L625.6,156.2 L627.2,152.4 L628.8,148.7 L630.5,145.1 L632.1,141.6 L633.7,138.1 L635.3,134.8 L637.0,131.6 L638.6,128.5 L640.2,125.5 L641.9,122.6 L643.5,119.8 L645.1,117.2 L646.7,114.7 L648.4,112.3 L650.0,110.1 L651.6,107.9 L653.3,106.0 L654.9,104.1 L656.5,102.4 L658.1,100.9 L659.8,99.5 L661.4,98.2 L663.0,97.1 L664.7,96.1 L666.3,95.3 L667.9,94.6 L669.5,94.0 L671.2,93.6 L672.8,93.4 L674.4,93.3 L676.1,93.4 L677.7,93.6 L679.3,93.9 L681.0,94.4 L682.6,95.0 L684.2,95.8 L685.8,96.7 L687.5,97.8 L689.1,98.9 L690.7,100.3 L692.4,101.7 L694.0,103.3 L695.6,105.0 L697.2,106.9 L698.9,108.9 L700.5,111.0 L702.1,113.2 L703.8,115.5 L705.4,117.9 L707.0,120.5 L708.6,123.2 L710.3,125.9 L711.9,128.8 L713.5,131.8 L715.2,134.8 L716.8,138.0 L718.4,141.2 L720.1,144.6 L721.7,148.0 L723.3,151.4 L724.9,155.0 L726.6,158.6 L728.2,162.3 L729.8,166.1 L731.5,169.9 L733.1,173.7 L734.7,177.7 L736.3,181.6 L738.0,185.6 L739.6,189.7 L741.2,193.7 L742.9,197.8 L744.5,202.0 L746.1,206.1 L747.7,210.3 L749.4,214.5 L751.0,218.6 L752.6,222.8 L754.3,227.0 L755.9,231.2 L757.5,235.4 L759.1,239.6 L760.8,243.8 L762.4,247.9 L764.0,252.0 L765.7,256.1 L767.3,260.2 L768.9,264.3 L770.6,268.3 L772.2,272.2 L773.8,276.2 L775.4,280.1 L777.1,283.9 L778.7,287.7 L780.3,291.4 L782.0,295.1 L783.6,298.7 L785.2,302.2 L786.8,305.7 L788.5,309.1 L790.1,312.4 L791.7,315.7 L793.4,318.9 L795.0,322.0 L796.6,325.0 L798.2,328.0 L799.9,330.8 L801.5,333.6 L803.1,336.2 L804.8,338.8 L806.4,341.3 L808.0,343.7 L809.6,346.0 L811.3,348.2 L812.9,350.3 L814.5,352.3 L816.2,354.2 L817.8,355.9 L819.4,357.6 L821.1,359.2 L822.7,360.7 L824.3,362.0 L825.9,363.3 L827.6,364.4 L829.2,365.4 L830.8,366.3 L832.5,367.2 L834.1,367.8 L835.7,368.4 L837.3,368.9 L839.0,369.3 L840.6,369.5 L842.2,369.6 L843.9,369.7 L845.5,369.6 L847.1,369.4 L848.7,369.1 L850.4,368.7 L852.0,368.1 L853.6,367.5 L855.3,366.8 L856.9,365.9 L858.5,365.0 L860.2,363.9 L861.8,362.7 L863.4,361.5 L865.0,360.1 L866.7,358.7 L868.3,357.1 L869.9,355.4 L871.6,353.7 L873.2,351.8 L874.8,349.9 L876.4,347.8 L878.1,345.7 L879.7,343.5 L881.3,341.2 L883.0,338.8 L884.6,336.3 L886.2,333.8 L887.8,331.2 L889.5,328.5 L891.1,325.7 L892.7,322.8 L894.4,319.9 L896.0,316.9 L897.6,313.9 L899.2,310.7 L900.9,307.6 L902.5,304.3 L904.1,301.0 L905.8,297.6 L907.4,294.2 L909.0,290.8 L910.7,287.3 L912.3,283.7 L913.9,280.1 L915.5,276.5 L917.2,272.8 L918.8,269.1 L920.4,265.3 L922.1,261.6 L923.7,257.7 L925.3,253.9 L926.9,250.0 L928.6,246.2 L930.2,242.3 L931.8,238.3 L933.5,234.4 L935.1,230.5 L936.7,226.5 L938.3,222.5 L940.0,218.6 L941.6,214.6 L943.2,210.6 L944.9,206.7 L946.5,202.7 L948.1,198.7 L949.7,194.8 L951.4,190.9 L953.0,186.9 L954.6,183.0 L956.3,179.1 L957.9,175.3 L959.5,171.4 L961.2,167.6 L962.8,163.8 L964.4,160.0 L966.0,156.3 L967.7,152.6 L969.3,148.9 L970.9,145.3 L972.6,141.7 L974.2,138.2 L975.8,134.7 L977.4,131.2 L979.1,127.8 L980.7,124.4 L982.3,121.1 L984.0,117.8 L985.6,114.6 L987.2,111.4 L988.8,108.3 L990.5,105.3 L992.1,102.3 L993.7,99.4 L995.4,96.5 L997.0,93.7 L998.6,91.0 L1000.3,88.3 L1001.9,85.7 L1003.5,83.2 L1005.1,80.7 L1006.8,78.3 L1008.4,76.0 L1010.0,73.7 L1011.7,71.6 L1013.3,69.5 L1014.9,67.4 L1016.5,65.5 L1018.2,63.6 L1019.8,61.8 L1021.4,60.1 L1023.1,58.5 L1024.7,56.9 L1026.3,55.5 L1027.9,54.1 L1029.6,52.8 L1031.2,51.5 L1032.8,50.4 L1034.5,49.3 L1036.1,48.4 L1037.7,47.5 L1039.3,46.7 L1041.0,45.9 L1042.6,45.3 L1044.2,44.7 L1045.9,44.3 L1047.5,43.9 L1049.1,43.6 L1050.8,43.4 L1052.4,43.2 L1054.0,43.2 L1055.6,43.2 L1057.3,43.3 L1058.9,43.5 L1060.5,43.8 L1062.2,44.2 L1063.8,44.6 L1065.4,45.2 L1067.0,45.8 L1068.7,46.5 L1070.3,47.3 L1071.9,48.1 L1073.6,49.1 L1075.2,50.1 L1076.8,51.2 L1078.4,52.3 L1080.1,53.6 L1081.7,54.9 L1083.3,56.3 L1085.0,57.8 L1086.6,59.4 L1088.2,61.0 L1089.8,62.7 L1091.5,64.4 L1093.1,66.3 L1094.7,68.2 L1096.4,70.2 L1098.0,72.2 L1099.6,74.3 L1101.3,76.5 L1102.9,78.7 L1104.5,81.0 L1106.1,83.4 L1107.8,85.8 L1109.4,88.3 L1111.0,90.9 L1112.7,93.5 L1114.3,96.1 L1115.9,98.8 L1117.5,101.6 L1119.2,104.4 L1120.8,107.3 L1122.4,110.2 L1124.1,113.1 L1125.7,116.2 L1127.3,119.2 L1128.9,122.3 L1130.6,125.5 L1132.2,128.6 L1133.8,131.9 L1135.5,135.1 L1137.1,138.4 L1138.7,141.8 L1140.4,145.1 L1142.0,148.5 L1143.6,152.0 L1145.2,155.5 L1146.9,158.9 L1148.5,162.5 L1150.1,166.0 L1151.8,169.6 L1153.4,173.2 L1155.0,176.8 L1156.6,180.4 L1158.3,184.1 L1159.9,187.7 L1161.5,191.4 L1163.2,195.1 L1164.8,198.8 L1166.4,202.6 L1168.0,206.3 L1169.7,210.0 L1171.3,213.8 L1172.9,217.5 L1174.6,221.3 L1176.2,225.0 L1177.8,228.8 L1179.4,232.5 L1181.1,236.3 L1182.7,240.0 L1184.3,243.8 L1186.0,247.5 L1187.6,251.3 L1189.2,255.0 L1190.9,258.7 L1192.5,262.4 L1194.1,266.1 L1195.7,269.7 L1197.4,273.4 L1199.0,277.0 L1200.6,280.7 L1202.3,284.3 L1203.9,287.8 L1205.5,291.4 L1207.1,294.9 L1208.8,298.4 L1210.4,301.9 L1212.0,305.4 L1213.7,308.8 L1215.3,312.2 L1216.9,315.6 L1218.5,318.9 L1220.2,322.2 L1221.8,325.5 L1223.4,328.7 L1225.1,331.9 L1226.7,335.0 L1228.3,338.2 L1229.9,341.2 L1231.6,344.3 L1233.2,347.3 L1234.8,350.2 L1236.5,353.2 L1238.1,356.0 L1239.7,358.8 L1241.4,361.6 L1243.0,364.4 L1244.6,367.0 L1246.2,369.7 L1247.9,372.3 L1249.5,374.8 L1251.1,377.3 L1252.8,379.7 L1254.4,382.1 L1256.0,384.4 L1257.6,386.7 L1259.3,388.9 L1260.9,391.1 L1262.5,393.2 L1264.2,395.2 L1265.8,397.2 L1267.4,399.2 L1269.0,401.1 L1270.7,402.9 L1272.3,404.6 L1273.9,406.3 L1275.6,408.0 L1277.2,409.6 L1278.8,411.1 L1280.5,412.6 L1282.1,414.0 L1283.7,415.3 L1285.3,416.6 L1287.0,417.8 L1288.6,419.0 L1290.2,420.1 L1291.9,421.1 L1293.5,422.1 L1295.1,423.0 L1296.7,423.8 L1298.4,424.6 L1300.0,425.3" fill="none" stroke="#ff6a5c" stroke-width="5" data-cue="further#2" data-anim="draw"/>
+      <text x="1300" y="445" text-anchor="end">counting further out →</text>
+      <text x="0" y="445">illustration</text>
+      <text class="lbl" x="0" y="-2" style="fill: var(--accent-3)" data-cue="square" data-anim="fade">― on the line: grows like the square root</text>
+      <text class="lbl" x="0" y="40" style="fill: #ff6a5c" data-cue="faster" data-anim="fade">― a little further east: grows faster</text>
+    </svg>
+    <div class="chip" data-cue="depends" data-anim="right">how fast depends on how far east the zero sits</div>
+    <div class="row" style="gap: 26px" data-cue="question" data-anim="stagger">
+      <div class="chip pink">every zero on the line</div><div class="big" style="font-size: 60px">⇔</div><div class="chip gold">the wobble stays square-root small</div>
+    </div>
+  </div>
+</section>
+
+<!-- 03d: checked is not proved (V5, V6, V7). -->
+<section data-scene="03d-checked">
+  <div class="phase" id="p03da">
+    <div class="stage">
+      <div class="card quote center" data-cue="Riemann" data-anim="up">“es ist sehr wahrscheinlich …”<small>Riemann, 1859: “it is very probable”</small></div>
+      <div><div class="counter center" style="color: var(--good); font-size: 96px" data-cue="trillion" data-anim="count">10,000,000,000,000+</div><div class="undr" data-cue="trillion" data-anim="fade">zeros checked by computer, all on the line<br>Clay Institute; Platt and Trudgian, up to height 3 × 10¹²</div></div>
+    </div>
+  </div>
+  <div class="phase" id="p03db">
+    <div class="stage">
+      <div class="big center" style="font-size: 150px; color: var(--accent-3)" data-cue="infinitely" data-anim="zoom">∞</div>
+      <div class="big center" style="font-size: 64px" data-cue="percent" data-anim="up">ten trillion out of infinitely many = <span style="color: var(--bad)">0%</span></div>
+    </div>
+  </div>
+  <div class="meme-wrap pop" data-overlap="ok" data-cue="somewhere" data-anim="pop"><figure class="ss-meme" data-meme="dwight"><span>ten trillion zeros checked. so it's proved.</span><span>false. infinity is bigger.</span></figure></div>
+</section>
+
+<!-- 04: the stakes, two concrete consequences (6.8, 6.9), the lanes, and the scale. -->
+<section data-scene="04-stakes" data-mood="stakes">
+  <div class="chapter" data-cue="+0.0" data-anim="fade"><div class="kicker" data-cue="+0.2" data-anim="fade">part three</div><div class="title" data-cue="+0.4" data-anim="up">Why it matters</div><div class="rule" data-cue="+0.8" data-anim="grow"></div></div>
+  <div class="phase" id="p04a">
+    <div class="stage" style="flex-direction: row; gap: 70px">
+      <figure class="ss-portrait ss-portrait-gray" data-commons="File:Hilbert.jpg" data-cue="Hilbert" data-anim="pop"><figcaption>David Hilbert<small>photo before 1912</small></figcaption></figure>
+      <div class="col" style="gap: 30px">
+        <div class="chip" data-cue="list" data-anim="left">1900 <small>Hilbert's list of great problems</small></div>
+        <div class="chip" data-cue="Clay" data-anim="grow">2000 <small>a Millennium Prize Problem</small></div>
+        <div class="counter" style="color: var(--accent)" data-cue="million" data-anim="count">$1,000,000</div>
+      </div>
+    </div>
+  </div>
+  <div class="phase" id="p04b">
+    <div class="stage" style="gap: 26px">
+      <div class="card quote center" style="font-size: 46px" data-cue="assume" data-anim="up">“many results assume it in order to provide a form of randomness in the primes”<small>Anthropic, 10 Aug</small></div>
+      <div class="chip" data-cue="Koch" data-anim="right">assume it → the prime count stays as close to the curve as possible <small>Helge von Koch</small></div>
+      <div class="chip" data-cue="Miller" data-anim="left">assume a generalized version → a guaranteed-fast test for primes <small>Miller, 1976</small></div>
+      <svg width="1100" height="130" viewBox="0 0 1100 130" data-cue="test" data-anim="fade">
+        <rect x="10" y="30" width="230" height="70" rx="12" fill="none" stroke="var(--muted)" stroke-width="3"/>
+        <text class="lbl" x="125" y="76" text-anchor="middle">a number</text>
+        <path d="M250,65 L410,65" stroke="var(--ink)" stroke-width="4" fill="none"/><path d="M398,55 L412,65 L398,75" stroke="var(--ink)" stroke-width="4" fill="none"/>
+        <rect x="420" y="20" width="260" height="90" rx="14" fill="none" stroke="var(--accent)" stroke-width="4"/>
+        <text class="lbl" x="550" y="76" text-anchor="middle" style="fill: var(--accent)">the test</text>
+        <path d="M690,65 L850,65" stroke="var(--ink)" stroke-width="4" fill="none"/><path d="M838,55 L852,65 L838,75" stroke="var(--ink)" stroke-width="4" fill="none"/>
+        <text class="lbl" x="870" y="76">prime or not, fast</text>
+      </svg>
+    </div>
+  </div>
+  <div class="phase" id="p04d">
+    <div class="stage" style="gap: 40px">
+      <div style="width: 1500px">
+        <div class="tag" data-cue="problem#3" data-anim="fade">167 years: 1859 → 2026</div>
+        <div id="span04" style="height: 70px; margin-top: 12px; border-radius: 10px; background: var(--muted); opacity: 0.8; transform-origin: left center"></div>
+      </div>
+      <div style="width: 1500px">
+        <div class="tag" data-cue="six" data-anim="fade">about six weeks: 6 October → 16 November 2026</div>
+        <div style="position: relative; height: 70px; margin-top: 12px">
+          <div id="sliver04" data-cue="six" data-anim="grow" style="position: absolute; right: 0; top: 0; width: 4px; height: 70px; border-radius: 2px; background: var(--accent); box-shadow: 0 0 24px 6px rgba(255, 214, 107, 0.8)"></div>
+          <div class="src" style="position: absolute; right: 30px; top: 18px" data-cue="six" data-anim="fade">← to scale: about 1/1,450 of the bar above</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="phase" id="p04e">
+    <div class="stage" style="gap: 24px">
+      <div class="wall" data-cue="seventeen" data-anim="zoom"><div class="lines"></div></div>
+      <div class="chip" data-cue="seventeen" data-anim="up">the Lean files: 17,374,215 lines</div>
+    </div>
+  </div>
+  <div class="meme-wrap pop" data-overlap="ok" id="meme04" data-cue="years" data-anim="pop"><figure class="ss-meme" data-meme="aint-got-time"><span>167 years?</span><span>ain't nobody got time for that</span></figure></div>
+</section>
+
+<!-- 05: no title card. The date slams in during the act's silent lead; then August, three months earlier (5.6). -->
+<section data-scene="05-august" data-mood="claim">
+  <div class="phase" id="p05x">
+    <div class="stage"><div class="big center" style="font-size: 150px; color: var(--accent)" data-cue="+0.2" data-anim="slam">20 November</div><div class="chip" style="font-size: 44px" data-cue="earlier" data-anim="grow">three months earlier: 10 August</div></div>
+  </div>
+  <div class="phase" id="p05a">
+    <div class="stage" style="flex-direction: row; gap: 80px">
+      <div class="bars">
+        <div class="b"><div class="chip" data-cue="41.6%" data-anim="right" style="font-size: 44px">41.6%</div><div class="fill" id="bar416" style="height: 208px; background: var(--good)" data-cue="41.6%" data-anim="grow"></div><div class="src center" data-cue="41.6%" data-anim="fade">proved by 2020</div></div>
+        <div class="b"><div class="chip" data-cue="67.2%" data-anim="left" style="font-size: 44px">67.2%</div><div class="fill" id="bar672" style="height: 336px; background: var(--muted)" data-cue="67.2%" data-anim="grow"></div><div class="src center" data-cue="67.2%" data-anim="fade">Anthropic, Aug</div></div>
+        <div class="b" data-cue="share" data-anim="fade"><div class="chip" style="font-size: 44px; opacity: 0.6">100%</div><div class="fill" style="height: 500px; background: none; border: 4px dashed var(--bad); border-bottom: none"></div><div class="src center">the hypothesis</div></div>
+      </div>
+      <div class="col" style="width: 660px">
+        <div class="tag" data-cue="share" data-anim="fade">share of zeros proved to sit on the line</div>
+        <div class="card" style="font-size: 36px; line-height: 1.3" data-cue="plainly" data-anim="up">“We don't expect that the techniques Claude used will lead to proving the Riemann hypothesis.”<div class="src" style="margin-top: 12px">Anthropic, 10 Aug</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 05a: Alpöge's own account (1.2, 1.7, 2.3). -->
+<section data-scene="05a-six-weeks">
+  <div class="phase" id="p05aa">
+    <div class="stage">
+      <div class="row" style="gap: 40px">
+        <div class="namecard" data-cue="Levent" data-anim="up"><b>Levent Alpöge</b><small>a mathematician at Anthropic</small></div>
+        <div class="chip" data-cue="four" data-anim="grow">a 4-page note <small>alpo.ge/remark.pdf</small></div>
+      </div>
+      <div class="card quote" data-cue="begins" data-anim="up">“I believe I have, working with Claude, discovered a proof of the Riemann Hypothesis.”<small>Alpöge, p. 1</small></div>
+    </div>
+  </div>
+  <div class="phase" id="p05ab">
+    <div class="stage" style="gap: 34px">
+      <svg width="1500" height="200" viewBox="0 0 1500 200" data-cue="work#2" data-anim="fade">
+        <line x1="40" y1="100" x2="1460" y2="100" stroke="var(--muted)" stroke-width="4"/>
+        <g data-cue="weeks" data-anim="stagger"><circle cx="40" cy="100" r="14" fill="var(--accent)"/><circle cx="277" cy="100" r="9" fill="var(--muted)"/><circle cx="513" cy="100" r="9" fill="var(--muted)"/><circle cx="750" cy="100" r="9" fill="var(--muted)"/><circle cx="987" cy="100" r="9" fill="var(--muted)"/><circle cx="1223" cy="100" r="9" fill="var(--muted)"/><circle cx="1460" cy="100" r="14" fill="var(--accent-3)"/></g>
+        <text class="lbl" x="40" y="60" text-anchor="start" data-cue="work#2" data-anim="fade">6 October</text>
+        <text class="lbl" x="1460" y="60" text-anchor="end" data-cue="weeks" data-anim="fade">16 November</text>
+        <text x="750" y="160" text-anchor="middle" data-cue="weeks" data-anim="fade">about six weeks, by the timeline in his note</text>
+      </svg>
+      <div class="row" style="gap: 26px">
+        <div class="chip" data-cue="direction" data-anim="left">Alpöge: set the direction</div>
+        <div class="chip" data-cue="outpaced" data-anim="right">Claude: far outpaced him <small>near the finish line</small></div>
+      </div>
+    </div>
+  </div>
+  <div class="phase" id="p05ac">
+    <div class="stage"><div class="big center" style="font-size: 100px; color: var(--ink)" data-cue="flew" data-anim="zoom">“Claude flew, and danced,<br>and sparkled.”</div><div class="src" data-cue="flew" data-anim="fade">Alpöge, p. 1</div></div>
+  </div>
+  <div class="meme-wrap pop" data-overlap="ok" id="meme05a" data-cue="proof" data-anim="zoom"><figure class="ss-meme" data-meme="happening"><span>a proof of the Riemann hypothesis?</span><span>it's happening</span></figure></div>
+</section>
+
+<!-- 05b: the Lean files, and the joke (1.9). -->
+<section data-scene="05b-the-archive">
+  <div class="stage" style="flex-direction: row; gap: 50px">
+    <div class="col" style="align-items: center; gap: 16px">
+      <div class="wall" style="width: 760px; height: 300px" data-cue="+0.1" data-anim="fade"><div class="lines"></div></div>
+      <div class="chip" data-cue="Lean" data-anim="left">the Lean files <small>17,374,215 lines</small></div>
+    </div>
+    <img src="assets/art/stack.jpg" alt="" style="height: 780px; border-radius: 10px; border: 10px solid var(--frame); box-shadow: var(--shadow)" data-cue="amused" data-anim="up">
+    <div class="col" style="gap: 26px; width: 520px">
+      <div><div class="counter" style="font-size: 96px" data-cue="250,000" data-anim="count">250,000+</div><div class="undr" style="text-align: left" data-cue="250,000" data-anim="fade">pages, he wrote</div></div>
+      <div class="chip" data-cue="Several" data-anim="grow">repeated as fact <small>by several news reports</small></div>
+      <div class="stamp" data-cue="joke" data-anim="slam">a joke</div>
+    </div>
+  </div>
+  <div class="meme-wrap pop" data-overlap="ok" data-cue="find" data-anim="pop"><figure class="ss-meme" data-meme="seagull"><span>250,000</span><span>pages!</span></figure></div>
+</section>
+
+<!-- 06: what Lean is, the axiom list, and who checked it (4.1, 4.2, 4.3). -->
+<section data-scene="06-lean" data-mood="check">
+  <div class="chapter" data-cue="+0.0" data-anim="fade"><div class="kicker" data-cue="+0.2" data-anim="fade">part four</div><div class="title" data-cue="+0.4" data-anim="up">The checker</div><div class="rule" data-cue="+0.8" data-anim="grow"></div></div>
+  <div class="phase" id="p06a">
+    <div class="stage" style="gap: 26px">
+      <div class="board" id="board06" data-cue="chess" data-anim="pop"></div>
+      <div class="chip" data-cue="rules" data-anim="right">every move follows the rules?</div>
+    </div>
+  </div>
+  <div class="phase" id="p06b">
+    <div class="stage" style="gap: 24px">
+      <div class="stair" data-cue="step" data-anim="stagger">
+        <div class="axiom" data-cue="axioms" data-anim="pop">three axioms: propext · Classical.choice · Quot.sound</div>
+        <div>step ✓</div><div>step ✓</div><div>step ✓</div><div>step ✓</div><div style="border-color: var(--good); color: var(--good)">the theorem ✓</div>
+      </div>
+    </div>
+  </div>
+  <div class="phase" id="p06c">
+    <div class="stage" style="flex-direction: row; gap: 60px">
+      <img src="assets/art/flag.png" alt="" style="height: 520px" data-cue="Skip" data-anim="up">
+      <div class="col" style="gap: 26px">
+        <div class="chip" data-cue="lists" data-anim="right">the check lists every starting rule a theorem rests on</div>
+        <div class="chip bad" data-cue="Skip" data-anim="left">skip a step → one more starting rule</div>
+        <div class="chip good" data-cue="none" data-anim="grow">extra starting rules here: none</div>
+      </div>
+    </div>
+  </div>
+  <div class="phase" id="p06d">
+    <div class="stage">
+      <div class="row" style="gap: 40px">
+        <div class="namecard" data-cue="Andrew" data-anim="up"><b>Andrew Sutherland</b><small>MIT · first to compile it, before noon, 20 Nov</small></div>
+      </div>
+      <div class="row" style="gap: 30px">
+        <div class="chip" data-cue="accepted" data-anim="left">kernel: nanoda</div>
+        <div class="chip" data-cue="accepted" data-anim="right">kernel: con-leche</div>
+        <div class="chip good" data-cue="accepted" data-anim="grow">✓ both accepted it</div>
+      </div>
+      <div class="row" style="gap: 30px">
+        <div class="chip good" data-cue="noon" data-anim="left">✓ compiled, before noon on 20 Nov</div>
+      </div>
+    </div>
+  </div>
+  <div class="meme-wrap pop" data-overlap="ok" id="meme06" data-cue="core" data-anim="zoom"><figure class="ss-meme" data-meme="bongo"><span>the kernels</span><span>checking 17 million lines</span></figure></div>
+</section>
+
+<!-- 06a: the statement it proves. Excerpt copied with gh api at the pin in sources.md. -->
+<section data-scene="06a-statement">
+  <div class="stage" style="gap: 24px">
+    <div class="chip" data-cue="proves" data-anim="left">a checker proves only what it is asked</div>
+    <pre class="ss-code" style="font-size: 28px; max-width: 1700px" data-source="Mathlib/NumberTheory/LSeries/RiemannZeta.lean" data-ranges="185-186" data-cue="+0.3" data-anim="up">def RiemannHypothesis : Prop :=
+  ∀ (s : ℂ) (_ : riemannZeta s = 0) (_ : ¬∃ n : ℕ, s = -2 * (n + 1)) (_ : s ≠ 1), s.re = 1 / 2</pre>
+    <div class="chip bad" data-cue="wrong" data-anim="left">a word defined wrong → a proof of the wrong thing</div>
+    <div class="chip" data-cue="matched" data-anim="right">so: matched to Mathlib's own statement</div>
+    <div class="chip pink" data-cue="every" data-anim="grow">every zero of ζ, except −2, −4, −6 …: half a step east, real part ½</div>
+    <div class="chip gold" data-cue="comment" data-anim="grow">the comment above it: “… worth a million dollars” <small>Mathlib, RiemannZeta.lean, line 182</small></div>
+  </div>
+</section>
+
+<!-- 06b: the endorsement (4.4). -->
+<section data-scene="06b-confidence">
+  <div class="stage">
+    <figure class="ss-shot" data-shot="https://leanprover-community.github.io/blog/posts/riemann-hypothesis/" data-find="We have full confidence" data-lines="1" data-width="620" data-cue="wrote" data-anim="up"></figure>
+    <div class="src" data-cue="wrote" data-anim="fade">Lean FRO and the Mathlib Initiative, 21 Nov</div>
+  </div>
+</section>
+
+<!-- 07: no title card. The act opens on the vise, open and empty, then Chebyshev's squeeze on one number (C8, RO R1, R2, step 1). -->
+<section data-scene="07-chebyshev" data-mood="idea">
+  <div class="phase" id="p07x">
+    <div class="stage">
+      <div class="vise" style="width: 1250px; height: 714px" data-cue="+0.0" data-anim="fade">
+        <svg viewBox="0 0 1344 768" width="1250" height="714"><image href="assets/art/vise.png" width="1344" height="768"/></svg>
+      </div>
+    </div>
+  </div>
+  <div class="phase" id="p07a">
+    <div class="stage" style="flex-direction: row; gap: 70px">
+      <figure class="ss-portrait ss-portrait-gray" data-commons="File:Pafnuty Lvovich Chebyshev.jpg" data-cue="Pafnuty" data-anim="pop"><figcaption>Pafnuty Chebyshev<small>photo, about 1890</small></figcaption></figure>
+      <div class="col" style="gap: 24px; align-items: center">
+        <svg width="760" height="110" viewBox="0 0 760 110" data-cue="choose" data-anim="fade"><g id="dots07"></g></svg>
+        <div><div class="counter center" style="color: var(--accent)" data-cue="184,756" data-anim="count">184,756</div><div class="undr" data-cue="184,756" data-anim="fade">ways to choose 10 things out of 20</div></div>
+        <div class="row" style="gap: 18px">
+          <span class="chip gold" data-cue="eleven" data-anim="pop">11</span><span class="chip gold" data-cue="thirteen" data-anim="pop">13</span><span class="chip gold" data-cue="seventeen" data-anim="pop">17</span><span class="chip gold" data-cue="nineteen" data-anim="pop">19</span>
+        </div>
+        <div class="math" style="font-size: 54px" data-cue="Multiply" data-anim="left">11 × 13 × 17 × 19 = 46,189</div>
+      </div>
+    </div>
+  </div>
+  <div class="meme-wrap pop" data-overlap="ok" id="meme07" data-cue="1850" data-anim="zoom"><figure class="ss-meme" data-meme="jd"><span>a trick from 1850</span><span>still squeezing primes</span></figure></div>
+</section>
+
+<!-- 07-squeeze: the vise closes on the number, then the link to the hypothesis (C8, RO R1, R2, R9). -->
+<section data-scene="07-squeeze">
+  <div class="phase" id="p07b">
+    <div class="stage" style="gap: 0">
+      <div class="vise" id="vise07" style="width: 1100px; height: 628px; margin-top: 40px">
+        <svg viewBox="0 0 1344 768" width="1100" height="628">
+          <defs>
+            <clipPath id="vl07"><polygon points="0,0 745,0 745,330 760,330 760,768 0,768"/></clipPath>
+            <clipPath id="vr07"><polygon points="745,0 1344,0 1344,768 760,768 760,330 745,330"/></clipPath>
+          </defs>
+          <image href="assets/art/vise.png" width="1344" height="768" clip-path="url(#vl07)"/>
+          <g id="jaw07"><image href="assets/art/vise.png" width="1344" height="768" clip-path="url(#vr07)"/></g>
+        </svg>
+        <div class="workpiece" style="left: 439px; top: 80px; width: 162px; height: 170px; font-size: 36px" data-cue="squeeze" data-anim="pop">184,756</div>
+        <div class="jawlabel floor" style="left: -290px; top: 40px" data-cue="Divisible" data-anim="up">floor: at least 46,189<small>divisible by 11, 13, 17 and 19</small></div>
+        <div class="jawlabel ceiling" style="right: -290px; top: 40px; text-align: right" data-cue="bigger" data-anim="up">ceiling: about a million<small>2²⁰ = 1,048,576 ways to choose any number of things out of 20</small></div>
+      </div>
+      <div class="math" style="font-size: 60px; margin-top: -50px; position: relative" data-cue="exactly" data-anim="up">184,756 = 4 × 46,189</div>
+    </div>
+  </div>
+  <div class="phase" id="p07bm">
+    <div class="stage" style="gap: 26px">
+      <div class="chip gold" data-cue="made" data-anim="grow">the floor is made of the primes; the ceiling isn't</div>
+      <div class="row" style="gap: 14px; height: 86px" id="gt07">
+        <span class="chip gold" style="font-size: 34px; opacity: 0">p &gt; 10</span><span class="chip gold" style="font-size: 34px; opacity: 0">× p &gt; 10</span><span class="chip gold" style="font-size: 34px; opacity: 0">× p &gt; 10</span><span class="chip gold" style="font-size: 34px; opacity: 0">× p &gt; 10</span><span class="chip gold" style="font-size: 34px; opacity: 0">× p &gt; 10</span><span class="chip gold" style="font-size: 34px; opacity: 0">× p &gt; 10</span><span class="chip bad" style="font-size: 34px; opacity: 0" id="gt07seven">× p &gt; 10</span>
+      </div>
+      <svg width="1500" height="250" viewBox="0 -60 1500 250" data-cue="made" data-anim="fade">
+        <rect x="0" y="20" width="1400" height="80" rx="10" fill="var(--card)" stroke="var(--line)" stroke-width="2"/>
+        <rect id="bar07" x="0" y="20" width="0" height="80" rx="10" fill="var(--ink)" fill-opacity="0.8"/>
+        <line x1="1138" y1="-10" x2="1138" y2="130" stroke="var(--accent)" stroke-width="6"/>
+        <text class="lbl" x="1130" y="-24" text-anchor="end" style="fill: var(--accent)">ceiling: 1,048,576</text>
+        <text x="0" y="-24">floor, with every prime more than 10</text>
+        <text x="189" y="160" text-anchor="middle">10</text><text x="568" y="160" text-anchor="middle">1,000</text><text x="946" y="160" text-anchor="middle">100,000</text><text x="1324" y="160" text-anchor="middle">10,000,000</text>
+      </svg>
+      <i class="mk" id="mk07every" data-cue="Every" data-anim="fade"></i><i class="mk" id="mk07seven" data-cue="seven" data-anim="fade"></i><i class="mk" id="mk07through" data-cue="through" data-anim="fade"></i>
+      <div class="chip" data-cue="six" data-anim="up">so at most six primes between 10 and 20 <small>there are four: 11, 13, 17 and 19</small></div>
+      <div class="src" data-cue="six" data-anim="fade">Chebyshev's principle, 1850; this example is Erdős's version (Rubinstein's outline, §5); the count of six is our arithmetic</div>
+    </div>
+  </div>
+  <div class="phase" id="p07c">
+    <div class="stage" style="gap: 30px">
+      <div class="big center" style="font-size: 72px" data-cue="just" data-anim="up">a ceiling is what the hypothesis needs</div>
+      <div class="chip" data-cue="1905" data-anim="left">Landau, 1905: capping the wobble from one side is enough</div>
+      <div class="chip gold" data-cue="tight" data-anim="grow">if the cap is tight enough: about the square root</div>
+    </div>
+  </div>
+</section>
+
+<!-- 07a: the new proof's squeeze, as Rubinstein's outline states it (RO R3, R4). -->
+<section data-scene="07a-the-squeeze">
+  <div class="stage" style="gap: 14px">
+    <div class="row" style="gap: 24px">
+      <div class="chip gold" data-cue="divisible" data-anim="left">built to be divisible by the primes it controls</div>
+      <div class="chip" data-cue="counting" data-anim="grow">a whole number that isn't 0 is at least 1</div>
+    </div>
+    <div class="vise" style="width: 1000px; height: 571px; margin-top: 50px" data-cue="+0.1" data-anim="fade">
+      <svg viewBox="0 0 1344 768" width="1000" height="571">
+        <defs>
+          <clipPath id="vl07a"><polygon points="0,0 745,0 745,330 760,330 760,768 0,768"/></clipPath>
+          <clipPath id="vr07a"><polygon points="745,0 1344,0 1344,768 760,768 760,330 745,330"/></clipPath>
+        </defs>
+        <image href="assets/art/vise.png" width="1344" height="768" clip-path="url(#vl07a)"/>
+        <g id="jaw07a"><image href="assets/art/vise.png" width="1344" height="768" clip-path="url(#vr07a)"/></g>
+      </svg>
+      <div class="workpiece" id="block07a" style="left: 400px; top: 76px; width: 146px; height: 150px; font-size: 28px; line-height: 1.15" data-cue="enormous" data-anim="zoom">?</div>
+      <div class="jawlabel floor" style="left: -290px; top: 20px" data-cue="floor" data-anim="up">floor<small>a stronger, higher-dimensional form of “a whole number that isn't zero is at least 1”</small></div>
+      <div class="jawlabel ceiling" style="right: -290px; top: 20px; text-align: right" data-cue="size" data-anim="up">ceiling<small>from its size</small></div>
+      <div class="stamp" style="position: absolute; left: 300px; top: 250px; font-size: 40px" data-cue="cancels" data-anim="slam">cancels out</div>
+    </div>
+    <div class="row" style="gap: 24px; margin-top: -50px; position: relative">
+      <div class="chip" data-cue="description" data-anim="right">what it is: no plain description I could find</div>
+      <div class="chip" data-cue="huge" data-anim="right">one huge amount, in both bounds</div>
+    </div>
+  </div>
+  <div class="meme-wrap pop" data-overlap="ok" id="meme07a" data-cue="couldn" data-anim="zoom"><figure class="ss-meme" data-meme="box"><span>the enormous quantity</span><span>what's in the box?!</span></figure></div>
+</section>
+
+<!-- 07b: the chain and the square root (RO R5), and Alpöge's aside (2.5). -->
+<section data-scene="07b-the-chain">
+  <div class="phase" id="p07ba">
+    <div class="stage" style="gap: 20px">
+      <div class="row" style="gap: 14px" data-cue="chain" data-anim="stagger">
+        <div class="chip gold">squeeze 1</div><div class="big" style="font-size: 44px">→</div><div class="chip gold">squeeze 2</div><div class="big" style="font-size: 44px">→</div><div class="chip gold">squeeze 3</div><div class="big" style="font-size: 44px">→</div><div class="chip gold">…</div><div class="big" style="font-size: 44px">→</div><div class="chip gold">step <i>m</i></div>
+      </div>
+      <svg width="1200" height="470" viewBox="-20 -20 1220 480" data-cue="stronger" data-anim="fade">
+        <line class="ax" x1="0" y1="420" x2="1150" y2="420"/><line class="ax" x1="0" y1="0" x2="0" y2="420"/>
+        <text x="1150" y="460" text-anchor="end">steps in the chain, m →</text>
+        <path d="M0,420 L1150,180" fill="none" stroke="var(--ink)" stroke-width="6" data-cue="stronger" data-anim="draw"/>
+        <text class="lbl" x="1150" y="150" text-anchor="end" style="fill: var(--ink)" data-cue="stronger" data-anim="fade">gain: grows like m</text>
+        <path d="M0,420 Q 420,420 700,140 T 860,-20" fill="none" stroke="var(--bad)" stroke-width="6" data-cue="costs" data-anim="draw"/>
+        <text class="lbl" x="880" y="20" style="fill: var(--bad)" data-cue="costs" data-anim="fade">costs: grow like m²</text>
+        <line x1="0" y1="120" x2="1150" y2="120" stroke="var(--muted)" stroke-width="4" stroke-dasharray="14 10" data-cue="faster" data-anim="fade"/>
+        <text x="20" y="104" data-cue="faster" data-anim="fade">what the costs are allowed</text>
+        <line x1="725" y1="120" x2="725" y2="420" stroke="var(--accent)" stroke-width="5" data-cue="best" data-anim="draw"/>
+        <text class="lbl" x="745" y="395" style="fill: var(--accent); font-size: 40px" data-cue="best" data-anim="fade">m ≈ √x</text>
+      </svg>
+      <div class="chip gold" data-cue="exactly" data-anim="left">√x: the square root the hypothesis needs <small>Rubinstein's outline, step 10</small></div>
+    </div>
+  </div>
+  <div class="phase" id="p07bb">
+    <div class="stage"><div class="card quote" data-cue="suggestion" data-anim="up">“Claude's suggested length of chain … was √X.”<small>Alpöge, p. 1</small></div></div>
+  </div>
+  <div class="meme-wrap pop" data-overlap="ok" data-cue="else" data-anim="pop"><figure class="ss-meme" data-meme="interesting"><span>I don't always pick a chain length</span><span>but when I do, it's √x</span></figure></div>
+</section>
+
+<!-- 07c: as far as plain words go (RO R6, R7). -->
+<section data-scene="07c-honest">
+  <div class="stage">
+    <div class="card" style="width: 1300px" data-cue="sketch" data-anim="up">
+      <div class="big" style="font-size: 46px">An outline of the shortened proof</div>
+      <div class="src" style="margin-top: 10px">Michael Rubinstein (Waterloo), version 1.5.7, 29 Nov</div>
+      <div style="font-size: 36px; margin-top: 18px; line-height: 1.3" data-cue="mostly" data-anim="fade">“they did most of the writing for this document, though I reshaped it …” <span class="src">(the AI models)</span></div>
+    </div>
+    <div class="chip" data-cue="three" data-anim="grow">its three biggest theorems: proved only in the Lean files</div>
+  </div>
+</section>
+
+<!-- 07d: step back. What just happened, at scale (1.1, 4.1, 5.1, 5.2, V1). -->
+<section data-scene="07d-step-back" data-mood="recap">
+  <div class="phase" id="p07da">
+    <div class="stage" style="gap: 22px">
+      <div class="chip" style="font-size: 46px" data-cue="167" data-anim="left">a famous question, open for 167 years</div>
+      <div class="chip" style="font-size: 46px" data-cue="trillion" data-anim="right">ten trillion zeros checked, no proof</div>
+      <div class="chip" style="font-size: 46px" data-cue="weeks" data-anim="left">about six weeks: a mathematician and an AI</div>
+      <div class="chip good" style="font-size: 46px" data-cue="Seventeen" data-anim="grow">17,374,215 lines, compiled the day they were posted</div>
+    </div>
+  </div>
+  <div class="phase" id="p07db">
+    <div class="stage" style="gap: 20px">
+      <div class="bars" style="height: 600px; gap: 330px">
+        <div class="b"><div class="chip" style="font-size: 30px">Alpöge: 17,374,215 lines <small>in all, 20 Nov</small></div><div class="fill" style="height: 440px; background: var(--muted)"></div></div>
+        <div class="b"><div class="chip" style="font-size: 30px" data-cue="readable" data-anim="grow">readable: 299,902 lines of code <small>477,124 lines in all</small></div><div class="fill" id="short07" style="height: 12px; background: var(--muted); opacity: 0"></div></div>
+        <div class="b"><div class="chip" style="font-size: 30px" data-cue="compact" data-anim="grow">compact: 76,149 lines of code <small>112,827 lines in all</small></div><div class="fill" id="short07c" style="height: 3px; background: var(--muted); opacity: 0"></div></div>
+      </div>
+      <div class="src" data-cue="Sernau" data-anim="fade">Sernau's rewrite, 25 Nov; bar heights are lines in all, to scale</div>
+
+    </div>
+  </div>
+  <div class="phase" id="p07dc">
+    <div class="stage" style="gap: 24px">
+      <div class="namecard" data-cue="James" data-anim="up"><b>James Maynard</b><small>Oxford · Fields Medal 2022</small></div>
+      <figure class="ss-shot" data-shot="https://www.ibm.com/think/news/anthropic-claude-riemann-hypothesis-math-proof" data-find="If this fully checks out, it is clearly a historic milestone in mathematics" data-lines="0" data-width="640" data-cue="IBM" data-anim="up"></figure>
+    </div>
+  </div>
+  <div class="meme-wrap pop" data-overlap="ok" id="meme07d" data-cue="76,000" data-anim="pop"><figure class="ss-meme" data-meme="ive"><span>17 million lines</span><span>113 thousand lines</span></figure></div>
+  <i class="mk" id="mk07five" data-cue="Five" data-anim="fade"></i>
+</section>
+
+<!-- 08: no title card first. The act opens on Radziwiłł's words in a long hush (4.8). -->
+<section data-scene="08-why" data-mood="verdict">
+  <div class="stage" style="gap: 30px">
+    <div class="card quote center" style="max-width: 1500px; font-size: 62px" data-cue="+0.1" data-anim="fade">“The object of mathematics as the rest of science is really the question <span data-cue="why" data-anim="highlight">‘why?’</span> and this doesn't answer it at all.”</div>
+    <div class="namecard" data-cue="Maksym" data-anim="up"><b>Maksym Radziwiłł</b><small>New York University · as quoted by Quanta Magazine</small></div>
+  </div>
+</section>
+
+<!-- 08a: the card arrives after the quote; what the check gives, and the closed book it can't open (4.6, V1). -->
+<section data-scene="08a-trust">
+  <div class="chapter" data-cue="+0.0" data-anim="fade"><div class="kicker" data-cue="+0.2" data-anim="fade">part five</div><div class="title" data-cue="+0.4" data-anim="up">Checked, not understood</div><div class="rule" data-cue="+0.8" data-anim="grow"></div></div>
+  <div class="stage" style="flex-direction: row; gap: 80px">
+    <div class="list" style="width: 760px">
+      <div data-cue="Every" data-anim="up"><span class="ok">✓</span> every step follows from the ones before</div>
+      <div data-cue="kernels" data-anim="up"><span class="ok">✓</span> independent kernels agree</div>
+      <div data-cue="anyone" data-anim="up"><span class="ok">✓</span> anyone can run them again</div>
+      <div class="chip" style="display: block; margin-top: 20px; white-space: normal; font-size: 34px" data-cue="Maynard" data-anim="left">Maynard: real understanding will take a lot of work <small>to IBM Think</small></div>
+    </div>
+    <div class="col" style="align-items: center; gap: 14px">
+      <img src="assets/art/book.png" alt="" style="height: 460px" data-cue="why" data-anim="up">
+      <div class="chip bad" data-cue="why" data-anim="right">why it's true: not yet read</div>
+    </div>
+  </div>
+</section>
+
+<!-- 08b: the narrator's conflict of interest, as a reveal: the top of the stack is a blank that fills with the narrator (2.11, 7.9, A14). -->
+<section data-scene="08b-claude">
+  <div class="stage" style="gap: 16px">
+    <div style="display: grid; justify-items: center">
+      <div class="chip" style="grid-area: 1 / 1; font-size: 44px; border-style: dashed; color: var(--muted)" id="slot08" data-cue="+0.2" data-anim="fade">explained by: ?</div>
+      <div class="chip" style="grid-area: 1 / 1; font-size: 44px; border-color: var(--ink)" data-cue="Claude#2" data-anim="slam">explained by Claude: me <small>Opus 5.5, made by Anthropic</small></div>
+    </div>
+    <div class="chip" style="font-size: 44px" data-cue="turning" data-anim="right">a proof found with Claude</div>
+    <div class="chip" style="font-size: 44px" data-cue="works" data-anim="grow">Alpöge: a mathematician at Anthropic</div>
+    <div class="chip" style="font-size: 44px" data-cue="checks" data-anim="left">checked partly with Claude <small>Claude Code, per Sutherland's and Rubinstein's pages</small></div>
+    <div class="stamp" style="margin-top: 24px; font-size: 36px" data-cue="Trust" data-anim="slam">trust the kernels and the mathematicians checking it more than me</div>
+  </div>
+  <div class="meme-wrap pop" data-overlap="ok" id="meme08b" data-cue="run" data-anim="pop"><figure class="ss-meme" data-meme="keanu"><span>what if the narrator</span><span>is a Claude too</span></figure></div>
+</section>
+
+<!-- 08c: the limits, then the timing on a calendar (1.6, 6.12, 1.12, 1.13, 5.8, V12, 1.8). -->
+<section data-scene="08c-limits">
+  <div class="phase" id="p08ca">
+    <div class="stage" style="gap: 20px">
+      <div class="col" style="gap: 12px" data-cue="sorted" data-anim="fade">
+        <div class="lane"><div class="digit">…1</div><div class="bar" id="bar1" style="width: 880px"></div><div class="n">19,617</div></div>
+        <div class="lane"><div class="digit">…3</div><div class="bar" id="bar3" style="width: 882px"></div><div class="n">19,665</div></div>
+        <div class="lane"><div class="digit">…7</div><div class="bar" id="bar7" style="width: 880px"></div><div class="n">19,621</div></div>
+        <div class="lane"><div class="digit">…9</div><div class="bar" id="bar9" style="width: 879px"></div><div class="n">19,593</div></div>
+      </div>
+      <div class="src" data-cue="sorted" data-anim="fade">primes up to 1,000,000, by last digit</div>
+      <div class="row" style="gap: 24px">
+        <div class="chip" data-cue="family" data-anim="left">claimed: Dirichlet L-functions <small>the lanes</small></div>
+        <div class="chip bad" data-cue="bigger" data-anim="right">still open: the extended and grand versions</div>
+      </div>
+      <div class="row" style="gap: 24px">
+        <div class="chip" data-cue="prize" data-anim="left">Clay's prize <small>at least 2 years after publication</small></div>
+        <div class="chip bad" data-cue="active" data-anim="right">Clay, 30 Nov: “Active”</div>
+      </div>
+      <div class="chip" data-cue="attempt" data-anim="grow">same day: Alessandro Masullo, 940 pages, human-written <small>problems noted by 22 Nov (John Baez's blog)</small></div>
+    </div>
+  </div>
+  <div class="phase" id="p08cb">
+    <div class="stage" style="gap: 26px">
+      <div class="cal" data-cue="days" data-anim="stagger">
+        <div>Wed<b>18</b></div><div class="on" id="d19">Thu<b>19</b></div><div class="on" id="d20">Fri<b>20</b></div><div>Sat<b>21</b></div><div>Sun<b>22</b></div><div>Mon<b>23</b></div><div>Tue<b>24</b></div>
+      </div>
+      <div class="row" style="gap: 24px">
+        <div class="chip" data-cue="shares" data-anim="left">19 Nov <small>Anthropic's shares begin trading</small></div>
+        <div class="chip" data-cue="posted" data-anim="grow">20 Nov <small>Alpöge posts his claimed proof</small></div>
+      </div>
+      <div class="card quote" style="font-size: 42px" data-cue="horrible" data-anim="up">“The precise timing is horrible.” “There is an obvious cynical view … but it is false”<small>Alpöge, p. 2</small></div>
+      <div class="stamp" style="font-size: 38px" data-cue="judge" data-anim="slam">your call</div>
+    </div>
+  </div>
+</section>
+
+<!-- 08d: where it stands, and what comes next. The close does not call back to the hook. -->
+<section data-scene="08d-close">
+  <div class="phase" id="p08da">
+    <div class="stage" style="gap: 28px; align-items: flex-start; padding-left: 160px">
+      <div class="tag" data-cue="+0.1" data-anim="fade">where it stands, 30 November 2026</div>
+      <div class="big" style="font-size: 58px"><span style="color: var(--muted)" data-cue="+0.2" data-anim="left">Claimed:</span> <span data-cue="Claimed" data-anim="right">a proof of the hypothesis, and its generalized version for one family</span></div>
+      <div class="big" style="font-size: 58px"><span style="color: var(--good)" data-cue="+0.4" data-anim="left">Checked:</span> <span data-cue="Checked" data-anim="right">every line, by machines</span></div>
+      <div class="big" style="font-size: 58px"><span style="color: var(--bad)" data-cue="+0.6" data-anim="left">Not yet:</span> <span data-cue="Not" data-anim="right">read through, or a full proof people can read</span></div>
+      <i class="mk" id="mk08dm" data-cue="Mathematicians" data-anim="fade"></i>
+    </div>
+  </div>
+  <div class="phase" id="p08db">
+    <div class="stage" style="gap: 30px">
+      <img src="assets/art/book.png" alt="" style="height: 300px" data-cue="Mathematicians" data-anim="up">
+      <div class="chip" data-cue="Tao" data-anim="left">“G.R.H. Polymath”: a call for a human-readable proof <small>a guest post on Terence Tao's blog, 24 Nov</small></div>
+      <div class="chip" data-cue="intuition" data-anim="right">“My intuition insists it will be massively simplified.” <small>Alpöge, p. 1</small></div>
+      <div class="big center" style="font-size: 80px; color: var(--accent)" data-cue="learn" data-anim="zoom">Then we may learn why it's true.</div>
+    </div>
+  </div>
+  <div class="meme-wrap pop" data-overlap="ok" id="meme08d" data-cue="simplified" data-anim="zoom"><figure class="ss-meme" data-meme="sohappy"><span>a readable proof</span><span>I would be so happy</span></figure></div>
+</section>
+
+<script>
+  // Seconds of silence before an act card's scene starts speaking: video.json lead (0.5) plus its leads entry.
+  const LEADS = { "02-primes": 2.3, "03-riemann": 1.6, "04-stakes": 1.4, "06-lean": 1.4, "08a-trust": 1.0 };
+  const at = (sel) => cueAt(sel);
+  const swap = (from, to, when) => {
+    tl.to(from, { opacity: 0, duration: 0.3 }, when - 0.35);
+    if (to) { tl.set(to, { opacity: 0 }, 0); tl.to(to, { opacity: 1, duration: 0.3 }, when - 0.35); }
+  };
+  document.querySelectorAll(".mk").forEach((m) => { m.style.display = "none"; });
+  // A pop-up meme's dim runs under the caption strip, past the scene window, but the wipe leaves the window clipped to
+  // inset(0); once the wipe has finished, the clip is lifted for the scenes that hold one, so the dim reaches the bottom edge.
+  document.querySelectorAll(".meme-wrap.pop").forEach((m) => {
+    const sec = m.closest("section"), inner = sec && sec.querySelector(":scope > .inner");
+    if (!inner) throw new Error("a meme's scene has no .inner window: " + (sec && sec.dataset.scene));
+    tl.set(inner, { clipPath: "none" }, sceneStart(sec.dataset.scene) + 0.7);
+  });
+  document.querySelectorAll(".chapter").forEach((ch) => {
+    const id = ch.closest("section").dataset.scene;
+    tl.to(ch, { opacity: 0, duration: 0.4 }, sceneStart(id) + 0.5 + (LEADS[id] || 2.3) - 0.35);
+  });
+
+  // 01: the loupe passes over the wall from the first word, the lines turning green behind it.
+  tl.fromTo("#loupe01", { x: -260 }, { x: 1440, duration: 14, ease: "none" }, sceneStart("01-hook"));
+  tl.fromTo("#done01", { scaleX: 0 }, { scaleX: 1, duration: 14, ease: "none" }, sceneStart("01-hook") + 0.4);
+  tl.to("#loupe01", { opacity: 0, duration: 0.8 }, sceneStart("01-hook") + 11.4);
+  swap("#p01a", "#p01b", at("#p01b .chip.good"));
+  swap("#p01b", "#p01c", at("#p01c .namecard"));
+  swap("#p01c", "#p01d", at("#p01d .big"));
+
+  // 02: the two pictures, then the grid of 1 to 140 with the primes lit.
+  swap("#p02x", "#p02a", at("#p02a .chip"));
+  const grid = document.getElementById("grid02");
+  const isPrime = (n) => { if (n < 2) return false; for (let d = 2; d * d <= n; d++) if (n % d === 0) return false; return true; };
+  for (let n = 1; n <= 140; n++) { const c = document.createElement("div"); c.textContent = n; if (isPrime(n)) c.className = "p"; grid.appendChild(c); }
+  const cell = (n) => grid.children[n - 1];
+  const place = (el, a, b) => { const A = cell(a), B = cell(b); el.style.left = (A.offsetLeft - 6) + "px"; el.style.top = (A.offsetTop - 4) + "px"; el.style.width = (B.offsetLeft + B.offsetWidth - A.offsetLeft + 12) + "px"; el.style.height = (A.offsetHeight + 8) + "px"; };
+  place(document.getElementById("twin02"), 11, 13);
+  place(document.getElementById("gap02"), 114, 126);
+  const lit = { backgroundColor: "rgba(255, 214, 107, 0.22)", borderColor: "#ffd66b", color: "#ffd66b", duration: 0.3 };
+  [[2, "#mk02two"], [3, "#mk02three"], [5, "#mk02five"], [11, "#mk02eleven"], [13, "#mk02thirteen"]].forEach(([n, mk]) => tl.to(cell(n), lit, at(mk)));
+  tl.to(cell(6), { borderColor: "#b9c5bd", duration: 0.3 }, at("#p02a [data-cue='Six']"));
+  tl.to(cell(7), lit, at("#p02a [data-cue='Seven']"));
+  tl.to([...grid.children].filter((c) => c.className === "p"), { ...lit, duration: 0.25, stagger: 0.04 }, at("#mk02r"));
+  swap("#p02a", "#p02b", at("#p02b .ss-shot"));
+
+  // 02a: the number line reveals its ticks to 100, then to 1,000, as the counts are said; then the staircase grows.
+  tl.to("#nlrect", { attr: { width: 170 }, duration: 1.2, ease: "none" }, at("#p02aa .counter"));
+  tl.to("#nlrect", { attr: { width: 1520 }, duration: 3.2, ease: "none" }, at("#p02aa [data-cue='thousand']"));
+  // 02a: the counts, then the staircase grows left to right.
+  swap("#p02aa", "#p02ab", at("#p02ab svg"));
+  const st = document.getElementById("stair02a");
+  tl.set(st, { strokeDasharray: 2400, strokeDashoffset: 2400 }, 0);
+  tl.to(st, { strokeDashoffset: 0, duration: 4, ease: "none" }, at("#p02ab svg") + 0.2);
+
+  // 02b: the numbers, then the wobble inside the square-root band.
+  swap("#p02ba", "#p02bb", at("#p02bb .big"));
+  tl.to(["#rootp", "#rootm", "#rootlbl"], { opacity: 1, duration: 0.6 }, at("#p02bb [data-cue='square']"));
+
+  // 03: the machine and the sum, the map, then the formula in words.
+  tl.set("#p03b", { opacity: 1 }, 0);
+  swap("#p03b", "#p03c", at("#p03c .tag"));
+
+  // 03a: Riemann's formula climbs the staircase as zeros are added; the counter follows.
+  const W = (id) => document.getElementById(id).getAttribute("d");
+  const zn = document.querySelectorAll("#zcount .zn");
+  [["#mk3", "w3"], ["#mk10", "w10"], ["#mk30", "w30"], ["#mk100", "w100"]].forEach(([mk, id], i) => {
+    const t = at(mk);
+    tl.to("#wave03", { attr: { d: W(id) }, duration: 1.2, ease: "power2.inOut" }, t);
+    tl.to(zn[i], { opacity: 0, duration: 0.15 }, t);
+    tl.to(zn[i + 1], { opacity: 1, duration: 0.15 }, t);
+  });
+
+  // 03d, 04.
+  swap("#p03da", "#p03db", at("#p03db .big"));
+  swap("#p04a", "#p04b", at("#p04b .card"));
+  swap("#p04b", "#p04d", at("#p04d .tag"));
+  tl.fromTo("#span04", { scaleX: 0 }, { scaleX: 1, duration: 2.2, ease: "power2.inOut" }, at("#p04d .tag"));
+  tl.to("#meme04", { opacity: 0, duration: 0.3 }, at("#sliver04") - 0.4);
+  swap("#p04d", "#p04e", at("#p04e .wall"));
+
+  // 05: the date in the silent lead, then the bars.
+  swap("#p05x", "#p05a", at("#p05a .tag"));
+  tl.to("#meme05a", { opacity: 0, duration: 0.3 }, at("#p05ab svg") - 0.4);
+  swap("#p05aa", "#p05ab", at("#p05ab svg"));
+  swap("#p05ab", "#p05ac", at("#p05ac .big"));
+
+  // 06: a chess board (64 squares, three pieces); the stair of steps; the flag; the people and the kernels.
+  const board = document.getElementById("board06");
+  const pieces = { 4: "♚", 27: "♟", 60: "♔" };
+  for (let i = 0; i < 64; i++) {
+    const sq = document.createElement("div");
+    sq.style.background = ((Math.floor(i / 8) + i) % 2 === 0) ? "#e8e2cf" : "#7d9a83";
+    sq.textContent = pieces[i] || "";
+    board.appendChild(sq);
+  }
+  swap("#p06a", "#p06b", at("#p06b .stair"));
+  swap("#p06b", "#p06c", at("#p06c .chip.bad"));
+  swap("#p06c", "#p06d", at("#p06d .namecard"));
+  tl.to("#meme06", { opacity: 0, duration: 0.3 }, at("#p06d [data-cue='accepted']") - 0.4);
+
+  // 07: the empty vise, then the number, then the vise closes on it, then the link to the hypothesis.
+  const dots = document.getElementById("dots07");
+  for (let i = 0; i < 20; i++) {
+    const c = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+    c.setAttribute("cx", 20 + i * 38); c.setAttribute("cy", 55); c.setAttribute("r", 14);
+    c.setAttribute("fill", "none"); c.setAttribute("stroke", "#b9c5bd"); c.setAttribute("stroke-width", 3);
+    dots.appendChild(c);
+  }
+  [0, 2, 3, 6, 8, 11, 12, 15, 17, 19].forEach((i, k) => tl.to(dots.children[i], { attr: { fill: "#ffd66b" }, duration: 0.2 }, at("#p07a svg") + 0.3 + k * 0.12));
+  swap("#p07x", "#p07a", at("#p07a .ss-portrait"));
+  tl.to("#meme07", { opacity: 0, duration: 0.3 }, at("#p07a svg") - 0.4);
+  tl.to("#jaw07", { x: -16, duration: 1.2, ease: "power2.inOut" }, at("#p07b .workpiece") + 0.6);
+  // 07-squeeze: the floor grows a decade for each prime over 10; the seventh breaks through the ceiling, then it snaps back to six.
+  swap("#p07b", "#p07bm", at("#p07bm .chip.gold"));
+  const gt = document.querySelectorAll("#gt07 .chip");
+  const tEvery = at("#mk07every"), tSeven = at("#mk07seven"), step07 = (tSeven - tEvery) / 6;
+  tl.set("#bar07", { attr: { fill: "var(--ink)" } }, 0);
+  gt.forEach((c, k) => {
+    tl.to(c, { opacity: 1, duration: 0.25 }, tEvery + k * step07);
+    tl.to("#bar07", { attr: { width: 189 * (k + 1) }, duration: 0.4, ease: "power2.out" }, tEvery + k * step07);
+  });
+  tl.set("#bar07", { attr: { fill: "var(--bad)" } }, at("#mk07through"));
+  tl.to("#bar07", { attr: { width: 1134 }, duration: 0.7, ease: "power2.inOut" }, at("[data-scene='07-squeeze'] [data-cue='six']"));
+  tl.set("#bar07", { attr: { fill: "var(--ink)" } }, at("[data-scene='07-squeeze'] [data-cue='six']") + 0.7);
+  tl.to("#gt07seven", { opacity: 0, duration: 0.4 }, at("[data-scene='07-squeeze'] [data-cue='six']"));
+  swap("#p07bm", "#p07c", at("#p07c .big"));
+
+  // 07a, 07b.
+  tl.to("#jaw07a", { x: -12, duration: 1.2, ease: "power2.inOut" }, at("[data-scene='07a-the-squeeze'] [data-cue='size']"));
+  tl.to("#block07a", { boxShadow: "0 0 90px rgba(255, 214, 107, 0.95)", duration: 0.6, yoyo: true, repeat: 1 }, at("[data-scene='07a-the-squeeze'] [data-cue='cancels']"));
+  swap("#p07ba", "#p07bb", at("#p07bb .card"));
+
+  // 07d: the scale, the shrinking lines with the meme on them, then Maynard.
+  swap("#p07da", "#p07db", at("#mk07five"));
+  tl.fromTo("#short07", { height: 440, opacity: 1 }, { height: 12, opacity: 1, duration: 1.6, ease: "power3.inOut", immediateRender: false }, at("#p07db [data-cue='readable']"));
+  tl.fromTo("#short07c", { height: 440, opacity: 1 }, { height: 3, opacity: 1, duration: 1.6, ease: "power3.inOut", immediateRender: false }, at("#p07db [data-cue='compact']") - 0.6);
+  tl.to("#meme07d", { opacity: 0, duration: 0.3 }, at("#p07dc .ss-shot") - 0.3);
+  swap("#p07db", "#p07dc", at("#p07dc .namecard"));
+
+  // 08b: the meme asks the question, then steps aside as the blank chip fills with the narrator.
+  tl.to("#meme08b", { opacity: 0, duration: 0.3 }, at("[data-scene='08b-claude'] [data-cue='Claude#2']") - 0.5);
+  tl.to("#slot08", { opacity: 0, duration: 0.2 }, at("[data-scene='08b-claude'] [data-cue='Claude#2']"));
+
+  // 08c, 08d.
+  tl.fromTo(["#bar1", "#bar3", "#bar7", "#bar9"], { scaleX: 0 }, { scaleX: 1, duration: 1.2, stagger: 0.2, ease: "power2.out" }, at("[data-scene='08c-limits'] .col[data-cue]") + 0.1);
+  swap("#p08ca", "#p08cb", at("#p08cb .cal") + 0.7);
+  tl.to("#meme07a", { opacity: 0, duration: 0.3 }, at("[data-scene='07a-the-squeeze'] [data-cue='size']") - 0.4);
+  tl.to("#meme08d", { opacity: 0, duration: 0.3 }, at("#p08db .big") - 0.4);
+  swap("#p08da", "#p08db", at("#mk08dm"));
+</script>
