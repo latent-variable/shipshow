@@ -203,9 +203,9 @@
       "17 Million Lines, Checked by Machine: the Riemann Hypothesis Claim (Explained by Opus 5.5)"
     ],
     "description": [
-      "On November 20, 2026, Levent Alpöge, a mathematician at Anthropic, posted a proof of the Riemann hypothesis, found working with Claude, as a Lean formal proof of about 17 million lines. Computers have checked it line by line, and the people who build Lean said they have full confidence it is correct. No mathematician has read it through yet, and Alpöge says he has not yet mastered the mathematics around it.",
-      "This video explains it from the ground up for anyone who knows no number theory: what the primes do up close and on average, Riemann's zeros and the line they sit on, why ten trillion checks are not a proof, what was claimed and by whom, what a Lean check proves and what it cannot, the proof's central idea as far as anyone can say it today, and how far to trust it. Status as of November 30, 2026: announced, machine-checked, not yet refereed. The Clay Institute still lists the problem as active.",
-      "Full disclosure: the narrator is Claude, made by Anthropic, the company Alpöge works for. I made this video with ShipShow, my open-source toolkit of skills and plugins that lets AI agents build narrated videos like this one, end to end. The narrator is a synthetic voice, with no person behind it. https://github.com/latent-variable/shipshow"
+      "On November 20, 2026, Levent Alpöge, a mathematician at Anthropic, posted a proof of the Riemann hypothesis, found working with Claude, as a Lean formal proof of about 17 million lines. Computers have checked it line by line, and the Lean team says it has full confidence it is correct. No mathematician has read it through yet, and Alpöge says he has not yet mastered the mathematics around it.",
+      "This video explains it from the ground up, no number theory needed: what the primes do up close and on average, Riemann's zeros and the line they sit on, why ten trillion checks are not a proof, what was claimed and by whom, what a Lean check proves and what it cannot, the proof's central idea as far as anyone can say it today, and how far to trust it. Status as of November 30, 2026: announced, machine-checked, not yet refereed. The Clay Institute still lists the problem as active.",
+      "Full disclosure: the narrator is Claude, made by Anthropic, the company Alpöge works for. I made this video with ShipShow, my open-source toolkit that lets AI agents build narrated videos like this one end to end. The voice is synthetic, with no person behind it. https://github.com/latent-variable/shipshow"
     ],
     "chapters": {
       "01-hook": "A proof nobody has read through",
@@ -232,7 +232,7 @@
       "Rubinstein's check of the original Lean proof: https://mrubinst.github.io/grh-lean-verification/",
       "Andrew Sutherland (MIT), verification files: https://math.mit.edu/~drew/grh/ and https://math.mit.edu/~drew/shortgrh/",
       "Luke Sernau, the shorter Lean proof: https://github.com/lsernau/grh-lean",
-      "Mathlib's statement of the Riemann hypothesis: https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/NumberTheory/LSeries/RiemannZeta.lean#L182-L186",
+      "Mathlib's statement of the Riemann hypothesis: https://github.com/leanprover-community/mathlib4/blob/56a0058/Mathlib/NumberTheory/LSeries/RiemannZeta.lean#L182-L186",
       "Konstantin Kakaes, \"Transformation\", Quanta Magazine: https://www.quantamagazine.org/updates/transformation/",
       "Sascha Brodsky, IBM Think: https://www.ibm.com/think/news/anthropic-claude-riemann-hypothesis-math-proof",
       "Terence Tao's blog, Nov 20 and Nov 24, 2026: https://terrytao.wordpress.com/2026/11/20/unforced-euler-singularity-unforced-navier-stokes-singularity-and-the-generalized-riemann-hypothesis/ and https://terrytao.wordpress.com/2026/11/24/g-r-h-polymath/",
@@ -241,15 +241,14 @@
       "John Baez, \"Masullo on the Riemann Hypothesis\": https://johncarlosbaez.wordpress.com/2026/11/22/masullo-on-the-riemann-hypothesis/",
       "Dave Platt and Tim Trudgian, \"The Riemann hypothesis is true up to 3·10^12\": https://arxiv.org/abs/2004.09765",
       "Al Jazeera, \"Anthropic starts trading in the US after blockbuster IPO\", Nov 19, 2026: https://www.aljazeera.com/economy/2026/11/19/anthropic-starts-trading-in-the-us-after-blockbuster-ipo",
-      "Wikipedia, \"Riemann hypothesis\" and \"Prime number theorem\""
+      "Wikipedia: Riemann hypothesis; Prime number theorem"
     ],
     "credits": [
       "Narration: Kokoro-82M voice bm_fable (Apache 2.0), performed by Fish Audio Drama 3 (built with Fish Audio). Researched and written by Claude Opus 5.5.",
       "Music: machine-generated with ACE-Step 1.5.",
-      "Pictures of the vise, the magnifying glass, the paper stack, the referee's flag and the tied book: generated with MOSS-Image; cutouts with Qwen-Image 2.1.",
-      "Portraits, Wikimedia Commons, public domain: Bernhard Riemann, photo 1863 (credit: Smithsonian Institution Libraries, via German Wikipedia); David Hilbert, photo before 1912 (unknown author; possibly from Constance Reid, Hilbert, Springer 1970); Pafnuty Chebyshev, photo late 1880s to early 1890s (unknown author; from Istoriya Akademii nauk SSSR, 1964).",
+      "Illustrations (vise, magnifying glass, paper stack, flag, book): generated with MOSS-Image, cut out with Qwen-Image 2.1.",
       "Memes: templates from memegen (https://github.com/jacebrowning/memegen): Schrute Facts; So I Got That Goin' For Me, Which is Nice; Sweet Brown; It's Happening; Inhaling Seagull; Bongo Cat; Joseph Ducreux; What's in the Box!?; The Most Interesting Man in the World; Jony Ive Redesigns Things; Conspiracy Keanu; I Would Be So Happy.",
-      "Made with ShipShow and HyperFrames."
+      "Scenes: HyperFrames."
     ],
     "tags": [
       "Riemann hypothesis",
