@@ -1,6 +1,6 @@
 {
   "permissions": {
-    "deny": ["Read(./.env)", "Read(./.env.*)", "Read(./local/voices/**)"]
+    "deny": ["Read(./.env)", "Read(./.env.*)", "Read(./local/voices/**/*.wav)", "Read(./local/voices/**/*.mp3)", "Read(./local/voices/**/*.m4a)", "Read(./local/voices/**/*.flac)"]
   },
   "hooks": {
     "PreToolUse": [
