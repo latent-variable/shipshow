@@ -62,7 +62,7 @@ test("hooks: the Bash guard refuses writes to what the file guard protects (a se
 });
 
 test("hooks: the Bash guard refuses reading .env and local/voices recordings, and still lets a clip be copied in", () => {
-  for (const c of ["cat .env", "cat .env.local", "head -3 ./.env", "grep KEY .env", "grep -r x local/voices", "xxd local/voices/me.wav | head", "base64 local/voices/me.wav", "cp local/voices/me.wav /tmp/x", "cp -t /tmp local/voices/me.wav", "mv local/voices/me.wav ~/Desktop/", "cat < .env",
+  for (const c of ["cat .env", "cat .env.local", "head -3 ./.env", "grep KEY .env", "grep -r x local/voices", "xxd local/voices/me.wav | head", "base64 local/voices/me.wav", "cp local/voices/me.wav /tmp/x", "cp -t /tmp local/voices/me.wav", "cp --target-directory=/tmp local/voices/me.wav", "cp -t/tmp local/voices/me.wav", "install --target-directory /tmp local/voices/me.wav", "rsync -a --target-directory=/tmp local/voices/me.wav","mv local/voices/me.wav ~/Desktop/", "cat < .env",
     "sed -n 1p .env", "cd local && cat voices/me.wav", "bash -c 'cat .env'", `python3 -c "print(open('.env').read())"`, "node -e \"console.log(require('fs').readFileSync('local/voices/a.wav'))\"", "awk 1 .env", "source .env", "cat -- local/voices/*",
     "grep -e x local/voices/me.mp3", "afplay local/voices/me.m4a"]) {
     const r = bash(c);
@@ -73,7 +73,7 @@ test("hooks: the Bash guard refuses reading .env and local/voices recordings, an
     "ffprobe /tmp/me.wav", "node bin/voice.mjs videos/x --voice me", "npm run voice -- videos/x", "git commit -m 'cat .env'",
     // a voice's words, style and the registry are ordinary text; a recording may be copied to a new name inside the folder
     "cat local/voices/me.txt", "cat local/voices/me.style", "cat local/voices/VOICES.md", "printf 'a voice' >> local/voices/VOICES.md",
-    "cp local/voices/me.wav local/voices/me-2.wav", "cp -n local/voices/me.style local/voices/me-2.style", "mv local/voices/old.wav local/voices/retired/",
+    "cp local/voices/me.wav local/voices/me-2.wav", "cp -n local/voices/me.style local/voices/me-2.style", "cp --target-directory=local/voices/retired local/voices/me.wav","mv local/voices/old.wav local/voices/retired/",
     "grep -n 'local/voices' docs/DESIGN.md", "grep -rn narrator-uk local/voices/VOICES.md"]) {
     assert.equal(bash(c).status, 0, `${c} should pass`);
   }

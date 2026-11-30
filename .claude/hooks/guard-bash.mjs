@@ -156,6 +156,19 @@ const READERS = new Set(["cat", "tac", "head", "tail", "less", "more", "xxd", "o
 const INTERPRETERS = /^(python[0-9.]*|node|ruby|perl|deno|bun)$/;
 
 const optionless = (a) => a.filter((x) => !x.startsWith("-"));
+// cp/mv/install/ln/rsync's target directory in any spelling: -t DIR, -tDIR, --target-directory DIR, --target-directory=DIR.
+// Returns the directory and the operands left once it is taken out (all sources), or null when none is given.
+function targetDir(args) {
+  for (let i = 0; i < args.length; i++) {
+    const a = args[i];
+    let dir = null, skip = null;
+    if (a === "-t" || a === "--target-directory") { dir = args[i + 1]; skip = i + 1; }
+    else if (a.startsWith("--target-directory=")) dir = a.slice("--target-directory=".length);
+    else if (/^-t./.test(a)) dir = a.slice(2);
+    if (dir) return { dir, sources: optionless(args.filter((_, j) => j !== skip)) };
+  }
+  return null;
+}
 function relOf(ctx, p) {
   const abs = isAbsolute(p) ? p : resolve(ctx.cwd, p);
   return relative(ctx.root, abs).split("\\").join("/");
@@ -184,8 +197,8 @@ function writeReason(base, w, ctx) {
   else if (base === "dd") targets = args.filter((a) => a.startsWith("of=")).map((a) => a.slice(3));
   else if (base === "mv") dirs = files;                       // the source is removed, the destination written
   else if (["cp", "install", "ln", "rsync"].includes(base)) {
-    const t = args.findIndex((a) => a === "-t" || a === "--target-directory");
-    dirs = t >= 0 && args[t + 1] ? [args[t + 1]] : files.slice(-1);
+    const t = targetDir(args);
+    dirs = t ? [t.dir] : files.slice(-1);
   }
   for (const p of targets) { const r = writeBlock(ctx, p); if (r) return r; }
   for (const p of dirs) { const r = writeBlock(ctx, p, true); if (r) return r; }
@@ -210,10 +223,9 @@ function readReason(base, w, ctx) {
     const explicit = args.some((a) => /^(-[a-zA-Z]*[ef]|--regexp|--file|--expression)/.test(a));
     if (PATTERN_FIRST.has(base) && !explicit) named = named.slice(1);   // grep "local/voices" docs/x.md searches for the words
   } else if (["cp", "rsync", "ln", "mv", "install"].includes(base)) {
-    const files = optionless(args);
-    const t = args.findIndex((a) => a === "-t" || a === "--target-directory");
-    const dest = t >= 0 ? args[t + 1] : files.at(-1);
-    named = t >= 0 ? files.filter((p) => p !== dest) : files.slice(0, -1);   // the sources; the destination may be local/voices
+    const files = optionless(args), t = targetDir(args);
+    const dest = t ? t.dir : files.at(-1);
+    named = t ? t.sources : files.slice(0, -1);                      // the sources; the destination may be local/voices
     if (dest && inVoices(relOf(ctx, dest))) named = named.filter((p) => !inVoices(relOf(ctx, p)));
   }
   for (const p of named) if (p && bad(p)) return msg(p);
