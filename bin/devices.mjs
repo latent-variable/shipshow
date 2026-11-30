@@ -4,7 +4,7 @@
 // instead of guessing at one (the owner, 2026-11-03: "I'm starting to see the patterns"). DESIGN D96.
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { REPO } from "./lib.mjs";
+import { REPO, layerFor } from "./lib.mjs";
 import { htmlAttr as attr } from "./html.mjs";
 
 /** One pass over the page: each element with what it is, the scene and mood it sits in, and whether it is cued. */
@@ -78,7 +78,7 @@ export function actOpenings(html) {
  *  local/videos/ and SHIPSHOW_VIDEOS. Only videos made for YouTube (a video.json "youtube") count when there are any,
  *  since those are the ones a viewer sees one after another. */
 export function channelDevices(root = REPO) {
-  const local = process.env.SHIPSHOW_LOCAL || join(root, "local");
+  const local = process.env.SHIPSHOW_LOCAL || layerFor(root);   // the main checkout's from a worktree without one (D114)
   const more = (process.env.SHIPSHOW_VIDEOS || "").split(":").filter(Boolean);
   const all = new Map(), published = new Map();
   for (const base of [join(root, "videos"), join(local, "videos"), ...more]) {
