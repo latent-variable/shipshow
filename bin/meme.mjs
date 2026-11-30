@@ -28,7 +28,7 @@ import { createHash } from "node:crypto";
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, renameSync, statSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { basename, isAbsolute, join, resolve } from "node:path";
-import { REPO, die, round } from "./lib.mjs";
+import { REPO, die, layerFor, round } from "./lib.mjs";
 import { escapeHtml as esc, htmlAttr as attrOf, HTML_VOID_ELEMENTS } from "./html.mjs";
 
 const EXTS = ["gif", "jpg", "png", "jpeg"];   // gif first: a template with an animated default.gif keeps a still beside it
@@ -451,7 +451,7 @@ export function memesIn(html) {
  *  (the owner, 2026-10-28), so `memes` and the review packet say where one has been used. */
 export function memesUsed(root = REPO) {
   const used = new Map();
-  const local = process.env.SHIPSHOW_LOCAL || join(root, "local");
+  const local = process.env.SHIPSHOW_LOCAL || layerFor(root);   // the main checkout's from a worktree without one (D114)
   // SHIPSHOW_VIDEOS: more folders of videos, separated by ":" (a repo that builds on ShipShow keeps its own).
   const more = (process.env.SHIPSHOW_VIDEOS || "").split(":").filter(Boolean);
   for (const base of [join(root, "videos"), join(local, "videos"), ...more]) {

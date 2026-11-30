@@ -6,7 +6,7 @@ import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
-import { REPO } from "../bin/lib.mjs";
+import { REPO, layerFor } from "../bin/lib.mjs";
 
 /** What lib.mjs settles on in a fresh process with `env` set: the paths are read when the module loads. */
 function paths(env) {
@@ -19,8 +19,22 @@ test("without settings everything stays in this repo", () => {
   const p = paths({});
   assert.equal(p.venv, join(REPO, ".venv", "bin", "python"));
   assert.equal(p.drama, join(REPO, ".venv-drama", "bin", "python"));
-  assert.equal(p.local, join(REPO, "local"));
+  assert.equal(p.local, layerFor(REPO));   // local/ here, or the main checkout's when this is a worktree without one
   assert.equal(p.out, join(REPO, "out"));
+});
+
+test("a worktree with no local/ of its own reads the main checkout's layer", () => {
+  const has = (paths) => (p) => paths.includes(p);
+  const common = (dir) => () => dir;
+  // the main checkout: its own local/
+  assert.equal(layerFor("/w/shipshow", has(["/w/shipshow/local"]), common("/w/shipshow/.git")), "/w/shipshow/local");
+  // a worktree without local/: the main checkout's, which is where voices, music and preferences live
+  assert.equal(layerFor("/w/shipshow-x", has(["/w/shipshow/local"]), common("/w/shipshow/.git")), "/w/shipshow/local");
+  // a worktree that made its own local/ keeps it
+  assert.equal(layerFor("/w/shipshow-x", has(["/w/shipshow-x/local", "/w/shipshow/local"]), common("/w/shipshow/.git")), "/w/shipshow-x/local");
+  // neither has one, or not a git checkout at all: its own path, as before
+  assert.equal(layerFor("/w/shipshow-x", has([]), common("/w/shipshow/.git")), "/w/shipshow-x/local");
+  assert.equal(layerFor("/tmp/copy", has([]), common(null)), "/tmp/copy/local");
 });
 
 test("a repo on top moves the layer, the venvs and the renders", () => {
