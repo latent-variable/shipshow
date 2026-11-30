@@ -1,0 +1,5 @@
+[quietly intrigued and unhurried, telling a friend something strange that just happened, leaving room between thoughts] On November 20th, a mathematician posted what he says is a proof of one of the most famous unsolved problems in mathematics. It's 167 years old, and it's about the prime numbers. The proof isn't a paper. It's seventeen million lines of computer code.
+
+[measured and slow, letting each fact land, a little unsettled] Computers have checked every one of those lines, the way a referee checks every move. No mathematician has read it through.
+
+[quiet and unhurried, then curious] And the man who found it, working with an AI called Claude, says he hasn't yet mastered the mathematics around it. So what exactly was claimed, and what was checked? And what is a proof worth, if no one has read it through?

@@ -1,0 +1,3 @@
+[calm, then intrigued, describing something enormous] Michael Rubinstein of Waterloo has laid out how the new proof does it. It runs that same squeeze on something enormous: a quantity built to be divisible by the primes it wants to control. I couldn't find a plain description of what that quantity is.
+
+[clear, careful about a difference] Its size gives the ceiling. Here the floor works differently: it comes from a stronger, higher-dimensional form of a fact as old as counting, that a whole number which isn't zero is at least one. And one huge amount shows up in both, and cancels out.

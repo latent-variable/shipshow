@@ -863,6 +863,9 @@ description, and `review/credits.txt`. The licence gate is unchanged. **Why.** T
 the people come from ... nobody does that when they make videos like this". CC BY and CC BY-SA ask for credit in a manner
 reasonable to the medium, and a video's credits go in its description; a credit drawn on a face covered a third of a 300 px photo.
 **Costs.** The credit now depends on the publisher pasting it: the packet says so, and `critic-accuracy` checks that it is there.
+**Later (2026-11-30, riemann-claude round 2).** The credit is plain text a viewer reads, so `stripHtml` drops what Commons hides
+(`display: none` spans repeated "Unknown authorUnknown author"), and `creditFor` cuts a public-domain file's fallback credit at a
+word boundary with "…" instead of mid-word ("explore.htm acc"). An accuracy critic found both in the description's credits.
 
 ### D58. The signal theme (2026-10-27)
 **Decision.** `themes/signal`: near-black graphite under a soft top light, warm white text, a highlighter yellow (`--accent-3`,

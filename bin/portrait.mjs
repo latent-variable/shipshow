@@ -47,6 +47,8 @@ export function stripHtml(s) {
   const named = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " " };
   return String(s || "")
     .replace(/<(script|style)[\s\S]*?<\/\1>/gi, "")
+    // Commons repeats some text in a hidden span ("Unknown author<span style="display: none;">Unknown author</span>").
+    .replace(/<(span|div)\b[^>]*style="[^"]*display:\s*none[^"]*"[^>]*>[\s\S]*?<\/\1>/gi, "")
     .replace(/<br\s*\/?>/gi, " ")
     .replace(/<[^>]*>/g, "")
     .replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (m, e) => {
@@ -101,7 +103,9 @@ async function query(title) {
 
 /** The author and the credit line for a file the gate accepted. */
 export function creditFor(meta, licence = checkLicence(meta)) {
-  const author = meta.Artist || (licence.pd ? meta.Credit.slice(0, 80) : "");
+  // A credit used in place of an author is cut at a word boundary, never mid-word ("... explore.htm acc").
+  const clip = (s) => (s.length <= 80 ? s : s.slice(0, 80).replace(/\s+\S*$/, "") + " …");
+  const author = meta.Artist || (licence.pd ? clip(meta.Credit) : "");
   return { author: author || "Wikimedia Commons", line: `Photo: ${author || "Wikimedia Commons"} · ${licence.label}` };
 }
 

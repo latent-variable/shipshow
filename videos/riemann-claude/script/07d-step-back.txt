@@ -1,0 +1,5 @@
+[slowing down, quietly awed, letting the scale sink in] Step back for a moment. A question about the primes, open for 167 years. Ten trillion zeros checked, and still no proof. Then about six weeks of a mathematician working with an AI. Seventeen million lines, compiled by machines on the day they were posted.
+
+[clear, a little amazed] Five days later, a rewrite by Luke Sernau at Anthropic came in two editions: a readable one of about 300,000 lines of code, and a compact one of about 76,000.
+
+[sincere, giving the stakes their full weight] James Maynard, a Fields medallist, told IBM: "If this fully checks out, it is clearly a historic milestone in mathematics."
