@@ -61,15 +61,20 @@ test("hooks: the Bash guard refuses writes to what the file guard protects (a se
   assert.equal(bash(`echo x > package-lock.json`, { SHIPSHOW_ALLOW_DESTRUCTIVE: "1" }).status, 0, "so does the general override");
 });
 
-test("hooks: the Bash guard refuses reading .env and local/voices, and still lets a clip be copied in", () => {
-  for (const c of ["cat .env", "cat .env.local", "head -3 ./.env", "grep KEY .env", "grep -r x local/voices", "cat local/voices/me.txt", "xxd local/voices/me.wav | head", "base64 local/voices/me.wav", "cp local/voices/me.wav /tmp/x", "cat < .env",
-    "sed -n 1p .env", "cd local && cat voices/me.wav", "bash -c 'cat .env'", `python3 -c "print(open('.env').read())"`, "node -e \"console.log(require('fs').readFileSync('local/voices/a.txt'))\"", "awk 1 .env", "source .env", "cat -- local/voices/*"]) {
+test("hooks: the Bash guard refuses reading .env and local/voices recordings, and still lets a clip be copied in", () => {
+  for (const c of ["cat .env", "cat .env.local", "head -3 ./.env", "grep KEY .env", "grep -r x local/voices", "xxd local/voices/me.wav | head", "base64 local/voices/me.wav", "cp local/voices/me.wav /tmp/x", "cp -t /tmp local/voices/me.wav", "mv local/voices/me.wav ~/Desktop/", "cat < .env",
+    "sed -n 1p .env", "cd local && cat voices/me.wav", "bash -c 'cat .env'", `python3 -c "print(open('.env').read())"`, "node -e \"console.log(require('fs').readFileSync('local/voices/a.wav'))\"", "awk 1 .env", "source .env", "cat -- local/voices/*",
+    "grep -e x local/voices/me.mp3", "afplay local/voices/me.m4a"]) {
     const r = bash(c);
     assert.equal(r.status, 2, `${c} should be refused`);
     assert.match(r.stderr, /^Blocked: (it reads|inline code that names a private)/, c);
   }
   for (const c of ["cp ~/Downloads/me.wav local/voices/me.wav", "cp /tmp/me.wav /tmp/me.txt local/voices/", "mv /tmp/me.wav local/voices/me.wav", "echo 'words spoken' > local/voices/me.txt", "ls local/voices", "ls -la .env", "mkdir -p local/voices", "cat .envrc.md", "cat docs/.environment", "cat README.md", "grep -n env bin/lib.mjs", "echo '.env is private'",
-    "ffprobe /tmp/me.wav", "node bin/voice.mjs videos/x --voice me", "npm run voice -- videos/x", "git commit -m 'cat .env'"]) {
+    "ffprobe /tmp/me.wav", "node bin/voice.mjs videos/x --voice me", "npm run voice -- videos/x", "git commit -m 'cat .env'",
+    // a voice's words, style and the registry are ordinary text; a recording may be copied to a new name inside the folder
+    "cat local/voices/me.txt", "cat local/voices/me.style", "cat local/voices/VOICES.md", "printf 'a voice' >> local/voices/VOICES.md",
+    "cp local/voices/me.wav local/voices/me-2.wav", "cp -n local/voices/me.style local/voices/me-2.style", "mv local/voices/old.wav local/voices/retired/",
+    "grep -n 'local/voices' docs/DESIGN.md", "grep -rn narrator-uk local/voices/VOICES.md"]) {
     assert.equal(bash(c).status, 0, `${c} should pass`);
   }
   assert.equal(bash("cat .env", { SHIPSHOW_ALLOW_PRIVATE: "1" }).status, 0, "a person can allow it on purpose");
@@ -107,7 +112,8 @@ test("hooks: .claude/settings.json is valid, tracked, and names hook files that 
     assert.ok(file && existsSync(join(REPO, file)), `${c} names a hook file that does not exist`);
   }
   assert.deepEqual(s.hooks.PreToolUse.map((m) => m.matcher), ["Bash", "Edit|Write|MultiEdit|NotebookEdit"]);
-  assert.ok(s.permissions.deny.includes("Read(./local/voices/**)"), "a voice clone is somebody's voice");
+  for (const ext of ["wav", "mp3", "m4a", "flac"]) assert.ok(s.permissions.deny.includes(`Read(./local/voices/**/*.${ext})`), "a voice clone is somebody's voice");
+  assert.ok(!s.permissions.deny.includes("Read(./local/voices/**)"), "a voice's words, style and VOICES.md stay writable: a Read deny blocks the Write tool too");
   for (const f of [".claude/settings.json", ".claude/hooks/lib.mjs"]) assert.equal(spawnSync("git", ["check-ignore", "-q", f], { cwd: REPO }).status, 1, `${f} must not be gitignored`);
   assert.equal(spawnSync("git", ["check-ignore", "-q", ".claude/skills/x"], { cwd: REPO }).status, 0, "the skill links stay ignored");
 });

@@ -146,7 +146,10 @@ export function substitutions(s) {
   return out;
 }
 
-const PRIVATE_TEXT = /(^|[\/\s'"=])\.env(\.\w+)?(?![\w-])|local\/voices/;
+// Private: .env files, and the recordings in local/voices (a clone is somebody's voice). A voice's transcript, style and
+// VOICES.md are ordinary text agents write and keep (narration-writing, *A narrator*), so they are not private.
+const AUDIO = /\.(wav|mp3|m4a|flac)$/i;
+const PRIVATE_TEXT = /(^|[\/\s'"=])\.env(\.\w+)?(?![\w-])|local\/voices\/[^\s'"]*\.(wav|mp3|m4a|flac)\b/i;
 const PROTECTED_TEXT = /sample_application\/src\/|package-lock\.json|videos\/[^/\s'"]+\/(review\/[^/\s'"]+\.(txt|sha256)|results\/captures\/)/;
 const WRITE_WORDS = /write|open\s*\([^)]*['\"][wax+]|rename|replace|copy|move|unlink|truncate|\bsed\b|>/i;
 const READERS = new Set(["cat", "tac", "head", "tail", "less", "more", "xxd", "od", "hexdump", "base64", "strings", "grep", "egrep", "fgrep", "rg", "awk", "sed", "cut", "sort", "uniq", "nl", "bat", "source", ".", "open", "afplay", "file", "diff", "cmp", "scp"]);
@@ -157,7 +160,13 @@ function relOf(ctx, p) {
   const abs = isAbsolute(p) ? p : resolve(ctx.cwd, p);
   return relative(ctx.root, abs).split("\\").join("/");
 }
-function isPrivate(rel) { return rel === ".env" || rel.startsWith(".env.") || rel === "local/voices" || rel.startsWith("local/voices/"); }
+const inVoices = (rel) => rel === "local/voices" || rel.startsWith("local/voices/");
+// The folder itself (a recursive read reaches the recordings), a glob in it, or a recording.
+function isPrivate(rel) {
+  if (rel === ".env" || rel.startsWith(".env.")) return true;
+  if (!inVoices(rel)) return false;
+  return rel === "local/voices" || rel === "local/voices/" || /[*?[]/.test(rel) || AUDIO.test(rel);
+}
 // protect-files' rule for a path a command writes (a directory target is tested as a file inside it)
 function writeBlock(ctx, p, dir = false) {
   const rel = relOf(ctx, p);
@@ -188,15 +197,25 @@ function writeReason(base, w, ctx) {
   return null;
 }
 
-// What a command reads: .env* and local/voices, which settings.json denies the Read tool. Copying INTO local/voices is fine.
+// What a command reads: .env* and the recordings in local/voices, which settings.json denies the Read tool. Copying INTO
+// local/voices is fine, and so is copying a recording from one name to another inside it: the clip never leaves the folder.
+const PATTERN_FIRST = new Set(["grep", "egrep", "fgrep", "rg", "awk", "sed"]);   // their first operand is a pattern or program
 function readReason(base, w, ctx) {
   const args = w.slice(1);
   const bad = (p) => isPrivate(relOf(ctx, p));
-  const msg = (p) => `it reads ${relOf(ctx, p)}, which is private (.env files and local/voices clones are denied to the Read tool too; SHIPSHOW_ALLOW_PRIVATE=1 if a person asked)`;
+  const msg = (p) => `it reads ${relOf(ctx, p)}, which is private (.env files and local/voices recordings are denied to the Read tool too; SHIPSHOW_ALLOW_PRIVATE=1 if a person asked)`;
   let named = [];
-  if (READERS.has(base)) named = args.filter((a) => !a.startsWith("-") || a.includes("=")).map((a) => (a.startsWith("-") ? a.split("=").slice(1).join("=") : a));
-  else if (["cp", "rsync", "ln"].includes(base)) named = optionless(args).slice(0, -1);   // sources; the destination may be local/voices
-  else if (["mv", "install"].includes(base) && !args.includes("-t")) named = optionless(args).slice(0, -1);
+  if (READERS.has(base)) {
+    named = args.filter((a) => !a.startsWith("-") || a.includes("=")).map((a) => (a.startsWith("-") ? a.split("=").slice(1).join("=") : a));
+    const explicit = args.some((a) => /^(-[a-zA-Z]*[ef]|--regexp|--file|--expression)/.test(a));
+    if (PATTERN_FIRST.has(base) && !explicit) named = named.slice(1);   // grep "local/voices" docs/x.md searches for the words
+  } else if (["cp", "rsync", "ln", "mv", "install"].includes(base)) {
+    const files = optionless(args);
+    const t = args.findIndex((a) => a === "-t" || a === "--target-directory");
+    const dest = t >= 0 ? args[t + 1] : files.at(-1);
+    named = t >= 0 ? files.filter((p) => p !== dest) : files.slice(0, -1);   // the sources; the destination may be local/voices
+    if (dest && inVoices(relOf(ctx, dest))) named = named.filter((p) => !inVoices(relOf(ctx, p)));
+  }
   for (const p of named) if (p && bad(p)) return msg(p);
   if (INTERPRETERS.test(base)) {
     const i = args.findIndex((a) => ["-c", "-e", "-p", "-pe", "-ne", "--eval", "--print"].includes(a));
