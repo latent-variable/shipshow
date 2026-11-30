@@ -1630,6 +1630,19 @@ session. **Tested.** `test/hooks.test.mjs`: recordings read by `cat`, `xxd`, `af
 move out are refused; a transcript, a style, `VOICES.md` read or appended, a recording copied or moved within the folder, and
 a grep whose pattern names the folder pass; `settings.json` denies the four audio types and not the folder.
 
+### D114. A worktree reads the main checkout's layer when it has none of its own (2026-11-30)
+**Decision.** `localDir()` returns `SHIPSHOW_LOCAL` when set, else this checkout's `local/`, else, in a git worktree without
+one, the main checkout's `local/` (`layerFor` in `bin/lib.mjs`, from `git rev-parse --git-common-dir`). A worktree that makes its
+own `local/` keeps it; a copy that is not a git checkout, or a worktree whose main checkout has none, gets its own path as before.
+**Why.** `local/` is gitignored, so every worktree `worktree.sh` makes starts without the person's voices, music, themes and
+preferences, while the canon sends every change through a worktree. A video built there either failed (`npm run critics` on
+riemann-claude: `no drama voice "fable-styled"`) or worked only because the agent remembered to set `SHIPSHOW_LOCAL` to the
+main clone, which its builder did and its orchestrator did not. One person keeps one layer, so the main checkout's is the right
+default. **Costs.** A worktree's pipeline now writes generated music and new clips into the main checkout's `local/`, where
+they belong anyway; one `git` call, once per process. **Tested.** `test/layered.test.mjs`: the main checkout keeps its own, a
+worktree without one gets the main checkout's, a worktree with its own keeps it, neither or no git gives its own path; run
+live from a fresh worktree, `npm run critics` on a video voiced by a local clone found it without `SHIPSHOW_LOCAL`.
+
 ## Behaviour
 
 What an agent or person observes. Each line is checkable against the cited file.

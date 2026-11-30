@@ -94,8 +94,23 @@ export function flag(name, argv = process.argv) {
   }
 }
 
-/** The person's or team's own layer: local/ here, or the folder SHIPSHOW_LOCAL names (a repo that builds on ShipShow). */
-export const localDir = () => process.env.SHIPSHOW_LOCAL || join(REPO, "local");
+/** A checkout's own local/, or, in a git worktree that has none (local/ is gitignored, so a new worktree never does), the
+ *  main checkout's: one person keeps one layer of voices, music and preferences, whichever checkout runs the pipeline. */
+export function layerFor(repo, has = existsSync, common = gitCommonDir) {
+  const own = join(repo, "local");
+  if (has(own)) return own;
+  const dir = common(repo);
+  const main = dir ? dirname(dir) : null;
+  return main && main !== repo && has(join(main, "local")) ? join(main, "local") : own;
+}
+function gitCommonDir(repo) {
+  const r = spawnSync("git", ["rev-parse", "--path-format=absolute", "--git-common-dir"], { cwd: repo, encoding: "utf8" });
+  return r.status === 0 ? r.stdout.trim() : null;
+}
+let layer;
+/** The person's or team's own layer: local/ here (the main checkout's from a worktree, layerFor), or the folder
+ *  SHIPSHOW_LOCAL names (a repo that builds on ShipShow). */
+export const localDir = () => process.env.SHIPSHOW_LOCAL || (layer ??= layerFor(REPO));
 /** Where renders and upload folders go: out/ here, or the folder SHIPSHOW_OUT names. */
 export const outDir = () => process.env.SHIPSHOW_OUT || join(REPO, "out");
 
