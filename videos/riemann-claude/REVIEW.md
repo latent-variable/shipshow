@@ -731,3 +731,11 @@ With that, all ten critics have passed cut 3.
 Critic spend: about 2.2M tokens in round 1, 1.7M in round 2, 1.1M in round 3 and 0.2M for the re-check.
 
 Final render: `out/riemann-claude.mp4`, 2,470 s (41:10), -14.96 LUFS integrated. `npm run check` passes and `npm run overlaps` finds none.
+
+## Cut 3, the upload package: pass with fixes (a fresh Sonnet critic)
+
+Length, 16 chapters, title lengths and tags, and every claim in the description check out against the packet and `sources.md`;
+nothing describes the 20-minute cut. Fixed: the first paragraph now says Alpöge "posted what he believes is a proof"; the credits
+and tags name Fable 5.2 as the writer (Opus 5.5 built the scenes). Left for the owner: thumbnail C sets "$1,000,000" beside
+"solved with Claude?!" (major by the critic: the prize is not paid and the problem is still listed as active; the "?!" was the
+earlier reason it stands), and thumbnail A says "cracked with Claude?!" (minor).
