@@ -1,0 +1,2051 @@
+<style>
+  /* outside-the-hull. Layout only: colour, type and motion come from the chalk theme's tokens and each act's mood.
+     The colour contract, declared once and never changed:
+       gold   (--accent)   wires, shared bits and shared labels, and prices
+       blue   (--accent-2) the hull: the rubber band around nails or sites
+       pink   (--accent-3) cuts: a split of the sites, a random line
+       violet (--ff)       sites (and the nails they start as)
+       green  (--good)     checked or reproduced
+       coral  (--bad)      a caution, a broken rule, something not checked
+       white and grey      structure: tensors (dots with legs), matrices, people, labels
+     Every SVG is drawn at its viewBox size (scale 1), so its text is the size written here; nothing under 28 px.
+     The numbers the pictures compute (the hulls, the random-line tallies) are written by art/compute.mjs. */
+  :root { --ff: #c3b1ff; }
+  .stage { position: absolute; inset: 40px var(--pad) 20px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 28px; }
+  .row { display: flex; gap: 30px; align-items: center; justify-content: center; }
+  .col { display: flex; flex-direction: column; gap: 20px; }
+  .phase { position: absolute; inset: 0; }
+  .card { background: var(--card); border: var(--border) solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 24px 34px; }
+  .tag { font-family: var(--font-mono); font-size: 30px; letter-spacing: 0.03em; color: var(--muted); }
+  .src { font-family: var(--font-mono); font-size: 30px; color: #d0d9d3; line-height: 1.3; }
+  .ill { font-family: var(--font-mono); font-size: 28px; color: #d0d9d3; letter-spacing: 0.04em; }
+  .big { font-family: var(--font-display); font-weight: 600; letter-spacing: var(--display-tracking); line-height: 1.28; }
+  .center { text-align: center; }
+  .math { font-family: "Fraunces", var(--font-display); font-weight: 600; white-space: nowrap; line-height: 1.5; }
+  .math i { font-style: italic; }
+  .math sup { font-size: 0.6em; vertical-align: 0.75em; line-height: 0; }
+  .math sub { font-size: 0.6em; vertical-align: -0.3em; line-height: 0; }
+  .frac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; line-height: 1.3; margin: 0 0.1em; }
+  .frac > span:first-child { border-bottom: 0.06em solid currentColor; padding: 0 0.15em; }
+  .chip { display: inline-block; padding: 14px 26px; background: var(--card); border: var(--border) solid var(--line); border-radius: 14px; font-size: 38px; font-weight: 700; white-space: nowrap; line-height: 1.25; }
+  .chip small { display: block; font-family: var(--font-mono); font-size: 30px; font-weight: 400; color: var(--muted); margin-top: 6px; }
+  .chip.wrap { white-space: normal; }
+  .chip.gold { border-color: var(--accent); color: var(--accent); }
+  .chip.blue { border-color: var(--accent-2); color: var(--accent-2); }
+  .chip.pink { border-color: var(--accent-3); color: var(--accent-3); }
+  .chip.violet { border-color: var(--ff); color: var(--ff); }
+  .chip.good { border-color: var(--good); color: var(--good); }
+  .chip.bad { border-color: var(--bad); color: var(--bad); }
+  .chip.ink { border-color: var(--ink); border-width: 3px; }
+  .stamp { white-space: nowrap; display: inline-block; padding: 8px 26px; border: 6px solid var(--muted); border-radius: 10px; color: var(--ink); font-family: var(--font-mono); font-weight: 700; font-size: 42px; letter-spacing: 0.06em; text-transform: uppercase; }
+  .stamp.bad { border-color: var(--bad); color: var(--bad); }
+  .stamp.good { border-color: var(--good); color: var(--good); }
+  .quote { font-family: var(--font-display); font-size: 48px; line-height: 1.25; max-width: 1500px; }
+  .quote small { display: block; margin-top: 16px; font-family: var(--font-mono); font-size: 30px; color: #d0d9d3; line-height: 1.3; }
+  .quote.sm { font-size: 40px; }
+  .stage svg { flex: none; overflow: visible; }
+  svg text { font-family: var(--font-mono); fill: #d0d9d3; font-size: 30px; }
+  svg .lbl { font-family: var(--font); font-weight: 800; fill: var(--ink); font-size: 36px; }
+  svg .mth { font-family: "Fraunces", var(--font-display); font-weight: 600; fill: var(--ink); font-size: 40px; }
+  svg .ax { stroke: var(--muted); stroke-width: 3; fill: none; }
+  .stage { --portrait-height: 380px; }
+  .stage .ss-portrait { position: relative; inset: auto; margin: 0; max-width: 420px; flex: none; font-size: 40px; }
+  .stage .ss-portrait figcaption small { font-size: 30px; line-height: 1.35; }
+  .namecard { width: 380px; min-height: 200px; border: 8px solid var(--frame); border-radius: 8px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; background: var(--card); padding: 18px 20px; box-sizing: border-box; flex: none; }
+  .namecard b { font-family: var(--font-display); font-size: 42px; line-height: 1.15; }
+  .namecard small { font-size: 30px; color: #d0d9d3; margin-top: 12px; line-height: 1.25; }
+  .stage .ss-shot { position: relative; inset: auto; margin: 0; flex: none; }
+  .counter { font-family: var(--font-display); font-size: 110px; color: var(--ink); line-height: 1.3; }
+  .undr { font-family: var(--font-mono); font-size: 30px; color: #d0d9d3; letter-spacing: 0.04em; margin-top: 4px; text-align: center; }
+  .mk { display: none; }
+  /* A new act opens on its own card while its music and look arrive alone (video.json leads); it lifts at the act's first word. */
+  .chapter { position: absolute; inset: 0; z-index: 5; background: var(--sky, var(--bg)); -webkit-mask-image: linear-gradient(to bottom, #000 74%, transparent 100%); mask-image: linear-gradient(to bottom, #000 74%, transparent 100%); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 26px; text-align: center; }
+  .chapter .kicker { font-family: var(--font-mono); font-size: 40px; letter-spacing: 0.32em; text-transform: uppercase; color: var(--muted); }
+  .chapter .title { font-family: var(--font-display); font-size: 150px; line-height: 1.3; color: var(--ink); }
+  .chapter .rule { width: 520px; height: 6px; border-radius: 3px; background: var(--muted); transform-origin: center; }
+
+  /* Pieces used across scenes */
+  .mat { display: inline-grid; gap: 4px 18px; padding: 6px 18px; border-left: 4px solid var(--ink); border-right: 4px solid var(--ink); border-radius: 12px; font-family: "Fraunces", var(--font-display); font-weight: 600; font-size: 40px; text-align: center; line-height: 1.3; }
+  .mat > span.on { color: var(--accent); }
+  .stack7 { display: flex; flex-direction: column; gap: 10px; width: 1120px; }
+  .stack7 > div { padding: 10px 22px; border-radius: 12px; background: var(--card); border: 2px solid var(--line); font-size: 32px; font-weight: 700; display: flex; justify-content: space-between; gap: 20px; align-items: baseline; }
+  .stack7 > div small { font-family: var(--font-mono); font-size: 28px; font-weight: 400; color: #d0d9d3; white-space: nowrap; }
+  .stack7 > div.top { border: 4px solid var(--ink); font-size: 38px; }
+  .rules3 { display: grid; grid-template-columns: repeat(3, 500px); gap: 30px; }
+  .rules3 > div { padding: 18px 22px; border-radius: var(--radius); background: var(--card); border: var(--border) solid var(--line); display: flex; flex-direction: column; align-items: center; gap: 10px; min-height: 470px; box-sizing: border-box; }
+  .rules3 > div b { font-family: var(--font-mono); font-size: 30px; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; }
+  .rules3 > div .what { font-size: 36px; font-weight: 800; text-align: center; line-height: 1.2; }
+  .tbl { display: grid; border: var(--border) solid var(--line); border-radius: 14px; overflow: hidden; background: var(--card); }
+  .tbl > div { padding: 8px 22px; font-family: "Fraunces", var(--font-display); font-weight: 600; font-size: 40px; line-height: 1.35; border-top: 1.5px solid var(--line); white-space: nowrap; text-align: center; }
+  .tbl > .th { font-family: var(--font-mono); font-weight: 400; font-size: 30px; color: #d0d9d3; border-top: 0; }
+  .tbl > .rh { text-align: left; font-family: var(--font); font-weight: 800; }
+  .chain { display: flex; flex-direction: column; gap: 14px; width: 900px; }
+  .chain > div { padding: 12px 22px; border-radius: 12px; background: var(--card); border: 2px solid var(--line); font-size: 34px; font-weight: 700; line-height: 1.25; }
+  .chain > div small { display: block; font-family: var(--font-mono); font-size: 28px; font-weight: 400; color: #d0d9d3; margin-top: 4px; }
+  .chain > div.bad { border: 4px solid var(--bad); color: var(--bad); }
+  .ledger { display: grid; grid-template-columns: 760px 760px; gap: 26px; }
+  .ledger > div { padding: 18px 24px; border-radius: 14px; background: var(--card); font-size: 34px; font-weight: 700; line-height: 1.3; }
+  .ledger > div small { display: block; font-family: var(--font-mono); font-size: 28px; font-weight: 400; color: #d0d9d3; margin-top: 6px; }
+  .ledger > .ok { border: 3px solid var(--good); }
+  .ledger > .ok b { color: var(--good); }
+  .ledger > .no { border: 3px solid var(--bad); }
+  .ledger > .no b { color: var(--bad); }
+  .ledger b { display: block; font-family: var(--font-mono); font-size: 30px; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 6px; }
+  .tiles6 { display: grid; grid-template-columns: repeat(6, 250px); gap: 14px; }
+  .tiles6 > div { height: 190px; padding: 12px 14px; border-radius: 12px 12px 4px 4px; background: var(--card); border: 2px solid var(--line); font-size: 30px; font-weight: 800; line-height: 1.2; text-align: center; display: flex; flex-direction: column; justify-content: space-between; box-sizing: border-box; }
+  .tiles6 > div small { font-family: var(--font-mono); font-size: 28px; font-weight: 400; color: var(--bad); }
+  .slab { width: 1584px; padding: 14px 20px; border-radius: 12px; background: var(--card); border: 4px solid var(--ink); font-size: 34px; font-weight: 800; text-align: center; box-sizing: border-box; }
+  .slab small { font-family: var(--font-mono); font-size: 28px; font-weight: 400; color: #d0d9d3; margin-left: 14px; }
+  .parts { display: flex; flex-direction: column; gap: 14px; width: 860px; }
+  .parts > div { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; padding: 10px 22px; border-radius: 12px; background: var(--card); border: 2px solid var(--line); font-size: 36px; font-weight: 800; }
+  .parts > div small { font-family: var(--font-mono); font-size: 30px; font-weight: 400; color: #d0d9d3; white-space: nowrap; }
+  .tbl.t06 > div { font-size: 38px; }
+  .tbl.t06 > .th { white-space: normal; line-height: 1.2; font-size: 30px; }
+  .tbl.t06 > .rh small { display: block; font-family: var(--font-mono); font-size: 28px; font-weight: 400; color: #d0d9d3; line-height: 1.1; }
+  .refs { display: grid; grid-template-columns: repeat(10, 46px); gap: 8px; }
+  .refs > i { width: 46px; height: 46px; border-radius: 6px; background: rgba(242, 240, 230, 0.75); }
+  .refs > i.oai { background: transparent; border: 3px dashed var(--muted); box-sizing: border-box; }
+</style>
+
+<!-- 01: the band around known mathematics (illustration); the paper; Lichtman's line; the README's own words. -->
+<section data-scene="01-hook" data-mood="hook">
+  <div class="phase" id="p01a">
+    <div class="stage" style="flex-direction: row; gap: 50px">
+      <div class="col" style="align-items: center; gap: 10px">
+        <svg id="board01" width="1000" height="600" viewBox="0 0 1000 600"></svg>
+        <div class="ill">illustration: each dot an idea humans already have</div>
+      </div>
+      <div class="col" style="width: 560px; gap: 26px">
+        <div class="chip violet wrap" data-cue="everything" data-anim="up">what humans have figured out</div>
+        <div class="chip blue wrap" data-cue="rubber" data-anim="up">a rubber band around it</div>
+        <div class="chip wrap" data-cue="inside" data-anim="up">AI: anything inside</div>
+        <div class="chip bad wrap" data-cue="can't" data-anim="up">never outside</div>
+        <div class="chip ink wrap" data-cue="convex" data-anim="pop">“the convex hull”<small>a mathematician, September 2026</small></div>
+      </div>
+    </div>
+  </div>
+  <div class="phase" id="p01b">
+    <div class="stage" style="gap: 30px">
+      <div class="row" style="gap: 50px; align-items: center">
+        <svg id="paper01" width="300" height="360" viewBox="0 0 300 360" data-cue="Ten" data-anim="pop"></svg>
+        <div class="col" style="gap: 18px">
+          <div class="chip" data-cue="Ten" data-anim="left">13 Sept → 24 Nov 2026: ten weeks</div>
+          <div class="chip" style="font-size: 46px" data-cue="86" data-anim="left">86 pages, about tensors</div>
+          <div class="chip" data-cue="written" data-anim="left">author: OpenAI <small>“an unnamed internal OpenAI model”</small></div>
+        </div>
+        <svg id="mini01" width="520" height="330" viewBox="0 0 1000 600" style="width: 520px; height: 330px" data-cue="another" data-anim="fade"></svg>
+      </div>
+      <div class="card quote sm" style="max-width: 1560px" data-cue="mathematician#2" data-anim="up">“A consensus is emerging that the OpenAI paper on tensors may be the first instance of AI theory-building outside math's “convex hull.””<small>Jared Duker Lichtman, number theorist, on X, November 2026</small></div>
+    </div>
+  </div>
+  <div class="phase" id="p01c">
+    <div class="stage" style="gap: 26px">
+      <div class="row" style="gap: 40px; align-items: flex-start">
+        <figure class="ss-shot" data-shot="https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/README.md" data-source="github.com/openai/math/…/README.md" data-find="the mean width of their convex hull" data-lines="1" data-mark-cue="real" data-width="560" data-cue="theorem" data-anim="up" style="--shot-width: 1060px; --shot-max-height: 700px"></figure>
+        <div class="col" style="gap: 22px; width: 520px">
+          <div class="chip ink wrap" data-cue="theorem" data-anim="right">the paper's main theorem: <span style="color: var(--accent-2)">a convex hull</span></div>
+          <div class="chip wrap" data-cue="builds" data-anim="up">1 · what the paper builds</div>
+          <div class="chip wrap" data-cue="top" data-anim="up">2 · what was built on it, the same day</div>
+          <div class="chip wrap" data-cue="whether" data-anim="up">3 · is it outside?</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <i class="mk" id="mk01rub" data-cue="rubber"></i>
+  <i class="mk" id="mk01in" data-cue="inside"></i>
+  <i class="mk" id="mk01out" data-cue="can't"></i>
+  <i class="mk" id="mk01ten" data-cue="Ten"></i>
+  <i class="mk" id="mk01q" data-cue="outside#2"></i>
+  <i class="mk" id="mk01here" data-cue="paper#2"></i>
+</section>
+
+<!-- 02: nails on a board, the band snapping round them; then blends of two nails, then blends of blends filling the inside. -->
+<section data-scene="02-band" data-mood="hull">
+  <div class="chapter" data-cue="+0.0" data-anim="fade"><div class="kicker" data-cue="+0.2" data-anim="fade">part one</div><div class="title" data-cue="+0.4" data-anim="up">The band</div><div class="rule" data-cue="+0.8" data-anim="grow"></div></div>
+  <div class="stage" style="flex-direction: row; gap: 46px">
+    <svg id="board02" width="1000" height="600" viewBox="0 0 1000 600"></svg>
+    <div class="col" style="width: 560px; gap: 24px">
+      <div class="chip violet" data-cue="nails" data-anim="up">nails in a board</div>
+      <div class="chip blue wrap" data-cue="convex" data-anim="up">the band's shape: <b>the convex hull</b></div>
+      <div class="chip wrap" data-cue="blends" data-anim="up">a blend of A and B:<small>a point on the straight line between them</small></div>
+      <div class="chip wrap" data-cue="blend#2" data-anim="up">blends of blends<small>fill the inside, never past the band</small></div>
+      <div class="counter center" style="font-size: 72px" id="blendN" data-cue="blend#2" data-anim="fade">0</div>
+      <div class="undr" data-cue="blend#2" data-anim="fade">blends drawn (computed, at random)</div>
+    </div>
+  </div>
+  <i class="mk first" id="mk02first" data-cue="First"></i>
+  <i class="mk" id="mk02ham" data-cue="Hammer"></i>
+  <i class="mk" id="mk02snap" data-cue="snap"></i>
+  <i class="mk" id="mk02pick" data-cue="Pick"></i>
+  <i class="mk" id="mk02mark" data-cue="mark"></i>
+  <i class="mk" id="mk02bb" data-cue="blend#2"></i>
+  <i class="mk" id="mk02never" data-cue="never"></i>
+</section>
+
+<!-- 02a: the nails become ideas (illustration); Guillen's guest post, captured; his two caveats and his admission. -->
+<section data-scene="02a-ideas">
+  <div class="phase" id="p02aa">
+    <div class="stage" style="gap: 20px">
+      <div class="row" style="gap: 40px; align-items: center">
+        <div class="col" style="align-items: center; gap: 6px">
+          <svg id="board02a" width="700" height="420" viewBox="0 0 1000 600" style="width: 700px; height: 420px"></svg>
+          <div class="ill" data-cue="idea" data-anim="fade">illustration: ideas as nails</div>
+        </div>
+        <div class="col" style="gap: 18px; align-items: flex-start" data-cue="September" data-anim="up">
+          <div class="namecard" style="width: 560px; min-height: 150px"><b>Nestor Guillen</b><small>guest post on Terence Tao's blog, 13 Sept 2026</small></div>
+          <div class="chip" style="font-size: 38px" data-cue="toy" data-anim="up">“a toy model”</div>
+        </div>
+      </div>
+      <figure class="ss-shot" data-source="terrytao.wordpress.com/2026/09/13/…" data-shot="https://terrytao.wordpress.com/2026/09/13/happy-those-able-to-know-the-causes-of-things/" data-find="convex hull” of the available literature" data-lines="1" data-mark-cue="closure" data-width="430" data-cue="toy" data-anim="up" style="--shot-width: 1500px; --shot-max-height: 360px"></figure>
+    </div>
+  </div>
+  <div class="phase" id="p02ab">
+    <div class="stage" style="flex-direction: row; gap: 46px">
+      <div class="col" style="gap: 22px; width: 820px">
+        <div class="card quote sm" data-cue="derivative" data-anim="up">“I also do not use “convex hull” to mean that the point is derivative …”<small>Nestor Guillen</small></div>
+        <div class="card quote sm" data-cue="high" data-anim="up">“… high dimensional convex sets are deeply complex objects!”<small>Nestor Guillen</small></div>
+        <div class="card quote sm" style="border: 3px solid var(--bad)" data-cue="admits" data-anim="up">“I will not give a more concrete definition for this, because I am not able to.”<small>Nestor Guillen</small></div>
+      </div>
+      <div class="col" style="align-items: center; gap: 12px">
+        <svg id="board02b" width="700" height="420" viewBox="0 0 1000 600" style="width: 700px; height: 420px" data-cue="Blending" data-anim="fade"></svg>
+        <div class="chip wrap" style="max-width: 680px" data-cue="brilliant" data-anim="up">a long blend of far-apart ideas: can be brilliant</div>
+      </div>
+    </div>
+  </div>
+  <i class="mk" id="mk02aidea" data-cue="idea"></i>
+  <i class="mk" id="mk02ains" data-cue="derivative"></i>
+  <i class="mk" id="mk02abl" data-cue="Blending"></i>
+  <i class="mk" id="mk02ahold" data-cue="Hold"></i>
+</section>
+
+<!-- 02b: Euler outside the band, stretching it; solving against building; Lozano-Robledo's spiky polytope. -->
+<section data-scene="02b-euler">
+  <div class="phase" id="p02ba">
+    <div class="stage" style="flex-direction: row; gap: 40px">
+      <figure class="ss-portrait" data-commons="File:Leonhard Euler.jpg" data-cue="Euler" data-anim="pop" style="--portrait-height: 420px"><figcaption>Leonhard Euler<small>portrait, 1753</small></figcaption></figure>
+      <div class="col" style="align-items: center; gap: 16px">
+        <svg id="board02e" width="1000" height="500" viewBox="0 0 1000 600" style="width: 833px; height: 500px"></svg>
+        <div class="card quote sm" style="font-size: 36px; width: 1000px; box-sizing: border-box" data-cue="simply" data-anim="up">“… here is actually a whole new question that we did not know we could ask …”<small>Guillen, on Euler</small></div>
+      </div>
+    </div>
+  </div>
+  <div class="phase" id="p02bb">
+    <div class="stage" style="flex-direction: row; gap: 40px; align-items: center">
+      <div class="card col" style="width: 720px; align-items: center; gap: 14px" data-cue="line" data-anim="up">
+        <div class="tag" style="font-size: 34px">solve a problem</div>
+        <svg id="solve02" width="640" height="300" viewBox="0 0 640 300"></svg>
+        <div style="font-size: 36px; font-weight: 800; text-align: center">answer a question already asked</div>
+      </div>
+      <div class="card col" style="width: 720px; align-items: center; gap: 14px; border: 3px solid var(--ink)" data-cue="theory" data-anim="up">
+        <div class="tag" style="font-size: 34px">build a theory</div>
+        <svg id="build02" width="640" height="300" viewBox="0 0 640 300"></svg>
+        <div style="font-size: 36px; font-weight: 800; text-align: center">a new language, many answers</div>
+      </div>
+    </div>
+  </div>
+  <div class="phase" id="p02bc">
+    <div class="stage" style="flex-direction: row; gap: 40px">
+      <div class="col" style="align-items: center; gap: 8px">
+        <svg id="star02" width="760" height="620" viewBox="0 0 760 620"></svg>
+        <div class="ill">illustration, from his words</div>
+      </div>
+      <div class="col" style="gap: 18px; width: 780px">
+        <div class="namecard" style="width: 780px; min-height: 140px" data-cue="Lozano" data-anim="up"><b>Álvaro Lozano-Robledo</b><small>guest post on Terence Tao's blog, 8 Oct 2026</small></div>
+        <div class="card quote sm" style="font-size: 38px" data-cue="polytope" data-anim="up">“… a stellated high-dimensional polytope”<small>the polytope of ideas</small></div>
+        <div class="chip wrap" data-cue="fill" data-anim="up">models fill in the gaps between spikes, then slow down</div>
+        <div class="chip ink wrap" data-cue="human" data-anim="up">a new spike: needs a human <small>his prediction</small></div>
+      </div>
+    </div>
+  </div>
+  <i class="mk" id="mk02bout" data-cue="outside"></i>
+  <i class="mk" id="mk02beul" data-cue="Euler#2"></i>
+  <i class="mk" id="mk02bline" data-cue="line"></i>
+  <i class="mk" id="mk02boct" data-cue="October"></i>
+  <i class="mk" id="mk02bfill" data-cue="fill"></i>
+  <i class="mk" id="mk02bslow" data-cue="slow"></i>
+  <i class="mk" id="mk02bspike" data-cue="spike#2"></i>
+</section>
+
+<!-- 02c: 24 November; seven papers, the tensor paper on top; Lichtman's post in full; three questions. -->
+<section data-scene="02c-claim">
+  <div class="phase" id="p02ca">
+    <div class="stage" style="gap: 22px">
+      <div class="row" style="gap: 30px">
+        <div class="chip" style="font-size: 44px" data-cue="+0.1" data-anim="pop">24 Nov 2026</div>
+        <div class="chip" data-cue="seven" data-anim="up">seven papers, one repository</div>
+        <div class="chip" data-cue="author" data-anim="up">each author: “OpenAI”</div>
+      </div>
+      <div class="row" style="gap: 30px; align-items: center">
+        <div class="stack7" id="stack02c" data-cue="seven" data-anim="stagger">
+          <div class="top" id="top02c">Euclidean geometry in the asymptotic spectrum of tensors <small>86 pp</small></div>
+          <div class="use">The matrix multiplication exponent is nine fourths <small>111 pp</small></div>
+          <div class="use">The logarithmic exponent of finite Fourier transforms <small>41 pp</small></div>
+          <div class="use">The logarithmic exponent of integer multiplication on tapes <small>43 pp</small></div>
+          <div class="use">Circuit lower bounds for Hamiltonian cycle and the permanent <small>80 pp</small></div>
+          <div class="use">An exponential bound for sunflowers <small>36 pp</small></div>
+          <div class="use">Paths, trees and grids separate Valiant's hierarchy <small>21 pp</small></div>
+        </div>
+        <div class="col" style="gap: 20px; width: 400px">
+          <div class="chip ink wrap" data-cue="first" data-anim="right">the first: the tensor paper</div>
+          <div class="chip wrap" data-cue="six" data-anim="right">the other six use it</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="phase" id="p02cb">
+    <div class="stage">
+      <div class="card quote" style="font-size: 44px; max-width: 1560px" data-cue="number" data-anim="up">“A consensus is emerging that the OpenAI paper on tensors may be the first instance of AI theory-building outside math's “convex hull.” In 80+ pages it develops a framework how tensors give rise to latent geometric structure. Subsequent papers then apply the tensor framework for remarkable applications: e.g. bounds for matrix multiplication, integer multiplication, finite Fourier transforms, ....”<small>Jared Duker Lichtman, number theorist, on X, November 2026</small></div>
+    </div>
+  </div>
+  <div class="phase" id="p02cc">
+    <div class="stage" style="gap: 30px">
+      <div class="big center" style="font-size: 64px" data-cue="big" data-anim="fade">a big claim, in three parts</div>
+      <div class="row" style="gap: 30px">
+        <div class="chip ink" style="font-size: 46px" data-cue="theory#2" data-anim="pop">1 · a theory?</div>
+        <div class="chip ink" style="font-size: 46px" data-cue="stand" data-anim="pop">2 · do results stand on it?</div>
+        <div class="chip ink" style="font-size: 46px" data-cue="outside#2" data-anim="pop">3 · outside?</div>
+      </div>
+      <div class="chip wrap" style="max-width: 1300px; text-align: center" data-cue="build" data-anim="up">first: what's in the paper, built from things you already use</div>
+    </div>
+  </div>
+  <i class="mk" id="mk02cfirst" data-cue="first"></i>
+  <i class="mk" id="mk02csix" data-cue="six"></i>
+  <i class="mk" id="mk02cnum" data-cue="number"></i>
+  <i class="mk" id="mk02cbig" data-cue="big"></i>
+</section>
+
+<!-- 03: a list, a grid, a cube of numbers, each with its shape; then each as a dot with one, two, three legs. -->
+<section data-scene="03-tensor" data-mood="theory">
+  <div class="chapter" data-cue="+0.0" data-anim="fade"><div class="kicker" data-cue="+0.2" data-anim="fade">part two</div><div class="title" data-cue="+0.4" data-anim="up">What it builds</div><div class="rule" data-cue="+0.8" data-anim="grow"></div></div>
+  <div class="stage">
+    <svg id="t03" width="1600" height="800" viewBox="0 0 1600 800"></svg>
+  </div>
+  <i class="mk first" id="mk03first" data-cue="list"></i>
+  <i class="mk" id="mk03list" data-cue="list"></i>
+  <i class="mk" id="mk03mat" data-cue="matrix"></i>
+  <i class="mk" id="mk03three" data-cue="three"></i>
+  <i class="mk" id="mk03arr" data-cue="array"></i>
+  <i class="mk" id="mk03dot" data-cue="dot"></i>
+  <i class="mk" id="mk03vec" data-cue="vector"></i>
+  <i class="mk" id="mk03mat2" data-cue="matrix#2"></i>
+  <i class="mk" id="mk03three3" data-cue="three#3"></i>
+</section>
+
+<!-- 03a: joining a leg is summing over it: two matrices with a worked entry; the result is one dot; then a network. -->
+<section data-scene="03a-contract">
+  <div class="stage" style="gap: 20px">
+    <svg id="t03a" width="1600" height="380" viewBox="0 0 1600 380"></svg>
+    <div class="row" style="gap: 34px; align-items: center; min-height: 250px">
+      <div class="row" style="gap: 50px" data-cue="multiply" data-anim="fade">
+        <div class="col" style="gap: 6px; align-items: center"><div class="mat" style="grid-template-columns: repeat(2, auto); font-size: 56px"><span class="on">1</span><span class="on">2</span><span>3</span><span>4</span></div><div class="tag">A: rows i, columns j</div></div>
+        <div class="col" style="gap: 6px; align-items: center"><div class="mat" style="grid-template-columns: repeat(2, auto); font-size: 56px"><span class="on">5</span><span>6</span><span class="on">7</span><span>8</span></div><div class="tag">B: rows j, columns k</div></div>
+      </div>
+      <div class="col" style="gap: 10px">
+        <div class="math" style="font-size: 46px" data-cue="multiply" data-anim="up">entry (1, 1): <span style="color: var(--accent)">1</span>×<span style="color: var(--accent)">5</span> + <span style="color: var(--accent)">2</span>×<span style="color: var(--accent)">7</span> = 19</div>
+        <div class="math" style="font-size: 42px" data-cue="sum" data-anim="up">(<i>AB</i>)<sub><i>ik</i></sub> = Σ<sub><i>j</i></sub> <i>A</i><sub><i>ij</i></sub> <i>B</i><sub><i>jk</i></sub> <span class="tag" style="margin-left: 14px">sum over j</span></div>
+      </div>
+    </div>
+  </div>
+  <i class="mk" id="mk03aA" data-cue="Take"></i>
+  <i class="mk" id="mk03aB" data-cue="matrix#2"></i>
+  <i class="mk" id="mk03ajoin" data-cue="Join#2"></i>
+  <i class="mk" id="mk03amul" data-cue="multiplication"></i>
+  <i class="mk" id="mk03adots" data-cue="dots"></i>
+  <i class="mk" id="mk03anet" data-cue="network"></i>
+</section>
+
+<!-- 03b: legs pinned to sites on a plane; a local map is free; a link between sites is not. -->
+<section data-scene="03b-sites">
+  <div class="stage">
+    <svg id="t03b" width="1600" height="800" viewBox="0 0 1600 800"></svg>
+  </div>
+  <i class="mk" id="mk03bwhere" data-cue="where"></i>
+  <i class="mk" id="mk03bmach" data-cue="machine"></i>
+  <i class="mk" id="mk03blin" data-cue="linear"></i>
+  <i class="mk" id="mk03blink" data-cue="link"></i>
+  <i class="mk" id="mk03bshared" data-cue="shared"></i>
+</section>
+
+<!-- 03c: the 2 by 2 identity, its legs pulled to x and y: a wire. Read as a shared bit, then as a cable. -->
+<section data-scene="03c-wire">
+  <div class="stage" style="flex-direction: row; gap: 40px">
+    <div class="col" style="align-items: center; gap: 14px; width: 420px">
+      <div class="tag" data-cue="identity" data-anim="fade">the 2 × 2 identity</div>
+      <svg id="id03c" width="340" height="300" viewBox="0 0 340 300" data-cue="identity" data-anim="fade"></svg>
+      <div class="chip wrap center" style="font-size: 34px" data-cue="ones" data-anim="up">1 where row = column</div>
+    </div>
+    <svg id="t03c" width="1140" height="760" viewBox="0 0 1140 760"></svg>
+  </div>
+  <i class="mk" id="mk03cwire" data-cue="wire"></i>
+  <i class="mk" id="mk03cput" data-cue="Put"></i>
+  <i class="mk" id="mk03cbit" data-cue="bit"></i>
+  <i class="mk" id="mk03ccable" data-cue="cable"></i>
+  <i class="mk" id="mk03cjoin" data-cue="Join"></i>
+  <i class="mk" id="mk03cnow" data-cue="now"></i>
+  <i class="mk" id="mk03cmoves" data-cue="moves"></i>
+</section>
+
+<!-- 04: what is a wire worth? Strassen, 1988; his three rules, each with its picture. -->
+<section data-scene="04-price">
+  <div class="phase" id="p04a">
+    <div class="stage" style="flex-direction: row; gap: 50px">
+      <svg id="t04" width="1000" height="640" viewBox="0 0 1000 640"></svg>
+      <div class="col" style="align-items: center; gap: 18px; width: 520px">
+        <figure class="ss-portrait" data-commons="File:Strassen Knuth Prize lecture.jpg" data-cue="Volker" data-anim="pop" style="--portrait-height: 400px"><figcaption>Volker Strassen<small>“The asymptotic spectrum of tensors”, 1988</small></figcaption></figure>
+        <div class="chip wrap center" style="font-size: 34px" data-cue="trick" data-anim="up">also: fast matrix multiplication, 1969</div>
+      </div>
+    </div>
+  </div>
+  <div class="phase" id="p04b">
+    <div class="stage" style="gap: 24px">
+      <div class="big center" style="font-size: 52px" data-cue="number" data-anim="fade">a number for every tensor, with three rules</div>
+      <div class="rules3">
+        <div data-cue="local" data-anim="up"><b>rule one</b><svg id="r1" width="440" height="250" viewBox="0 0 440 250"></svg><div class="what">free local work can't raise it</div><div class="math" style="font-size: 38px">after ≤ before</div></div>
+        <div data-cue="side" data-anim="up"><b>rule two</b><svg id="r2" width="440" height="250" viewBox="0 0 440 250"></svg><div class="what">side by side: numbers multiply</div><div class="math" style="font-size: 38px" data-cue="multiply" data-anim="pop"><i>F</i>(S and T) = <i>F</i>(S) × <i>F</i>(T)</div></div>
+        <div data-cue="stack" data-anim="up"><b>rule three</b><svg id="r3" width="440" height="250" viewBox="0 0 440 250"></svg><div class="what">stacked as blocks: numbers add</div><div class="math" style="font-size: 38px" data-cue="add" data-anim="pop"><i>F</i>(S ⊕ T) = <i>F</i>(S) + <i>F</i>(T)</div></div>
+      </div>
+    </div>
+  </div>
+  <i class="mk" id="mk04big" data-cue="bigger"></i>
+  <i class="mk" id="mk04num" data-cue="number"></i>
+  <i class="mk" id="mk04loc" data-cue="local"></i>
+</section>
+
+<!-- 04a: rank across a cut, worked: a wire across (rank 2), a wire on one side (rank 1), two wires across (rank 4); then log₂. -->
+<section data-scene="04a-rank">
+  <div class="stage" style="gap: 18px">
+    <div class="row" style="gap: 24px">
+      <div class="chip pink" data-cue="Split" data-anim="up">a cut: sites in two groups</div>
+      <div class="chip" data-cue="Flatten" data-anim="up">flatten across it → a matrix → its rank</div>
+    </div>
+    <svg id="t04a" width="1620" height="620" viewBox="0 0 1620 620"></svg>
+    <div class="row" style="gap: 20px">
+      <div class="math" style="font-size: 40px" data-cue="logarithm" data-anim="fade">log₂: multiplying becomes adding</div>
+      <div class="chip gold" style="font-size: 44px" data-cue="price" data-anim="pop">price = log₂ (rank across the cut)</div>
+    </div>
+  </div>
+  <i class="mk" id="mk04atry" data-cue="Try"></i>
+  <i class="mk" id="mk04asep" data-cue="separates"></i>
+  <i class="mk" id="mk04asame" data-cue="same"></i>
+  <i class="mk" id="mk04awires" data-cue="wires"></i>
+  <i class="mk" id="mk04atimes" data-cue="times"></i>
+  <i class="mk" id="mk04alog" data-cue="logarithm"></i>
+  <i class="mk" id="mk04abit" data-cue="bit"></i>
+  <i class="mk" id="mk04abits" data-cue="bits"></i>
+</section>
+
+<!-- 04b: distance = the price of one wire; joining at y gives the triangle inequality; one cut gives two islands. -->
+<section data-scene="04b-distance">
+  <div class="stage" style="flex-direction: row; gap: 40px">
+    <svg id="t04b" width="1000" height="760" viewBox="0 0 1000 760"></svg>
+    <div class="col" style="gap: 22px; width: 580px">
+      <div class="chip gold wrap" data-cue="distance" data-anim="up">distance(x, y) = price of one wire x–y</div>
+      <div class="chip wrap" data-cue="local" data-anim="up">join at y: local work, free</div>
+      <div class="math" style="font-size: 44px" data-cue="direct" data-anim="up"><i>d</i>(x, z) ≤ <i>d</i>(x, y) + <i>d</i>(y, z)</div>
+      <div class="chip wrap" data-cue="triangle" data-anim="up">the triangle inequality: a detour is never shorter</div>
+      <div class="chip wrap" data-cue="space" data-anim="up">every price → the sites become a space</div>
+    </div>
+  </div>
+  <i class="mk" id="mk04bdist" data-cue="distance"></i>
+  <i class="mk" id="mk04btake" data-cue="Take"></i>
+  <i class="mk" id="mk04banother" data-cue="another"></i>
+  <i class="mk" id="mk04bjoin" data-cue="Join"></i>
+  <i class="mk" id="mk04bdirect" data-cue="direct"></i>
+  <i class="mk" id="mk04bdetour" data-cue="detour"></i>
+  <i class="mk" id="mk04brank" data-cue="rank"></i>
+  <i class="mk" id="mk04bisl" data-cue="islands"></i>
+</section>
+
+<!-- 04c: sites anywhere: a plane, three dimensions, a thousand; a ruler on a wire; the theorem, attributed. -->
+<section data-scene="04c-question">
+  <div class="stage" style="flex-direction: row; gap: 40px">
+    <svg id="t04c" width="1000" height="760" viewBox="0 0 1000 760"></svg>
+    <div class="col" style="gap: 22px; width: 580px">
+      <div class="chip wrap" data-cue="ordinary" data-anim="up">could the space be ordinary space?</div>
+      <div class="chip gold wrap" data-cue="single" data-anim="up">one price, all three rules, every tensor: a wire costs its length</div>
+      <div class="card" style="border: 3px solid var(--ink)" data-cue="theorem" data-anim="up">
+        <div class="tag">Theorem 1.1 (the paper's claim)</div>
+        <div style="font-size: 38px; font-weight: 800; margin-top: 8px">yes: a wire between u and v costs ‖u − v‖</div>
+        <div class="src" style="margin-top: 10px" data-cue="infinitely" data-anim="fade">any number of dimensions, even infinitely many</div>
+        <div class="src" data-cue="whatever" data-anim="fade">any kind of numbers in the entries (any field)</div>
+      </div>
+    </div>
+  </div>
+  <i class="mk" id="mk04cplane" data-cue="plane"></i>
+  <i class="mk" id="mk04cthree" data-cue="three"></i>
+  <i class="mk" id="mk04cthou" data-cue="thousand"></i>
+  <i class="mk" id="mk04cruler" data-cue="ruler"></i>
+</section>
+
+<!-- 05: random lines fall across two wires (lengths 1 and 2), each a cut; the hits tally up near 1 : 2 (simulated). -->
+<section data-scene="05-cuts" data-mood="picture">
+  <div class="chapter" data-cue="+0.0" data-anim="fade"><div class="kicker" data-cue="+0.2" data-anim="fade">part three</div><div class="title" data-cue="+0.4" data-anim="up">The picture</div><div class="rule" data-cue="+0.8" data-anim="grow"></div></div>
+  <div class="stage" style="flex-direction: row; gap: 40px">
+    <div class="col" style="align-items: center; gap: 8px">
+      <svg id="t05" width="1000" height="580" viewBox="0 0 1000 580"></svg>
+      <div class="ill" data-cue="Throw" data-anim="fade">simulated: random lines, uniform in angle and offset</div>
+    </div>
+    <div class="col" style="gap: 18px; width: 560px">
+      <div class="tbl" style="grid-template-columns: 270px 270px" data-cue="splits" data-anim="up">
+        <div class="th">length 1</div><div class="th">length 2</div>
+        <div id="h05a" style="font-size: 56px; color: var(--accent)">0</div><div id="h05b" style="font-size: 56px; color: var(--accent)">0</div>
+        <div class="th" style="border-top: 1.5px solid var(--line)">times split</div><div class="th" style="border-top: 1.5px solid var(--line)">times split</div>
+      </div>
+      <div class="chip gold wrap" data-cue="proportional" data-anim="up">chance of a split ∝ length<small id="r05">twice as long, twice as often</small></div>
+      <div class="chip wrap" style="font-size: 34px" data-cue="Buffon" data-anim="up">geometric probability: a relative of Buffon's needle</div>
+      <div class="chip gold ink wrap" style="font-size: 40px; border-color: var(--accent)" data-cue="length#2" data-anim="pop">average over the cuts, rescaled: price = length</div>
+    </div>
+  </div>
+  <i class="mk first" id="mk05first" data-cue="Why"></i>
+  <i class="mk" id="mk05isl" data-cue="islands"></i>
+  <i class="mk" id="mk05throw" data-cue="Throw"></i>
+  <i class="mk" id="mk05each" data-cue="Each"></i>
+  <i class="mk" id="mk05split" data-cue="splits"></i>
+  <i class="mk" id="mk05avg" data-cue="average"></i>
+  <i class="mk" id="mk05len" data-cue="length#2"></i>
+</section>
+
+<!-- 05a: one bit shared by three sites: the cube with two corners lit; random lines cross the 3-4-5 triangle; 6 against 12. -->
+<section data-scene="05a-triangle">
+  <div class="phase" id="p05aa">
+    <div class="stage" style="flex-direction: row; gap: 60px">
+      <div class="col" style="align-items: center; gap: 12px">
+        <svg id="cube05a" width="520" height="460" viewBox="0 0 520 460"></svg>
+        <div class="chip" style="font-size: 34px" data-cue="zeros" data-anim="up">two nonzero entries: (0,0,0) and (1,1,1)</div>
+      </div>
+      <svg id="tri05aa" width="900" height="640" viewBox="0 0 900 640"></svg>
+    </div>
+  </div>
+  <div class="phase" id="p05ab">
+    <div class="stage" style="flex-direction: row; gap: 40px">
+      <svg id="tri05a" width="900" height="640" viewBox="0 0 900 640"></svg>
+      <div class="col" style="gap: 18px; width: 640px">
+        <div class="chip pink wrap" data-cue="separates" data-anim="up">a line splits the shared bit when it crosses the triangle</div>
+        <div class="chip" style="font-size: 36px">lines crossing: <span id="n05a">0</span></div>
+        <div class="chip blue wrap" data-cue="perimeter" data-anim="up">chance of crossing ∝ the perimeter</div>
+        <div class="math" style="font-size: 44px" data-cue="twelve" data-anim="up">perimeter: 3 + 4 + 5 = 12</div>
+        <div class="chip wrap" data-cue="thin" data-anim="up">a wire, as a thin shape: perimeter 2 × length<small>there and back</small></div>
+        <div class="chip gold" style="font-size: 44px" data-cue="six" data-anim="pop">shared bit: 12 ÷ 2 = 6</div>
+      </div>
+    </div>
+  </div>
+  <div class="phase" id="p05ac">
+    <div class="stage" style="flex-direction: row; gap: 50px">
+      <svg id="tri05ac" width="900" height="640" viewBox="0 0 900 640"></svg>
+      <div class="col" style="gap: 20px; width: 600px; align-items: center">
+        <svg id="bars05a" width="560" height="460" viewBox="0 0 560 460"></svg>
+        <div class="src center" data-cue="half#2" data-anim="fade">a line that crosses the triangle cuts two of its sides: two separate wires split, one shared bit split</div>
+      </div>
+    </div>
+  </div>
+  <i class="mk" id="mk05atensor" data-cue="tensor"></i>
+  <i class="mk" id="mk05aevery" data-cue="Every"></i>
+  <i class="mk" id="mk05arandom" data-cue="random"></i>
+  <i class="mk" id="mk05atake" data-cue="Take"></i>
+  <i class="mk" id="mk05athin" data-cue="thin"></i>
+  <i class="mk" id="mk05acomp" data-cue="Compare"></i>
+  <i class="mk" id="mk05aplus" data-cue="plus"></i>
+  <i class="mk" id="mk05ahalf" data-cue="half#2"></i>
+</section>
+
+<!-- 05b: the 02 picture again, now as sites: half the band; the shadow (mean width); a site inside: +0; outside: longer. -->
+<section data-scene="05b-hull">
+  <div class="stage" style="flex-direction: row; gap: 40px">
+    <div class="col" style="align-items: center; gap: 8px">
+      <svg id="t05b" width="1000" height="660" viewBox="0 0 1000 660"></svg>
+    </div>
+    <div class="col" style="gap: 18px; width: 580px">
+      <div class="chip violet" data-cue="+0.1" data-anim="up">more sites: the same nails</div>
+      <div class="chip blue wrap" data-cue="half" data-anim="up">shared bit = half the band's length<small id="len05b">band 15.83 → shared bit 7.92 (computed)</small></div>
+      <div class="chip wrap" data-cue="mean" data-anim="up">in any dimension: <b>mean width</b><small>its shadow's length, averaged over every direction</small></div>
+      <div class="chip blue wrap" style="border-width: 3px" data-cue="convex" data-anim="pop">the answer: the convex hull of the sites</div>
+      <div class="row" style="gap: 18px">
+        <div class="chip good" style="font-size: 44px" data-cue="nothing" data-anim="pop">inside: +0</div>
+        <div class="chip" style="font-size: 44px" data-cue="outside" data-anim="pop" id="out05b">outside: + more</div>
+      </div>
+    </div>
+  </div>
+  <i class="mk" id="mk05bstretch" data-cue="Stretch"></i>
+  <i class="mk" id="mk05bmean" data-cue="mean"></i>
+  <i class="mk" id="mk05bconvex" data-cue="convex"></i>
+  <i class="mk" id="mk05bin" data-cue="inside"></i>
+  <i class="mk" id="mk05bout" data-cue="outside"></i>
+</section>
+
+<!-- 06: the catch, by hand: the square, wires U and V, two cuts; the table of ranks; 2.83 against 3. -->
+<section data-scene="06-catch" data-mood="proof">
+  <div class="stage" style="flex-direction: row; gap: 50px">
+    <svg id="t06" width="560" height="560" viewBox="0 0 640 640" style="width: 560px; height: 560px"></svg>
+    <div class="col" style="gap: 20px; width: 1000px">
+      <div class="tbl t06" style="grid-template-columns: 270px 230px 250px 230px" data-cue="vertical" data-anim="fade">
+        <div class="th"></div><div class="th" data-cue="vertical" data-anim="fade">vertical cut</div><div class="th" data-cue="horizontal" data-anim="fade">horizontal cut</div><div class="th" data-cue="geometric" data-anim="fade">geometric mean</div>
+        <div class="rh" style="color: var(--accent)" data-cue="top#2" data-anim="fade">U <small>the top</small></div><div data-cue="top#2" data-anim="up">2</div><div data-cue="top#2" data-anim="up">1</div><div data-cue="geometric" data-anim="up">√2</div>
+        <div class="rh" style="color: var(--accent)" data-cue="side#2" data-anim="fade">V <small>the side</small></div><div data-cue="side#2" data-anim="up">1</div><div data-cue="side#2" data-anim="up">2</div><div data-cue="geometric" data-anim="up">√2</div>
+        <div class="rh" data-cue="stack" data-anim="fade">U ⊕ V <small>stacked</small></div><div data-cue="ranks#2" data-anim="up">3</div><div data-cue="ranks#2" data-anim="up">3</div><div data-cue="gives#2" data-anim="up">3</div>
+      </div>
+      <div class="row" style="gap: 20px; justify-content: flex-start">
+        <div class="chip wrap" style="width: 500px" data-cue="add" data-anim="up">rule three wants √2 + √2 ≈ 2.83</div>
+        <div class="big" style="font-size: 80px; color: var(--bad)" data-cue="2.83#2" data-anim="slam">≠</div>
+        <div class="chip wrap" style="width: 330px" data-cue="gives#2" data-anim="up">the average gives 3</div>
+      </div>
+      <div class="row" style="gap: 20px; justify-content: flex-start">
+        <div class="stamp bad" data-cue="legal" data-anim="slam">not a legal price</div>
+        <div class="chip ink wrap" style="width: 460px; font-size: 34px" data-cue="theorem" data-anim="up">a legal one exists anyway (the paper's claim)<small data-cue="86" data-anim="fade">that is the 86 pages</small></div>
+      </div>
+    </div>
+  </div>
+  <div class="chip bad" style="position: absolute; top: 40px; left: 150px; font-size: 34px" data-cue="+0.1" data-anim="fade">averaging cuts breaks rule three</div>
+  <i class="mk" id="mk06sq" data-cue="square"></i>
+  <i class="mk" id="mk06top" data-cue="top"></i>
+  <i class="mk" id="mk06side" data-cue="side"></i>
+  <i class="mk" id="mk06vert" data-cue="vertical"></i>
+  <i class="mk" id="mk06hor" data-cue="horizontal"></i>
+  <i class="mk" id="mk06stack" data-cue="stack"></i>
+</section>
+
+<!-- 06a: proof, half one: a site added partway; prices convex like a bowl; fat, flat and thin triangles; forced mean width. -->
+<section data-scene="06a-forced">
+  <div class="phase" id="p06aa">
+    <div class="stage" style="gap: 22px">
+      <div class="row" style="gap: 18px">
+        <div class="chip ink" data-cue="+0.1" data-anim="up">half one: what the rules force</div>
+        <div class="chip" style="opacity: 0.55" data-cue="+0.3" data-anim="up">half two: does it exist?</div>
+      </div>
+      <div class="row" style="gap: 50px; align-items: flex-start">
+        <div class="col" style="align-items: center; gap: 10px">
+          <svg id="mid06a" width="760" height="300" viewBox="0 0 760 300"></svg>
+          <div class="chip wrap center" style="width: 700px; box-sizing: border-box" data-cue="partway" data-anim="up">a new site partway along: no price changes</div>
+        </div>
+        <div class="col" style="align-items: center; gap: 10px">
+          <svg id="bowl06a" width="760" height="300" viewBox="0 0 760 300" data-cue="bowl" data-anim="fade"></svg>
+          <div class="chip wrap center" style="width: 700px; box-sizing: border-box" data-cue="convex" data-anim="up">as a leg slides, its price bends like a bowl: convex</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="phase" id="p06ab">
+    <div class="stage" style="gap: 24px">
+      <svg id="tris06a" width="1600" height="420" viewBox="0 0 1600 420"></svg>
+      <div class="chip ink" style="font-size: 44px" data-cue="nonpositive" data-anim="pop">never bulging: nonpositive curvature</div>
+      <div class="chip blue wrap center" style="font-size: 40px" data-cue="patch" data-anim="up">on a flat patch: shared bit = mean width of the hull, forced</div>
+    </div>
+  </div>
+  <i class="mk" id="mk06apart" data-cue="partway"></i>
+  <i class="mk" id="mk06aslide" data-cue="slide"></i>
+  <i class="mk" id="mk06atri" data-cue="triangles"></i>
+  <i class="mk" id="mk06asph" data-cue="sphere"></i>
+  <i class="mk" id="mk06aflat" data-cue="flat#2"></i>
+  <i class="mk" id="mk06athin" data-cue="thin"></i>
+  <i class="mk" id="mk06anever" data-cue="never#2"></i>
+</section>
+
+<!-- 06b: proof, half two: flats in every dimension, by contradiction; the outline as a chain; Williams. -->
+<section data-scene="06b-exist">
+  <div class="phase" id="p06ba">
+    <div class="stage" style="gap: 26px">
+      <div class="row" style="gap: 18px">
+        <div class="chip" style="opacity: 0.55" data-cue="+0.1" data-anim="up">half one: what the rules force</div>
+        <div class="chip ink" data-cue="+0.3" data-anim="up">half two: does it exist?</div>
+      </div>
+      <svg id="stair06b" width="1500" height="420" viewBox="0 0 1500 420"></svg>
+      <div class="row" style="gap: 20px">
+        <div class="chip" data-cue="contradiction" data-anim="up">by contradiction</div>
+        <div class="chip" data-cue="fifty" data-anim="up">Parts II and III: 55 pages <small>skipped here</small></div>
+      </div>
+    </div>
+  </div>
+  <div class="phase" id="p06bb">
+    <div class="stage" style="flex-direction: row; gap: 50px">
+      <div class="chain" id="chain06b">
+        <div data-cue="Suppose" data-anim="left">suppose flat patches stop at some largest dimension k</div>
+        <div data-cue="compressed" data-anim="left">then tensor networks compress<small>many copies simulated for less than their fair cost</small></div>
+        <div data-cue="itself" data-anim="left">a computation runs that compressed simulation of itself</div>
+        <div data-cue="bundle" data-anim="left">it returns the answer + a bundle of extra wires</div>
+        <div data-cue="error" data-anim="left">its error is exactly that bundle,<small>yet the prices say the error costs strictly less than it</small></div>
+        <div class="bad" data-cue="Contradiction#2" data-anim="slam">contradiction: flat patches in every dimension</div>
+      </div>
+      <div class="col" style="gap: 20px; align-items: center">
+        <div class="chip" data-cue="diagonal" data-anim="up">a diagonal argument</div>
+        <div class="namecard" data-cue="Ryan" data-anim="up"><b>Ryan Williams</b><small>faster algorithms → lower bounds<br>(the paper's reference [40])</small></div>
+      </div>
+    </div>
+  </div>
+  <i class="mk" id="mk06blarge" data-cue="largest"></i>
+  <i class="mk" id="mk06bcomp" data-cue="compressed"></i>
+  <i class="mk" id="mk06boutline" data-cue="outline"></i>
+</section>
+
+<!-- 07: eight products, then seven; blocks in blocks; the exponent over the years, with only the sourced points on it. -->
+<section data-scene="07-matmul" data-mood="uses">
+  <div class="chapter" data-cue="+0.0" data-anim="fade"><div class="kicker" data-cue="+0.2" data-anim="fade">part four</div><div class="title" data-cue="+0.4" data-anim="up">What it's good for</div><div class="rule" data-cue="+0.8" data-anim="grow"></div></div>
+  <div class="phase" id="p07a">
+    <div class="stage" style="gap: 26px">
+      <div class="row" style="gap: 26px; align-items: center" data-cue="Multiply" data-anim="fade">
+        <div class="mat" style="grid-template-columns: repeat(2, auto)"><span>a</span><span>b</span><span>c</span><span>d</span></div>
+        <div class="math" style="font-size: 50px">×</div>
+        <div class="mat" style="grid-template-columns: repeat(2, auto)"><span>e</span><span>f</span><span>g</span><span>h</span></div>
+        <div class="math" style="font-size: 50px">=</div>
+        <div class="mat" style="grid-template-columns: repeat(2, auto)"><span>ae + bg</span><span>af + bh</span><span>ce + dg</span><span>cf + dh</span></div>
+      </div>
+      <svg id="m07" width="1600" height="440" viewBox="0 0 1600 440"></svg>
+    </div>
+  </div>
+  <div class="phase" id="p07b">
+    <div class="stage" style="flex-direction: row; gap: 30px">
+      <svg id="c07" width="1240" height="740" viewBox="0 0 1240 740"></svg>
+      <div class="col" style="gap: 18px; width: 380px">
+        <div class="chip wrap" style="font-size: 34px" data-cue="omega" data-anim="up">ω: the best possible power of n</div>
+        <div class="chip wrap" style="font-size: 34px" data-cue="squared" data-anim="up">floor 2: n² answers to write</div>
+        <div class="chip good wrap" style="font-size: 34px" data-cue="reproduced" data-anim="up">Oct 2026: 9/4, reproduced by humans<small>an upper bound</small></div>
+        <div class="chip bad wrap" style="font-size: 34px" data-cue="November" data-anim="up">24 Nov: nothing better, claimed<small>a lower bound</small></div>
+      </div>
+    </div>
+  </div>
+  <i class="mk first" id="mk07first" data-cue="Multiply"></i>
+  <i class="mk" id="mk07eight" data-cue="eight"></i>
+  <i class="mk" id="mk07seven" data-cue="seven"></i>
+  <i class="mk" id="mk07blocks" data-cue="blocks"></i>
+  <i class="mk" id="mk07281" data-cue="2.81"></i>
+  <i class="mk" id="mk07omega" data-cue="omega"></i>
+  <i class="mk" id="mk07fifty" data-cue="fifty"></i>
+  <i class="mk" id="mk07below" data-cue="below"></i>
+  <i class="mk" id="mk07exp" data-cue="expected"></i>
+  <i class="mk" id="mk07oct" data-cue="October"></i>
+  <i class="mk" id="mk07nov" data-cue="November"></i>
+  <i class="mk" id="mk07holds" data-cue="holds"></i>
+</section>
+
+<!-- 07a: the first matrix, the second and the answer at three sites; each shared index a wire; a triangle of wires. -->
+<section data-scene="07a-three-wires">
+  <div class="stage" style="flex-direction: row; gap: 40px">
+    <svg id="t07a" width="1000" height="760" viewBox="0 0 1000 760"></svg>
+    <div class="col" style="gap: 20px; width: 580px">
+      <div class="chip wrap" data-cue="Put" data-anim="up">three sites: A, B, and the answer</div>
+      <div class="chip gold wrap" data-cue="label" data-anim="up">A's column index = B's row index: one shared label, a wire</div>
+      <div class="chip gold wrap" data-cue="around" data-anim="up">go around: three wires, a triangle</div>
+      <div class="chip gold" style="font-size: 42px" data-cue="perimeter" data-anim="pop">price = perimeter × log₂ n</div>
+      <div class="src" data-cue="bits" data-anim="fade">n values per index: log₂ n bits</div>
+    </div>
+  </div>
+  <i class="mk" id="mk07aput" data-cue="Put"></i>
+  <i class="mk" id="mk07asec" data-cue="second"></i>
+  <i class="mk" id="mk07aans" data-cue="answer"></i>
+  <i class="mk" id="mk07arow" data-cue="row"></i>
+  <i class="mk" id="mk07acol" data-cue="column#2"></i>
+  <i class="mk" id="mk07around" data-cue="around"></i>
+</section>
+
+<!-- 07b: an algorithm with r multiplications is one shared label; the inequality, in words then symbols; flat gives two. -->
+<section data-scene="07b-ratio">
+  <div class="stage" style="flex-direction: row; gap: 40px">
+    <svg id="t07b" width="760" height="700" viewBox="0 0 760 700"></svg>
+    <div class="col" style="gap: 16px; width: 820px">
+      <div class="chip gold wrap" style="font-size: 34px" data-cue="label" data-anim="up">r multiplications: one label, “which one”, at all three sites</div>
+      <div class="chip wrap" style="font-size: 34px" data-cue="Rule" data-anim="up">rule one: the label can't cost less than the triangle of wires</div>
+      <div class="math" style="font-size: 40px" data-cue="least" data-anim="up">perimeter × log₂ <i>n</i> ≤ <i>D</i> × log₂ <i>r</i></div>
+      <div class="src" data-cue="least" data-anim="fade">D: the cost of one bit shared by the three corners</div>
+      <div class="math" style="font-size: 40px" data-cue="ratio" data-anim="up">so <i>r</i> ≥ <i>n</i><sup>perimeter / D</sup>: ω ≥ perimeter ÷ D</div>
+      <div class="math" style="font-size: 40px; color: var(--accent-2)" data-cue="Half" data-anim="up">flat: D = perimeter ÷ 2 → ratio 2</div>
+      <div class="chip" style="font-size: 36px; color: var(--muted)" data-cue="knew" data-anim="fade">ω ≥ 2: already known</div>
+    </div>
+  </div>
+  <i class="mk" id="mk07balg" data-cue="algorithm"></i>
+  <i class="mk" id="mk07blab" data-cue="label"></i>
+  <i class="mk" id="mk07bloc" data-cue="local"></i>
+  <i class="mk" id="mk07bflat" data-cue="flat"></i>
+</section>
+
+<!-- 07c: the tripod; tip to tip 2; perimeter 6; the paper's 8/3; 6 ÷ 8/3 = 9/4; then what the proof is and is not. -->
+<section data-scene="07c-tripod">
+  <div class="phase" id="p07ca">
+    <div class="stage" style="flex-direction: row; gap: 40px">
+      <svg id="t07c" width="800" height="740" viewBox="0 0 800 740"></svg>
+      <div class="col" style="gap: 18px; width: 760px">
+        <div class="chip wrap" data-cue="tripod" data-anim="up">a tripod: three arms of length 1 at a hub</div>
+        <div class="chip wrap" data-cue="thin" data-anim="up">the thinnest triangle there is</div>
+        <div class="math" style="font-size: 42px" data-cue="distance" data-anim="up">tip to tip: 1 + 1 = 2</div>
+        <div class="math" style="font-size: 42px" data-cue="perimeter" data-anim="up">perimeter: 2 + 2 + 2 = 6</div>
+        <div class="chip gold wrap" style="font-size: 36px" data-cue="eight" data-anim="up">a bit shared by the three tips: 8/3<small>the paper's critical value</small></div>
+        <div class="math" style="font-size: 48px; color: var(--accent)" data-cue="divided" data-anim="up">6 ÷ <span class="frac"><span>8</span><span>3</span></span> = 6 × <span class="frac"><span>3</span><span>8</span></span> = <span class="frac"><span>18</span><span>8</span></span> = <span class="frac"><span>9</span><span>4</span></span></div>
+      </div>
+    </div>
+  </div>
+  <div class="phase" id="p07cb">
+    <div class="stage" style="gap: 26px">
+      <div class="row" style="gap: 30px">
+        <div class="stamp" data-cue="proof" data-anim="slam">where 9/4 comes from, not the proof</div>
+        <div class="chip" data-cue="111" data-anim="up">the proof: 111 pages, by contradiction</div>
+      </div>
+      <div class="chain" style="width: 1300px">
+        <div data-cue="faster" data-anim="left">a faster algorithm would rule that tripod out</div>
+        <div data-cue="compressing" data-anim="left">which the paper turns into compressing tensor networks</div>
+        <div data-cue="lower" data-anim="left">so far that they'd break a separate lower bound<small>testing whether the entries in each of several lists are distinct</small></div>
+      </div>
+      <div class="chip bad wrap" style="font-size: 36px" data-cue="specialist" data-anim="up">no specialist has publicly signed off (as of 30 Nov)</div>
+    </div>
+  </div>
+  <i class="mk" id="mk07ctri" data-cue="tripod"></i>
+  <i class="mk" id="mk07chub" data-cue="hub"></i>
+  <i class="mk" id="mk07ctip" data-cue="tip"></i>
+  <i class="mk" id="mk07cper" data-cue="perimeter"></i>
+  <i class="mk" id="mk07cnum" data-cue="proof"></i>
+  <i class="mk" id="mk07cthin" data-cue="thin"></i>
+  <i class="mk" id="mk07ceight" data-cue="eight"></i>
+</section>
+
+<!-- 07d: the tensor paper as a base and six papers on it, each lit as named, with a small picture of its claim. -->
+<section data-scene="07d-family">
+  <div class="stage" style="gap: 18px">
+    <div class="card" style="width: 1584px; height: 330px; box-sizing: border-box; padding: 16px 24px; position: relative" id="detail07d">
+      <div class="phase" id="d07mm" style="display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 16px"><div class="math" style="font-size: 56px">matrix multiplication: ω = 9/4</div><div class="src">the paper just shown: a claimed lower bound</div></div>
+      <div class="phase" id="d07fft" style="padding: 16px 24px"><svg id="fft07d" width="1530" height="300" viewBox="0 0 1530 300"></svg></div>
+      <div class="phase" id="d07int" style="display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 16px">
+        <div class="math" style="font-size: 50px">n-bit × n-bit, on a tape machine: <i>n</i> (log <i>n</i>)<sup>1/2 + o(1)</sup></div>
+        <div class="src">a growth rate, claimed</div>
+      </div>
+      <div class="phase" id="d07perm" style="display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 18px">
+        <div class="row" style="gap: 60px">
+          <div class="math" style="font-size: 50px">det <span class="mat" style="grid-template-columns: repeat(2, auto); font-size: 40px"><span>a</span><span>b</span><span>c</span><span>d</span></span> = <i>ad</i> − <i>bc</i></div>
+          <div class="math" style="font-size: 50px">perm <span class="mat" style="grid-template-columns: repeat(2, auto); font-size: 40px"><span>a</span><span>b</span><span>c</span><span>d</span></span> = <i>ad</i> + <i>bc</i></div>
+        </div>
+        <div class="src" data-cue="algebra" data-anim="fade">near twins; the claim: VP ≠ VNP, the algebra version of P vs NP (Valiant, 1979)</div>
+      </div>
+      <div class="phase" id="d07sun" style="display: flex; align-items: center; justify-content: center; gap: 40px">
+        <svg id="sun07d" width="420" height="290" viewBox="0 0 420 290"></svg>
+        <div class="col" style="gap: 12px; width: 900px">
+          <div style="font-size: 38px; font-weight: 800">a sunflower: sets that share one core, petals disjoint</div>
+          <div class="src">asked by Erdős and Rado, 1960; the claim: an exponential bound</div>
+        </div>
+      </div>
+      <div class="phase" id="d07none" style="display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 14px">
+        <div class="chip bad" style="font-size: 42px">none of it makes your code faster</div>
+        <div class="src">growth rates, at sizes no machine will ever reach</div>
+      </div>
+    </div>
+    <div class="tiles6" id="tiles07d">
+      <div id="tl1">matrix multiplication <small>claimed</small></div>
+      <div id="tl2">Fourier transforms <small>claimed</small></div>
+      <div id="tl3">integer multiplication <small>claimed</small></div>
+      <div id="tl4">the permanent vs the determinant <small>claimed</small></div>
+      <div id="tl5">sunflowers <small>claimed</small></div>
+      <div id="tl6">Valiant's hierarchy <small>claimed</small></div>
+    </div>
+    <div class="slab" data-cue="+0.1" data-anim="up">Euclidean geometry in the asymptotic spectrum of tensors <small>prices on placed tensors</small></div>
+  </div>
+  <i class="mk" id="mk07dsix" data-cue="six"></i>
+  <i class="mk" id="mk07dfou" data-cue="Fourier"></i>
+  <i class="mk" id="mk07dlog" data-cue="logarithm"></i>
+  <i class="mk" id="mk07dsq" data-cue="square"></i>
+  <i class="mk" id="mk07dwhole" data-cue="whole"></i>
+  <i class="mk" id="mk07dperm" data-cue="permanent"></i>
+  <i class="mk" id="mk07dsun" data-cue="sunflower"></i>
+  <i class="mk" id="mk07dnone" data-cue="None"></i>
+  <i class="mk" id="mk07didea" data-cue="idea"></i>
+</section>
+
+<!-- 08: the case for: Aaronson, word for word; then his other line on its own. -->
+<section data-scene="08-outside" data-mood="verdict">
+  <div class="chapter" data-cue="+0.0" data-anim="fade"><div class="kicker" data-cue="+0.2" data-anim="fade">part five</div><div class="title" data-cue="+0.4" data-anim="up">Is it outside?</div><div class="rule" data-cue="+0.8" data-anim="grow"></div></div>
+  <div class="phase" id="p08a">
+    <div class="stage" style="flex-direction: row; gap: 50px">
+      <figure class="ss-portrait" data-commons="File:Scott Aaronson.jpg" data-cue="Scott" data-anim="pop" style="--portrait-height: 440px"><figcaption>Scott Aaronson<small>computer scientist</small></figcaption></figure>
+      <div class="col" style="gap: 22px; width: 1080px">
+        <div class="chip ink" style="align-self: flex-start" data-cue="case" data-anim="up">the case for</div>
+        <div class="card quote sm" style="font-size: 42px" data-cue="decisively" data-anim="up">“Recent developments, including this one, seem like they've decisively refuted the idea that “AI just cobbles together solutions to particular problems; it doesn't create any new techniques or frameworks of broad applicability.””<small>Shtetl-Optimized, comment #96, 25 Nov 2026</small></div>
+      </div>
+    </div>
+  </div>
+  <div class="phase" id="p08b">
+    <div class="stage">
+      <div class="quote center" style="font-size: 76px; max-width: 1400px" data-cue="same" data-anim="up">“I don't understand it yet, but I certainly want to …”<small>Scott Aaronson, the same comment</small></div>
+    </div>
+  </div>
+  <i class="mk first" id="mk08first" data-cue="Take"></i>
+  <i class="mk" id="mk08same" data-cue="same"></i>
+</section>
+
+<!-- 08a: caution one: the community page; what OpenAI says Lean checks, and what it does not; raw research data; the record. -->
+<section data-scene="08a-checked">
+  <div class="phase" id="p08aa">
+    <div class="stage" style="gap: 24px">
+      <div class="chip bad" data-cue="+0.1" data-anim="up">caution one: hardly anyone has read it</div>
+      <figure class="ss-shot" data-source="mathcommunity.github.io/oai-math-revised/…" data-shot="https://mathcommunity.github.io/oai-math-revised/papers/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/" data-find="No notes yet" data-mark-cue="notes" data-width="470" data-cue="community" data-anim="up" style="--shot-width: 1100px; --shot-max-height: 600px"></figure>
+    </div>
+  </div>
+  <div class="phase" id="p08ab">
+    <div class="stage" style="gap: 22px">
+      <div class="big center" style="font-size: 52px" data-cue="Lean" data-anim="fade">checked by machine, in Lean</div>
+      <div class="ledger">
+        <div class="ok" data-cue="finite" data-anim="up"><b>machine checked, per OpenAI</b>prices with sites in any finite dimension<small>a bit shared by two sites costs their distance</small></div>
+        <div class="no" data-cue="infinite" data-anim="up"><b>not formalised</b>the infinite-dimensional case</div>
+        <div class="ok" data-cue="mean" data-anim="up"><b>machine checked, per OpenAI</b>the mean width formula<small>on a flat patch, as the paper's half one</small></div>
+        <div class="no" data-cue="warning" data-anim="up"><b>not checked</b>whether the Lean statements say what the paper claims<small>the community page</small></div>
+      </div>
+    </div>
+  </div>
+  <div class="phase" id="p08ac">
+    <div class="stage" style="flex-direction: row; gap: 40px">
+      <figure class="ss-shot" data-shot="https://github.com/openai/math" data-find="raw research data" data-lines="1" data-mark-cue="raw" data-width="460" data-cue="oversell" data-anim="up" style="--shot-width: 900px; --shot-max-height: 520px"></figure>
+      <div class="col" style="gap: 22px; width: 620px">
+        <div class="chip wrap" data-cue="issues" data-anim="up">“Some of the unformalized results could have issues.”</div>
+        <div class="chip bad wrap" data-cue="withdrew" data-anim="up">7 Oct: three papers withdrawn<small>a sign error</small></div>
+        <div class="chip good wrap" data-cue="reproduced" data-anim="up">the October 9/4 bound: reproduced by humans</div>
+      </div>
+    </div>
+  </div>
+  <i class="mk" id="mk08alean" data-cue="Lean"></i>
+  <i class="mk" id="mk08aover" data-cue="oversell"></i>
+</section>
+
+<!-- 08b: caution two: the parts and their dates; 40 references, 32 by people; a new nail, or a long blend? -->
+<section data-scene="08b-parts">
+  <div class="phase" id="p08ba">
+    <div class="stage" style="flex-direction: row; gap: 50px">
+      <div class="col" style="gap: 16px">
+        <div class="chip bad" data-cue="+0.1" data-anim="up">caution two: the word “outside”</div>
+        <div class="parts">
+          <div data-cue="Strassen's" data-anim="left">Strassen's rules <small>1988</small></div>
+          <div data-cue="curvature" data-anim="left">curvature <small>1950s</small></div>
+          <div data-cue="mean" data-anim="left">mean width <small>19th century</small></div>
+          <div data-cue="diagonal" data-anim="left">a diagonal argument <small>Ryan Williams' style</small></div>
+        </div>
+      </div>
+      <div class="col" style="gap: 16px; align-items: center" data-cue="forty" data-anim="up">
+        <div class="refs" id="refs08b"></div>
+        <div style="font-size: 36px; font-weight: 800">40 references</div>
+        <div class="src">32 by people · <span style="border: 3px dashed var(--muted); padding: 0 8px; border-radius: 6px">8 by OpenAI</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="phase" id="p08bb">
+    <div class="stage" style="gap: 20px">
+      <div class="row" style="gap: 40px">
+        <div class="col" style="align-items: center; gap: 8px" data-cue="nail" data-anim="up">
+          <svg id="nail08b" width="660" height="400" viewBox="0 0 1000 600" style="width: 660px; height: 396px"></svg>
+          <div class="chip" style="font-size: 34px">a new nail, outside?</div>
+        </div>
+        <div class="col" style="align-items: center; gap: 8px" data-cue="blend" data-anim="up">
+          <svg id="blend08b" width="660" height="400" viewBox="0 0 1000 600" style="width: 660px; height: 396px"></svg>
+          <div class="chip" style="font-size: 34px">or a long blend, inside?</div>
+        </div>
+      </div>
+      <div class="row" style="gap: 26px; align-items: stretch">
+        <div class="card quote sm" style="font-size: 32px; width: 760px; box-sizing: border-box" data-cue="careers" data-anim="up">“Most mathematicians that I know and have worked with, spend their entire careers working in this “convex hull” of ideas.”<small>a commenter, 11 Oct 2026</small></div>
+        <div class="card quote sm" style="font-size: 32px; width: 760px; box-sizing: border-box" data-cue="Another" data-anim="up">“When would we even know that AI left the convex hull we left for it?”<small>a commenter, under Guillen's post</small></div>
+      </div>
+    </div>
+  </div>
+  <i class="mk" id="mk08bnail" data-cue="nail"></i>
+  <i class="mk" id="mk08bforty" data-cue="forty"></i>
+</section>
+
+<!-- 08c: the best argument for: the paper poses its own question; the gap: who asked is not stated. -->
+<section data-scene="08c-question">
+  <div class="phase" id="p08ca">
+    <div class="stage" style="gap: 26px">
+      <div class="chip" data-cue="+0.1" data-anim="up">Guillen's test for outside: not difficulty, a new question</div>
+      <div class="card quote" style="font-size: 52px; border: 3px solid var(--ink)" data-cue="opens" data-anim="up">“Can an invariant of placed tensors assign the wire itself its Euclidean length?”<small>the paper's opening question, §1</small></div>
+      <div class="row" style="gap: 24px">
+        <div class="chip" data-cue="poses" data-anim="up">posed, not cited as a known problem</div>
+        <div class="chip ink" data-cue="framework" data-anim="up">the answer: a framework · 6 papers used it</div>
+      </div>
+    </div>
+  </div>
+  <div class="phase" id="p08cb">
+    <div class="stage" style="gap: 26px">
+      <div class="big center" style="font-size: 64px; color: var(--bad)" data-cue="gap" data-anim="pop">who posed this one: not stated</div>
+      <div class="row" style="gap: 24px">
+        <div class="chip bad" data-cue="four" data-anim="up">about 4,000 problems posed to the model</div>
+        <div class="chip bad" data-cue="outputs" data-anim="up">some outputs build on earlier outputs</div>
+      </div>
+      <div class="chip wrap" style="font-size: 40px" data-cue="trust" data-anim="up">until OpenAI says, “an AI built this theory” rests on trust</div>
+    </div>
+  </div>
+  <i class="mk" id="mk08cgap" data-cue="gap"></i>
+</section>
+
+<!-- 08d: who is talking. -->
+<section data-scene="08d-me">
+  <div class="stage" style="gap: 30px">
+    <div class="card" style="padding: 40px 60px; border: 3px solid var(--ink)" data-cue="+0.1" data-anim="up">
+      <div class="tag">narrator</div>
+      <div class="big" style="font-size: 72px" data-cue="Claude" data-anim="fade">Claude, made by Anthropic.</div>
+      <div class="big" style="font-size: 56px; color: var(--muted)" data-cue="competition" data-anim="fade">OpenAI is a competitor.</div>
+    </div>
+    <div class="row" style="gap: 30px">
+      <div class="chip" data-cue="praise" data-anim="up">my praise: costly</div>
+      <div class="chip" data-cue="salt" data-anim="up">my doubts: with a pinch of salt</div>
+    </div>
+  </div>
+</section>
+
+<!-- 08e: the band one last time: inside, still; outside, stretched; the paper's title under it; the question mark fades. -->
+<section data-scene="08e-close">
+  <div class="stage" style="gap: 14px">
+    <svg id="t08e" width="1000" height="600" viewBox="0 0 1000 600"></svg>
+    <div class="big center" style="font-size: 46px; max-width: 1500px" data-cue="Whether" data-anim="fade">Euclidean geometry in the asymptotic spectrum of tensors</div>
+    <div class="src center" data-cue="Whether" data-anim="fade">OpenAI, 24 Nov 2026 · being read, line by line</div>
+  </div>
+  <i class="mk" id="mk08ein" data-cue="inside"></i>
+  <i class="mk" id="mk08eout" data-cue="outside"></i>
+  <i class="mk" id="mk08ewh" data-cue="Whether"></i>
+  <i class="mk" id="mk08emoved" data-cue="moved"></i>
+  <i class="mk" id="mk08emeas" data-cue="measure"></i>
+</section>
+
+<script>
+  /* ART:BEGIN (art/compute.mjs writes this block) */
+  const ART = {"NAILS":[[150,300],[260,140],[470,90],[690,150],[780,320],[640,460],[370,480],[420,270],[560,300],[290,340],[520,180]],"INSIDE":[600,240],"OUTSIDE":[900,210],"band":{"hull":[0,1,2,3,4,5,6],"hullIn":[0,1,2,3,4,5,6],"hullOut":[0,1,2,3,11,5,6],"length":15.83,"lengthIn":15.83,"lengthOut":17.72,"meanShadow":5.04,"bit":7.92,"bitFromShadow":7.92,"bitOut":8.86},"CUTS":{"seed":20261124,"n":4000,"C":[500,290],"R":420,"unit":160,"w1":[[200,360],[338.6,280]],"w2":[[540,400],[840.7,290.6]],"len1":1,"len2":2,"hits1":488,"hits2":956,"ratio":1.96,"expect1":485.04,"expect2":970.09},"TRI":{"seed":345,"n":4000,"unit":120,"A":[180,540],"B":[660,540],"Cc":[180,180],"C":[340,420],"R":470,"cross":1989,"sides":3978,"sideLens":[4,5,3]}};
+  /* ART:END */
+  const at = (sel) => cueAt(sel);
+  const T = (id) => cueAt("#" + id);
+  const swap = (from, to, when) => {
+    tl.to(from, { opacity: 0, duration: 0.3 }, when - 0.35);
+    if (to) { tl.set(to, { opacity: 0 }, 0); tl.to(to, { opacity: 1, duration: 0.3 }, when - 0.35); }
+  };
+  const NS = "http://www.w3.org/2000/svg";
+  const GOLD = "#ffd66b", BLUE = "#8fd3f4", PINK = "#f6a1b8", VIOLET = "#c3b1ff", GREEN = "#a8e6a3", CORAL = "#ff8f84", INK = "#f2f0e6", MUTED = "#b9c5bd", LINE = "#41544b", DIM = "#d0d9d3";
+  const mk = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent.appendChild(e); return e; };
+  const txt = (attrs, s, parent) => { const e = mk("text", attrs, parent); e.textContent = s; return e; };
+  const $ = (id) => document.getElementById(id);
+  const P = (pts, close) => pts.map((p, i) => (i ? "L" : "M") + p[0].toFixed(1) + "," + p[1].toFixed(1)).join(" ") + (close ? " Z" : "");
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const ease = (u) => { u = clamp(u, 0, 1); return u * u * (3 - 2 * u); };
+  const lerp = (a, b, u) => a + (b - a) * u;
+  // A path draws itself from time t (pathLength 1, so the dash covers the whole path).
+  const drawEl = (e, t, dur = 1.2) => {
+    e.setAttribute("pathLength", "1");
+    tl.set(e, { strokeDasharray: 1, strokeDashoffset: 1 }, 0);
+    tl.to(e, { strokeDashoffset: 0, duration: dur, ease: "power1.inOut" }, t);
+  };
+  const show = (e, t, dur = 0.4) => { tl.set(e, { opacity: 0 }, 0); tl.to(e, { opacity: 1, duration: dur }, t); };
+  const hide = (e, t, dur = 0.4) => tl.to(e, { opacity: 0, duration: dur }, t);
+  // Motion that is a pure function of the timeline's time: one linear tween over the whole video calls every fn(t) on
+  // every frame, so a worker that seeks anywhere draws that time's state (the kit's driveBy idea, D50).
+  const LIVE = [];
+  const live = (fn) => { LIVE.push(fn); };
+  // live over a window: fn sees t clamped to [lo, hi], and is skipped while t stays on the same side outside it.
+  const liveIn = (lo, hi, fn) => { let last = null; live((t) => { const k = t < lo ? "a" : t > hi ? "b" : null; if (k && k === last) return; last = k; fn(clamp(t, lo, hi)); }); };
+  function mulberry32(a) {
+    return () => {
+      a |= 0; a = (a + 0x6d2b79f5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  // The band: K points on a convex polygon, one per direction from its centre, so two bands morph point by point.
+  const K = 180;
+  const centroid = (pts) => [pts.reduce((s, p) => s + p[0], 0) / pts.length, pts.reduce((s, p) => s + p[1], 0) / pts.length];
+  const radial = (poly, c) => Array.from({ length: K }, (_, k) => {
+    const a = (k / K) * 2 * Math.PI, dx = Math.cos(a), dy = Math.sin(a);
+    let best = Infinity;
+    for (let i = 0; i < poly.length; i++) {
+      const p = poly[i], q = poly[(i + 1) % poly.length];
+      const ex = q[0] - p[0], ey = q[1] - p[1], den = dx * ey - dy * ex;
+      if (Math.abs(den) < 1e-9) continue;
+      const s = ((p[0] - c[0]) * ey - (p[1] - c[1]) * ex) / den, u = ((p[0] - c[0]) * dy - (p[1] - c[1]) * dx) / den;
+      if (s > 0 && u >= -1e-9 && u <= 1 + 1e-9) best = Math.min(best, s);
+    }
+    return [c[0] + best * dx, c[1] + best * dy];
+  });
+  const ring = (c, rx, ry = rx) => Array.from({ length: K }, (_, k) => { const a = (k / K) * 2 * Math.PI; return [c[0] + rx * Math.cos(a), c[1] + ry * Math.sin(a)]; });
+  const mix = (A, B, u) => A.map((p, i) => [lerp(p[0], B[i][0], u), lerp(p[1], B[i][1], u)]);
+  const polyOf = (pts, idx) => idx.map((i) => pts[i]);
+  const C0 = centroid(polyOf(ART.NAILS, ART.band.hull));
+  const BAND0 = radial(polyOf(ART.NAILS, ART.band.hull), C0);
+  const BANDOUT = radial(polyOf([...ART.NAILS, ART.OUTSIDE], ART.band.hullOut), C0);
+  const LOOSE = ring([500, 300], 470, 270);
+  // A band that snaps from loose to tight at t0, then follows the moves given: [[time, dur, points], ...].
+  const bandPath = (svg, moves, opts = {}) => {
+    const path = mk("path", { d: P(moves[0][2], true), fill: opts.fill ?? "rgba(143, 211, 244, 0.08)", stroke: BLUE, "stroke-width": opts.width ?? 7, "stroke-linejoin": "round" }, svg);
+    const lo = moves.length > 1 ? moves[1][0] - 0.05 : 0, hi = moves[moves.length - 1][0] + moves[moves.length - 1][1] + 0.05;
+    if (moves.length > 1) liveIn(lo, hi, (t) => {
+      let pts = moves[0][2];
+      for (let i = 1; i < moves.length; i++) { const [a, d, to] = moves[i]; if (t <= a) break; pts = t >= a + d ? to : mix(pts, to, ease((t - a) / d)); }
+      path.setAttribute("d", P(pts, true));
+    });
+    return path;
+  };
+  const nail = (svg, p, r = 13) => {
+    const g = mk("g", {}, svg);
+    mk("circle", { cx: p[0], cy: p[1], r, fill: VIOLET, stroke: "#2a2440", "stroke-width": 3 }, g);
+    mk("circle", { cx: p[0] - r * 0.3, cy: p[1] - r * 0.3, r: r * 0.28, fill: "rgba(255,255,255,0.55)" }, g);
+    return g;
+  };
+  const board = (svg, opts = {}) => {
+    if (opts.frame !== false) mk("rect", { x: 20, y: 20, width: 960, height: 560, rx: 18, fill: "rgba(242, 240, 230, 0.035)", stroke: LINE, "stroke-width": 3 }, svg);
+    const bandLayer = mk("g", {}, svg);
+    const nails = ART.NAILS.map((p) => nail(svg, p, opts.r));
+    return { bandLayer, nails };
+  };
+  const arrowHead = (x1, y1, x2, y2, len = 22, wid = 12) => {
+    const dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy) || 1, ux = dx / L, uy = dy / L, bx = x2 - ux * len, by = y2 - uy * len;
+    return `M${x2.toFixed(1)},${y2.toFixed(1)} L${(bx - uy * wid).toFixed(1)},${(by + ux * wid).toFixed(1)} L${(bx + uy * wid).toFixed(1)},${(by - ux * wid).toFixed(1)} Z`;
+  };
+  // A tensor as a dot with legs: legs are [[dx, dy, label], ...] from the dot's centre.
+  const tensorDot = (svg, x, y, legs, opts = {}) => {
+    const g = mk("g", {}, svg);
+    const legEls = legs.map(([dx, dy, lab]) => {
+      const lg = mk("g", {}, g);
+      mk("line", { x1: x, y1: y, x2: x + dx, y2: y + dy, stroke: opts.leg ?? INK, "stroke-width": 6, "stroke-linecap": "round" }, lg);
+      if (lab) txt({ class: "mth", x: x + dx * 1.22, y: y + dy * 1.22 + 14, "text-anchor": "middle", style: "font-style: italic" }, lab, lg);
+      return lg;
+    });
+    mk("circle", { cx: x, cy: y, r: opts.r ?? 26, fill: opts.fill ?? INK, stroke: "#1b2723", "stroke-width": 3 }, g);
+    if (opts.name) txt({ class: "mth", x, y: y + 14, "text-anchor": "middle", style: "fill: #1b2723; font-size: 36px" }, opts.name, g);
+    return { g, legs: legEls };
+  };
+  const gearPath = (cx, cy, r) => { const pts = []; for (let k = 0; k < 32; k++) { const a = (k / 32) * 2 * Math.PI, rr = k % 4 < 2 ? r : r * 0.74; pts.push([cx + rr * Math.cos(a), cy + rr * Math.sin(a)]); } return P(pts, true); };
+
+  // Act cards lift at their act's first word, whatever lead the voice step gave them.
+  document.querySelectorAll(".chapter").forEach((ch) => {
+    const first = ch.parentElement.querySelector(".mk.first");
+    tl.to(ch, { opacity: 0, duration: 0.4 }, Math.max(sceneStart(ch.closest("section").dataset.scene) + 0.6, cueAt("#" + first.id) - 0.2));
+  });
+
+  // 01: the band around known mathematics, then the paper, then its README.
+  swap("#p01a", "#p01b", T("mk01ten"));
+  swap("#p01b", "#p01c", T("mk01here"));
+  (() => {
+    const svg = $("board01"), b = board(svg);
+    bandPath(b.bandLayer, [[0, 0, LOOSE], [T("mk01rub") + 0.2, 1.1, BAND0]]);
+    // inside: a spark that wanders between ideas; outside: a try that stops at the band.
+    const spark = mk("circle", { cx: C0[0], cy: C0[1], r: 12, fill: INK, opacity: 0 }, svg);
+    const tin = T("mk01in"), tout = T("mk01out");
+    const path = [ART.NAILS[7], ART.NAILS[8], ART.NAILS[10], ART.NAILS[9], ART.NAILS[7]];
+    liveIn(tin, tin + 4, (t) => {
+      const u = clamp((t - tin) / 4, 0, 1) * (path.length - 1), i = Math.min(Math.floor(u), path.length - 2), f = u - i;
+      spark.setAttribute("cx", lerp(path[i][0], path[i + 1][0], f)); spark.setAttribute("cy", lerp(path[i][1], path[i + 1][1], f));
+    });
+    show(spark, tin, 0.3);
+    const kOut = ((Math.round((Math.atan2(ART.OUTSIDE[1] - C0[1], ART.OUTSIDE[0] - C0[0]) / (2 * Math.PI)) * K) % K) + K) % K, edge = BAND0[kOut], stopAt = [C0[0] + (edge[0] - C0[0]) * 0.96, C0[1] + (edge[1] - C0[1]) * 0.96];
+    const tryLine = mk("path", { d: P([C0, stopAt]), stroke: CORAL, "stroke-width": 6, "stroke-dasharray": "14 10", fill: "none" }, svg);
+    const block = mk("path", { d: `M${edge[0] - 14},${edge[1] - 14} l28,28 M${edge[0] + 14},${edge[1] - 14} l-28,28`, stroke: CORAL, "stroke-width": 7, "stroke-linecap": "round" }, svg);
+    show(tryLine, tout, 0.4); show(block, tout + 0.6, 0.2);
+    const lab = txt({ class: "lbl", x: C0[0], y: 560, "text-anchor": "middle", style: "fill: " + BLUE }, "known mathematics, inside the band", svg);
+    show(lab, T("mk01rub") + 1.2);
+  })();
+  (() => {
+    // A stack of pages, 86 deep: the paper (a drawing, not its cover).
+    const svg = $("paper01");
+    for (let k = 6; k >= 0; k--) mk("rect", { x: 30 + k * 8, y: 20 + k * 8, width: 220, height: 290, rx: 6, fill: k ? "#26332e" : "#ecebe2", stroke: "#41544b", "stroke-width": 2 }, svg);
+    for (let k = 0; k < 9; k++) mk("line", { x1: 55, y1: 70 + k * 26, x2: k % 3 === 2 ? 170 : 225, y2: 70 + k * 26, stroke: "#9aa69f", "stroke-width": 6, "stroke-linecap": "round" }, svg);
+    txt({ x: 140, y: 52, "text-anchor": "middle", style: "fill: #1b2723; font-size: 28px; font-weight: 600" }, "OpenAI", svg);
+    // The mini board: the band, and one point outside with a question mark.
+    const m = $("mini01"), b = board(m);
+    bandPath(b.bandLayer, [[0, 0, BAND0]]);
+    const q = mk("g", {}, m);
+    mk("circle", { cx: ART.OUTSIDE[0], cy: ART.OUTSIDE[1], r: 22, fill: "none", stroke: INK, "stroke-width": 6, "stroke-dasharray": "8 7" }, q);
+    txt({ class: "mth", x: ART.OUTSIDE[0], y: ART.OUTSIDE[1] - 40, "text-anchor": "middle", style: "font-size: 64px" }, "?", q);
+    show(q, T("mk01q"));
+  })();
+
+  // 02: nails, the band, then blends. The blends are computed here at random (seeded): each a point on the line between
+  // two earlier points, starting from the nails, so every one is inside the band by construction.
+  (() => {
+    const svg = $("board02"), b = board(svg), tham = T("mk02ham");
+    b.nails.forEach((n, i) => show(n, tham + 0.1 + i * 0.12, 0.2));
+    const band = bandPath(b.bandLayer, [[0, 0, LOOSE], [T("mk02snap") + 0.3, 1.0, BAND0]]);
+    show(band, T("mk02snap"), 0.3);
+    const A = ART.NAILS[0], B = ART.NAILS[4], tpick = T("mk02pick"), tmark = T("mk02mark"), tbb = T("mk02bb");
+    tl.to(band, { opacity: 0.45, duration: 0.4 }, tpick);
+    const sel = mk("g", {}, svg);
+    [A, B].forEach((p, k) => { mk("circle", { cx: p[0], cy: p[1], r: 26, fill: "none", stroke: INK, "stroke-width": 4 }, sel); txt({ class: "lbl", x: p[0], y: p[1] - 38, "text-anchor": "middle" }, k ? "B" : "A", sel); });
+    show(sel, tpick);
+    const seg = mk("g", {}, svg), segDots = [];
+    for (let k = 1; k < 24; k++) { const u = k / 24; segDots.push(mk("circle", { cx: lerp(A[0], B[0], u), cy: lerp(A[1], B[1], u), r: 6, fill: INK, opacity: 0 }, seg)); }
+    segDots.forEach((d, k) => tl.to(d, { opacity: 1, duration: 0.15 }, tmark + 0.2 + k * 0.07));
+    const rnd = mulberry32(2), pts = ART.NAILS.slice(), N = 900, dots = [];
+    const layer = mk("g", {}, svg);
+    for (let k = 0; k < N; k++) {
+      // First blends of two nails (chords), then blends of two earlier blends: every point stays inside the band.
+      const pool = k < N * 0.4 ? ART.NAILS : pts.slice(ART.NAILS.length), p = pool[Math.floor(rnd() * pool.length)], q = pool[Math.floor(rnd() * pool.length)], u = rnd();
+      const r = [lerp(p[0], q[0], u), lerp(p[1], q[1], u)];
+      pts.push(r); dots.push(mk("circle", { cx: r[0].toFixed(1), cy: r[1].toFixed(1), r: 4.5, fill: INK, opacity: 0 }, layer));
+    }
+    const span = Math.max(6, T("mk02never") - tbb + 1.5), counter = $("blendN");
+    let shown = 0;
+    liveIn(tbb, tbb + span, (t) => {
+      const n = Math.round(N * Math.pow((t - tbb) / span, 1.6));
+      for (let k = Math.min(n, shown); k < Math.max(n, shown); k++) dots[k].setAttribute("opacity", k < n ? 0.85 : 0);
+      shown = n; counter.textContent = n.toLocaleString("en-US");
+    });
+    tl.to(band, { opacity: 1, duration: 0.4 }, T("mk02never"));
+    tl.fromTo(band, { attr: { "stroke-width": 7 } }, { attr: { "stroke-width": 13 }, duration: 0.35, yoyo: true, repeat: 1, immediateRender: false }, T("mk02never") + 0.2);
+  })();
+
+  // 02a: the nails as ideas (illustration), then the long blend.
+  swap("#p02aa", "#p02ab", T("mk02ains"));
+  (() => {
+    const svg = $("board02a"), b = board(svg);
+    bandPath(b.bandLayer, [[0, 0, BAND0]]);
+    // Labels sit outside the band, pushed out from its centre, so no label covers a nail or the band.
+    const names = [[0, "calculus"], [1, "primes"], [2, "geometry"], [3, "algebra"], [4, "graphs"], [5, "topology"], [6, "logic"]];
+    const g = mk("g", {}, svg);
+    names.forEach(([i, s]) => { const p = ART.NAILS[i], v = [p[0] - C0[0], p[1] - C0[1]], L = Math.hypot(...v), u = [v[0] / L, v[1] / L]; txt({ class: "lbl", x: p[0] + u[0] * 34, y: p[1] + u[1] * 44 + 14, "text-anchor": u[0] > 0.35 ? "start" : u[0] < -0.35 ? "end" : "middle", style: "font-size: 42px" }, s, g); });
+    show(g, T("mk02aidea") + 0.3, 0.6);
+    const s2 = $("board02b"), b2 = board(s2);
+    bandPath(b2.bandLayer, [[0, 0, BAND0]]);
+    const p = ART.NAILS[1], q = ART.NAILS[5];
+    const ln = mk("path", { d: P([p, q]), stroke: INK, "stroke-width": 9, "stroke-linecap": "round", fill: "none" }, s2);
+    drawEl(ln, T("mk02abl") + 0.2, 1.4);
+    const dot = mk("circle", { cx: lerp(p[0], q[0], 0.45), cy: lerp(p[1], q[1], 0.45), r: 18, fill: INK, opacity: 0 }, s2);
+    show(dot, T("mk02abl") + 1.6);
+    tl.fromTo("#p02ab .quote:last-child", { scale: 1 }, { scale: 1.04, duration: 0.3, yoyo: true, repeat: 1, immediateRender: false }, T("mk02ahold"));
+  })();
+
+  // 02b: Euler's point outside the band; the band stretches. Then solving against building, then the polytope of ideas.
+  swap("#p02ba", "#p02bb", T("mk02bline"));
+  swap("#p02bb", "#p02bc", T("mk02boct"));
+  (() => {
+    const svg = $("board02e"), b = board(svg), tout = T("mk02bout"), teul = T("mk02beul");
+    bandPath(b.bandLayer, [[0, 0, BAND0], [teul + 0.4, 1.6, BANDOUT]]);
+    const e = mk("g", {}, svg);
+    nail(e, ART.OUTSIDE, 16);
+    mk("circle", { cx: ART.OUTSIDE[0], cy: ART.OUTSIDE[1], r: 30, fill: "none", stroke: INK, "stroke-width": 4 }, e);
+    show(e, tout);
+    const lab = txt({ class: "lbl", x: 985, y: 62, "text-anchor": "end", style: "font-size: 42px" }, "Euler: calculus meets the primes", svg);
+    show(lab, at("[data-scene='02b-euler'] .ss-portrait") + 0.4);
+    // Solve: one question, one answer. Build: a new language, then questions and answers fanning out of it.
+    const s = $("solve02");
+    const box = (svg, x, y, w, h, label, stroke, cls = "lbl") => { const g = mk("g", {}, svg); mk("rect", { x, y, width: w, height: h, rx: 14, fill: "rgba(242,240,230,0.05)", stroke, "stroke-width": 4 }, g); txt({ class: cls, x: x + w / 2, y: y + h / 2 + 13, "text-anchor": "middle" }, label, g); return g; };
+    box(s, 40, 100, 160, 100, "?", INK, "mth");
+    mk("path", { d: "M220,150 L400,150", stroke: INK, "stroke-width": 5 }, s); mk("path", { d: arrowHead(220, 150, 420, 150), fill: INK }, s);
+    box(s, 440, 100, 160, 100, "✓", GREEN, "mth");
+    const bd = $("build02");
+    box(bd, 20, 110, 190, 80, "language", INK);
+    [60, 150, 240].forEach((y, k) => {
+      mk("path", { d: `M214,150 L330,${y}`, stroke: INK, "stroke-width": 4 }, bd);
+      box(bd, 334, y - 34, 90, 68, "?", INK, "mth");
+      mk("path", { d: `M430,${y} L500,${y}`, stroke: INK, "stroke-width": 4 }, bd);
+      box(bd, 506, y - 34, 90, 68, "✓", GREEN, "mth");
+    });
+    // The polytope of ideas: a star of spikes; the gaps fill toward the band round its tips; then a new spike.
+    const st = $("star02"), c = [380, 330], n = 7, R = 270, r = 105, rot = -Math.PI / 2;
+    const starPts = [], tips = [];
+    for (let k = 0; k < 2 * n; k++) { const a = rot + (k * Math.PI) / n, rr = k % 2 ? r : R; starPts.push([c[0] + rr * Math.cos(a), c[1] + rr * Math.sin(a)]); if (!(k % 2)) tips.push(starPts[k]); }
+    const hullPts = starPts.map((p, k) => (k % 2 ? [(starPts[k - 1][0] + starPts[(k + 1) % (2 * n)][0]) / 2, (starPts[k - 1][1] + starPts[(k + 1) % (2 * n)][1]) / 2] : p));
+    const fillP = mk("path", { d: P(starPts, true), fill: "rgba(143, 211, 244, 0.22)", stroke: "none" }, st);
+    mk("path", { d: P(tips, true), fill: "none", stroke: BLUE, "stroke-width": 4, "stroke-dasharray": "12 10", opacity: 0.8 }, st);
+    mk("path", { d: P(starPts, true), fill: "rgba(242, 240, 230, 0.10)", stroke: INK, "stroke-width": 5, "stroke-linejoin": "round" }, st);
+    tips.forEach((p) => nail(st, p, 11));
+    const tf = T("mk02bfill"), ts = T("mk02bslow");
+    liveIn(tf, ts + 2.5, (t) => {
+      const u = t < ts ? 0.75 * ease((t - tf) / Math.max(0.5, ts - tf)) : 0.75 + 0.2 * clamp((t - ts) / 2.5, 0, 1);
+      fillP.setAttribute("d", P(mix(starPts, hullPts, u), true));
+    });
+    const a = rot + (3 * Math.PI) / n, b1 = mix([starPts[3]], [starPts[2]], 0.6)[0], b2 = mix([starPts[3]], [starPts[4]], 0.6)[0], spikeTip = [c[0] + 340 * Math.cos(a), c[1] + 340 * Math.sin(a)];
+    const sp = mk("path", { d: P([b1, spikeTip, b2]), fill: "rgba(242,240,230,0.10)", stroke: INK, "stroke-width": 5, "stroke-linejoin": "round" }, st);
+    const spn = nail(st, spikeTip, 13);
+    show(sp, T("mk02bspike"), 0.6); show(spn, T("mk02bspike") + 0.4, 0.3);
+
+  })();
+
+  // 02c: the stack, Lichtman, the three questions.
+  swap("#p02ca", "#p02cb", T("mk02cnum"));
+  swap("#p02cb", "#p02cc", T("mk02cbig"));
+  tl.fromTo("#top02c", { scale: 1 }, { scale: 1.04, duration: 0.35, yoyo: true, repeat: 1, immediateRender: false }, T("mk02cfirst"));
+  tl.to("#stack02c .use", { borderColor: "#f2f0e6", duration: 0.3, stagger: 0.12 }, T("mk02csix"));
+
+  // A small square grid of numbers in an SVG: cells of size s from (x, y); returns the cell groups.
+  const cells = (svg, x, y, cols, rows, s, vals, opts = {}) => {
+    const out = [];
+    for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+      const g = mk("g", {}, svg), v = vals[r * cols + c];
+      mk("rect", { x: x + c * s, y: y + r * s, width: s - 6, height: s - 6, rx: 8, fill: opts.fill ?? "rgba(242,240,230,0.06)", stroke: opts.stroke ?? MUTED, "stroke-width": 2.5 }, g);
+      txt({ class: "mth", x: x + c * s + (s - 6) / 2, y: y + r * s + (s - 6) / 2 + 14, "text-anchor": "middle", style: `font-size: ${opts.size ?? 38}px; fill: ${opts.on && opts.on(v) ? GOLD : INK}` }, String(v), g);
+      out.push(g);
+    }
+    return out;
+  };
+  const line = (svg, a, b, stroke, w = 6, extra = {}) => mk("line", { x1: a[0], y1: a[1], x2: b[0], y2: b[1], stroke, "stroke-width": w, "stroke-linecap": "round", ...extra }, svg);
+  const site = (svg, p, name, dy = 56, r = 15) => { const g = mk("g", {}, svg); nail(g, p, r); if (name) txt({ class: "lbl", x: p[0], y: p[1] + dy, "text-anchor": "middle", style: "fill: " + VIOLET }, name, g); return g; };
+  const wire = (svg, a, b, w = 10) => line(svg, a, b, GOLD, w);
+  const tagBox = (svg, x, y, s, color, size = 32, anchor = "middle") => {
+    const g = mk("g", {}, svg), w = s.length * size * 0.62 + 36;
+    const x0 = anchor === "middle" ? x - w / 2 : anchor === "end" ? x - w : x;
+    mk("rect", { x: x0, y: y - size - 6, width: w, height: size + 26, rx: 12, fill: "rgba(14,20,18,0.92)", stroke: color, "stroke-width": 3 }, g);
+    txt({ x: x0 + w / 2, y: y + 4, "text-anchor": "middle", style: `font-size: ${size}px; font-weight: 600; fill: ${color}` }, s, g);
+    return g;
+  };
+
+  // 03: arrays, then dots with legs.
+  (() => {
+    const s = $("t03"), X = [270, 800, 1330];
+    const heads = [["a list: 1 index", X[0]], ["a matrix: 2 indices", X[1]], ["3 indices or more", X[2]]];
+    const gl = mk("g", {}, s), gm = mk("g", {}, s), gc = mk("g", {}, s);
+    txt({ class: "lbl", x: X[0], y: 60, "text-anchor": "middle" }, heads[0][0], gl);
+    cells(gl, X[0] - 168, 170, 4, 1, 84, [3, 1, 4, 1]);
+    txt({ x: X[0], y: 330, "text-anchor": "middle", style: "font-size: 32px" }, "shape (4,)", gl);
+    txt({ class: "lbl", x: X[1], y: 60, "text-anchor": "middle" }, heads[1][0], gm);
+    cells(gm, X[1] - 126, 100, 3, 3, 84, [2, 7, 1, 8, 2, 8, 1, 8, 2]);
+    txt({ x: X[1], y: 400, "text-anchor": "middle", style: "font-size: 32px" }, "shape (3, 3)", gm);
+    txt({ x: X[1] - 150, y: 230, "text-anchor": "end", style: "font-size: 30px" }, "rows", gm);
+    txt({ class: "lbl", x: X[2], y: 60, "text-anchor": "middle" }, heads[2][0], gc);
+    // The cube: back layer offset up and right, then the front layer over it.
+    const cs = 76, cx0 = X[2] - 120, cy0 = 190, dx = 92, dy = -86;
+    cells(gc, cx0 + dx, cy0 + dy, 2, 2, cs, [5, 6, 7, 8], { fill: "rgba(30,40,36,0.95)", stroke: LINE, size: 34 });
+    [[0, 0], [2 * cs - 6, 0], [0, 2 * cs - 6], [2 * cs - 6, 2 * cs - 6]].forEach(([ox, oy]) => line(gc, [cx0 + ox, cy0 + oy], [cx0 + dx + ox, cy0 + dy + oy], LINE, 2.5));
+    cells(gc, cx0, cy0, 2, 2, cs, [1, 2, 3, 4], { fill: "rgba(40,52,47,0.98)" });
+    txt({ x: cx0 + 2 * cs + dx + 6, y: cy0 + dy + 30, style: "font-size: 28px" }, "k = 1", gc); txt({ x: cx0 - 14, y: cy0 + 2 * cs - 20, "text-anchor": "end", style: "font-size: 28px" }, "k = 0", gc);
+    txt({ x: X[2], y: 400, "text-anchor": "middle", style: "font-size: 32px" }, "shape (2, 2, 2)", gc);
+    show(gl, T("mk03list")); show(gm, T("mk03mat")); show(gc, T("mk03three"));
+    const arr = txt({ x: 800, y: 470, "text-anchor": "middle", style: "font-size: 34px; fill: " + INK }, "all three: just arrays, np.ndim = 1, 2, 3", s);
+    show(arr, T("mk03arr"));
+    // The drawing: a dot per array, a leg per index.
+    const legs = [[[-120, 0, "i"]], [[-120, 0, "i"], [120, 0, "j"]], [[-110, 40, "i"], [110, 40, "j"], [0, -110, "k"]]];
+    const names = ["a vector", "a matrix", "a three-index tensor"];
+    const tvec = T("mk03vec"), tm = T("mk03mat2"), t3 = T("mk03three3"), tdot = T("mk03dot");
+    X.forEach((x, k) => {
+      const d = tensorDot(s, x, 650, legs[k]);
+      show(d.g, tdot + k * 0.15, 0.3);
+      const tl0 = [tvec, tm, t3][k];
+      d.legs.forEach((lg) => show(lg, tl0 + 0.1, 0.4));
+      const nm = txt({ class: "lbl", x, y: 780, "text-anchor": "middle" }, names[k], s);
+      show(nm, tl0 + 0.2);
+    });
+  })();
+
+  // 03a: A and B, the j legs join, the sum; then one dot, A times B; then a network.
+  (() => {
+    const s = $("t03a"), y = 190, xa = 330, xb = 930, mid = (xa + xb) / 2;
+    const A = tensorDot(s, xa, y, [[-150, 0, "i"]], { name: "A" }), B = tensorDot(s, xb, y, [[150, 0, "k"]], { name: "B" });
+    const ja = line(s, [xa, y], [xa + 150, y], INK, 6), jb = line(s, [xb, y], [xb - 150, y], INK, 6);
+    const la = txt({ class: "mth", x: xa + 183, y: y + 14, "text-anchor": "middle", style: "font-style: italic" }, "j", s);
+    const lb = txt({ class: "mth", x: xb - 183, y: y + 14, "text-anchor": "middle", style: "font-style: italic" }, "j", s);
+    s.appendChild(A.g); s.appendChild(B.g);
+    const tA = T("mk03aA"), tB = T("mk03aB"), tj = T("mk03ajoin"), tm = T("mk03amul");
+    [A.g, ja, la].forEach((e) => show(e, tA)); [B.g, jb, lb].forEach((e) => show(e, tB));
+    tl.to(ja, { attr: { x2: mid }, duration: 0.9, ease: "power2.inOut" }, tj);
+    tl.to(jb, { attr: { x2: mid }, duration: 0.9, ease: "power2.inOut" }, tj);
+    tl.to([la, lb], { opacity: 0, duration: 0.3 }, tj + 0.3);
+    const lj = txt({ x: mid, y: y - 34, "text-anchor": "middle", style: "font-size: 32px; fill: " + INK }, "j: summed over", s);
+    show(lj, tj + 0.9);
+    // Merge: A and B slide to the middle and become one dot with legs i and k.
+    const AB = tensorDot(s, mid, y, [[-170, 0, "i"], [170, 0, "k"]], { name: "AB", r: 34 });
+    show(AB.g, tm + 0.7, 0.4);
+    tl.to([A.g, ja, la, lj], { x: mid - xa, opacity: 0, duration: 0.8, ease: "power2.in" }, tm);
+    tl.to([B.g, jb, lb], { x: mid - xb, opacity: 0, duration: 0.8, ease: "power2.in" }, tm);
+    const cap = txt({ class: "lbl", x: mid, y: y + 110, "text-anchor": "middle" }, "A times B", s);
+    show(cap, tm + 0.9);
+    const lo = txt({ x: mid, y: y + 160, "text-anchor": "middle", style: "font-size: 30px" }, "legs left: i (a row), k (a column)", s);
+    show(lo, T("mk03adots") + 0.4);
+    // A network: five dots joined leg to leg, three legs left free.
+    const net = mk("g", {}, s), N = [[1290, 90], [1480, 70], [1390, 190], [1290, 300], [1500, 290]];
+    [[0, 1], [0, 2], [1, 2], [2, 3], [2, 4], [3, 4]].forEach(([a, b]) => line(net, N[a], N[b], INK, 5));
+    [[0, [1220, 40]], [1, [1560, 30]], [4, [1570, 340]]].forEach(([a, e]) => line(net, N[a], e, INK, 5));
+    N.forEach((p) => mk("circle", { cx: p[0], cy: p[1], r: 20, fill: INK }, net));
+    txt({ class: "lbl", x: 1395, y: 370, "text-anchor": "middle" }, "a tensor network", net);
+    show(net, T("mk03anet"), 0.5);
+  })();
+
+  // 03b: the plane of sites; legs pinned to them; a local map is free; a link between sites is not.
+  (() => {
+    const s = $("t03b");
+    mk("rect", { x: 80, y: 120, width: 1440, height: 640, rx: 20, fill: "rgba(242,240,230,0.03)", stroke: LINE, "stroke-width": 3 }, s);
+    for (let x = 200; x < 1520; x += 120) line(s, [x, 124], [x, 756], "rgba(242,240,230,0.05)", 2);
+    for (let y = 240; y < 760; y += 120) line(s, [84, y], [1516, y], "rgba(242,240,230,0.05)", 2);
+    txt({ x: 100, y: 108, style: "font-size: 30px" }, "a plane of sites", s);
+    const X = [300, 560], Y = [1280, 560], Z = [800, 260], c = [800, 470];
+    const legs = [X, Y, Z].map((p) => line(s, c, c, INK, 6));
+    const dot = mk("circle", { cx: c[0], cy: c[1], r: 28, fill: INK }, s);
+    const sites = [[X, "x", 56], [Y, "y", 56], [Z, "z", -30]].map(([p, n, dy]) => site(s, p, n, dy));
+    const tw = T("mk03bwhere");
+    [X, Y, Z].forEach((p, k) => { tl.set(legs[k], { attr: { x2: c[0] + (p[0] - c[0]) * 0.25, y2: c[1] + (p[1] - c[1]) * 0.25 } }, 0); tl.to(legs[k], { attr: { x2: p[0], y2: p[1] }, duration: 1, ease: "power2.inOut" }, tw + 0.1); });
+    sites.forEach((g) => show(g, tw, 0.4));
+    // A machine at each site: a box with a gear.
+    const tmach = T("mk03bmach"), gears = [];
+    [X, Y, Z].forEach((p, k) => {
+      const g = mk("g", {}, s), bx = p[0] - 60, by = p[1] + (k === 2 ? 90 : 110);
+      mk("rect", { x: bx - 46, y: by - 34, width: 92, height: 68, rx: 12, fill: "rgba(14,20,18,0.92)", stroke: MUTED, "stroke-width": 3 }, g);
+      const gr = mk("path", { d: gearPath(bx, by, 24), fill: MUTED }, g); gears.push([gr, bx, by]);
+      mk("circle", { cx: bx, cy: by, r: 8, fill: "#1b2723" }, g);
+      show(g, tmach + k * 0.2);
+    });
+    const tlin = T("mk03blin");
+    const [g0, gx, gy] = gears[0];
+    liveIn(tlin, tlin + 6, (t) => g0.setAttribute("transform", `rotate(${((t - tlin) * 90).toFixed(1)} ${gx} ${gy})`));
+    const free = tagBox(s, 480, 700, "local map: free", INK, 34);
+    show(free, tlin + 0.3);
+    const tlink = T("mk03blink");
+    const lk = line(s, Y, Z, GOLD, 7, { "stroke-dasharray": "18 14" });
+    drawEl(lk, tlink, 0.9);
+    const nf = tagBox(s, 1330, 250, "shared: not free", GOLD, 34);
+    show(nf, tlink + 0.6);
+    const no = tagBox(s, 1330, 330, "no machine can do it alone", CORAL, 30);
+    show(no, tlink + 1.0);
+    const q = txt({ class: "lbl", x: 800, y: 60, "text-anchor": "middle", style: "font-size: 48px; fill: " + GOLD }, "how much is shared between the sites?", s);
+    show(q, T("mk03bshared"));
+  })();
+
+  // 03c: the identity, pulled apart into a wire; a shared bit; a cable.
+  (() => {
+    const m = $("id03c");
+    txt({ x: 40, y: 110, "text-anchor": "middle", style: "font-size: 30px" }, "0", m); txt({ x: 40, y: 206, "text-anchor": "middle", style: "font-size: 30px" }, "1", m);
+    txt({ x: 150, y: 40, "text-anchor": "middle", style: "font-size: 30px" }, "0", m); txt({ x: 250, y: 40, "text-anchor": "middle", style: "font-size: 30px" }, "1", m);
+    txt({ x: 200, y: 290, "text-anchor": "middle", style: "font-size: 30px" }, "column", m);
+    txt({ x: 14, y: 290, style: "font-size: 30px" }, "row", m);
+    cells(m, 100, 60, 2, 2, 100, [1, 0, 0, 1], { on: (v) => v === 1, size: 48 });
+    const s = $("t03c"), x = [200, 470], y = [940, 470], c = [570, 250];
+    const lr = line(s, c, c, INK, 6), lc = line(s, c, c, INK, 6);
+    const lrl = txt({ x: c[0] - 120, y: c[1] - 30, "text-anchor": "middle", style: "font-size: 30px; fill: " + INK }, "row leg", s);
+    const lcl = txt({ x: c[0] + 120, y: c[1] - 30, "text-anchor": "middle", style: "font-size: 30px; fill: " + INK }, "column leg", s);
+    const dot = mk("circle", { cx: c[0], cy: c[1], r: 28, fill: INK }, s);
+    const sx = site(s, x, "site x"), sy = site(s, y, "site y");
+    const tw = T("mk03cwire"), tp = T("mk03cput");
+    [lr, lc, dot, lrl, lcl].forEach((e) => show(e, tw));
+    tl.set(lr, { attr: { x2: c[0] - 120, y2: c[1] } }, 0); tl.set(lc, { attr: { x2: c[0] + 120, y2: c[1] } }, 0);
+    [sx, sy].forEach((e) => show(e, tp));
+    tl.to(lr, { attr: { x2: x[0], y2: x[1] }, duration: 1, ease: "power2.inOut" }, tp + 0.2);
+    tl.to(lc, { attr: { x2: y[0], y2: y[1] }, duration: 1, ease: "power2.inOut" }, tp + 0.9);
+    const w = wire(s, x, y, 12);
+    s.insertBefore(w, sx);
+    drawEl(w, tp + 2.0, 0.9);
+    tl.to([lr, lc, dot, lrl, lcl], { opacity: 0, duration: 0.5 }, tp + 2.4);
+    const wl = txt({ class: "lbl", x: 570, y: 530, "text-anchor": "middle", style: "fill: " + GOLD }, "a wire", s);
+    show(wl, tp + 2.6);
+    // First reading: both ends always read the same label.
+    const tb = T("mk03cbit"), tc = T("mk03ccable");
+    const rx = tagBox(s, x[0], x[1] - 70, "0", GOLD, 56), ry = tagBox(s, y[0], y[1] - 70, "0", GOLD, 56);
+    const vx = rx.querySelector("text"), vy = ry.querySelector("text");
+    show(rx, tb); show(ry, tb); hide(rx, tc); hide(ry, tc);
+    liveIn(tb, tc, (t) => { const v = String(Math.floor((t - tb) / 1.3) % 2); vx.textContent = v; vy.textContent = v; });
+    const sb = txt({ class: "lbl", x: 570, y: 600, "text-anchor": "middle", style: "fill: " + GOLD }, "one shared bit: both ends see the same", s);
+    show(sb, tb + 0.3); hide(sb, tc);
+    // Second reading: a leg at x joins the wire and comes out at y.
+    const Tt = [200, 160];
+    const leg = mk("path", { d: P([Tt, x]), stroke: INK, "stroke-width": 6, fill: "none", "stroke-linecap": "round" }, s);
+    const tdot = mk("circle", { cx: Tt[0], cy: Tt[1], r: 26, fill: INK }, s);
+    const tlab = txt({ class: "lbl", x: Tt[0] + 50, y: Tt[1] - 30, style: "font-size: 34px" }, "another tensor's leg, at x", s);
+    [leg, tdot, tlab].forEach((e) => show(e, tc + 0.2));
+    const tj = T("mk03cjoin"), tn = T("mk03cnow");
+    const pulse = mk("circle", { cx: x[0], cy: x[1], r: 20, fill: INK, opacity: 0 }, s);
+    show(pulse, tj + 0.2, 0.2);
+    liveIn(tj + 0.4, tn + 0.6, (t) => {
+      const u = ease((t - tj - 0.4) / Math.max(0.8, tn + 0.6 - tj - 0.4)), p = [lerp(x[0], y[0], u), lerp(x[1], y[1], u)];
+      pulse.setAttribute("cx", p[0].toFixed(1)); pulse.setAttribute("cy", p[1].toFixed(1));
+      leg.setAttribute("d", P(u < 1 ? [Tt, x, p] : [Tt, y]));
+    });
+    tl.to(w, { opacity: 0.25, duration: 0.5 }, tn + 0.8); tl.to(pulse, { opacity: 0, duration: 0.3 }, tn + 0.8);
+    const mv = txt({ class: "lbl", x: 570, y: 680, "text-anchor": "middle" }, "the wire moved the leg from x to y", s);
+    show(mv, T("mk03cmoves"));
+  })();
+
+  // 04: a wire's worth and a bigger tensor's; the three rules, each drawn.
+  swap("#p04a", "#p04b", T("mk04num"));
+  (() => {
+    const s = $("t04"), x = [160, 170], y = [700, 170];
+    const g1 = mk("g", {}, s);
+    wire(g1, x, y); site(g1, x, "x"); site(g1, y, "y");
+    tagBox(g1, 430, 110, "worth: ?", GOLD, 40);
+    const g2 = mk("g", {}, s), c = [500, 470], S = [[200, 380], [330, 610], [640, 620], [860, 470], [760, 330]];
+    S.forEach((p) => line(g2, c, p, INK, 6));
+    mk("circle", { cx: c[0], cy: c[1], r: 30, fill: INK }, g2);
+    S.forEach((p) => nail(g2, p, 15));
+    tagBox(g2, 500, 380, "worth: ?", GOLD, 40);
+    show(g2, T("mk04big"));
+    // Rule one: a gear at a site; the number can only stay or drop.
+    const r1 = $("r1");
+    const d1 = tensorDot(r1, 110, 125, [[150, 0, ""]]);
+    nail(r1, [260, 125], 15);
+    mk("path", { d: gearPath(330, 125, 34), fill: MUTED }, r1); mk("circle", { cx: 330, cy: 125, r: 11, fill: "#1b2723" }, r1);
+    txt({ x: 330, y: 210, "text-anchor": "middle", style: "font-size: 30px" }, "any map, here", r1);
+    void d1;
+    // Rule two: two tensors at once: two wires between the same sites.
+    const r2 = $("r2");
+    wire(r2, [90, 90], [350, 90], 9); wire(r2, [90, 170], [350, 170], 9);
+    [[90, 90], [350, 90], [90, 170], [350, 170]].forEach((p) => nail(r2, p, 13));
+    txt({ class: "lbl", x: 220, y: 70, "text-anchor": "middle" }, "S", r2); txt({ class: "lbl", x: 220, y: 230, "text-anchor": "middle" }, "T", r2);
+    // Rule three: a block diagonal matrix.
+    const r3 = $("r3");
+    mk("rect", { x: 110, y: 10, width: 112, height: 112, rx: 8, fill: "rgba(242,240,230,0.14)", stroke: INK, "stroke-width": 3 }, r3);
+    mk("rect", { x: 222, y: 122, width: 112, height: 112, rx: 8, fill: "rgba(242,240,230,0.14)", stroke: INK, "stroke-width": 3 }, r3);
+    txt({ class: "mth", x: 166, y: 80, "text-anchor": "middle" }, "S", r3); txt({ class: "mth", x: 278, y: 192, "text-anchor": "middle" }, "T", r3);
+    txt({ class: "mth", x: 278, y: 80, "text-anchor": "middle", style: "fill: " + MUTED }, "0", r3); txt({ class: "mth", x: 166, y: 192, "text-anchor": "middle", style: "fill: " + MUTED }, "0", r3);
+  })();
+
+  // 04a: three worked cuts, then the logarithm.
+  (() => {
+    // Each panel: the sites and the cut first, then the wire, then the matrix across the cut and its rank.
+    const s = $("t04a"), W = 540, MY = 270;
+    const panel = (k, wires, mat, rank, log, tFrame, tShow, tLog, tMat = tShow) => {
+      const x0 = k * W, fr = mk("g", {}, s), g = mk("g", {}, s), ns = mk("g", {}, s), cx = x0 + 260;
+      mk("rect", { x: x0 + 20, y: 0, width: 480, height: 240, rx: 16, fill: "rgba(242,240,230,0.03)", stroke: LINE, "stroke-width": 2 }, fr);
+      line(fr, [cx, -10], [cx, 250], PINK, 6, { "stroke-dasharray": "16 10" });
+      wires.forEach(([a, b]) => { wire(g, [x0 + a[0], a[1]], [x0 + b[0], b[1]], 9); nail(ns, [x0 + a[0], a[1]], 14); nail(ns, [x0 + b[0], b[1]], 14); });
+      show(ns, tFrame);
+      const mg = mk("g", {}, g); show(mg, tMat);
+      cells(mg, cx - (mat.c * mat.s) / 2, MY, mat.c, mat.r, mat.s, mat.v, { on: (v) => v === 1, size: mat.size });
+      const rk = txt({ class: "lbl", x: cx, y: MY + mat.r * mat.s + 40, "text-anchor": "middle" }, rank, mg);
+      show(fr, tFrame); show(g, tShow);
+      const lg = txt({ class: "mth", x: cx, y: 600, "text-anchor": "middle", style: "fill: " + GOLD }, log, s);
+      show(lg, tLog);
+      return { g, rk };
+    };
+    const I4 = [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1], tSplit = at("[data-scene='04a-rank'] .chip.pink");
+    panel(0, [[[120, 120], [400, 120]]], { c: 2, r: 2, s: 90, v: [1, 0, 0, 1], size: 44 }, "rank 2", "log₂ 2 = 1 bit", tSplit, T("mk04atry") + 0.2, T("mk04abit"), T("mk04asep") + 0.8);
+    panel(1, [[[70, 70], [200, 180]]], { c: 1, r: 4, s: 54, v: [1, 0, 0, 1], size: 34 }, "rank 1", "log₂ 1 = 0", T("mk04asame") - 0.3, T("mk04asame"), T("mk04alog") + 0.4);
+    panel(2, [[[110, 75], [410, 75]], [[110, 165], [410, 165]]], { c: 4, r: 4, s: 54, v: I4, size: 34 }, "rank 4", "log₂ 4 = 2 bits", T("mk04awires") - 0.3, T("mk04awires"), T("mk04abits"));
+    const x2 = txt({ class: "lbl", x: 2 * W + 420, y: MY + 4 * 54 + 40, "text-anchor": "middle", style: "fill: " + INK }, "= 2 × 2", s);
+    show(x2, T("mk04atimes"));
+  })();
+
+  // 04b: two wires joined at y; the triangle inequality; one cut: two islands.
+  (() => {
+    const s = $("t04b"), x = [150, 400], y = [500, 120], z = [850, 400];
+    const wxy = wire(s, x, y), wyz = wire(s, y, z), wxz = wire(s, x, z);
+    [["x", x, 56], ["y", y, -34], ["z", z, 56]].forEach(([n, p, dy]) => site(s, p, n, dy));
+    const td = T("mk04bdist"), tt = T("mk04btake"), ta = T("mk04banother"), tj = T("mk04bjoin"), tdir = T("mk04bdirect");
+    drawEl(wxy, Math.min(td + 0.4, tt), 0.8); drawEl(wyz, ta, 0.8);
+    const dxy = txt({ class: "lbl", x: 270, y: 230, "text-anchor": "end", style: "fill: " + GOLD }, "d(x, y)", s);
+    const dyz = txt({ class: "lbl", x: 730, y: 230, "text-anchor": "start", style: "fill: " + GOLD }, "d(y, z)", s);
+    show(dxy, Math.min(td + 0.6, tt)); show(dyz, ta + 0.4);
+    const gear = mk("g", {}, s);
+    mk("path", { d: gearPath(y[0] + 90, y[1] + 10, 26), fill: MUTED }, gear); mk("circle", { cx: y[0] + 90, cy: y[1] + 10, r: 9, fill: "#1b2723" }, gear);
+    show(gear, tj);
+    liveIn(tj, tj + 4, (t) => gear.setAttribute("transform", `rotate(${((t - tj) * 90).toFixed(1)} ${y[0] + 90} ${y[1] + 10})`));
+    drawEl(wxz, tj + 1.2, 1.0);
+    const dxz = txt({ class: "lbl", x: 500, y: 460, "text-anchor": "middle", style: "fill: " + GOLD }, "d(x, z)", s);
+    show(dxz, tj + 1.8);
+    tl.to([wxy, wyz], { opacity: 0.45, duration: 0.4 }, tdir);
+    const det = mk("path", { d: P([[x[0], x[1] - 40], [y[0], y[1] - 40], [z[0], z[1] - 40]]), stroke: INK, "stroke-width": 4, "stroke-dasharray": "10 10", fill: "none" }, s);
+    show(det, T("mk04bdetour"));
+    const dl = txt({ x: 330, y: 160, "text-anchor": "end", style: "font-size: 30px; fill: " + INK }, "the detour", s);
+    show(dl, T("mk04bdetour"));
+    // One cut: two islands at distance one.
+    const ig = mk("g", {}, s);
+    mk("ellipse", { cx: 260, cy: 630, rx: 200, ry: 100, fill: "rgba(242,240,230,0.06)", stroke: LINE, "stroke-width": 3 }, ig);
+    mk("ellipse", { cx: 740, cy: 630, rx: 200, ry: 100, fill: "rgba(242,240,230,0.06)", stroke: LINE, "stroke-width": 3 }, ig);
+    line(ig, [500, 575], [500, 750], PINK, 6, { "stroke-dasharray": "16 10" });
+    [[190, 610], [320, 660], [690, 600], [800, 660]].forEach((p) => nail(ig, p, 14));
+    mk("path", { d: "M330,600 L670,600", stroke: INK, "stroke-width": 4 }, ig);
+    mk("path", { d: arrowHead(330, 600, 680, 600), fill: INK }, ig);
+    txt({ class: "lbl", x: 500, y: 560, "text-anchor": "middle" }, "distance 1", ig);
+    txt({ x: 255, y: 715, "text-anchor": "middle", style: "font-size: 30px" }, "0 inside", ig);
+    txt({ x: 745, y: 715, "text-anchor": "middle", style: "font-size: 30px" }, "0 inside", ig);
+    show(ig, T("mk04bisl"));
+    tl.to([wxy, wyz, wxz, dxy, dyz, dxz, det, dl, gear], { opacity: 0.25, duration: 0.4 }, T("mk04brank"));
+  })();
+
+  // 04c: a plane of sites, lifted into three dimensions; a thousand; a ruler along a wire.
+  (() => {
+    const s = $("t04c");
+    const W3 = [[-260, -120, 60], [-120, 90, 150], [40, -150, 110], [180, 40, 190], [280, -60, 40], [-30, 140, 80], [100, 170, 160]];
+    const plane = mk("path", { fill: "rgba(242,240,230,0.05)", stroke: LINE, "stroke-width": 3 }, s);
+    const stems = W3.map(() => line(s, [0, 0], [0, 0], MUTED, 3, { "stroke-dasharray": "6 6" }));
+    const dots = W3.map(() => { const g = mk("g", {}, s); mk("circle", { cx: 0, cy: 0, r: 15, fill: VIOLET, stroke: "#2a2440", "stroke-width": 3 }, g); return g; });
+    const tp = T("mk04cplane"), t3 = T("mk04cthree");
+    const proj = (p, phi, h) => [500 + p[0], 280 + p[1] * Math.cos(phi) - p[2] * h * Math.sin(phi)];
+    const drawAt = (t) => {
+      const u = ease((t - t3) / 2), phi = u * 1.05, h = u;
+      plane.setAttribute("d", P([[-340, -200, 0], [340, -200, 0], [340, 200, 0], [-340, 200, 0]].map((p) => proj(p, phi, h)), true));
+      W3.forEach((p, k) => { const a = proj([p[0], p[1], 0], phi, h), b = proj(p, phi, h); stems[k].setAttribute("x1", a[0]); stems[k].setAttribute("y1", a[1]); stems[k].setAttribute("x2", b[0]); stems[k].setAttribute("y2", b[1]); dots[k].setAttribute("transform", `translate(${b[0].toFixed(1)} ${b[1].toFixed(1)})`); });
+    };
+    drawAt(0);
+    liveIn(t3, t3 + 2, drawAt);
+    [plane, ...dots].forEach((e) => show(e, Math.min(tp, sceneStart("04c-question") + 0.3)));
+    stems.forEach((e) => show(e, t3));
+    const lab2 = txt({ class: "lbl", x: 500, y: 40, "text-anchor": "middle" }, "on a plane", s);
+    show(lab2, tp); hide(lab2, t3);
+    const lab3 = txt({ class: "lbl", x: 500, y: 40, "text-anchor": "middle" }, "in three dimensions", s);
+    show(lab3, t3 + 0.2); hide(lab3, T("mk04cthou"));
+    const lab4 = txt({ class: "lbl", x: 500, y: 40, "text-anchor": "middle" }, "in a thousand: no picture, same question", s);
+    show(lab4, T("mk04cthou"));
+    // The ruler: a wire between two sites, and the length it reads.
+    const tr = T("mk04cruler"), rg = mk("g", {}, s), u = [170, 600], v = [770, 600];
+    wire(rg, u, v, 10); nail(rg, u, 15); nail(rg, v, 15);
+    txt({ class: "lbl", x: u[0], y: u[1] - 30, "text-anchor": "middle", style: "fill: " + VIOLET }, "u", rg);
+    txt({ class: "lbl", x: v[0], y: v[1] - 30, "text-anchor": "middle", style: "fill: " + VIOLET }, "v", rg);
+    mk("rect", { x: 150, y: 630, width: 640, height: 60, rx: 6, fill: "#ecebe2" }, rg);
+    for (let k = 0; k <= 30; k++) { const xx = 170 + k * 20; line(rg, [xx, 630], [xx, k % 10 === 0 ? 666 : k % 5 === 0 ? 656 : 646], "#1b2723", 3); }
+    [0, 1, 2, 3].forEach((k) => txt({ x: 170 + k * 200, y: 688, "text-anchor": "middle", style: "font-size: 28px; fill: #1b2723; font-weight: 600" }, String(k), rg));
+    txt({ class: "lbl", x: 470, y: 744, "text-anchor": "middle", style: "fill: " + GOLD }, "price = length = 3 (illustration)", rg);
+    show(rg, tr);
+  })();
+
+  // Random lines, as art/compute.mjs throws them: angle uniform in [0, pi), offset uniform in [-R, R] from C.
+  const throwLines = (seed, n, C, R) => { const rnd = mulberry32(seed), out = []; for (let i = 0; i < n; i++) { const th = rnd() * Math.PI, p = (rnd() * 2 - 1) * R; out.push([th, p]); } return out; };
+  const sideOf = ([th, p], C, q) => (q[0] - C[0]) * Math.cos(th) + (q[1] - C[1]) * Math.sin(th) - p;
+  const splitsSeg = (L, C, a, b) => sideOf(L, C, a) * sideOf(L, C, b) < 0;
+  const ends = ([th, p], C, len = 1400) => { const n = [Math.cos(th), Math.sin(th)], d = [-Math.sin(th), Math.cos(th)], o = [C[0] + p * n[0], C[1] + p * n[1]]; return [[o[0] - len * d[0], o[1] - len * d[1]], [o[0] + len * d[0], o[1] + len * d[1]]]; };
+  // A rain of lines: a pool of line elements showing the newest few; n(t) says how many have fallen by time t.
+  const rain = (svg, lines, C, nOf, opts = {}) => {
+    const keep = opts.keep ?? 14, pool = [];
+    for (let k = 0; k < keep; k++) pool.push(mk("line", { stroke: PINK, "stroke-width": 4, opacity: 0, "stroke-linecap": "round" }, svg));
+    return (t) => {
+      const n = nOf(t);
+      for (let k = 0; k < keep; k++) {
+        const i = n - 1 - k, el = pool[k];
+        if (i < 0) { el.setAttribute("opacity", 0); continue; }
+        const [a, b] = ends(lines[i], C);
+        el.setAttribute("x1", a[0].toFixed(1)); el.setAttribute("y1", a[1].toFixed(1)); el.setAttribute("x2", b[0].toFixed(1)); el.setAttribute("y2", b[1].toFixed(1));
+        el.setAttribute("opacity", (k === 0 ? 0.95 : 0.5 * Math.pow(0.8, k) * (opts.fast && opts.fast(t) ? 0.6 : 1)).toFixed(3));
+        el.setAttribute("stroke-width", k === 0 ? 5 : 3);
+      }
+      return n;
+    };
+  };
+
+  // 05: random lines across two wires; the tallies.
+  (() => {
+    const s = $("t05"), cfg = ART.CUTS;
+    const defs = mk("defs", {}, s), cp = mk("clipPath", { id: "clip05" }, defs);
+    mk("rect", { x: 0, y: 0, width: 1000, height: 580, rx: 18 }, cp);
+    mk("rect", { x: 0, y: 0, width: 1000, height: 580, rx: 18, fill: "rgba(242,240,230,0.035)", stroke: LINE, "stroke-width": 3 }, s);
+    const lg = mk("g", { "clip-path": "url(#clip05)" }, s);
+    const w1 = wire(s, ...cfg.w1, 10), w2 = wire(s, ...cfg.w2, 10);
+    [...cfg.w1, ...cfg.w2].forEach((p) => nail(s, p, 13));
+    txt({ class: "lbl", x: 270, y: 420, "text-anchor": "middle", style: "fill: " + GOLD }, "length 1", s);
+    txt({ class: "lbl", x: 700, y: 440, "text-anchor": "middle", style: "fill: " + GOLD }, "length 2", s);
+    const nt = txt({ x: 30, y: 50, style: "font-size: 32px; fill: " + INK }, "lines thrown: 0", s);
+    const lines = throwLines(cfg.seed, cfg.n, cfg.C, cfg.R);
+    const h1 = [0], h2 = [0];
+    lines.forEach((L, i) => { h1.push(h1[i] + (splitsSeg(L, cfg.C, ...cfg.w1) ? 1 : 0)); h2.push(h2[i] + (splitsSeg(L, cfg.C, ...cfg.w2) ? 1 : 0)); });
+    if (h1[cfg.n] !== cfg.hits1 || h2[cfg.n] !== cfg.hits2) throw new Error("05: the lines here differ from art/compute.mjs");
+    const t0 = T("mk05throw") + 0.3, ta = T("mk05avg"), tz = Math.max(ta + 3, T("mk05len") - 0.3), dt = 0.55;
+    const nSlow = Math.max(1, Math.floor((ta - t0) / dt));
+    const nOf = (t) => (t < t0 ? 0 : t < ta ? Math.min(nSlow, 1 + Math.floor((t - t0) / dt)) : Math.round(nSlow + (cfg.n - nSlow) * Math.pow(clamp((t - ta) / (tz - ta), 0, 1), 2.2)));
+    const draw = rain(lg, lines, cfg.C, nOf, { fast: (t) => t >= ta });
+    const c1 = $("h05a"), c2 = $("h05b"), r05 = $("r05");
+    live((t) => {
+      if (t < t0 - 1 || t > tz + 40) return;
+      const n = draw(t), tn = n ? (n <= nSlow ? t0 + (n - 1) * dt : null) : null;
+      const flash = tn !== null && t - tn < 0.4 && t < ta;
+      const hit1 = flash && splitsSeg(lines[n - 1], cfg.C, ...cfg.w1), hit2 = flash && splitsSeg(lines[n - 1], cfg.C, ...cfg.w2);
+      w1.setAttribute("stroke", hit1 ? INK : GOLD); w1.setAttribute("stroke-width", hit1 ? 16 : 10);
+      w2.setAttribute("stroke", hit2 ? INK : GOLD); w2.setAttribute("stroke-width", hit2 ? 16 : 10);
+      c1.textContent = h1[n].toLocaleString("en-US"); c2.textContent = h2[n].toLocaleString("en-US");
+      nt.textContent = "lines thrown: " + n.toLocaleString("en-US");
+      r05.textContent = n >= cfg.n ? `simulated, ${cfg.n.toLocaleString("en-US")} lines: ratio ${cfg.ratio}` : "twice as long, twice as often";
+    });
+  })();
+
+  // 05a: one bit on three sites; lines across the 3-4-5 triangle; 6 against 12.
+  swap("#p05aa", "#p05ab", T("mk05arandom"));
+  swap("#p05ab", "#p05ac", T("mk05acomp"));
+  (() => {
+    const cfg = ART.TRI, A = cfg.A, B = cfg.B, Cc = cfg.Cc, G = [(A[0] + B[0] + Cc[0]) / 3, (A[1] + B[1] + Cc[1]) / 3];
+    // The cube of entries: 8 corners, two of them 1.
+    const cb = $("cube05a"), iso = (i, j, k) => [150 + i * 220 + k * 120, 360 - j * 220 - k * 90];
+    const corners = []; for (let i = 0; i < 2; i++) for (let j = 0; j < 2; j++) for (let k = 0; k < 2; k++) corners.push([i, j, k]);
+    corners.forEach(([i, j, k]) => [[1, 0, 0], [0, 1, 0], [0, 0, 1]].forEach(([a, b, c]) => { if (i + a < 2 && j + b < 2 && k + c < 2) line(cb, iso(i, j, k), iso(i + a, j + b, k + c), MUTED, 3); }));
+    corners.forEach(([i, j, k]) => {
+      const on = i === j && j === k, p = iso(i, j, k);
+      mk("circle", { cx: p[0], cy: p[1], r: on ? 34 : 24, fill: on ? "rgba(255,214,107,0.25)" : "#1b2723", stroke: on ? GOLD : MUTED, "stroke-width": 3 }, cb);
+      txt({ class: "mth", x: p[0], y: p[1] + 14, "text-anchor": "middle", style: `fill: ${on ? GOLD : MUTED}; font-size: ${on ? 44 : 34}px` }, on ? "1" : "0", cb);
+    });
+    txt({ x: iso(0, 0, 0)[0], y: iso(0, 0, 0)[1] + 74, "text-anchor": "middle", style: "font-size: 30px; fill: " + GOLD }, "(0,0,0)", cb);
+    txt({ x: iso(1, 1, 1)[0], y: iso(1, 1, 1)[1] - 48, "text-anchor": "middle", style: "font-size: 30px; fill: " + GOLD }, "(1,1,1)", cb);
+    show(cb, Math.min(T("mk05atensor"), sceneStart("05a-triangle") + 0.4));
+    // The same tensor as a gold dot with three legs at three sites; each site reads the same bit.
+    const s0 = $("tri05aa");
+    [A, B, Cc].forEach((p) => line(s0, G, p, GOLD, 7));
+    mk("circle", { cx: G[0], cy: G[1], r: 26, fill: GOLD }, s0);
+    [[A, "site 1", 62], [B, "site 2", 62], [Cc, "site 3", -34]].forEach(([p, n, dy]) => site(s0, p, n, dy));
+    txt({ class: "lbl", x: 450, y: 60, "text-anchor": "middle", style: "fill: " + GOLD }, "one bit, shared by three sites", s0);
+    const te = T("mk05aevery"), tr = T("mk05arandom");
+    const reads = [[A, -60, 0], [B, 0, -60], [Cc, -80, 0]].map(([p, dx, dy]) => tagBox(s0, p[0] + dx - 40, p[1] + dy - 20, "0", GOLD, 52));
+    reads.forEach((r) => show(r, te));
+    liveIn(te, tr, (t) => { const v = String(Math.floor((t - te) / 1.2) % 2); reads.forEach((r) => (r.querySelector("text").textContent = v)); });
+    // The triangle: band (blue), the bit (gold), lines falling.
+    const s = $("tri05a");
+    const tri = mk("path", { d: P([A, B, Cc], true), fill: "rgba(143,211,244,0.08)", stroke: BLUE, "stroke-width": 6, "stroke-linejoin": "round" }, s);
+    const cp5 = mk("clipPath", { id: "clip05a" }, mk("defs", {}, s)); mk("rect", { x: 0, y: 0, width: 900, height: 640, rx: 18 }, cp5);
+    mk("rect", { x: 0, y: 0, width: 900, height: 640, rx: 18, fill: "rgba(242,240,230,0.03)", stroke: LINE, "stroke-width": 2 }, s); s.appendChild(tri);
+    const lg = mk("g", { "clip-path": "url(#clip05a)" }, s);
+    [A, B, Cc].forEach((p) => line(s, G, p, GOLD, 5));
+    mk("circle", { cx: G[0], cy: G[1], r: 18, fill: GOLD }, s);
+    [A, B, Cc].forEach((p) => nail(s, p, 15));
+    const sides = mk("g", {}, s);
+    txt({ class: "lbl", x: (A[0] + B[0]) / 2, y: A[1] + 56, "text-anchor": "middle" }, "4", sides);
+    txt({ class: "lbl", x: A[0] - 40, y: (A[1] + Cc[1]) / 2 + 12, "text-anchor": "middle" }, "3", sides);
+    txt({ class: "lbl", x: (B[0] + Cc[0]) / 2 + 36, y: (B[1] + Cc[1]) / 2 - 16, "text-anchor": "middle" }, "5", sides);
+    show(sides, T("mk05atake"));
+    const lines = throwLines(cfg.seed, cfg.n, cfg.C, cfg.R);
+    const crosses = lines.map((L) => [[A, B], [B, Cc], [Cc, A]].some(([a, b]) => splitsSeg(L, cfg.C, a, b)));
+    const cum = [0]; crosses.forEach((c, i) => cum.push(cum[i] + (c ? 1 : 0)));
+    if (cum[cfg.n] !== cfg.cross) throw new Error("05a: the lines here differ from art/compute.mjs");
+    const t0 = tr + 0.4, t1 = T("mk05athin"), dt = 0.6;
+    const nOf = (t) => (t < t0 ? 0 : Math.min(Math.floor((t1 - t0) / dt) + 1, 1 + Math.floor((t - t0) / dt)));
+    const draw = rain(lg, lines, cfg.C, nOf, { keep: 10 });
+    const cnt = $("n05a");
+    live((t) => {
+      if (t < t0 - 1 || t > t1 + 30) return;
+      const n = draw(t), hit = n > 0 && crosses[n - 1] && t - (t0 + (n - 1) * dt) < 0.45 && t < t1;
+      tri.setAttribute("fill", hit ? "rgba(143,211,244,0.35)" : "rgba(143,211,244,0.08)");
+      cnt.textContent = `${cum[n]} of ${n}`;
+    });
+    tl.to(lg, { opacity: 0, duration: 0.4 }, t1);
+    // A wire as a thin shape: its outline goes there and back.
+    const th = mk("g", {}, s), w0 = [400, 100], w1 = [850, 100];
+    mk("rect", { x: w0[0] - 14, y: w0[1] - 14, width: w1[0] - w0[0] + 28, height: 28, rx: 14, fill: "none", stroke: BLUE, "stroke-width": 4 }, th);
+    wire(th, w0, w1, 8);
+    mk("path", { d: arrowHead(w0[0], w0[1] - 30, w1[0] - 40, w0[1] - 30), fill: BLUE }, th);
+    mk("path", { d: arrowHead(w1[0], w1[1] + 30, w0[0] + 40, w1[1] + 30), fill: BLUE }, th);
+    txt({ class: "lbl", x: 625, y: 196, "text-anchor": "middle", style: "font-size: 32px; fill: " + BLUE }, "a wire: there and back", th);
+    show(th, t1);
+    // Three separate wires along the sides; then the bars.
+    const s3 = $("tri05ac");
+    [[A, B, "4"], [B, Cc, "5"], [Cc, A, "3"]].forEach(([a, b, n], k) => {
+      const w = wire(s3, a, b, 9); drawEl(w, T("mk05acomp") + 0.2 + k * 0.3, 0.6);
+    });
+    [A, B, Cc].forEach((p) => nail(s3, p, 15));
+    const sl = mk("g", {}, s3);
+    txt({ class: "lbl", x: (A[0] + B[0]) / 2, y: A[1] + 56, "text-anchor": "middle", style: "fill: " + GOLD }, "4", sl);
+    txt({ class: "lbl", x: A[0] - 40, y: (A[1] + Cc[1]) / 2 + 12, "text-anchor": "middle", style: "fill: " + GOLD }, "3", sl);
+    txt({ class: "lbl", x: (B[0] + Cc[0]) / 2 + 36, y: (B[1] + Cc[1]) / 2 - 16, "text-anchor": "middle", style: "fill: " + GOLD }, "5", sl);
+    txt({ class: "lbl", x: 450, y: 60, "text-anchor": "middle" }, "three bits, each shared by a pair", sl);
+    show(sl, T("mk05acomp") + 0.6);
+    const bs = $("bars05a"), base = 380, k = 24;
+    const bar = (x, v, label, sub, t) => {
+      const g = mk("g", {}, bs);
+      const r = mk("rect", { x, y: base - v * k, width: 180, height: v * k, rx: 10, fill: "rgba(255,214,107,0.75)" }, g);
+      txt({ class: "mth", x: x + 90, y: base - v * k - 18, "text-anchor": "middle", style: "fill: " + GOLD + "; font-size: 56px" }, String(v), g);
+      txt({ class: "lbl", x: x + 90, y: base + 44, "text-anchor": "middle", style: "font-size: 32px" }, label, g);
+      txt({ x: x + 90, y: base + 80, "text-anchor": "middle", style: "font-size: 28px" }, sub, g);
+      tl.set(r, { scaleY: 0, transformOrigin: "50% 100%" }, 0); tl.to(r, { scaleY: 1, duration: 0.6 }, t);
+      show(g, t);
+    };
+    bar(60, 6, "one shared bit", "half the perimeter", T("mk05acomp") + 0.3);
+    bar(320, 12, "three wires", "3 + 4 + 5", T("mk05aplus") + 0.6);
+  })();
+
+  // 05b: the 02 picture as sites: the band; the shadow turning; a site inside, a site outside.
+  (() => {
+    const s = $("t05b"), b = ART.band;
+    mk("rect", { x: 20, y: 20, width: 960, height: 560, rx: 18, fill: "rgba(242, 240, 230, 0.035)", stroke: LINE, "stroke-width": 3 }, s);
+    for (let x = 100; x < 1000; x += 100) line(s, [x, 20], [x, 580], "rgba(242,240,230,0.05)", 2);
+    for (let y = 100; y < 580; y += 100) line(s, [20, y], [980, y], "rgba(242,240,230,0.05)", 2);
+    txt({ x: 965, y: 565, "text-anchor": "end", style: "font-size: 28px" }, "grid square = 1", s);
+    const rot = mk("g", {}, s), bl = mk("g", {}, rot);
+    const tst = T("mk05bstretch"), tm = T("mk05bmean"), tc = T("mk05bconvex"), ti = T("mk05bin"), to = T("mk05bout");
+    bandPath(bl, [[0, 0, LOOSE], [tst + 0.2, 1.0, BAND0], [to + 0.8, 1.4, BANDOUT]]);
+    ART.NAILS.forEach((p) => nail(rot, p, 13));
+    // The shadow: the shape turns; its shadow on the line below is the width across that direction.
+    const yS = 650, sh = mk("line", { y1: yS, y2: yS, stroke: BLUE, "stroke-width": 12, "stroke-linecap": "round", opacity: 0 }, s);
+    const pjA = line(s, [0, 0], [0, 0], BLUE, 3, { "stroke-dasharray": "8 8", opacity: 0 }), pjB = line(s, [0, 0], [0, 0], BLUE, 3, { "stroke-dasharray": "8 8", opacity: 0 });
+    const shT = txt({ x: 40, y: 64, style: "font-size: 30px; fill: " + BLUE, opacity: 0 }, "", s);
+    const light = mk("g", { opacity: 0 }, s);
+    for (let k = 0; k < 3; k++) { const x = 330 + k * 150; line(light, [x, -60], [x, -10], INK, 4); mk("path", { d: arrowHead(x, -60, x, 0), fill: INK }, light); }
+    const hullPts = b.hull.map((i) => ART.NAILS[i]), span = Math.max(4, tc - tm - 0.4);
+    let avgShown = false;
+    liveIn(tm, tm + span, (t) => {
+      const u = (t - tm) / span, a = u >= 1 ? 0 : 2 * Math.PI * ease(u), ca = Math.cos(a), sa = Math.sin(a);
+      rot.setAttribute("transform", `rotate(${((a * 180) / Math.PI).toFixed(2)} ${C0[0]} ${C0[1]})`);
+      const xs = hullPts.map((p) => [C0[0] + (p[0] - C0[0]) * ca - (p[1] - C0[1]) * sa, C0[1] + (p[0] - C0[0]) * sa + (p[1] - C0[1]) * ca]);
+      let lo = xs[0], hi = xs[0]; xs.forEach((p) => { if (p[0] < lo[0]) lo = p; if (p[0] > hi[0]) hi = p; });
+      sh.setAttribute("x1", lo[0].toFixed(1)); sh.setAttribute("x2", hi[0].toFixed(1));
+      pjA.setAttribute("x1", lo[0]); pjA.setAttribute("y1", lo[1]); pjA.setAttribute("x2", lo[0]); pjA.setAttribute("y2", yS);
+      pjB.setAttribute("x1", hi[0]); pjB.setAttribute("y1", hi[1]); pjB.setAttribute("x2", hi[0]); pjB.setAttribute("y2", yS);
+      shT.textContent = `shadow: ${((hi[0] - lo[0]) / 100).toFixed(2)}    average: ${b.meanShadow} (computed)`;
+
+    });
+    [sh, pjA, pjB, shT, light].forEach((e) => { show(e, tm + 0.1); hide(e, tc); });
+    const half = txt({ class: "lbl", x: 500, y: 650, "text-anchor": "middle", style: "fill: " + BLUE }, `band ${b.length} → shared bit ${b.bit}`, s);
+    show(half, tst + 1.4); hide(half, tm);
+    const mw = txt({ class: "lbl", x: 500, y: 650, "text-anchor": "middle", style: "fill: " + BLUE }, `average shadow ${b.meanShadow} × π/2 = ${b.bitFromShadow} = half the band`, s);
+    show(mw, tc + 0.1); hide(mw, to);
+    // A site dropped inside: the band does not move. One dropped outside: it stretches.
+    const drop = (p, t) => { const g = mk("g", {}, s); nail(g, p, 16); mk("circle", { cx: p[0], cy: p[1], r: 28, fill: "none", stroke: INK, "stroke-width": 4 }, g); tl.set(g, { opacity: 0, y: -160 }, 0); tl.to(g, { opacity: 1, y: 0, duration: 0.6, ease: "bounce.out" }, t); return g; };
+    drop(ART.INSIDE, ti);
+    const z = tagBox(s, ART.INSIDE[0], ART.INSIDE[1] - 50, "+0", GREEN, 40); show(z, ti + 0.7);
+    drop(ART.OUTSIDE, to);
+    const more = txt({ class: "lbl", x: 500, y: 650, "text-anchor": "middle", style: "fill: " + BLUE }, `band ${b.length} → ${b.lengthOut}; shared bit ${b.bit} → ${b.bitOut}`, s);
+    show(more, to + 2.2);
+  })();
+
+  // 06: the square, its wires and its cuts.
+  (() => {
+    const s = $("t06"), a = [120, 120], b = [520, 120], c = [120, 520], d = [520, 520];
+    const U = wire(s, a, b, 11), V = wire(s, b, d, 11);
+    drawEl(U, T("mk06top"), 0.6); drawEl(V, T("mk06side"), 0.6);
+    const vc = line(s, [320, 30], [320, 610], PINK, 7, { "stroke-dasharray": "18 12" }), hc = line(s, [30, 320], [610, 320], PINK, 7, { "stroke-dasharray": "18 12" });
+    show(vc, T("mk06vert")); show(hc, T("mk06hor"));
+    [a, b, c, d].forEach((p) => nail(s, p, 17));
+    const lu = txt({ class: "lbl", x: 220, y: 92, "text-anchor": "middle", style: "fill: " + GOLD }, "U", s), lv = txt({ class: "lbl", x: 572, y: 432, "text-anchor": "middle", style: "fill: " + GOLD }, "V", s);
+    show(lu, T("mk06top") + 0.4); show(lv, T("mk06side") + 0.4);
+    const sq = txt({ x: 320, y: 630, "text-anchor": "middle", style: "font-size: 32px" }, "four sites at a square's corners", s);
+    show(sq, Math.min(T("mk06sq"), sceneStart("06-catch") + 0.3));
+    tl.to([U, V], { attr: { "stroke-width": 17 }, duration: 0.3, yoyo: true, repeat: 1 }, T("mk06stack"));
+  })();
+
+  // 06a: a site partway; the bowl; three triangles.
+  swap("#p06aa", "#p06ab", T("mk06atri"));
+  (() => {
+    const s = $("mid06a"), x = [80, 130], y = [680, 130], m = [380, 130];
+    wire(s, x, y, 10); site(s, x, "x"); site(s, y, "y");
+    const g = mk("g", {}, s); site(g, m, "new site", 56);
+    tl.set(g, { opacity: 0, y: -90 }, 0); tl.to(g, { opacity: 1, y: 0, duration: 0.6, ease: "bounce.out" }, T("mk06apart"));
+    const eq = txt({ class: "mth", x: 380, y: 270, "text-anchor": "middle", style: "font-size: 36px" }, "d(x, new) + d(new, y) = d(x, y)", s);
+    show(eq, T("mk06apart") + 0.8);
+    // The bowl: an illustration of a convex price along a path, a dot sliding on it.
+    const bw = $("bowl06a"), X = (u) => 80 + u * 600, Y = (u) => 250 - 190 * (0.2 + 0.8 * Math.pow(2 * u - 1, 2));
+    line(bw, [60, 260], [700, 260], MUTED, 3); line(bw, [60, 260], [60, 30], MUTED, 3);
+    txt({ x: 700, y: 296, "text-anchor": "end", style: "font-size: 28px" }, "where the leg sits", bw);
+    txt({ x: 74, y: 30, style: "font-size: 28px" }, "price", bw);
+    txt({ x: 700, y: 30, "text-anchor": "end", style: "font-size: 28px" }, "illustration", bw);
+    const pts = Array.from({ length: 101 }, (_, k) => [X(k / 100), Y(k / 100)]);
+    mk("path", { d: P(pts), stroke: GOLD, "stroke-width": 6, fill: "none" }, bw);
+    const dot = mk("circle", { r: 16, fill: INK, cx: pts[0][0], cy: pts[0][1] }, bw);
+    const ts = T("mk06aslide");
+    liveIn(ts, ts + 5, (t) => { const u = 0.5 - 0.45 * Math.cos(((t - ts) / 5) * 2 * Math.PI), p = [X(u), Y(u)]; dot.setAttribute("cx", p[0].toFixed(1)); dot.setAttribute("cy", p[1].toFixed(1)); });
+    // Triangles: bulging on a sphere (ruled out), flat, thin as in a tree.
+    const tr = $("tris06a");
+    const tri = (cx, bulge, t, label, sub) => {
+      const g = mk("g", {}, tr), R = 150, v = [0, 1, 2].map((k) => [cx + R * Math.cos(-Math.PI / 2 + (k * 2 * Math.PI) / 3), 200 + R * Math.sin(-Math.PI / 2 + (k * 2 * Math.PI) / 3)]);
+      const c = [cx, 200], dd = v.map((p, k) => { const q = v[(k + 1) % 3], mpt = [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2], o = [mpt[0] - c[0], mpt[1] - c[1]]; return `Q${(mpt[0] + o[0] * bulge).toFixed(1)},${(mpt[1] + o[1] * bulge).toFixed(1)} ${q[0].toFixed(1)},${q[1].toFixed(1)}`; });
+      mk("path", { d: `M${v[0][0].toFixed(1)},${v[0][1].toFixed(1)} ` + dd.join(" "), fill: "rgba(242,240,230,0.06)", stroke: INK, "stroke-width": 6, "stroke-linejoin": "round" }, g);
+      v.forEach((p) => nail(g, p, 13));
+      txt({ class: "lbl", x: cx, y: 395, "text-anchor": "middle" }, label, g);
+      show(g, t);
+      return g;
+    };
+    const sph = $("tris06a");
+    const sg = mk("g", {}, sph);
+    mk("circle", { cx: 290, cy: 200, r: 200, fill: "rgba(143,211,244,0.0)", stroke: MUTED, "stroke-width": 2, "stroke-dasharray": "6 8" }, sg);
+    show(sg, T("mk06asph"));
+    tri(290, 0.9, T("mk06asph"), "on a sphere: bulging");
+    tri(800, 0, T("mk06atri") + 0.2, "flat");
+    tri(1310, -0.7, T("mk06athin"), "thin, as in a tree");
+    const x1 = mk("path", { d: "M150,60 L430,340 M430,60 L150,340", stroke: CORAL, "stroke-width": 12, "stroke-linecap": "round" }, tr);
+    show(x1, T("mk06anever"));
+  })();
+
+  // 06b: the staircase of flat patches, with a stop sign at a largest dimension; then the chain.
+  swap("#p06ba", "#p06bb", T("mk06bcomp"));
+  (() => {
+    const s = $("stair06b"), steps = [["a line", 1], ["a plane", 2], ["a cube", 3], ["…", null], ["dimension k", "k"]];
+    steps.forEach(([lab, d], k) => {
+      const x = 40 + k * 290, h = 60 + k * 45, y = 400 - h, g = mk("g", {}, s);
+      mk("rect", { x, y, width: 260, height: h, rx: 12, fill: "rgba(242,240,230,0.06)", stroke: k === 4 ? CORAL : MUTED, "stroke-width": 3 }, g);
+      txt({ class: "lbl", x: x + 130, y: y + h - 20, "text-anchor": "middle", style: "font-size: 34px" }, lab, g);
+      const cx = x + 130, cy = y - 70;
+      if (d === 1) line(g, [cx - 80, cy], [cx + 80, cy], BLUE, 6);
+      if (d === 2) mk("rect", { x: cx - 60, y: cy - 50, width: 120, height: 100, fill: "rgba(143,211,244,0.15)", stroke: BLUE, "stroke-width": 4 }, g);
+      if (d === 3) { mk("rect", { x: cx - 60, y: cy - 30, width: 90, height: 90, fill: "rgba(143,211,244,0.15)", stroke: BLUE, "stroke-width": 4 }, g); mk("path", { d: `M${cx - 60},${cy - 30} l30,-30 h90 v90 l-30,30 M${cx + 30},${cy - 30} l30,-30`, fill: "none", stroke: BLUE, "stroke-width": 4 }, g); }
+      show(g, sceneStart("06b-exist") + 0.3 + k * 0.25);
+    });
+    const stop = mk("g", {}, s), sx = 1330, sy = 85, oct = Array.from({ length: 8 }, (_, k) => [sx + 60 * Math.cos(Math.PI / 8 + (k * Math.PI) / 4), sy + 60 * Math.sin(Math.PI / 8 + (k * Math.PI) / 4)]);
+    mk("path", { d: P(oct, true), fill: CORAL, stroke: INK, "stroke-width": 4 }, stop);
+    txt({ x: sx, y: sy + 11, "text-anchor": "middle", style: "font-size: 30px; font-weight: 700; fill: #1b1b1b" }, "STOP?", stop);
+    show(stop, T("mk06blarge"));
+    const q = txt({ class: "lbl", x: 1250, y: 100, "text-anchor": "end", style: "fill: " + CORAL + "; font-size: 32px" }, "a largest dimension?", s);
+    show(q, T("mk06blarge"));
+  })();
+
+  // 07: eight products, seven, blocks; then the exponent chart.
+  swap("#p07a", "#p07b", T("mk07omega"));
+  (() => {
+    const s = $("m07"), prods = ["ae", "bg", "af", "bh", "ce", "dg", "cf", "dh"], te = T("mk07eight"), t7 = T("mk07seven"), tb = T("mk07blocks");
+    const row8 = mk("g", {}, s);
+    prods.forEach((p, k) => {
+      const g = mk("g", {}, row8), x = 20 + k * 150;
+      mk("rect", { x, y: 10, width: 130, height: 86, rx: 12, fill: "rgba(242,240,230,0.06)", stroke: INK, "stroke-width": 3 }, g);
+      txt({ class: "mth", x: x + 65, y: 66, "text-anchor": "middle", style: "font-style: italic" }, p, g);
+      txt({ x: x + 65, y: 132, "text-anchor": "middle", style: "font-size: 30px" }, String(k + 1), g);
+      show(g, te + 0.1 + k * 0.12, 0.2);
+    });
+    const c8 = txt({ class: "lbl", x: 1240, y: 70, style: "font-size: 44px" }, "8 multiplications", s);
+    show(c8, te + 1.1);
+    const row7 = mk("g", {}, s);
+    for (let k = 0; k < 7; k++) {
+      const g = mk("g", {}, row7), x = 20 + k * 150;
+      mk("rect", { x, y: 180, width: 130, height: 86, rx: 12, fill: "rgba(242,240,230,0.10)", stroke: INK, "stroke-width": 3 }, g);
+      txt({ class: "mth", x: x + 65, y: 236, "text-anchor": "middle" }, "M" + (k + 1), g);
+      show(g, t7 + 0.2 + k * 0.1, 0.2);
+    }
+    const c7 = txt({ class: "lbl", x: 1240, y: 240, style: "font-size: 44px" }, "7: Strassen, 1969", s);
+    show(c7, t7 + 0.9);
+    tl.to(row8, { opacity: 0.4, duration: 0.4 }, t7);
+    const n7 = txt({ x: 20, y: 310, style: "font-size: 30px" }, "his seven products, each a sum times a sum (formulas not shown)", s);
+    show(n7, t7 + 1.2);
+    // Blocks inside blocks: each entry is itself a matrix, three levels down.
+    const bl = mk("g", {}, s), bx = 1180, by = 300, S = 136;
+    const level = (x, y, size, depth, t) => {
+      mk("rect", { x, y, width: size, height: size, fill: "none", stroke: depth ? MUTED : INK, "stroke-width": depth ? 2 : 4 }, bl);
+      if (depth < 3) { const h = size / 2; [[0, 0], [h, 0], [0, h], [h, h]].forEach(([dx, dy]) => level(x + dx, y + dy, h, depth + 1, t)); }
+    };
+    level(bx, by, S, 0);
+    show(bl, tb);
+    const cap = txt({ x: 1340, y: 380, "text-anchor": "start", style: "font-size: 30px" }, "blocks in blocks", s);
+    show(cap, tb + 0.4);
+    const ex = txt({ class: "mth", x: 20, y: 410, style: "font-size: 48px" }, "", s);
+    ex.innerHTML = '<tspan>n×n: about </tspan><tspan style="fill: #f2f0e6">n</tspan><tspan dy="-18" style="font-size: 32px">2.81</tspan><tspan dy="18"> steps, not </tspan><tspan>n</tspan><tspan dy="-18" style="font-size: 32px">3</tspan>';
+    show(ex, T("mk07281"));
+    // The chart: only the points sources.md has; the stretch between them is drawn as schematic.
+    const c = $("c07"), X = (yr) => 130 + ((yr - 1960) / 70) * 1060, Y = (w) => 650 - (w - 2) * 560;
+    line(c, [X(1960), Y(2)], [X(2030), Y(2)], MUTED, 3); line(c, [X(1960), Y(2)], [X(1960), Y(3.05)], MUTED, 3);
+    [1960, 1980, 2000, 2020].forEach((yr) => txt({ x: X(yr), y: Y(2) + 44, "text-anchor": "middle" }, String(yr), c));
+    [[2, "2"], [2.25, "2.25"], [2.5, "2.5"], [2.75, "2.75"], [3, "3"]].forEach(([w, l]) => { txt({ x: X(1960) - 14, y: Y(w) + 10, "text-anchor": "end" }, l, c); line(c, [X(1960), Y(w)], [X(2030), Y(w)], "rgba(242,240,230,0.06)", 2); });
+    txt({ x: X(1960) + 10, y: 30, style: "font-size: 30px" }, "ω, the power of n (lower is faster)", c);
+    const g1 = mk("g", {}, c);
+    line(g1, [X(1960), Y(3)], [X(1969), Y(3)], INK, 6);
+    txt({ class: "lbl", x: X(1960) + 20, y: Y(3) - 20 }, "n³", g1);
+    line(g1, [X(1969), Y(3)], [X(1969), Y(2.807)], INK, 4, { "stroke-dasharray": "6 6" });
+    mk("circle", { cx: X(1969), cy: Y(2.807), r: 12, fill: INK }, g1);
+    txt({ class: "lbl", x: X(1969) + 24, y: Y(2.807) - 18 }, "1969: 2.81 (Strassen)", g1);
+    show(g1, T("mk07omega") + 0.2);
+    const sch = line(c, [X(1969), Y(2.807)], [X(2024), Y(2.371)], MUTED, 4, { "stroke-dasharray": "14 12" });
+    const schl = txt({ x: X(1990), y: Y(2.56) + 70, style: "font-size: 30px", transform: `rotate(${(Math.atan2(Y(2.371) - Y(2.807), X(2024) - X(1969)) * 180 / Math.PI).toFixed(1)} ${X(1990)} ${Y(2.56) + 70})` }, "schematic", c);
+    const p24 = mk("g", {}, c);
+    mk("circle", { cx: X(2024), cy: Y(2.371), r: 12, fill: INK }, p24);
+    txt({ class: "lbl", x: X(2024) - 24, y: Y(2.371) + 40, "text-anchor": "end" }, "2024: about 2.37", p24);
+    drawEl(sch, T("mk07fifty"), 1.6); show(schl, T("mk07fifty") + 0.8); show(p24, T("mk07fifty") + 1.4);
+    const fl = line(c, [X(1960), Y(2)], [X(2030), Y(2)], INK, 5, { "stroke-dasharray": "4 0" });
+    const fll = txt({ class: "lbl", x: X(1962), y: Y(2) - 20, style: "fill: " + INK }, "floor: 2", c);
+    show(fl, T("mk07below")); show(fll, T("mk07below"));
+    const exl = txt({ x: X(1962) + 170, y: Y(2) - 20, style: "font-size: 30px; fill: " + INK }, "many expected 2", c);
+    show(exl, T("mk07exp"));
+    const to = T("mk07oct"), tn = T("mk07nov");
+    const d225 = line(c, [X(1960), Y(2.25)], [X(2030), Y(2.25)], INK, 3, { "stroke-dasharray": "10 8" });
+    const up = mk("g", {}, c);
+    mk("circle", { cx: X(2026.8), cy: Y(2.25), r: 16, fill: GREEN }, up);
+    txt({ class: "lbl", x: X(2026.8) - 26, y: Y(2.25) + 44, "text-anchor": "end", style: "fill: " + GREEN }, "Oct 2026: 2.25", up);
+    show(d225, to); show(up, to + 0.3);
+    const lo = mk("g", {}, c);
+    line(lo, [X(2027.6), Y(2.02)], [X(2027.6), Y(2.25) + 24], CORAL, 6, { "stroke-dasharray": "10 8" });
+    mk("path", { d: arrowHead(X(2027.6), Y(2.02), X(2027.6), Y(2.25) + 6, 26, 14), fill: CORAL }, lo);
+    txt({ class: "lbl", x: X(2027.6) - 26, y: Y(2.08), "text-anchor": "end", style: "fill: " + CORAL }, "24 Nov: claimed lower bound", lo);
+    show(lo, tn);
+    const q = txt({ class: "mth", x: X(1962), y: Y(2.25) - 16, "text-anchor": "start", style: "fill: " + INK }, "ω = 9/4, if it holds", c);
+    show(q, T("mk07holds"));
+  })();
+
+  // 07a: three sites; legs; the shared index becomes a wire; around the triangle.
+  (() => {
+    const s = $("t07a"), A = [170, 610], B = [830, 610], C = [500, 140];
+    const sites = [[A, "A", 70], [B, "B", 70], [C, "A × B", -36]].map(([p, n, dy]) => site(s, p, n, dy, 17));
+    const leg = (p, q, lab) => { const u = [(q[0] - p[0]), (q[1] - p[1])], L = Math.hypot(...u), e = [p[0] + (u[0] / L) * 120, p[1] + (u[1] / L) * 120], g = mk("g", {}, s); line(g, p, e, INK, 6); txt({ class: "mth", x: p[0] + (u[0] / L) * 165, y: p[1] + (u[1] / L) * 165 + 14, "text-anchor": "middle", style: "font-style: italic" }, lab, g); return g; };
+    const tp = T("mk07aput"), ts = T("mk07asec"), ta = T("mk07aans"), tr = T("mk07arow"), tc = T("mk07acol"), tar = T("mk07around");
+    const aI = leg(A, C, "i"), aJ = leg(A, B, "j"), bJ = leg(B, A, "j"), bK = leg(B, C, "k"), cK = leg(C, B, "k"), cI = leg(C, A, "i");
+    show(sites[0], tp); [aI, aJ].forEach((e) => show(e, tr)); show(sites[1], ts); [bJ, bK].forEach((e) => show(e, tc - 0.2)); show(sites[2], ta); [cK, cI].forEach((e) => show(e, tar - 0.3));
+    const rl = txt({ x: A[0] - 20, y: A[1] + 120, style: "font-size: 30px" }, "row i, column j", s); show(rl, tr + 0.3);
+    const wAB = wire(s, A, B, 11), wBC = wire(s, B, C, 11), wCA = wire(s, C, A, 11);
+    s.insertBefore(wAB, sites[0]); s.insertBefore(wBC, sites[0]); s.insertBefore(wCA, sites[0]);
+    drawEl(wAB, tc + 0.6, 0.8); tl.to([aJ, bJ], { opacity: 0, duration: 0.4 }, tc + 1.2);
+    const lj = txt({ class: "lbl", x: 500, y: 590, "text-anchor": "middle", style: "fill: " + GOLD }, "j", s); show(lj, tc + 1.2);
+    drawEl(wBC, tar + 0.3, 0.8); drawEl(wCA, tar + 0.9, 0.8);
+    tl.to([bK, cK], { opacity: 0, duration: 0.4 }, tar + 0.9); tl.to([aI, cI], { opacity: 0, duration: 0.4 }, tar + 1.5);
+    const lk = txt({ class: "lbl", x: 700, y: 360, "text-anchor": "start", style: "fill: " + GOLD }, "k", s); show(lk, tar + 0.9);
+    const li = txt({ class: "lbl", x: 300, y: 360, "text-anchor": "end", style: "fill: " + GOLD }, "i", s); show(li, tar + 1.5);
+  })();
+
+  // 07b: the same triangle, one label shared by all three corners; flat: half the perimeter.
+  (() => {
+    const s = $("t07b"), A = [100, 600], B = [660, 600], C = [380, 120], G = [(A[0] + B[0] + C[0]) / 3, (A[1] + B[1] + C[1]) / 3];
+    const tri = mk("g", { opacity: 0.45 }, s);
+    [[A, B], [B, C], [C, A]].forEach(([a, b]) => wire(tri, a, b, 8));
+    const band = mk("path", { d: P([A, B, C], true), fill: "rgba(143,211,244,0.10)", stroke: BLUE, "stroke-width": 6 }, s);
+    show(band, T("mk07bflat"));
+    const hub = mk("g", {}, s);
+    [A, B, C].forEach((p) => line(hub, G, p, GOLD, 7));
+    mk("circle", { cx: G[0], cy: G[1], r: 30, fill: GOLD }, hub);
+    txt({ class: "mth", x: G[0], y: G[1] + 14, "text-anchor": "middle", style: "fill: #1b1b1b" }, "r", hub);
+    show(hub, T("mk07blab"));
+    [A, B, C].forEach((p) => nail(s, p, 16));
+    const gears = mk("g", {}, s);
+    [[A, -50, 60], [B, 50, 60], [C, 70, -30]].forEach(([p, dx, dy]) => { mk("path", { d: gearPath(p[0] + dx, p[1] + dy, 22), fill: MUTED }, gears); mk("circle", { cx: p[0] + dx, cy: p[1] + dy, r: 7, fill: "#1b2723" }, gears); });
+    show(gears, T("mk07bloc"));
+    const lab = txt({ x: 380, y: 690, "text-anchor": "middle", style: "font-size: 30px" }, "everything else: local work", s);
+    show(lab, T("mk07bloc") + 0.3);
+    tl.set(tri, { opacity: 0 }, 0); tl.to(tri, { opacity: 0.45, duration: 0.4 }, Math.min(T("mk07balg"), sceneStart("07b-ratio") + 0.3));
+  })();
+
+  // 07c: the tripod; tip to tip; 8/3 and 9/4.
+  swap("#p07ca", "#p07cb", T("mk07cnum"));
+  (() => {
+    const s = $("t07c"), H = [400, 420], R = 250, tips = [-90, 30, 150].map((d) => [H[0] + R * Math.cos((d * Math.PI) / 180), H[1] + R * Math.sin((d * Math.PI) / 180)]);
+    const flat = mk("path", { d: P(tips, true), fill: "none", stroke: MUTED, "stroke-width": 3, "stroke-dasharray": "10 10" }, s);
+    const fl = txt({ x: 400, y: 720, "text-anchor": "middle", style: "font-size: 30px" }, "dashed: a flat triangle on the same tips", s);
+    const arms = mk("g", {}, s);
+    tips.forEach((p) => line(arms, H, p, INK, 8));
+    mk("circle", { cx: H[0], cy: H[1], r: 14, fill: INK }, arms);
+    tips.forEach((p) => nail(arms, p, 17));
+    tips.forEach((p) => { const m = [(p[0] + H[0]) / 2, (p[1] + H[1]) / 2], d = [p[0] - H[0], p[1] - H[1]], L = Math.hypot(...d), n = [-d[1] / L, d[0] / L]; txt({ class: "lbl", x: m[0] + n[0] * 34, y: m[1] + n[1] * 34 + 12, "text-anchor": "middle" }, "1", arms); });
+    show(arms, Math.min(T("mk07ctri"), sceneStart("07c-tripod") + 0.4));
+    show(flat, T("mk07cthin")); show(fl, T("mk07cthin"));
+    // Tip to tip: down one arm and up another.
+    const walk = mk("path", { d: P([tips[0], H, tips[1]]), stroke: "rgba(242,240,230,0.55)", "stroke-width": 22, fill: "none", "stroke-linecap": "round", "stroke-linejoin": "round" }, s);
+    s.insertBefore(walk, arms);
+    show(walk, T("mk07ctip"));
+    const d1 = txt({ class: "mth", x: 560, y: 330, "text-anchor": "middle", style: "font-size: 48px" }, "2", s);
+    show(d1, T("mk07ctip") + 0.8);
+    const d2 = txt({ class: "mth", x: 400, y: 640, "text-anchor": "middle", style: "font-size: 48px" }, "2", s), d3 = txt({ class: "mth", x: 240, y: 330, "text-anchor": "middle", style: "font-size: 48px" }, "2", s);
+    show(d2, T("mk07cper")); show(d3, T("mk07cper") + 0.2);
+    tl.to(walk, { opacity: 0, duration: 0.4 }, T("mk07ceight"));
+    const bit = mk("g", {}, s);
+    tips.forEach((p) => line(bit, H, p, GOLD, 8));
+    mk("circle", { cx: H[0], cy: H[1], r: 22, fill: GOLD }, bit);
+    txt({ class: "mth", x: H[0], y: H[1] + 92, "text-anchor": "middle", style: "fill: " + GOLD + "; font-size: 48px" }, "8/3", bit);
+    s.insertBefore(bit, arms.nextSibling);
+    show(bit, T("mk07ceight"));
+  })();
+
+  // 07d: the family: one detail at a time, each paper's tile lit as it is named.
+  (() => {
+    const ids = ["d07mm", "d07fft", "d07int", "d07perm", "d07sun", "d07none"], at6 = [sceneStart("07d-family"), T("mk07dfou"), T("mk07dwhole"), T("mk07dperm"), T("mk07dsun"), T("mk07dnone")];
+    ids.slice(1).forEach((id) => tl.set("#" + id, { opacity: 0 }, 0));
+    for (let k = 1; k < ids.length; k++) swap("#" + ids[k - 1], "#" + ids[k], at6[k]);
+    const lit = (id, t) => tl.to(id, { borderColor: INK, borderWidth: 4, backgroundColor: "rgba(242,240,230,0.12)", duration: 0.4 }, t);
+    lit("#tl1", T("mk07dsix")); lit("#tl2", T("mk07dfou")); lit("#tl3", T("mk07dwhole")); lit("#tl4", T("mk07dperm")); lit("#tl5", T("mk07dsun")); lit("#tl6", T("mk07didea"));
+    // FFT: cost per sample, as growth curves of log N against its square root. Shapes only, o(1) left out.
+    const f = $("fft07d"), X = (l) => 120 + ((l - 1) / 63) * 1340, Y = (v) => 250 - (v / 64) * 220;
+    line(f, [X(1), 250], [X(64), 250], MUTED, 3); line(f, [X(1), 250], [X(1), 20], MUTED, 3);
+    txt({ x: X(64), y: 290, "text-anchor": "end", style: "font-size: 28px" }, "size N, from 2 to 2⁶⁴ (log scale)", f);
+    txt({ x: X(1) + 12, y: 40, style: "font-size: 28px" }, "cost per sample", f);
+    const ls = Array.from({ length: 64 }, (_, k) => k + 1);
+    const c1 = mk("path", { d: P(ls.map((l) => [X(l), Y(l)])), stroke: INK, "stroke-width": 6, fill: "none" }, f);
+    const c2 = mk("path", { d: P(ls.map((l) => [X(l), Y(Math.sqrt(l))])), stroke: GOLD, "stroke-width": 6, fill: "none" }, f);
+    const l1 = txt({ class: "lbl", x: X(40), y: Y(40) - 14, "text-anchor": "end", style: "font-size: 32px" }, "the FFT: log N", f); show(l1, T("mk07dlog") + 0.6);
+    const l2 = txt({ class: "lbl", x: X(64), y: Y(8) - 18, "text-anchor": "end", style: "font-size: 32px; fill: " + GOLD }, "claimed true rate: (log N)^(1/2 + o(1))", f);
+    const nb = txt({ x: X(64), y: 40, "text-anchor": "end", style: "font-size: 28px" }, "growth rates, not your FFT library", f);
+    drawEl(c1, T("mk07dlog"), 1); drawEl(c2, T("mk07dsq"), 1); show(l2, T("mk07dsq") + 0.6); show(nb, T("mk07dsq") + 1.2);
+    // A sunflower: petals that share one core and nothing else.
+    const sf = $("sun07d"), c = [210, 145];
+    for (let k = 0; k < 6; k++) { const a = (k / 6) * 2 * Math.PI; mk("ellipse", { cx: c[0] + 82 * Math.cos(a), cy: c[1] + 82 * Math.sin(a), rx: 92, ry: 38, transform: `rotate(${(a * 180) / Math.PI} ${c[0] + 82 * Math.cos(a)} ${c[1] + 82 * Math.sin(a)})`, fill: "rgba(242,240,230,0.08)", stroke: INK, "stroke-width": 3 }, sf); }
+    mk("circle", { cx: c[0], cy: c[1], r: 34, fill: "rgba(242,240,230,0.55)" }, sf);
+    txt({ x: c[0], y: c[1] + 10, "text-anchor": "middle", style: "font-size: 28px; fill: #1b1b1b; font-weight: 600" }, "core", sf);
+  })();
+
+  // 08: Aaronson; then his other line.
+  swap("#p08a", "#p08b", T("mk08same"));
+  // 08a: the community page; the ledger; OpenAI's own words.
+  swap("#p08aa", "#p08ab", T("mk08alean"));
+  swap("#p08ab", "#p08ac", T("mk08aover"));
+  // 08b: parts; references; a new nail or a long blend.
+  swap("#p08ba", "#p08bb", T("mk08bnail"));
+  (() => {
+    const r = $("refs08b");
+    for (let k = 1; k <= 40; k++) { const i = document.createElement("i"); if (k >= 23 && k <= 30) i.className = "oai"; r.appendChild(i); }
+    const a = $("nail08b"), ba = board(a);
+    bandPath(ba.bandLayer, [[0, 0, BAND0], [T("mk08bnail") + 0.6, 1.4, BANDOUT]]);
+    const n = mk("g", {}, a); nail(n, ART.OUTSIDE, 17); txt({ class: "mth", x: ART.OUTSIDE[0], y: ART.OUTSIDE[1] - 40, "text-anchor": "middle", style: "font-size: 64px" }, "?", n);
+    const b = $("blend08b"), bb = board(b);
+    bandPath(bb.bandLayer, [[0, 0, BAND0]]);
+    const p = ART.NAILS[0], q = ART.NAILS[4], m = [lerp(p[0], q[0], 0.55), lerp(p[1], q[1], 0.55)];
+    const ln = mk("path", { d: P([p, q]), stroke: INK, "stroke-width": 9, fill: "none", "stroke-linecap": "round" }, b);
+    drawEl(ln, at("#p08bb [data-cue='blend']") + 0.3, 1.2);
+    mk("circle", { cx: m[0], cy: m[1], r: 18, fill: INK }, b);
+    txt({ class: "mth", x: m[0], y: m[1] - 36, "text-anchor": "middle", style: "font-size: 64px" }, "?", b);
+  })();
+  // 08c: the question, then the gap.
+  swap("#p08ca", "#p08cb", T("mk08cgap"));
+  // 08e: the band, a point inside, a point outside, the title, a question mark that fades.
+  (() => {
+    const s = $("t08e"), b = board(s), ti = T("mk08ein"), to = T("mk08eout"), tw = T("mk08ewh"), tm = T("mk08emeas");
+    bandPath(b.bandLayer, [[0, 0, BAND0], [to + 0.7, 1.6, BANDOUT]]);
+    const drop = (p, t) => { const g = mk("g", {}, s); nail(g, p, 16); mk("circle", { cx: p[0], cy: p[1], r: 28, fill: "none", stroke: INK, "stroke-width": 4 }, g); tl.set(g, { opacity: 0, y: -140 }, 0); tl.to(g, { opacity: 1, y: 0, duration: 0.6, ease: "bounce.out" }, t); return g; };
+    drop(ART.INSIDE, ti);
+    const z = tagBox(s, ART.INSIDE[0], ART.INSIDE[1] - 50, "+0", GREEN, 40); show(z, ti + 0.7); hide(z, to);
+    drop(ART.OUTSIDE, to);
+    const q = txt({ class: "mth", x: ART.OUTSIDE[0], y: ART.OUTSIDE[1] - 46, "text-anchor": "middle", style: "font-size: 80px" }, "?", s);
+    show(q, tw + 0.4, 0.6);
+    tl.to(q, { opacity: 0, duration: 2.5 }, tm + 0.6);
+  })();
+
+  // END-SCRIPT
+  const clock = { t: 0 };
+  LIVE.forEach((f) => f(0));
+  tl.fromTo(clock, { t: 0 }, { t: TOTAL, duration: TOTAL, ease: "none", immediateRender: false, onUpdate: () => { for (const f of LIVE) f(clock.t); } }, 0);
+</script>

@@ -1,0 +1,5 @@
+[clear, giving the example to check] One number that obeys all three is one you know. Split the sites into two groups with a cut. Flatten the tensor into a matrix across that cut, and take its rank.
+
+[patient, working it] Try a wire. If the cut separates its two ends, the matrix is the two by two identity. Rank two. If both ends are on the same side, rank one. Two wires across the cut, side by side: rank four. Two times two, as rule two demands.
+
+[clear, landing the word] Take the logarithm, base two, and multiplying becomes adding. One wire across the cut: one bit. Two wires: two bits. The paper calls that logarithm a price.

@@ -1,0 +1,7 @@
+[clear, a fresh start] Now, what is it good for? Start with the most famous question it touches. Multiply two matrices with two rows and two columns. The way you learned takes eight multiplications.
+
+[storyteller, the old surprise] In 1969, Strassen found a way with seven. Use his trick on blocks, inside blocks, inside blocks, and multiplying n by n matrices takes about n to the power 2.81 steps instead of n cubed.
+
+[measured, the long chase] The best possible power is called omega. For fifty years it crept down, to about 2.37. It can't go below two, because you have to write down n squared answers. Many people expected the truth to be two.
+
+[matter-of-fact, the two claims] In October, OpenAI's model claimed a method reaching nine fourths, which is 2.25. Human mathematicians have since reproduced that. And on November 24th came the claim that nothing can do better. If that holds, omega is exactly nine fourths.

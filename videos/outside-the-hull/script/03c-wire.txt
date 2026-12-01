@@ -1,0 +1,5 @@
+[clear, building the simplest case] The simplest shared thing is a wire. Take the two by two identity matrix: ones where the row equals the column, zeros elsewhere. Put its row leg at site x and its column leg at site y.
+
+[clear, first meaning] Read it one way, and it's a shared bit. Whichever label one end sees, zero or one, the other end sees the same.
+
+[clear, second meaning] Read it the other way, and it's a cable. Join any leg that sits at x to this wire, and the identity hands it over unchanged. But now it sits at y. A wire moves a leg from one site to another.

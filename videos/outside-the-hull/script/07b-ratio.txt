@@ -1,0 +1,5 @@
+[patient, the other side of the scale] Now look at an algorithm. A method that uses r multiplications is one label, saying which multiplication we're in, shared by all three sites. Everything else is local work. That is exactly the shared bit from before, with r values.
+
+[clear, the inequality in words] Rule one says local work can't raise a price. The algorithm produces matrix multiplication, so the shared label has to cost at least as much as the triangle of wires. Work that through, and the power of n can't be smaller than one ratio: the perimeter, divided by the cost of sharing one bit among the three corners.
+
+[dry, the anticlimax] In flat space, we know that cost. Half the perimeter. So the ratio is two. Euclidean geometry proves that omega is at least two, which everyone already knew.

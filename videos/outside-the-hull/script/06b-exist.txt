@@ -1,0 +1,5 @@
+[curious, the harder half] The second half is harder. Do flat patches exist at all, in every dimension? The paper proves it by contradiction, over more than fifty pages, and I'm skipping nearly all of it.
+
+[storyteller, the outline] The outline goes like this. Suppose the flat patches stopped at some largest dimension. That shortage would be so restrictive that tensor networks could be compressed: many copies of a computation simulated for less than their fair cost. Then the paper builds a computation that runs the compressed simulation of itself, and returns the simulation's answer plus a bundle of extra wires. Its error would be exactly that bundle, and the prices say the error must cost strictly less than the bundle does. Contradiction.
+
+[appreciative, placing it] It's a diagonal argument, a cousin of the trick Ryan Williams used to turn faster algorithms into lower bounds. So flat space has to be there, in every dimension.

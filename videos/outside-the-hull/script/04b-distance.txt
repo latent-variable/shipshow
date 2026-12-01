@@ -1,0 +1,5 @@
+[building, the first surprise] Here's where geometry sneaks in. Use any price you like, and define the distance between two sites as the price of one wire between them.
+
+[clear, the argument in one breath] Take a wire from x to y, and another from y to z. Join them at y. That's local work at y, so it's free, and what you get is a wire from x to z. So the direct wire can never cost more than the two wires together.
+
+[warm, landing it] That's the triangle inequality: the rule that a detour is never shorter than the direct route. So every price, whatever it is, turns the sites into a kind of space, with distances. With the rank across one cut, it's a crude space: two islands, at distance one.

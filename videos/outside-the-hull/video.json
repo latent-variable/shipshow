@@ -1,0 +1,132 @@
+{
+  "title": "Did OpenAI's Tensor Paper Leave Math's Convex Hull?",
+  "builtBy": "Fable 5.2",
+  "kind": "feature",
+  "importance": "high",
+  "importance_reason": "public: Lino's YouTube channel, explaining an unrefereed OpenAI paper and a contested claim about AI in mathematics; the narrator is Claude judging a competitor's work, and a viewer may repeat any claim",
+  "audience": "A YouTube viewer with an engineering or other STEM background: college maths, or high-school calculus (AP level), and some numerical code, but not a mathematician. They know arrays, matrices, matrix multiplication, rank, logarithms, the identity matrix and the triangle inequality; they have never met a tensor network, Strassen's asymptotic spectrum, mean width or curvature of a metric space, and each of those is built on screen from something they do know, with an example they could check by hand, before it is used. They have seen the post saying OpenAI's tensor paper may be the first AI theory-building outside math's convex hull. After watching, they can say what the convex hull picture of AI in maths claims and who proposed it; what the paper builds (legs at sites, a wire as a shared bit, a price obeying three rules, distance from a price, a wire costing its length, a shared bit costing half the band around its sites); why averaging random cuts is not yet a proof; how matrix multiplication becomes a triangle of wires, why flat space only gives two, and where nine fourths comes from; what else was built on it; and the cautions: almost nobody has read it, what is and is not machine-checked, its old ingredients, and that nobody outside OpenAI knows who posed the question. They also know the narrator is Claude, made by OpenAI's competitor.",
+  "theme": "chalk",
+  "engine": "drama",
+  "voice": "fable-styled",
+  "speed": 1,
+  "say": {
+    "86": "eighty six",
+    "111": "one hundred and eleven",
+    "2.83": "two point eight three",
+    "2.81": "two point eight one",
+    "2.37": "two point three seven",
+    "2.25": "two point two five",
+    "1988": "nineteen eighty eight",
+    "1979": "nineteen seventy nine",
+    "1969": "nineteen sixty nine",
+    "1960": "nineteen sixty",
+    "1950s": "nineteen fifties",
+    "13th": "thirteenth",
+    "24th": "twenty fourth",
+    "Lean": "Leen",
+    "Erdős": "Airdish",
+    "Rado": "Rahdo",
+    "Euler": "Oiler",
+    "Álvaro": "Alvaro",
+    "Lozano-Robledo": "Lozano Robledo",
+    "Lozano-Robledo's": "Lozano Robledo's",
+    "Guillen": "Geeyen",
+    "Guillen's": "Geeyen's"
+  },
+  "gap": 0.8,
+  "beat": 0.9,
+  "hold": 4,
+  "tail": 1.2,
+  "flair": {
+    "ambient": "blobs dust vignette grain"
+  },
+  "leads": {
+    "02-band": 1.6,
+    "03-tensor": 1.6,
+    "05-cuts": 1.6,
+    "07-matmul": 1.6,
+    "08-outside": 1.8
+  },
+  "pauses": {
+    "01-hook": 1.6,
+    "02c-claim": 1.2,
+    "04b-distance": 1,
+    "04c-question": 1.4,
+    "05a-triangle": 1.2,
+    "05b-hull": 1.6,
+    "06-catch": 1.4,
+    "07b-ratio": 1.2,
+    "07c-tripod": 1.4,
+    "08-outside": 1.6,
+    "08c-question": 1.4,
+    "08d-me": 1.6
+  },
+  "moods": {
+    "hook": {
+      "ambient": "stars glow vignette grain",
+      "look": {
+        "--sky": "radial-gradient(ellipse 85% 70% at 50% 40%, #1a2422 0%, #101816 55%, #060a09 100%)",
+        "--blob-1": "#8fd3f4",
+        "--blob-2": "#c3b1ff",
+        "--line": "#33443d",
+        "--card": "rgba(14, 22, 19, 0.92)"
+      },
+      "music": { "file": "local/music/riemann/level/hook.wav", "volume": 0.06, "duck": 1 }
+    },
+    "hull": {
+      "look": {
+        "--sky": "radial-gradient(ellipse 80% 70% at 50% 42%, #24332d 0%, #1b2723 55%, #121a17 100%)"
+      },
+      "music": { "file": "local/music/riemann/level/primes.wav", "volume": 0.06, "duck": 1 }
+    },
+    "theory": {
+      "ambient": "grid vignette grain",
+      "look": {
+        "--sky": "radial-gradient(ellipse 85% 70% at 50% 42%, #1a2338 0%, #111829 55%, #070a12 100%)",
+        "--line": "#33405e",
+        "--card": "rgba(18, 26, 44, 0.92)"
+      },
+      "music": { "file": "local/music/riemann/level/idea.wav", "volume": 0.06, "duck": 1 }
+    },
+    "picture": {
+      "ambient": "dust vignette grain",
+      "look": {
+        "--sky": "radial-gradient(ellipse 85% 70% at 50% 42%, #2a2620 0%, #1d1a15 55%, #0e0c09 100%)",
+        "--line": "#4d463a",
+        "--card": "rgba(36, 32, 26, 0.92)"
+      },
+      "music": { "file": "local/music/riemann/level/riemann.wav", "volume": 0.06, "duck": 1 }
+    },
+    "proof": {
+      "ambient": "grid vignette grain",
+      "look": {
+        "--sky": "linear-gradient(180deg, #0f2430 0%, #0b1a22 60%, #060d12 100%)",
+        "--line": "#2a5060",
+        "--card": "rgba(10, 28, 36, 0.93)"
+      },
+      "music": { "file": "local/music/riemann/level/check.wav", "volume": 0.06, "duck": 1 }
+    },
+    "uses": {
+      "ambient": "blobs vignette grain",
+      "look": {
+        "--sky": "radial-gradient(ellipse 85% 70% at 50% 42%, #222a36 0%, #171d26 55%, #0a0d12 100%)",
+        "--blob-1": "#ffd66b",
+        "--blob-2": "#8fd3f4",
+        "--line": "#36435a",
+        "--card": "rgba(20, 26, 36, 0.92)"
+      },
+      "music": { "file": "local/music/riemann/level/stakes.wav", "volume": 0.06, "duck": 1 }
+    },
+    "verdict": {
+      "ambient": "blobs vignette grain",
+      "look": {
+        "--sky": "linear-gradient(180deg, #2b2440 0%, #3b2a3c 42%, #1e1622 78%, #0e0a10 100%)",
+        "--line": "#4a3a55",
+        "--card": "rgba(34, 26, 42, 0.92)",
+        "--blob-1": "#c3b1ff",
+        "--blob-2": "#8fd3f4"
+      },
+      "music": { "file": "local/music/riemann/level/verdict.wav", "volume": 0.06, "duck": 1 }
+    }
+  }
+}

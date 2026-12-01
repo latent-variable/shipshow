@@ -1,0 +1,5 @@
+[serious, plain] That's the first caution. Hardly anyone has read it. A community site that tracks the repository's papers has a page for this one. Under notes it says: no notes yet.
+
+[matter-of-fact, what is checked] Part of the paper has been checked by machine, in the proof assistant Lean. OpenAI says the formal version builds the prices in any finite number of dimensions, and proves the mean width formula. The infinite dimensional case isn't formalised. And the community page adds a warning: nobody has checked whether the Lean statements say what the paper claims.
+
+[fair, both sides of the record] OpenAI doesn't oversell it. Its own notes call these manuscripts raw research data, and say some of the unformalised results could have issues. In October it withdrew three papers over a sign error. On the other side of the ledger, its October bound for matrix multiplication was reproduced by human mathematicians within weeks.

@@ -1,0 +1,5 @@
+[clear, the first half of the proof] The proof has two halves, and I'll only sketch each. The first half shows how much of the geometry is forced by the three rules alone.
+
+[explaining, concrete] Between any two sites, you can always add a new site partway along, without changing a single price. As legs slide along such a path, prices bend like a bowl: they're convex. And triangles in these spaces are never fatter than flat ones. On a sphere, triangles bulge. Here they can be flat, or thin like the triangles in a tree, but never bulging. Mathematicians call that nonpositive curvature.
+
+[clear, landing it] Then, on any flat patch, the cost of a shared bit is not a choice. It has to be the mean width of the hull.

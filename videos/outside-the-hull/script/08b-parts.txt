@@ -1,0 +1,3 @@
+[thoughtful, the second caution] The second caution is about the word outside. Look at what the theory is made of. Strassen's rules, from 1988. A notion of curvature from the 1950s. The mean width of a convex shape, which goes back to the nineteenth century. A diagonal argument in the style of Ryan Williams. The paper lists forty references, and thirty-two of them were written by people.
+
+[clear, the honest question] So is this a new nail in the board? Or a very long blend between nails that were very far apart? Remember that Guillen couldn't define the hull. One commenter under those blog posts pointed out that most mathematicians spend their entire careers inside it. Another asked the question that has no answer yet: when would we even know that AI had left?

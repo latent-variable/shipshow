@@ -1,0 +1,3 @@
+[measured, the best argument for] Here's what I'd weigh most. Guillen's test for outside was not difficulty. It was a new question. And this paper opens with one: can a wire be made to cost exactly its length? It doesn't present that as a known open problem. It poses it. The answer was a framework, and six papers used it.
+
+[careful, the gap in that argument] But there's a gap, and it matters. We don't know who asked. OpenAI says its model was posed about four thousand problems, and that some outputs build on earlier outputs. It doesn't say whether this question came from a person or from the model. Until it does, the claim that an AI built this theory rests on trust.

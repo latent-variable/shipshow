@@ -1,0 +1,3 @@
+[curious, posing the question] So how much is a wire worth? And how much is a bigger tensor worth, with many legs at many sites? The answer builds on an idea from 1988, by Volker Strassen. He's the same Strassen whose name is on the fast matrix multiplication trick, and he comes back later.
+
+[measured, letting each rule land] Strassen asked for a number attached to every tensor, obeying three rules. Rule one: free local work can't raise it. Rule two: put two tensors side by side, so that both are there at once, and their numbers multiply. Rule three: stack two tensors as separate blocks, like a block diagonal matrix, and their numbers add.
