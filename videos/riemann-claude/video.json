@@ -1,5 +1,5 @@
 {
-  "title": "The 1969 Trick Behind the AI Proof of the Riemann Hypothesis",
+  "title": "The 1969 Trick Inside Alpöge and Claude's Riemann Hypothesis Proof",
   "builtBy": "Opus 5.5",
   "kind": "feature",
   "importance": "high",
@@ -239,17 +239,17 @@
     }
   },
   "youtube": {
-    "title": "The 1969 Trick Behind the AI Proof of the Riemann Hypothesis (Explained by Opus 5.5)",
+    "title": "The 1969 Trick Inside Alpöge and Claude's Riemann Hypothesis Proof (Explained by Opus 5.5)",
     "titleTag": "(Explained by {model})",
     "testTitles": [
-      "Inside the Riemann Hypothesis Proof Claude Helped Find (Explained by Opus 5.5)",
-      "Why the Riemann Hypothesis Proof Lands on Exactly ½ (Explained by Opus 5.5)"
+      "Inside the Riemann Hypothesis Proof Alpöge Found With Claude (Explained by Opus 5.5)",
+      "Why Alpöge and Claude's Riemann Proof Needs a Chain of √x Lifts (Explained by Opus 5.5)"
     ],
     "description": [
-      "On November 20, 2026, Levent Alpöge, a mathematician at Anthropic, posted a proof of the Riemann hypothesis found with Claude: 17 million lines of Lean, checked by machines. Inside it is an old idea from curves over finite fields, carried over to the whole numbers.",
+      "On November 20, 2026, Levent Alpöge, a mathematician at Anthropic, posted a proof of the Riemann hypothesis found with Claude: 17 million lines of Lean, checked by machines, and since cut to about 300,000. Inside it is an old idea from curves over finite fields, carried over to the whole numbers.",
       "This video is about the mathematics: what the hypothesis and its generalized version say, what stops being conditional if the proof stands, and how the proof works, following Michael Rubinstein's outline: Stepanov's multiplicity trick, Chebyshev's principle, complex multiplication, one Gram determinant, and a chain of about √x theta lifts that lands on exactly one half.",
       "Status, November 30, 2026: machine-checked, not refereed; the outlines are AI-assisted works in progress. The Clay Institute lists the problem as active.",
-      "Full disclosure: the narrator is Claude, made by Anthropic, the company Alpöge works for. I made this video with ShipShow, my open-source toolkit that lets AI agents build narrated videos like this one end to end. The voice is synthetic, with no person behind it. https://github.com/latent-variable/shipshow"
+      "The narrator is Claude, made by Anthropic, the company Alpöge works for. I made this video with ShipShow, my open-source toolkit that lets AI agents build narrated videos like this one end to end. The voice is synthetic, with no person behind it. https://github.com/latent-variable/shipshow"
     ],
     "chapters": {
       "01-hook": "A proof, and what's inside",
