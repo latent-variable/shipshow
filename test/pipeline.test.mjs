@@ -1484,6 +1484,16 @@ test("package: a title carries the person's tag, naming the model that built the
   assert.equal(titleTagProblem("How It Broke", undefined, undefined, "feature", undefined), null, "no tag set, nothing checked");
 });
 
+test("package: thumbnail.html first, then up to two Test & Compare variants; none, or a fourth, is refused", async () => {
+  const { thumbnailPages } = await import("../bin/package.mjs");
+  assert.deepEqual(thumbnailPages(["video.json", "thumbnail.html"]), { pages: ["thumbnail.html"], problem: null });
+  assert.deepEqual(thumbnailPages(["thumbnail-c.html", "thumbnail.html", "thumbnail-b.html", "thumbnail-notes.html"]).pages,
+    ["thumbnail.html", "thumbnail-b.html", "thumbnail-c.html"], "the main page first, variants in letter order, other names ignored");
+  assert.match(thumbnailPages(["thumbnail-b.html"]).problem, /no thumbnail\.html.*thumbnail-b\.html are variants/, "a variant alone is not a thumbnail");
+  assert.match(thumbnailPages(["thumbnail.html", "thumbnail-b.html", "thumbnail-c.html", "thumbnail-d.html"]).problem,
+    /4 thumbnail pages.*at most 3/, "Test & Compare takes three");
+});
+
 test("package: every linked GitHub repo, and a warning for one viewers cannot open", async () => {
   const { githubRepos, repoWarnings } = await import("../bin/package.mjs");
   const text = "Code: https://github.com/latent-variable/doom-weights. Also github.com/latent-variable/doom-weights/blob/main/README.md, " +

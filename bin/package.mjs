@@ -5,18 +5,38 @@
 //
 // Reads video.json "youtube" (title, description, chapters by scene, tags, studio answers, extra credits), timing.json
 // (where each chapter starts), review/credits.txt (the photos and pages to credit, written by `npm run review`) and
-// thumbnail.html beside the video (set at 1280 by 720 in headless Chrome). Writes, into out/publish/<name>/ or --to:
+// thumbnail.html beside the video (set at 1280 by 720 in headless Chrome), plus thumbnail-b.html and thumbnail-c.html when
+// the owner wants YouTube's Test & Compare, which tries up to three thumbnails on one video. Writes, into
+// out/publish/<name>/ or --to:
 //   <name>.mp4                the render, copied from out/
-//   <name>-thumbnail.png      thumbnail.html, rendered
+//   <name>-thumbnail.png      thumbnail.html, rendered (and <name>-thumbnail-b.png, -c.png for the variants)
 //   <name>-youtube.txt        title, description with chapters and credits, tags, and Studio's questions
 // The rules YouTube enforces are checked before anything is written (youtubeProblems), so a folder never holds a
 // description Studio would refuse or chapters it would ignore. Copies only: nothing is moved or deleted.
-import { copyFileSync, existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
 import { basename, join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { execFileSync } from "node:child_process";
 import { isEntry } from "./entry.mjs";
 import { REPO, config, die, flag, localConfig, outDir, outName, videoDir, recordStep, missingLocalFiles } from "./lib.mjs";
+
+/** YouTube's Test & Compare tries at most this many thumbnails on one video. */
+export const MAX_THUMBNAILS = 3;
+
+/** The thumbnail pages among a video folder's file names: thumbnail.html first, then its variants thumbnail-b.html,
+ *  thumbnail-c.html in letter order. Returns { pages, problem }: no thumbnail.html, or more pages than Test & Compare
+ *  takes, is a problem, so a folder never asks the owner to upload a thumbnail YouTube cannot use. */
+export function thumbnailPages(files) {
+  const variants = files.filter((f) => /^thumbnail-[a-z]\.html$/.test(f)).sort();
+  if (!files.includes("thumbnail.html")) {
+    return { pages: [], problem: "no thumbnail.html: a 1280 by 720 page (publish skill)" + (variants.length ? `; ${variants.join(", ")} are variants of it` : "") };
+  }
+  const pages = ["thumbnail.html", ...variants];
+  if (pages.length > MAX_THUMBNAILS) {
+    return { pages, problem: `${pages.length} thumbnail pages (${pages.join(", ")}); YouTube's Test & Compare takes at most ${MAX_THUMBNAILS}` };
+  }
+  return { pages, problem: null };
+}
 
 /** "m:ss" (or "h:mm:ss") for a time in seconds, as YouTube writes a chapter. */
 export function stamp(seconds) {
@@ -160,10 +180,12 @@ if (isEntry(import.meta.url)) {
   const builtIn = JSON.parse(readFileSync(join(REPO, "bin", "omnivoice-voices.json"), "utf8")).builtIn;
   const voiceProblem = voiceCreditProblem(cfg, existsSync(join(dir, "sources.md")) ? readFileSync(join(dir, "sources.md"), "utf8") : "", builtIn);
   if (voiceProblem) die(`not packaged: ${voiceProblem}`);
-  const thumbHtml = join(dir, "thumbnail.html");
-  if (!existsSync(thumbHtml)) die(`no thumbnail.html in ${dir}: a 1280 by 720 page (explainer-video, *Publish*)`);
-  const missing = missingLocalFiles(readFileSync(thumbHtml, "utf8"), dir);
-  if (missing.length) die(`not packaged: thumbnail.html draws files that are not here (a generated asset is not committed: make it again, its prompt is beside the page):\n  ${missing.join("\n  ")}`);
+  const { pages: thumbPages, problem: thumbProblem } = thumbnailPages(readdirSync(dir));
+  if (thumbProblem) die(`not packaged, in ${dir}: ${thumbProblem}`);
+  for (const page of thumbPages) {
+    const missing = missingLocalFiles(readFileSync(join(dir, page), "utf8"), dir);
+    if (missing.length) die(`not packaged: ${page} draws files that are not here (a generated asset is not committed: make it again, its prompt is beside the page):\n  ${missing.join("\n  ")}`);
+  }
 
   const linked = githubRepos(`${description}\n${existsSync(scenesFile) ? readFileSync(scenesFile, "utf8") : ""}`);
   const repoWarned = repoWarnings(linked, ghVisibility);
@@ -171,16 +193,19 @@ if (isEntry(import.meta.url)) {
 
   const to = resolve(flag("to") || join(outDir(), "publish", name));
   mkdirSync(to, { recursive: true });
-  const thumb = join(to, `${name}-thumbnail.png`);
+  // thumbnail.html becomes <name>-thumbnail.png; thumbnail-b.html becomes <name>-thumbnail-b.png.
+  const thumbs = thumbPages.map((p) => join(to, `${name}-${p.replace(/\.html$/, ".png")}`));
   const { chromePath } = await import("./shot.mjs");
   const { default: puppeteer } = await import("puppeteer-core");
   const browser = await puppeteer.launch({ executablePath: chromePath(), headless: true, args: ["--hide-scrollbars", "--allow-file-access-from-files"] });
   try {
     const page = await browser.newPage();
     await page.setViewport({ width: 1280, height: 720, deviceScaleFactor: 1 });
-    await page.goto(pathToFileURL(thumbHtml).href, { waitUntil: "networkidle0" });
-    await page.evaluate(() => document.fonts.ready);
-    await page.screenshot({ path: thumb, clip: { x: 0, y: 0, width: 1280, height: 720 } });
+    for (const [i, p] of thumbPages.entries()) {
+      await page.goto(pathToFileURL(join(dir, p)).href, { waitUntil: "networkidle0" });
+      await page.evaluate(() => document.fonts.ready);
+      await page.screenshot({ path: thumbs[i], clip: { x: 0, y: 0, width: 1280, height: 720 } });
+    }
   } finally {
     await browser.close();
   }
@@ -196,7 +221,10 @@ if (isEntry(import.meta.url)) {
     "",
     "Files in this folder",
     `  ${name}.mp4            the video to upload`,
-    `  ${basename(thumb)}  its thumbnail`,
+    ...(thumbs.length === 1
+      ? [`  ${basename(thumbs[0])}  its thumbnail`]
+      : [...thumbs.map((t) => `  ${basename(t)}  a thumbnail`),
+         `  Studio: upload the first as the thumbnail, then Test & Compare with all ${thumbs.length}`]),
     "",
     ...(repoWarned.length ? ["Before you upload", ...repoWarned.map((w) => `  ${w}`), ""] : []),
     ...(studio.length ? ["What Studio asks", ...studio, ""] : []),
@@ -212,6 +240,6 @@ if (isEntry(import.meta.url)) {
     ...(yt.tags?.length ? ["TAGS", "", yt.tags.join(", "), ""] : []),
   ].join("\n");
   writeFileSync(join(to, `${name}-youtube.txt`), txt);
-  console.log(`${to}\n  ${name}.mp4, ${basename(thumb)}, ${name}-youtube.txt (${ch.length} chapters, description ${description.length} characters)`);
+  console.log(`${to}\n  ${name}.mp4, ${thumbs.map((t) => basename(t)).join(", ")}, ${name}-youtube.txt (${ch.length} chapters, description ${description.length} characters)`);
   recordStep(dir, "package", started);
 }

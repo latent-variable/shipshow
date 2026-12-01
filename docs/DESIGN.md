@@ -1646,6 +1646,15 @@ they belong anyway; one `git` call, once per process. **Tested.** `test/layered.
 worktree without one gets the main checkout's, a worktree with its own keeps it, neither or no git gives its own path; run
 live from a fresh worktree, `npm run critics` on a video voiced by a local clone found it without `SHIPSHOW_LOCAL`.
 
+### D115. Up to three thumbnails, for YouTube's Test & Compare (2026-11-30)
+**Decision.** Beside `thumbnail.html`, a video may carry `thumbnail-b.html` and `thumbnail-c.html`. `npm run package` renders
+each to `<name>-thumbnail.png`, `-thumbnail-b.png`, `-thumbnail-c.png`, says in the youtube.txt to upload the first and then
+Test & Compare all of them, and refuses a variant with no `thumbnail.html` or more than three pages (`thumbnailPages` in
+`bin/package.mjs`). Every page is held to the same rules as the first (its drawn files must exist). **Why.** On riemann-claude
+the owner liked three of four concepts and asked to A/B test them; Studio's Test & Compare takes up to three, and the folder
+held only one. **Costs.** One headless page per variant at package time. **Tested.** `test/pipeline.test.mjs`: the order,
+other names ignored, a lone variant and a fourth page refused; run live by packaging riemann-claude with three pages.
+
 ## Behaviour
 
 What an agent or person observes. Each line is checkable against the cited file.

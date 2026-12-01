@@ -35,6 +35,9 @@ clone or invented voice that `sources.md` never names (D74), so the credits neve
 
 A 1280 by 720 page beside the video, rendered by `npm run package`. It is the click, so it has to be incredibly good: "mid" is
 a failure, not a pass (the owner on qwen-phones-home, 2026-10-29, after three rounds of fair, accurate, unclickable drafts).
+When the owner likes more than one concept, put the others in `thumbnail-b.html` and `thumbnail-c.html`: YouTube's Test &
+Compare tries up to three on one video, and `npm run package` renders them all (D115). Each variant meets every rule below,
+and the title complements every one of them.
 
 - **Make the viewer need to know what happened.** The thumbnail asks; the video answers. Lead with the most alarming thing that
   is true and undisputed, and a reaction to it ("WAIT... WHAT?!", "WHY BEIJING?!"), never the verdict or the argument ("Spy or
