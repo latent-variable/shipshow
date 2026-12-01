@@ -92,6 +92,22 @@ omission from an oversight.
   distillation from the bottom is kind of unnecessary ... we have to know our audience"). The title is evidence of who watches; `video.json`
   `"audience"` is where the builder settles it, so write that persona from the title and keep the two in agreement. Think
   through each kind of viewer the title draws, and let their perspective choose the example.
+- **Naming the viewer is not building for them.** An audience line changes nothing until each idea is built for
+  that viewer (the owner, 2026-11-30, sending back riemann-claude's second cut, written for "a viewer who studied
+  maths at college": "this explanation would probably be good if you're a mathematician, but I want engineers to
+  understand it ... you're forcing the viewers to make mental leaps that aren't intuitive"; and then: "not just an
+  explanation of who the audience is, but what it actually means to build for them"). For a viewer outside the topic's
+  field, every idea the field takes for granted climbs the same ladder, on screen, in this order:
+  1. **Start from something they hold**: a graph, a clock, a coin flip, a wave, a trade-off curve. Say it is the same thing.
+  2. **Show the ordinary version first.** The equation drawn on a plain graph before anything is done to it.
+  3. **Do the operation to one small case, slowly, with its numbers on screen as they are spoken**: five plus four is
+     nine, which wraps round to two. An operation that is only named ("take it modulo seven") has not happened.
+  4. **Show the result as a picture and say what changed**: the smooth curve is now eleven dots on a grid.
+  5. **Only then the general statement**, and a beat before the next idea.
+  Before writing, list every idea the script will use and mark each *known to this viewer*, *built in scene N* or
+  neither; a "neither" is a scene the video still owes. The video grows to hold the ladders (that cut went from twenty
+  minutes to about thirty-five): cutting a rung to keep a runtime is the failure. `critic-outsider` watches as that
+  viewer and keeps the same list.
 - **No leaps: every step is shown happening** (the owner, 2026-10-31, on kakeya-every-dimension's fifth cut: "you basically
   lost me when a Kakeya set had area of zero ... how did we go from almost no area to ... absolutely zero area? ... some
   leaps"). When the voice goes from one claim to a stronger one in a sentence (almost none, then exactly zero), the step between

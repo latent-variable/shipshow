@@ -43,7 +43,7 @@ The rule itself is in `AGENTS.md`; the detail that does not need to be in every 
 
 Three layers: **understand** (the context skills and `evidence-standard`), **make** (`bin/`,
 `kit/`, `explainer-video`, `explain-concept`, `narration-writing`, `glossary`), **judge**
-(`critic-loop` and ten critics). `explain-handoff` closes it. `npm run usage` watches the cost.
+(`critic-loop` and eleven critics). `explain-handoff` closes it. `npm run usage` watches the cost.
 
 ## Decision log
 
@@ -160,7 +160,7 @@ pins users to it until someone bumps it, so it is omitted and the commit SHA ver
 **Facts from the docs that shaped it.** Only `name` is required, in kebab-case, and may not start
 with `claude-`, `anthropic-`, `anthropics-` or `cc-plugin-`, or equal a reserved name. Skills load
 namespaced as `/<plugin>:<skill>`. An enabled plugin's skill names and descriptions sit in context
-every turn (measured: 24 skills, 8,752 characters, about 2,188 tokens), so descriptions stay short
+every turn (measured: 25 skills, 9,011 characters, about 2,253 tokens), so descriptions stay short
 and SKILL.md under 500 lines (longest 259). A bundled script is found with `${CLAUDE_SKILL_DIR}`, so
 the scripts live inside their skills, not in `bin/`. `${CLAUDE_PLUGIN_ROOT}` is substituted in skill
 and agent bodies, hooks and MCP configs, but is not exported to Bash-tool commands. A `CLAUDE.md` at
@@ -1654,6 +1654,16 @@ Test & Compare all of them, and refuses a variant with no `thumbnail.html` and a
 the owner liked three of four concepts and asked to A/B test them, titles too; Studio's Test & Compare takes up to three, and the folder
 held only one. **Costs.** One headless page per variant at package time. **Tested.** `test/pipeline.test.mjs`: the order,
 other names ignored, a lone variant and any letter but b and c refused; a fourth title, a repeat, an over-long one and one without the tag refused; run live by packaging riemann-claude with three pages.
+
+### D116. An eleventh critic watches as an engineer from outside the field (2026-11-30)
+**Decision.** `critic-outsider` joins the base roster and the taste critics (standard and thorough presets; `quick` is unchanged). Its persona is fixed and the
+builder cannot set it: a working engineer whose field is not the video's. It keeps a ledger of every idea as known, built or assumed, and must restate each act
+from only what was shown. The builder-side bar is `explain-concept`'s ladder: start from something the viewer holds, the ordinary version, the operation on one small
+case with its numbers, the result as a picture, then the general statement. **Why.** The owner sent back riemann-claude's second cut, which had passed three rounds of
+nine critics, because it was "good if you're a mathematician, but I want engineers to understand it". `critic-clarity` judged it against the viewer the builder had
+named ("studied maths at college"), so a wrong audience line passed. **Rejected.** Tightening `critic-clarity` alone: it reads `"audience"` and inherits the
+builder's mistake. **Costs.** One more critic per round, about one ninth more tokens. **Tested.** The roster and estimate tests in `test/pipeline.test.mjs` and
+`test/critics-run.test.mjs`; the docs rule counts the skill and draws the card.
 
 ## Behaviour
 

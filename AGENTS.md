@@ -61,7 +61,7 @@ The skills in `skills/` are the team's baseline. Each person tailors on top of t
 | `publish` | Put a finished video on YouTube: title, thumbnail, description, the upload folder, then the link recorded |
 | `tailor` | Record how one person wants their explainers, in `local/` |
 | `theme` | Make a theme, usually from a client's brand |
-| `critic-accuracy`, `critic-clarity`, `critic-pacing`, `critic-sync`, `critic-visuals`, `critic-consistency`, `critic-engagement`, `critic-novelty`, `critic-decision`, `critic-grounding` | Be one critic, when the loop assigns you |
+| `critic-accuracy`, `critic-clarity`, `critic-pacing`, `critic-sync`, `critic-visuals`, `critic-consistency`, `critic-engagement`, `critic-novelty`, `critic-outsider`, `critic-decision`, `critic-grounding` | Be one critic, when the loop assigns you |
 
 ## What is expected
 
