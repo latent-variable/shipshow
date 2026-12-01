@@ -279,6 +279,11 @@
         "--blob-2": "#33255a",
         "--line": "#4a3d72",
         "--card": "rgba(30, 20, 54, 0.92)"
+      },
+      "music": {
+        "file": "local/music/riemann/level/hook.wav",
+        "volume": 0.06,
+        "duck": 1
       }
     },
     "idea2": {
@@ -309,6 +314,11 @@
         "--blob-2": "#f6a1b8",
         "--line": "#563a4c",
         "--card": "rgba(40, 24, 34, 0.92)"
+      },
+      "music": {
+        "file": "local/music/riemann/level/primes.wav",
+        "volume": 0.06,
+        "duck": 1
       }
     }
   },

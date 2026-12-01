@@ -12,6 +12,6 @@
 
 [clear, then the problem] Without the rounding, that sum is exactly fifty. So rounding lost two.
 
-[candid] It looks harmless. But it happens for every power of every prime, and the lost pieces add up to as much as the count itself: far more than the wobble we're trying to measure. The wobble is hiding inside what the rounding throws away.
+[candid] It looks harmless. But it happens for every power of every prime, and the lost pieces add up to as much as the whole prime count: far more than the wobble we're trying to measure. The wobble is hiding inside what the rounding throws away.
 
 [clear, landing the problem] So Chebyshev's method traps the prime count between two multiples of x, and no closer. To do better, you need numbers whose divisibility comes with less rounding.

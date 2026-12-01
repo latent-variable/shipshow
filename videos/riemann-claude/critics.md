@@ -57,8 +57,8 @@ video grew to make room. Experts appear briefly, to say why a step is remarkable
   q/m + m build, the ½ held alone). A stretch over about forty seconds with nothing new on screen is a finding.
 - **Each act has its own feel**: its own colours and calm bed (`duck: 1`, low volume). Only the proof's act opens on a title card;
   the others open straight on their first picture (novelty-1).
-- **One colour contract**, declared once in `scenes.html` (the round 1 style block): gold the primes and the wobble (q/m + m and
-  x/m + m alike), blue the smooth curve, pink zeros and L-functions, violet finite fields, Stepanov and the chain, green checked,
+- **One colour contract**, declared once in `scenes.html` (the round 1 style block): gold the primes, the wobble and the bound q/m + m (x/m + m)
+  as a sum, with its gain term q/m violet and its cost term m coral; blue the smooth curve, pink zeros and L-functions, violet finite fields, Stepanov and the chain, green checked,
   coral a cost or caveat, white people, claims and bounds. A colour used for something else is a finding.
 - **Faces**: every person the script names is shown, by an openly licensed photo or a name card, never a borrowed image. Small
   photos are shown small.

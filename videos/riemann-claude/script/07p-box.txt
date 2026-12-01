@@ -1,4 +1,4 @@
-[clear, raising the stakes] One number still isn't enough to run the squeeze. So the shortened proof squeezes a volume instead. Here's the idea in two dimensions.
+[clear, raising the stakes] One number still isn't enough to run the squeeze: nobody knows a single number with enough forced divisibility. So the shortened proof squeezes a volume instead. Here's the idea in two dimensions.
 
 [patient, drawing it] Take two arrows with whole-number coordinates: six, three. And two, four. They span a parallelogram, and its area is a determinant: six times four, minus three times two. Eighteen.
 

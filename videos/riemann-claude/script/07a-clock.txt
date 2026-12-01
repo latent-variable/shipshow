@@ -1,3 +1,3 @@
 [clear, patient, introducing a new number system] Now change the number system. Picture a clock with seven hours, numbered zero to six. Add or multiply as usual, then keep only the remainder after dividing by seven. Five plus four is nine, which wraps around to two. Three times five is fifteen, which wraps around to one.
 
-[clear, naming it] That's arithmetic modulo seven. When the size of the clock is a prime, you can even divide, so it's a complete number system with only finitely many numbers. Mathematicians call it a finite field.
+[clear, naming it] That's arithmetic modulo seven. When the size of the clock is a prime, you can even divide. Three divided by five is two, because two times five is ten, which wraps around to three. So it's a complete number system with only finitely many numbers. Mathematicians call it a finite field.

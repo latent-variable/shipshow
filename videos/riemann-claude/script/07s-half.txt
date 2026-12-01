@@ -1,4 +1,4 @@
-[clear, the same bookkeeping as before] But like Stepanov's deep roots, a long chain has a cost, and it's in those errors. In simplified form, there are two. One is paid once, at the two ends of the chain, and its size is about x, where x is how far out we're counting. The other is paid at every lift, and along the chain it piles up like m squared.
+[clear, the same bookkeeping as before] But like Stepanov's deep roots, a long chain has a cost, and it's in those error terms. In simplified form, there are two. One is paid once, at the two ends of the chain, and its size is about x, where x is how far out we're counting. The other is paid at every lift, and along the chain it piles up like m squared.
 
 [clear and slow, one line of algebra] So: m times the surplus is at most x, plus m squared. Divide by m. The surplus is at most x over m, plus m.
 

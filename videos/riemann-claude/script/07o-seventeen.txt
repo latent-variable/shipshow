@@ -1,6 +1,6 @@
 [clear, setting up a prediction] Here's the payoff. A theorem, which I'll take on trust here, guarantees a minimum number of times each inert prime divides these numbers. On the Gaussian grid, the inert primes are the ones of the form four k plus three.
 
-[clear, one worked case] Take the seventeenth derivative, and the prime three. The guarantee is seventeen times three, over eight, rounded down. That's six. So three divides it at least six times.
+[clear, one worked case] Take the seventeenth derivative, and the prime three. The guarantee is seventeen times three, over three squared minus one, which is eight. Round that down, once. That's six. So three divides it at least six times.
 
 [clear] The same rule gives seven, at least twice. And eleven, at least once.
 

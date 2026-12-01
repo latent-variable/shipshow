@@ -8,6 +8,8 @@
 
 [clear, the key move] So the polynomial x to the q, minus x, is zero at every number on the clock. A fact about clock arithmetic has become a fact about roots.
 
-[clear, building the bridge slowly] Stepanov uses it like this. He builds a polynomial with two pairs of inputs, designed to be zero whenever the second pair equals the first. Then, for the second pair, he plugs in x to the q, and y to the q. At any point on the clock, Fermat says those are just x and y again. The pairs match, so the polynomial is zero at every solution of the curve.
+[clear, building the bridge slowly] Stepanov uses it like this. He builds a polynomial with two pairs of inputs, designed to be zero whenever the second pair equals the first. Then, for the second pair, he plugs in x to the q, and y to the q. At any point on the clock, Fermat says those are just x and y again, so the pairs match.
+
+[clear, one careful detail] One detail matters here. Stepanov only ever looks at this polynomial along the curve: at points that satisfy the equation. Among those, the ones whose coordinates sit on the clock are exactly our solutions. So the polynomial is zero at every solution.
 
 [clear, landing it] And he doesn't stop at zero. He designs it so every one of those roots is deep: order m.
