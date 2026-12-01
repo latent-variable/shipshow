@@ -2,7 +2,7 @@
 
 [clear and slow, the payoff] So what's left now reads: m times the surplus is at most a few small terms. Divide by m, and the longer the chain, the smaller the error has to be. That's the gain, and it grows like m.
 
-[clear, the same bookkeeping as before] But some costs grow like m squared, and they have to fit inside a budget of about x. In counting terms, the error looks like x over m, plus m: the same shape as Stepanov's. The two balance at m equal to the square root of x, and the error comes out at the square root. Real part one half.
+[clear, the same bookkeeping as before] But each lift also brings error terms the divisibility doesn't pay for, and across the chain they grow like m squared. They have to fit inside a budget of about x. In counting terms, the error looks like x over m, plus m: the same shape as Stepanov's. The two balance at m equal to the square root of x, and the error comes out at the square root. Real part one half.
 
 [clear, still one squeeze] There's still only one squeeze, on one box. The chain is what goes into it.
 

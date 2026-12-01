@@ -1,3 +1,3 @@
-[storyteller, warm, a little in awe] Alpöge works at Anthropic. On November 20th he posted a four page note that begins: "I believe I have, working with Claude, discovered a proof of the Riemann Hypothesis." His note's timeline runs about six weeks, from its first entry to the generalized hypothesis, and he writes that Claude far outpaced him near the finish line.
+[storyteller, warm, a little in awe] Alpöge works at Anthropic. On November 20th he posted a four page note that says: "I believe I have, working with Claude, discovered a proof of the Riemann Hypothesis." His note's timeline runs about six weeks, from its first entry to the generalized hypothesis, and he writes that Claude far outpaced him near the finish line.
 
 [clear, brisk] Instead of a paper, he posted the proof as code for a proof checker called Lean: about seventeen million lines.

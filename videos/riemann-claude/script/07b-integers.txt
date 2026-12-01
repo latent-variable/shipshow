@@ -4,4 +4,4 @@
 
 [clear, brisk] And the proof counts only some of the primes: the ones that stay prime in a well-chosen number system. In the simplest example, the Gaussian integers, five splits as two plus i, times two minus i. But three, seven, and every prime of the form four k plus three stay prime. They're called inert.
 
-[clear, looking ahead] The proof uses a cousin, built from the square root of minus d, for a prime d it gets to choose. Inert primes are where it can force divisibility, as we'll see. And each choice of d brings its own L-functions, which matter at the end.
+[clear, looking ahead] The proof uses a cousin, built from the square root of minus d, for a prime d it gets to choose. Inert primes are where it can force divisibility, as we'll see. And counting only them loses nothing that matters: a zero of zeta off the line still shows up in the inert-prime sum, making it swing. The one catch is that each choice of d brings its own L-functions, whose zeros show up there too. We'll come back to those.
