@@ -400,3 +400,101 @@ function); one "drawled" flag in 07c measured the length of "forty six thousand,
 
 Round 1 render: `out/riemann-claude.mp4`, 1175 s (19:35), -15.0 LUFS integrated. `npm run check` passes, `npm run overlaps` finds none,
 and the packet has 32 cues marked late (was 50) and 9 short (was 11). The YouTube description measures 4,569 characters.
+
+## Cut 2, round 2: 0 blocking, 19 major; seven critics (sync and grounding passed in round 1)
+
+| Critic | Verdict | Blocking / major / minor |
+|---|---|---|
+| accuracy | fail | 0 / 3 / 4 |
+| clarity | fail | 0 / 3 / 3 |
+| consistency | fail | 0 / 1 / 3 |
+| engagement | fail | 0 / 4 / 4 |
+| novelty | fail | 0 / 2 / 3 |
+| pacing | fail | 0 / 3 / 2 |
+| visuals | fail | 0 / 3 / 3 |
+
+The orchestrator changed the script for the script-level findings (commit 4ec1206): the hook asks "Why so little?"; 02b no
+longer repeats the hook's numbers; 05a's note "says"; 07b says why a zeta zero still shows in the inert-prime sum and names the
+one catch; 07c names the squeeze; 07e divides the divisibility out of the ceiling and leaves the floor bare; 07f names the m²
+cost. The builder rebuilt the scenes those lines touch and fixed the rest. The narration is 1202 s (was 1175 s).
+
+**Accuracy**
+- acc-r2-1 (major) fixed: 07a's q = 7, m = 3 example is gone. The degree is a row of cells labelled "schematic", whose count
+  matches no instance; the math line is solutions ≤ degree / m ≈ q + overshoot.
+- acc-r2-2 (major) fixed: the plot is labelled "illustration: q / m + m, q = 100, constants dropped" and its minimum "least at
+  m = √q: on the scale of √q"; Weil's 2√q is never tied to it.
+- acc-r2-3 (major) fixed by the script and the cue: the quote card arrives on "says".
+- acc-r2-4 fixed: 07e's ceiling line drops when "lower" is said ("divided out ↓"), the vectors shrink at "shorter", and the
+  floor never moves; the floor card reads "a nonzero whole number is at least 1".
+- acc-r2-5 fixed by the script ("exactly" dropped); sources.md G6 cites (M) as the source states it.
+- acc-r2-6 fixed: 04a's small print reads "Schoenfeld's explicit form, x ≥ 2657", and von Koch's caption no longer carries 1901.
+- acc-r2-7 fixed: Maynard's quote reads "the [Riemann] hypothesis".
+
+**Clarity**
+- clarity-r2-1 (major) fixed by the script; 07b shows "a zeta zero off the line still makes the inert-prime sum swing" and "the one
+  catch: each d brings its own L-functions" (sources.md I8, RO §2–3).
+- clarity-r2-2 (major) fixed: 07e is built, not stated: vectors at "vectors", the box's faces at "volume", ceiling and floor on
+  their words, then the ceiling drops while the floor holds.
+- clarity-r2-3 (major) fixed by the script; 07f's label reads "unpaid error terms: grow like m²".
+- clarity-r2-4 fixed: 07d's chip ends "the Gaussian integers' i".
+- clarity-r2-5 fixed: the overshoot has its own chip ("extra solutions the count allows, shrinking like q/m").
+- clarity-r2-6 is a status note: nothing to do.
+
+**Consistency**
+- consistency-r2-1 (major) fixed by the script: 07c names the squeeze; on screen "a squeeze: divisibility pushes up, size holds
+  down"; the Terms row separates "the cap" (the result) from "the squeeze" (the principle).
+- consistency-r2-2 fixed: the 07a legend reads "their sum: the error, the wobble", tying the voice's word to 07-model's.
+- consistency-r2-3 fixed: the 07f gain chip is neutral with its error in gold; Weil's band is white.
+- consistency-r2-4 fixed: a portrait's second line is an affiliation, an honour or a photo date, never an era (Weil, Deligne,
+  Landau and von Koch lost theirs; "photo 1863", "photo about 1890").
+
+**Engagement**
+- engage-r2-1 (major) declined: the refresher is the script's, already cut in round 1; the script is final. 02b no longer repeats
+  the hook's numbers.
+- engage-r2-2 (major) fixed by the script and the picture: the hook asks "Why so little?" over the 130 drawn to scale inside the
+  hypothesis's room of 1,000, and both counts arrive at the first cue.
+- engage-r2-3 (major) declined: the owner asked for what the field is saying and for the main characters' faces.
+- engage-r2-4 (major) declined: critics.md sets three memes by design; the squeeze, 50 against 48, the dropping ceiling and the
+  choice of d are new turns.
+- engage-r2-5 fixed: 02a gains "one step up for every prime" at "Draw"; 07e and 07g open with their pictures moving on early cues.
+  The longest still stretch is now 10.8 s (07b), was 12.7 s.
+- engage-r2-6 declined: the line is the script's.
+- engage-r2-7 declined: the narrator's point of view is the script's.
+- engage-r2-8 fixed: Stepanov's return in 07f opens a new sky (mood "turn"); the act's music carries on.
+
+**Novelty**
+- novelty-r2-1 (major) fixed: 07c holds 50 and 48 alone at 240 px; 07e's ceiling drops; 07g draws the choice of d as sixteen
+  candidates: the bound for every d, the supposed zero, two spoiled, one picked.
+- novelty-r2-2 (major) declined: "Here's" is the script's; the orchestrator cut two in 07c.
+- novelty-r2-3 fixed: 05a's lead is 2.0 s and 04-stakes' 1.0 s, so the run of cards has room to breathe.
+- novelty-r2-4 declined: the ending is the script's.
+- novelty-r2-5 accepted: the entrance mix is under the line it names.
+
+**Pacing**
+- pace-r2-1 (major) fixed in part: 04b's 5040 card, 06's guide chip and its long small print, 07d's split small print and 04b's
+  small print shortened or gone; 04a's formulas break where they read. 25 cues are marked late (23 in the round-2 packet,
+  32 in round 1's), each under 8 s past its scene; 07a's seven are the plot's labels read as one block. Accepted.
+- pace-r2-2 (major) declined again, for round 1's reason: the owner fixed the narrator's speed at 1.0, and the script is final.
+- pace-r2-3 (major) fixed: 02a 9.8 s, 07e 10.2 s, 07g 8.2 s of stillness (were 12.6, 12.1, 12.7).
+- pace-r2-4 fixed: the in-act pauses after 03-riemann, 04a, 07e and 08b are 0.4 s shorter; 07-model's lead is 1.8 s (was 2.3).
+- pace-r2-5 is a status note.
+
+**Visuals**
+- visuals-1 (major) fixed: each rebuilt phase is laid out for its final state from its first cue (the hook's two counts, 04a's two
+  cards, 07a, 07e, 07g); 08d's last line arrives alone on its words.
+- visuals-2 (major) fixed: svg labels 32 to 36 px, legends 34 px, small print and sublabels 30 px.
+- visuals-3 (major) fixed: in 07e the gauge is the largest element, the cube smaller, the floor card one line.
+- visuals-4 fixed: both counts arrive together, centred.
+- visuals-5 fixed: the meme backdrop is near opaque.
+- visuals-6 fixed: 08d's book is gone and the line sits 160 px higher.
+
+Voice: no script word changed by the builder; the takes for the orchestrator's new lines were voiced, and hear-back flagged four runs at 92 to 97%, each a
+Whisper spelling (digits for numbers, Rubenstein, Lemniscate sign, L function, Alperje); 07c's "drawled" flag is again the
+length of "184,756", not a pause.
+
+Scenes changed since round 2 (round 3 judges these): 01-hook, 02a-average, 02b-wobble, 04a-unlocked, 04b-lanes, 05a-six-weeks,
+06-lean, 07-model (band colour, captions, lead), 07a-stepanov, 07b-integers, 07c-chebyshev, 07d-lemniscate, 07e-volume,
+07f-chain, 07g-zeros, 07h-remarkable, 08d-close. Label, legend and small-print sizes rose in every scene (visuals-r2-2).
+
+Round 2 render: `out/riemann-claude.mp4`, 1203 s (20:03), -14.95 LUFS integrated. `npm run check` passes, `npm run overlaps` finds
+none, and the packet has 25 cues marked late and 5 short (were 23 and 9). The YouTube description measures 4,569 characters.

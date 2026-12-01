@@ -58,7 +58,7 @@ shows it.
 | a zero, the line, the map | a zero of zeta; real part ½; the complex plane as a map (cut 1's terms, unchanged) | |
 | multiplicity, a root of order m | a polynomial vanishing to order m at a point: "like a double root, or a triple root" (TS §4; ZG p. 32) | |
 | inert primes | primes that stay prime in the chosen number system ℚ(√−d) (RO §2; ZG p. 8) | |
-| Chebyshev's principle | "A positive integer that is divisible by many primes but is not too large bounds a sum over those primes from above" (RO Step 5) | "the squeeze" is used for the principle and for the shortened proof's use of it, always one squeeze |
+| Chebyshev's principle | "A positive integer that is divisible by many primes but is not too large bounds a sum over those primes from above" (RO Step 5) | "the cap" is the one-sided result (07b, 07c); "the squeeze" is the principle itself, named in 07c ("divisibility pushes the number up, its size holds it down") and used for the shortened proof's use of it, always one squeeze (consistency-r2-1) |
 | the ceiling, the floor | only the box's bounds in 07e: the upper bound from size (Hadamard) and the lower bound from divisibility (the product formula) (RO §8) | Landau's bound is "a one-sided cap" (07b), Chebyshev's "the cap" (07c), so ceiling and floor mean one thing (clarity-2); "floor" is never the rounding-down function |
 | the volume, the box, a Gram determinant | H = det(⟨vᵢ, vⱼ⟩), the squared volume of the box the vectors span (RO p. 22) | not Alpöge's original object, which compared lattice slopes (RO p. 5); said "in the shortened proof" |
 | theta lifts, the chain | a chain of m theta lifts applied to each vector before the one determinant is formed (RO p. 33) | never "repeated squeezes" |
@@ -73,7 +73,7 @@ shows it.
 
 | # | Claim | Source |
 |---|---|---|
-| H0 | Count the primes up to a million: 78,498; the smooth curve that predicts them is off by only 130 | C1, C3 ([ran] li(10^6) = 78,627.5) |
+| H0 | Count the primes up to a million: 78,498; the smooth curve that predicts them is off by only 130. Why so little? (a question, no claim). On screen the 130 is a bar drawn to scale against a dashed box for the room the hypothesis allows, about √x = 1,000 (visuals-r2-4) | C1, C3 ([ran] li(10^6) = 78,627.5); A13 for the 1,000 |
 | H00 | RH says the primes never stray much further than that: about the square root of how far you've counted | A13 |
 | H000 | For 167 years nobody could prove it | C11 (1859 to 2026, arithmetic); CL "Active" |
 | H6 | A place where the same square root was proved long ago: curves over finite fields | M2 (Weil, 1940s) |
@@ -91,7 +91,7 @@ shows it.
 | C4 | Eleven and thirteen sit side by side; after 113 nothing until 127: thirteen numbers in a row, not one prime | [ran] `art/numbers.json` `largest_gap_below_200` [14, 113, 127]; `art/cut2.json` `gap_113_127`: 114 to 126, 13 composites |
 | C2 | Up to a thousand about one in six is prime; up to a million, one in thirteen | [ran] 1000/168 = 5.95; 1,000,000/78,498 = 12.7 |
 | V9 | The prime number theorem was proved in 1896 | WK-Prime_number_theorem: "proved independently by Jacques Hadamard and Charles Jean de la Vallée Poussin in 1896" |
-| C3 | The curve expects about 78,628 primes up to a million; the real count is 130 fewer | [ran] li(10^6) = 78,627.5; 129.5 |
+| C3 | The curve expects about 78,628 primes up to a million; the real count is 130 fewer (the hook says it; 02b no longer repeats it) | [ran] li(10^6) = 78,627.5; 129.5 |
 | A13 | RH: the wobble stays on the scale of the square root, about a thousand at a million; the slowly growing log factor is left out of the voice on purpose | WK-Riemann_hypothesis: π(x) − li(x) = O(x^β log x), RH is β = ½; CL: "The Riemann hypothesis tells us about the deviation from the average." |
 
 ### 03-riemann to 03d-checked (unchanged from cut 1)
@@ -120,7 +120,7 @@ Each item needs only RH, or GRH for Dirichlet L-functions, so each is unconditio
 
 | # | Claim | Source |
 |---|---|---|
-| U1 | The prime count stays within about √x times a log of the smooth curve, forever: von Koch, 1901. On screen, Schoenfeld's explicit form, \|π(x) − li(x)\| < √x log x / 8π for x ≥ 2657, and "the same √x as the hypothesis itself" (clarity-8: the bound is the hypothesis restated for the count) | WK-Riemann_hypothesis: von Koch "proved that the Riemann hypothesis implies the 'best possible' bound for the error of the prime number theorem" (cited "von Koch 1901"); the explicit bound "for all x ≥ 2657 (Schoenfeld 1976)"; A13 for the same √x |
+| U1 | The prime count stays within about √x times a log of the smooth curve, forever: von Koch, 1901. On screen, Schoenfeld's explicit form, \|π(x) − li(x)\| < √x log x / 8π for x ≥ 2657, labelled "Schoenfeld's explicit form" (acc-r2-6), and "the same √x as the hypothesis" (clarity-8: the bound is the hypothesis restated for the count) | WK-Riemann_hypothesis: von Koch "proved that the Riemann hypothesis implies the 'best possible' bound for the error of the prime number theorem" (cited "von Koch 1901"); the explicit bound "for all x ≥ 2657 (Schoenfeld 1976)"; A13 for the same √x |
 | U2 | Gaps between consecutive primes are at most about √p times a log: Cramér. On screen, Dudek's explicit form g_n < (4/π)√p_n log p_n | WK-Riemann_hypothesis: "Cramér proved that, assuming the Riemann hypothesis, every gap is O(√p log p)"; WK-Prime_gap: Dudek, "also assuming Riemann hypothesis ... for all n ≥ 2, g_n < (4/π)√p_n log p_n". No year is said |
 | U3 | 04b: the proof also covers GRH for Dirichlet L-functions, which sort the primes into lanes (last digits 1, 3, 7, 9); every lane gets its fair share with a square-root error | RO Step 15; WK-Generalized_Riemann_hypothesis: π(x, a, d) = Li(x)/φ(d) + O(x^(1/2+ε)) for coprime a, d; RO §3, p. 10. Lanes: [gloss] for residue classes mod 10 |
 | C5 | Primes up to a million by last digit: 19,617; 19,665; 19,621; 19,593 | [ran] `art/numbers.json` |
@@ -135,7 +135,7 @@ Each item needs only RH, or GRH for Dirichlet L-functions, so each is unconditio
 | # | Claim | Source |
 |---|---|---|
 | H1 | Alpöge works at Anthropic | AN: "Levent Alpöge and Ralph Furman, two of Anthropic's own mathematicians" |
-| 1.2 | On November 20th he posted a four-page note that begins "I believe I have, working with Claude, discovered a proof of the Riemann Hypothesis." | A p. 1; QU: "uploaded a plaintive four-page paper to his personal website"; RU for the date |
+| 1.2 | On November 20th he posted a four-page note that says "I believe I have, working with Claude, discovered a proof of the Riemann Hypothesis." (acc-r2-3: the sentence is on p. 1, not its opening) | A p. 1; QU: "uploaded a plaintive four-page paper to his personal website"; RU for the date |
 | 1.7 | His note's timeline runs about six weeks, from its first entry to the generalized hypothesis (acc-8). On screen: "6 October: the first entry", "16 November: the generalized hypothesis" (consistency-4, -6: the note's own labels "Stepanov determinant" and "GRH" are not shown) | A pp. 3–4: the dated list "Claude provided after a thorough search" runs from 10/6/26 to "11/16/26: GRH"; 41 days |
 | 2.3 | He writes that Claude far outpaced him near the finish line | A p. 1: "this time Claude far outpaced me near the finish line" (quoted on screen) |
 | 1.10 | Instead of a paper, he posted the proof as code for a proof checker called Lean: about seventeen million lines | A pp. 1–2 ("I decided to only present Lean"); 1.3 (the Lean archive in 14 parts); H2 |
@@ -168,9 +168,10 @@ Each item needs only RH, or GRH for Dirichlet L-functions, so each is unconditio
 | T1 | In 1969 Sergei Stepanov found an elementary way to get the square root | Stepanov, Izv. Akad. Nauk SSSR 33 (1969) 1171–1181 (cited in ZG's references; not read); TS §4. The first name: WK-Riemann_hypothesis links "[[Sergei Stepanov (mathematician)\|Sergei Stepanov]]" (acc-11; Bombieri's title gives only "S. A. Stepanov") |
 | T2 | The tool is a polynomial vanishing to order m at every solution, like a double or triple root | TS §4, steps 2–3: P vanishes to order m along the diagonal, so P(x, y, x^q, y^q) vanishes to order m at every 𝔽_q-point |
 | T3 | A polynomial can't have more roots than its degree, counted with multiplicity | ZG p. 32: "If P has distinct roots α1, ..., αs, each of multiplicity at least m ≥ 1, then ... Comparing degrees gives ms ≤ D." |
-| T3a | Stepanov's polynomial, with the clock arithmetic plugged in, has degree a bit more than m·q; each solution uses m roots, so there are at most about q solutions plus an overshoot that shrinks like q/m | **[gloss]**, arithmetic from TS Prop. 4.5 (p. 24): P(x, y, x^q, y^q) has weighted degree at most dq + q, so the count is at most (dq + q)/m + 3; with d = m + K that is q + q(K + 1)/m + 3. The 28 cells on screen are an illustration, q = 7, m = 3, degree (m + 1)·q = 28, at most 28/3, so 9 solutions |
+| T3a | Stepanov's polynomial, with the clock arithmetic plugged in, has degree a bit more than m·q; each solution uses m roots, so there are at most about q solutions plus an overshoot that shrinks like q/m | **[gloss]**, arithmetic from TS Prop. 4.5 (p. 24): P(x, y, x^q, y^q) has weighted degree at most dq + q, so the count is at most (dq + q)/m + 3; with d = m + K that is q + q(K + 1)/m + 3. The row of cells on screen is a schematic, labelled "schematic": no worked q or m, its cell count matches no instance (acc-r2-1 removed cut 2's q = 7, m = 3) |
 | T4 | Forcing every root that deep takes conditions that grow like m², and the polynomial needs enough coefficients to meet them; that extra room adds about m | TS Lemma 4.7, p. 22: P exists when (q − 10m)(d − 10) > m(q + 10d + 20m). **[gloss]**: so K must be about 10 + 40m²/q, and the overshoot q(K + 1)/m picks up a term of about 40m (math brief §3, step 5). The bars on screen are a schematic of growth like m² |
-| T5 | So the error looks like q/m + m; m up to √q balances it and gives the square root | TS p. 24: "One can optimise this bound by setting m := C^(−1) sqrt(q)". The form q/m + m is **[gloss]** (T3a, T4). The live plot is the function 100/m + m, [ran], least at m = 10 (`art/cut2.json` `balance_q_over_m_plus_m`); the readout prints 100/m and m rounded |
+| T5 | So the error looks like q/m + m; m up to √q balances it and gives the square root | TS p. 24: "One can optimise this bound by setting m := C^(−1) sqrt(q)". The form q/m + m is **[gloss]** (T3a, T4). The live plot is the function 100/m + m, [ran], least at m = 10 (`art/cut2.json` `balance_q_over_m_plus_m`), labelled "illustration: q / m + m, q = 100, constants dropped"; its minimum is called "on the scale of √q", never Weil's 2√q (acc-r2-2: 100 is no prime and stands for the shape only); the legend ties the sum to the error the voice names and to 07-model's wobble (consistency-r2-2) |
+| T5a | 07c: 50 and 48 held alone on screen, "smooth: 100/3 + 100/9 + …" against "rounded: 33 + 11 + 3 + 1" (novelty-r2-1) | K5 |
 
 ### 07b-integers
 
@@ -183,7 +184,7 @@ Each item needs only RH, or GRH for Dirichlet L-functions, so each is unconditio
 | I5 | In the Gaussian integers 5 splits as (2 + i)(2 − i); 3, 7 and every prime 4k + 3 stay prime; they're called inert | ZG p. 8: "for Q(i): p ≡ 3 mod 4 stays prime, 5 = (2+i)(2−i) splits"; [ran] (2 + i)(2 − i) = 4 + 1 = 5, and the other factorisations on screen are a² + b² |
 | I6 | The proof uses a cousin built from √−d, for a prime d it chooses | RO §2: K = ℚ(√−d), d a prime ≡ 9239 mod Q, Q = 18480 |
 | I7 | Inert primes are where it can force divisibility | RO §6: "the forced divisibility by inert primes of derivatives of functions with complex multiplication" |
-| I8 | Each choice of d brings its own L-functions, which matter at the end | RO §3, p. 9: the sum feels the zeros of ζ and of the twists L(s, ψχ_d) |
+| I8 | Counting only inert primes loses nothing that matters: a zero of zeta off the line still shows up in the inert-prime sum and makes it swing. The one catch: each choice of d brings its own L-functions, whose zeros show up there too | RO §2–3, pp. 7–9 (math brief §4, steps 2 and 3): the sum S_d weighs n by Λ(n)(1 − χ_d(n)), and "zeros of ζ and of the twists L(s, ψχ_d) enter with opposite signs"; RO p. 9: "So one might fear that bounding R needs the Riemann hypothesis for the twists" |
 
 ### 07c-chebyshev
 
@@ -191,7 +192,7 @@ Each item needs only RH, or GRH for Dirichlet L-functions, so each is unconditio
 |---|---|---|
 | K1 | Chebyshev's principle, 1850: a number divisible by many primes can't be small | RO Step 5: "A positive integer that is divisible by many primes but is not too large bounds a sum over those primes from above."; RO p. 42: "Chebyshev's principle (Step 5) is from 1850." |
 | K2 | Erdős's version: 20 choose 10 = 184,756; every prime between 10 and 20 divides it; 11 × 13 × 17 × 19 = 46,189; it is at most 4^10, about a million | RO §5: "Chebyshev's argument, in Erdős's version, rests on a simple observation about the binomial coefficient C(2n,n): every prime n < p ≤ 2n divides it, and it is at most 4^n". n = 10 is the builder's example: [ran] 184,756 = 2² · 11 · 13 · 17 · 19 = 4 × 46,189; 4^10 = 1,048,576 |
-| K3 | Too many big primes and their product would burst the ceiling; so the primes are capped from above | [ran]: seven primes above 10 multiply to more than 10^7 > 1,048,576; RO §5 "bounds a weighted sum over primes from above" |
+| K3 | Too many big primes and their product would burst through; a squeeze: divisibility pushes the number up, its size holds it down, and the primes are capped from above | [ran]: seven primes above 10 multiply to more than 10^7 > 1,048,576; RO §5 "bounds a weighted sum over primes from above"; math brief §4 step 5: "A number cannot be divisible by many big primes and also be small, so the primes are bounded above". The word "squeeze" is ours (Terms) |
 | K4 | How many times a prime divides a factorial is rounded down, once for every power of every prime; each rounding loses a sliver; the slivers add up to as much as the effect being measured | RO p. 13: the floors "cost up to 1 per prime power, as much as the main term"; Legendre's formula ⌊a/p⌋ + ⌊a/p²⌋ + … |
 | K5 | Voice and screen: to count how often 3 divides 100!, add 100/3 rounded down, 100/9 rounded down, and so on: 33 + 11 + 3 + 1 = 48, against the smooth 100/3 + 100/9 + … = 100/2 = 50 (clarity-3) | [ran] `art/cut2.json` `legendre_100_3` (exponent 48, smooth 50; the example is the math brief's) |
 | K6 | Chebyshev's method traps the weighted prime count between two constant multiples of x, and no closer | ZG p. 8: "All information about ψ(n) − n is hidden in the fractional parts ... This is why Chebyshev's method yields c1 n ≤ ψ(n) ≤ c2 n and no more." |
@@ -213,9 +214,9 @@ Each item needs only RH, or GRH for Dirichlet L-functions, so each is unconditio
 |---|---|---|
 | G1 | One number still isn't enough | RO p. 13: "No single integer that we know does the job." |
 | G2 | In the shortened proof the squeeze runs on a volume: many vectors built from these functions, the squared volume of their box, a Gram determinant | RO p. 22: H = det(⟨vᵢ, vⱼ⟩) "is the squared volume of the box they span"; RO p. 5: the Gram determinant's product formula "replaces the earlier comparison of lattice slopes" (the original proof's object) |
-| G3 | The box gets a ceiling and a floor: no bigger than the product of its side lengths; the higher-dimensional "a nonzero whole number is at least one", fed by the divisibility | RO §8 (Hadamard, H ≤ ∏‖vᵢ‖²; the product formula, "the higher-dimensional version of 'a nonzero integer is at least 1'"); RO p. 22 |
+| G3 | The box gets a ceiling and a floor. The guaranteed divisibility is divided out of every vector, so the vectors come out shorter; the ceiling, no bigger than the product of the side lengths, drops with them. The floor is the bare higher-dimensional "a nonzero whole number is at least one". On screen the ceiling line moves down and the floor stays put (acc-r2-4, acc-r2-5: the surplus comes off the ceiling, never the floor) | RO §8 (Hadamard, H ≤ ∏‖vᵢ‖²; the product formula, "the higher-dimensional version of 'a nonzero integer is at least 1'"); RO §9 p. 33: each lifted vector has squared length at most e^(h − m·rem + E), so log H ≤ n(h − m·rem + E); RO §12: "the lifts are shorter than h by m·rem" |
 | G4 | Both are measured against the same enormous quantity, which cancels without being computed | RO §9: "relative to the same enormous main term h, so h cancels without being evaluated"; p. 33. The two rows on screen are a schematic of p. 33's (A, B) and (C), labelled so |
-| G6 | What's left: the surplus of guaranteed divisibility can't exceed a few small terms, and that surplus measures the error in the sum over inert primes (clarity-1) | RO p. 33, (M): m·rem ≤ f·a·(log b)^5, where rem is the surplus of guaranteed divisibility; RO p. 31: rem measures R(x) through a two-scale identity; RO p. 34 (Lemma 10.1): R(x) ≤ φ(Q)(log b)^6/m + negligible terms. The bar and sliver on screen are a schematic |
+| G6 | What's left is thin: the ceiling can't drop below the floor, so the surplus of divisibility divided out can't exceed a few small terms; that surplus measures the error in the sum over inert primes | RO p. 33, (M): m·rem ≤ f·a·(log b)^5, from n·m·rem ≤ (n − D)h + (3D + n)E + 2δ with the h term dropped; rem is the surplus of guaranteed divisibility; RO p. 31: rem measures R(x) through a two-scale identity; RO p. 34 (Lemma 10.1): R(x) ≤ φ(Q)(log b)^6/m + negligible terms. The dashed allowance and the gold sliver on screen are a schematic; "exactly" is gone from the voice (acc-r2-5) |
 | G5 | The drawn box, its three vectors and the gauge are an illustration of a three-vector Gram box | [gloss] |
 
 ### 07f-chain
@@ -224,7 +225,7 @@ Each item needs only RH, or GRH for Dirichlet L-functions, so each is unconditio
 |---|---|---|
 | F1 | Before the box is formed, each vector passes a chain of m theta lifts; each lift adds the guaranteed divisibility once more; that is the integers' version of a root of order m | RO p. 33: "The lifts are applied to each vector before the determinant is formed, so there is still one Gram determinant. Each lift contributes the inert-prime divisibility once more, which is why the left side of (M) is m·rem"; ZG p. 19 |
 | F1a | So m times the surplus is at most a few small terms; divide by m, and the longer the chain the smaller the error has to be: the gain, growing like m (clarity-1) | RO p. 33 (M): m·rem ≤ f·a·(log b)^5; RO p. 34, Lemma 10.1: R(x) ≤ φ(Q)(log b)^6/m + negligible terms; RO Step 10: "a gain linear in m". The stacked slivers on screen are a schematic: m copies share a fixed allowance, so each is at most 1/m of it |
-| F2 | Some costs grow like m², inside a budget of about x | RO Step 10: "the bounds for the accumulated costs are quadratic in m; taking m ~ sqrt(x) keeps these within the error budget"; RO p. 33: costs O(f m² b …) against allowances of size f·x·b times log powers |
+| F2 | Each lift also brings error terms the divisibility doesn't pay for; across the chain they grow like m², inside a budget of about x. On screen: "unpaid error terms: grow like m²" | RO Step 10: "the bounds for the accumulated costs are quadratic in m; taking m ~ sqrt(x) keeps these within the error budget"; RO p. 33: costs O(f m² b …) against allowances of size f·x·b times log powers; math brief §4 step 9: the E terms beside m·rem |
 | F3 | In counting terms the error looks like x/m + m, the same shape as Stepanov's, balanced at m = √x: real part ½ | ZG p. 5: "With m lifts there is an error x/m, made once at the two ends of the chain, and an error m, accumulated over the steps. They balance at m ≈ sqrt(x). This is where the exponent ½ comes from."; RO p. 34 |
 | F4 | Side by side with Stepanov's q/m + m, both in gold | [gloss]: the pairing is the builder's; each half is sourced (T5, F3); both plots draw the same function 100/m + m, [ran] |
 | F5 | Still one squeeze on one box; the chain is what goes into it | RO p. 33 (F1). This corrects cut 1 |
@@ -237,6 +238,7 @@ Each item needs only RH, or GRH for Dirichlet L-functions, so each is unconditio
 |---|---|---|
 | Z1 | The inert-prime sum also feels the zeros of the L-functions that come with d; bounding it does not need the hypothesis for them | RO p. 9: "So one might fear that bounding R needs the Riemann hypothesis for the twists. It does not." |
 | Z2 | The bound is built first for every choice of d; only then, given a supposed zero off the line, is d picked so its L-functions have no zeros nearby; zeros that far from the line are rare, so almost every d works | RO p. 10: "The bound (goal) is proved for every d in the class by a construction that uses no information about zeros. Only afterwards ... are the box and then d chosen"; RO Step 4: "zeros a fixed distance to its right are rare, so most primes d have none in the box". The map is an illustration; on screen "no" arrives with "built" (sync-6) |
+| Z2a | The choice of d drawn as a row of candidates: every d gets the bound first; a supposed zero arrives; a few d are spoiled (coral) and one with no zeros nearby is picked. The tokens and which are spoiled are an illustration of the order, not a computation (novelty-r2-1) | **[gloss]** of Z2 |
 | Z3 | Swap in a modulus, nothing else changes: GRH for every Dirichlet L-function | RO Step 15; p. 42: "Nothing else changes" |
 | Z4 | What's left is three theorems: the vectors are short, there are enough of them, the floor holds; Rubinstein calls the floor the hard part; it uses the deepest tools in the proof (acc-7) | RO §12–14 (Theorems A, B, C); RO p. 33: "Theorem C ... is the hard part"; p. 41: "The inputs of this step are the deepest in the proof" |
 | Z5 | In the shortened proof, those three theorems are where the length of the code lies | RO p. 6: A, B and C are stated "without proving them; they are where the length of the Lean development lies" (the shortened development) |
@@ -246,7 +248,7 @@ Each item needs only RH, or GRH for Dirichlet L-functions, so each is unconditio
 | # | Claim | Source |
 |---|---|---|
 | N1 | The analytic half is classical: Landau, Chebyshev's principle from 1850; what's new is the global object and its floor | RO p. 42: "What is new is the global object and its lower bound: Gram determinants of algebraic modular forms on unitary groups, built from iterated theta lifts, and Theorem C." |
-| N2 | Maynard, a Fields medallist, on Numberphile: he'd always believed a proof would need deep analysis and deep algebra, and that is what this looks like | NP (quoted on screen); Fields Medal 2022 (OX) |
+| N2 | Maynard, a Fields medallist, on Numberphile: he'd always believed a proof would need deep analysis and deep algebra, and that is what this looks like. On screen the captioner's name is decoded in brackets, "the [Riemann] hypothesis" (acc-r2-7) | NP (quoted on screen); Fields Medal 2022 (OX) |
 | N3 | Inside it, he says, is a remarkably simple new proof of Deligne's theorem, something mathematicians had tried hard to find | NP: "there's a actually remarkably simple proof of [Deligne]'s work"; "various mathematicians had tried quite hard to uh produce ... no one had been successful in that". Said as Maynard's |
 | N4 | Alpöge's note mentions it too, but nobody has written it up yet | A p. 2: "the qN = M^k + R sign-only proof of Weil and Deligne"; no write-up found as of 2026-11-30 |
 | N5 | Maynard's verdict: "no one was really close to this", though he adds that it builds on ideas from other recent breakthroughs (acc-2) | NP: "So my feeling is that no one was really close to this or thinking along the same lines. Um although you can certainly see that it feels like it's building on some of the ideas of some of the other recent breakthroughs." Both halves are on screen |
@@ -357,7 +359,7 @@ removal. Prompts in `art/<name>.txt`, made by `art/gen.sh`; the pictures sit in 
 | Picture | Where | Seed |
 |---|---|---|
 | `art/loupe.txt`, a magnifying glass | 01, over the wall of lines | 808069415062, cutout 673121421083 |
-| `art/book.txt`, a closed book tied shut | 08a (Calegari's book) and 08d | 405378643276, cutout 641701283396 |
+| `art/book.txt`, a closed book tied shut | 08a (Calegari's book); round 2 took it out of 08d (visuals-r2-6) | 405378643276, cutout 641701283396 |
 
 The wall of lines in 01 and 05a is CSS stripes, an illustration of the archive's size, never its text.
 

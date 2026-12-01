@@ -78,31 +78,32 @@
     "02-primes": 1.0,
     "03-riemann": 1.0,
     "04-stakes": 1.0,
-    "05a-six-weeks": 1.0,
+    "05a-six-weeks": 2.0,
     "06-lean": 1.0,
-    "07-model": 2.3,
+    "07-model": 1.8,
+    "07f-chain": 1.2,
     "08a-field": 1.4,
     "08d-close": 1.0
   },
   "pauses": {
     "01-hook": 1.6,
     "02b-wobble": 1.8,
-    "03-riemann": 1.2,
+    "03-riemann": 0.8,
     "03a-waves": 0.6,
     "03d-checked": 1.8,
-    "04-stakes": 1.2,
-    "04a-unlocked": 1.2,
+    "04-stakes": 2.0,
+    "04a-unlocked": 0.8,
     "04b-lanes": 1.4,
     "05a-six-weeks": 1.0,
     "06-lean": 1.0,
     "07a-stepanov": 1.4,
     "07c-chebyshev": 1.0,
     "07d-lemniscate": 1.0,
-    "07e-volume": 1.4,
+    "07e-volume": 1.0,
     "07f-chain": 3.0,
     "07g-zeros": 0.8,
     "07h-remarkable": 1.6,
-    "08b-claude": 1.2,
+    "08b-claude": 0.8,
     "08c-limits": 1.0
   },
   "moods": {
@@ -224,6 +225,16 @@
         "--sky": "radial-gradient(ellipse 90% 80% at 50% 45%, #18213a 0%, #0e1424 55%, #05070d 100%)",
         "--line": "#33405e",
         "--card": "rgba(16, 22, 40, 0.92)"
+      }
+    },
+    "turn": {
+      "ambient": "stars glow vignette grain",
+      "look": {
+        "--sky": "radial-gradient(ellipse 85% 70% at 50% 45%, #2a1d4a 0%, #1a1233 55%, #0b0718 100%)",
+        "--blob-1": "#c3b1ff",
+        "--blob-2": "#ffd66b",
+        "--line": "#4a3d72",
+        "--card": "rgba(30, 20, 54, 0.92)"
       }
     }
   },
