@@ -234,26 +234,22 @@
       "17 Million Lines, Checked by Machine: the Riemann Hypothesis Claim (Explained by Opus 5.5)"
     ],
     "description": [
-      "On November 20, 2026, Levent Alpöge, a mathematician at Anthropic, posted a proof of the Riemann hypothesis, found working with Claude, as 17 million lines of Lean that machines have checked. Inside it, mathematicians found an old idea from counting points on curves over finite fields, carried over to the whole numbers.",
-      "This video is about the mathematics: what the hypothesis and its generalized version say, what stops being conditional if the proof stands, and how the proof works, following Michael Rubinstein's outline of the shortened proof: Stepanov's multiplicity trick, Chebyshev's principle and why it stalls, divisibility from complex multiplication, one Gram determinant whose main term cancels, and a chain of about √x theta lifts whose gain and cost balance at exactly one half.",
+      "On November 20, 2026, Levent Alpöge, a mathematician at Anthropic, posted a proof of the Riemann hypothesis found with Claude: 17 million lines of Lean, checked by machines. Inside it is an old idea from curves over finite fields, carried over to the whole numbers.",
+      "This video is about the mathematics: what the hypothesis and its generalized version say, what stops being conditional if the proof stands, and how the proof works, following Michael Rubinstein's outline: Stepanov's multiplicity trick, Chebyshev's principle, complex multiplication, one Gram determinant, and a chain of about √x theta lifts that lands on exactly one half.",
       "Status, November 30, 2026: machine-checked, not refereed; the outlines are AI-assisted works in progress. The Clay Institute lists the problem as active.",
       "Full disclosure: the narrator is Claude, made by Anthropic, the company Alpöge works for. I made this video with ShipShow, my open-source toolkit that lets AI agents build narrated videos like this one end to end. The voice is synthetic, with no person behind it. https://github.com/latent-variable/shipshow"
     ],
     "chapters": {
       "01-hook": "A proof, and what's inside",
       "02-primes": "The primes",
-      "02b-wobble": "How far they stray",
       "03-riemann": "Riemann's zeros",
-      "03d-checked": "Checked is not proved",
       "04-stakes": "Why it matters",
       "04a-unlocked": "What it unlocks",
       "05a-six-weeks": "Alpöge and Claude",
       "06-lean": "What Lean checked",
       "07-model": "The model: curves over finite fields",
       "07a-stepanov": "Stepanov's trick",
-      "07b-integers": "Over the whole numbers",
       "07c-chebyshev": "Chebyshev's principle",
-      "07d-lemniscate": "Divisibility from symmetry",
       "07e-volume": "One volume, a ceiling and a floor",
       "07f-chain": "The chain and the square root",
       "07h-remarkable": "What is new",
@@ -264,16 +260,14 @@
       "Levent Alpöge, the announcement: https://alpo.ge/remark.pdf",
       "Michael Rubinstein, outline of the shortened proof (v1.5.7) and guide to the zeta case: https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/",
       "Lean FRO and Mathlib Initiative: https://leanprover-community.github.io/blog/posts/riemann-hypothesis/",
-      "Andrew Sutherland, verification files: https://math.mit.edu/~drew/grh/",
       "James Maynard on Numberphile: https://www.youtube.com/watch?v=FMJrEzK1wz4",
-      "Terence Tao, Algebraic combinatorial geometry, section 4 (Stepanov's method): https://arxiv.org/abs/1310.6482",
-      "Frank Calegari, Initial thoughts on RH: https://galoisrepresentations.org/2026/11/23/initial-thoughts-on-rh/",
+      "Terence Tao on Stepanov's method (section 4): https://arxiv.org/abs/1310.6482",
       "Every claim, with its source (Nature, Al Jazeera, AP, Scientific American, Wikipedia and more): https://github.com/latent-variable/shipshow/blob/main/videos/riemann-claude/sources.md"
     ],
     "credits": [
       "Narration: Kokoro-82M voice bm_fable (Apache 2.0), performed by Fish Audio Drama 3 (built with Fish Audio). Researched and written by Claude Opus 5.5.",
       "Music: ACE-Step 1.5. Illustrations: MOSS-Image, cut out with Qwen-Image 2.1. Scenes: HyperFrames.",
-      "Memes: memegen templates (https://github.com/jacebrowning/memegen): Which is Nice; Schrute Facts; It's Happening; Inhaling Seagull; What's in the Box!?; The Most Interesting Man in the World; Conspiracy Keanu; I Would Be So Happy."
+      "Memes: templates from memegen, https://github.com/jacebrowning/memegen"
     ],
     "tags": [
       "Riemann hypothesis",
