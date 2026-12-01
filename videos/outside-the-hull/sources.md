@@ -109,7 +109,7 @@ builder computed (*Computed*).
 | Flat triangle | perimeter ÷ (perimeter/2) = 2 |
 | Parts II and III of P | pages 29 to 83, 55 pages |
 | References in P | 40: 8 by OpenAI ([23]–[30]), 1 by Claude (Anthropic) ([12]), 31 listing named people |
-| 05: 4,000 seeded random lines over a wire of length 1 and a wire of length 2 (`art/compute.mjs`) | split 488 and 956 times, ratio 1.96 (expected 485 and 970); labelled "simulated" |
+| 05: 4,000 seeded random lines over a wire of length 1 and a wire of length 2 (`art/compute.mjs`) | split 488 and 956 times, ratio 1.96 (expected 485 and 970); on the way: 100 lines 15 and 24, 300: 39 and 68, 600: 72 and 152, 1,000: 120 and 249, 2,000: 252 and 486, 3,000: 375 and 720; labelled "simulated" |
 | 05a: 4,000 seeded random lines over the 3-4-5 triangle (`art/compute.mjs`) | 1,989 cross it; labelled "simulated" |
 | 05b: the band around the example sites, in grid units (`art/compute.mjs`) | length 15.83, shared bit 7.92; mean shadow over 3,600 directions 5.04, and 5.04 × π/2 = 7.92; a site outside gives 17.72 and 8.86; a site inside adds 0 |
 | 03a: the worked entry of a 2 by 2 product | 1×5 + 2×7 = 19 |
