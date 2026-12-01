@@ -2,6 +2,12 @@
 
 [patient, drawing it] Take two arrows with whole-number coordinates: six, three. And two, four. They span a parallelogram, and its area is a determinant: six times four, minus three times two. Eighteen.
 
-[clear, three facts one at a time] Three things are true of that area. A ceiling: it's never more than the product of the two lengths, which here is thirty. A floor: it's a whole number, and it isn't zero, so it's at least one. And divisibility: the first arrow is three times a shorter arrow, two, one. So three divides the area.
+[clear, first fact] A ceiling: the area is never more than the product of the two lengths, which here is thirty.
 
-[building, the squeeze reappearing] Now divide that three out. The arrow gets shorter. The area drops to six, and the ceiling drops from thirty to ten. But the floor hasn't moved: the area is still a whole number that isn't zero. The more divisibility you pull out, the lower the ceiling falls, and it can never fall below the floor. So the divisibility is capped. It's Chebyshev's squeeze, in a box.
+[clear, second fact] A floor: the area is a whole number, and it isn't zero, so it's at least one.
+
+[clear, third fact] And divisibility: the first arrow is three times a shorter arrow, two, one. So three divides the area.
+
+[building, the squeeze reappearing] Now divide that three out. The arrow gets shorter. The area drops to six, and the ceiling drops from thirty to ten.
+
+[clear, landing it] But the floor hasn't moved: the area is still a whole number that isn't zero. The more divisibility you pull out, the lower the ceiling falls, and it can never fall below the floor. So the divisibility you can pull out is capped by the size. It's Chebyshev's squeeze, in a box.

@@ -1,7 +1,3 @@
-[clear, scaling it up] The proof does this in a huge number of dimensions. The arrows are vectors built from functions like the lemniscate sine, with guaranteed divisibility at the inert primes. The quantity is the squared volume of the box they span, called a Gram determinant. The ceiling is the same: the product of the side lengths. The floor is a much deeper version of "a whole number that isn't zero is at least one".
+[clear, scaling it up] The proof does this in a huge number of dimensions. The arrows are vectors whose entries are whole numbers like those derivatives, with guaranteed divisibility at the inert primes. The quantity is the squared volume of the box they span, called a Gram determinant.
 
-[clear and slow, lining up two inequalities] Now watch the two bounds meet. Both are measured against the same enormous quantity. Call it h. The ceiling says: the box is at most h, minus the surplus of divisibility divided out, plus a small error. The floor says: the box is at least h, minus a small error.
-
-[quietly amazed] Put the floor under the ceiling, and h is on both sides. It cancels, without anyone ever computing it.
-
-[clear, naming what is left] What's left is short: the surplus is at most a few small errors. And that surplus is what we care about. It measures the error in the sum over inert primes.
+[clear, the same two bounds] The ceiling is the same: the product of the side lengths. The floor is a much deeper version of "a whole number that isn't zero is at least one". And just as before, the guaranteed divisibility gets divided out of every vector, which lowers the ceiling.

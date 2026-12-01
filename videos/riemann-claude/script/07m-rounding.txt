@@ -1,7 +1,17 @@
-[candid, asking the fair question] So why didn't Chebyshev prove the hypothesis in 1850? Rounding. To sharpen the squeeze, you need to know exactly how many times each prime divides a factorial.
+[candid, asking the fair question] So why didn't Chebyshev prove the hypothesis in 1850? One word: rounding. To sharpen the squeeze, you need to know exactly how many times each prime divides a factorial.
 
-[clear, slowly, counting on screen] Count how many times three divides a hundred factorial. Every third number gives a three. That's a hundred over three, rounded down: 33. Every ninth number gives another: eleven more. Every twenty-seventh, another: three more. And eighty-one gives one more. The total is 48.
+[clear, slowly, counting on screen] Count how many times three divides a hundred factorial. Every third number gives a three. That's a hundred over three, rounded down: 33.
 
-[clear, then the problem] Without the rounding, that sum is exactly fifty. So rounding lost two. It looks harmless. But it happens for every power of every prime, and the lost pieces add up to as much as the wobble we're trying to measure. The information is hiding in exactly what the rounding throws away.
+[clear] Every ninth number gives another: eleven more.
+
+[clear] Every twenty-seventh, another: three more.
+
+[clear] And eighty-one gives one more.
+
+[clear, the total] The total is 48.
+
+[clear, then the problem] Without the rounding, that sum is exactly fifty. So rounding lost two.
+
+[candid] It looks harmless. But it happens for every power of every prime, and the lost pieces add up to as much as the count itself: far more than the wobble we're trying to measure. The wobble is hiding inside what the rounding throws away.
 
 [clear, landing the problem] So Chebyshev's method traps the prime count between two multiples of x, and no closer. To do better, you need numbers whose divisibility comes with less rounding.

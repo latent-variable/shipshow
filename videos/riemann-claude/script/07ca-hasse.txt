@@ -1,0 +1,5 @@
+[clear, landing the parallel] And the wobble has a limit. For curves like this one, it's never more than twice the square root of q. Helmut Hasse proved that in the 1930s.
+
+[clear, brisk] In the 1940s, André Weil proved the matching bound for every curve. And in 1974, Pierre Deligne proved the analogue for a broad class of equations, in any number of variables.
+
+[quiet, turning to the real question] So in this smaller world, the Riemann hypothesis is a theorem. What matters for us is how it can be proved.

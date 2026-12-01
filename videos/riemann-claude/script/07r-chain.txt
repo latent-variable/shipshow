@@ -1,7 +1,9 @@
-[building, the key idea arriving] Step five, where Stepanov comes back. So far the divisibility has been forced once. Stepanov's power came from depth: roots of order m. The proof gets its depth from a chain. Before the box is formed, every vector passes through m steps, called theta lifts. Each lift is a matrix multiplication, and each one adds the guaranteed divisibility once more.
+[building, the key idea arriving] Step five, where Stepanov comes back. So far the divisibility has been forced once. Stepanov's power came from depth: roots of order m.
+
+[clear] The proof gets its depth from a chain. Before the box is formed, every vector passes through m steps, called theta lifts. Each lift is a matrix multiplication, and each one adds the guaranteed divisibility once more.
 
 [clear, counting along the chain] One lift, and the surplus counts once. Two lifts, twice. After m lifts, m times. That's the missing dictionary entry: the whole numbers' version of a root of order m.
 
-[clear and slow, the payoff] So the inequality now reads: m times the surplus is at most a few small errors. Divide by m. The longer the chain, the smaller the surplus has to be. That's the gain, and it grows like m.
+[clear and slow, the payoff] So the inequality now reads: m times the surplus is at most the errors. Divide by m. The longer the chain, the smaller the surplus has to be. That's the gain from depth, just like Stepanov's.
 
-[clear, still one squeeze] There's still only one squeeze, on one box. The chain is what goes into it.
+[clear, still one squeeze] And there's still only one squeeze, on one box. The chain is what goes into it.

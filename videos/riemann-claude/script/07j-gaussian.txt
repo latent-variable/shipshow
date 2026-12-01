@@ -1,5 +1,0 @@
-[clear, brisk] The second: the proof doesn't count all the primes. It counts the ones that stay prime in a bigger number system.
-
-[clear, patient, showing the simplest example] Here's the simplest example. Take the complex numbers whose real and imaginary parts are both whole numbers. They form a grid, called the Gaussian integers. On that grid, some ordinary primes stop being prime. Five factors: two plus i, times two minus i. Multiply it out, and you get four plus one. Thirteen factors too: three plus two i, times three minus two i. Nine plus four.
-
-[clear, naming the pattern] An odd prime splits like that exactly when it's a sum of two squares. Three isn't. Neither is seven, or eleven. They stay prime. Primes like those are called inert, and on this grid they're the primes that leave a remainder of three when you divide by four.

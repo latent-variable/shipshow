@@ -1,5 +1,11 @@
 [curious, moving the equation over] Now put our equation on that clock. x can only be zero through six, and so can y. That makes a seven by seven grid: forty-nine candidate points, and each one either satisfies the equation or doesn't.
 
-[clear, checking one by hand] Try x equals three, y equals two. The left side is two squared: four. The right side is twenty-seven, minus three, plus one. That's twenty-five, and on the clock, twenty-five is four. They match, so that point is a solution.
+[clear, checking one by hand] Try x equals three, y equals two.
 
-[clear, landing the picture] Check all forty-nine, and eleven of them work. The smooth curve has turned into a scatter of dots, and now there's something to count.
+[clear, steady] The left side is two squared: four.
+
+[clear, steady] The right side is twenty-seven, minus three, plus one. That's twenty-five, and on the clock, twenty-five is four.
+
+[clear, pleased] They match, so that point is a solution.
+
+[clear, landing the picture] Check all forty-nine, and eleven of them work. The curve has turned into a scatter of dots, and now there's something to count.

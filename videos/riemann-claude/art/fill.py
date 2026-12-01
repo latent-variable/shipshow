@@ -45,14 +45,13 @@ for i in range(1, len(stair)):
     pts.append((sx(x), sy(stair[i])))
 fills["stair1000"] = path(pts)
 fills["li1000"] = path([(sx(i * 5), sy(v)) for i, v in enumerate(D["li_to_1000"]) if i * 5 >= 10])
-
+# 02a: the "168 primes below 1,000" label, checked against a sieve.
 # 02a: every prime up to 1,000 as a tick on a number line 1,500 wide (1.5 units per number), from the sieve below.
 _s = bytearray([1]) * 1001
 _s[0] = _s[1] = 0
 for i in range(2, 32):
     if _s[i]:
         _s[i * i :: i] = bytearray(len(_s[i * i :: i]))
-fills["ticks1000"] = " ".join(f"M{p * 1.5:.1f},48 V112" for p in range(1001) if _s[p])
 assert sum(_s) == 168
 
 # 03a: the staircase to 60 and Riemann's formula with 0, 3, 10, 30 and 100 zeros. Box 1400 x 560, x 2..60, y -1..18.

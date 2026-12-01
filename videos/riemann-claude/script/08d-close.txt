@@ -1,6 +1,6 @@
 [clear and unhurried, summing up, leaving room between the parts] So here's the whole shape. The primes wobble around a smooth curve, and the hypothesis says the wobble stays square-root sized, like coin flips. Every zero of zeta is a wave, and a zero off the line would be a wave that grows too fast.
 
-[clear, the proof in three sentences] To rule that out, the proof borrows Stepanov's trick from finite fields: force divisibility the way a polynomial is forced to vanish, then balance the gain against the cost. A squeeze on a box caps the divisibility. A chain of theta lifts plays the part of multiplicity, and the bottom of the trade-off lands on exactly one half.
+[clear, the proof in three sentences] To rule that out, the proof starts in a smaller world, a curve on a clock, and borrows the trick that works there: force deep roots, then balance the gain against the cost. For whole numbers, roots become primes. A squeeze on a box caps their divisibility. A chain of theta lifts supplies the depth, and the bottom of the trade-off lands on exactly one half.
 
 [warm and slow, looking forward] On Terence Tao's blog, mathematicians have started a group effort to write a proof people can read. Maynard expects to understand it within a year or two.
 

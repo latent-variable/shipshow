@@ -1,5 +1,5 @@
-[thoughtful, opening the next step] Step three: bring the trick to the whole numbers. There's an old dictionary for this. A polynomial is built from its roots. A whole number is built from its primes. A double root on one side is a prime squared on the other. And a polynomial's degree matches a whole number's size.
+[thoughtful, opening the next step] Step three: bring the trick to the whole numbers. There's an old dictionary for this. A polynomial is built from its roots. A whole number is built from its primes, which is the fact Euler's product ran on. A double root on one side is a prime squared on the other. And a polynomial's degree matches a whole number's size.
 
-[clear, translating] Translate fact one. A polynomial can't have more roots than its degree. So: a whole number can't be divisible by more primes than its size allows. If 11, 13, 17 and 19 all divide a number, it's at least their product.
+[clear, translating] Translate fact one. A polynomial can't have more roots than its degree. So: a whole number can't be divisible by more primes than its size allows. If 11, 13, 17 and 19 all divide a positive number, it's at least their product.
 
 [naming the obstacle, candid] But one entry is missing. How do you make a prime divide deeper, to order m, on demand? For polynomials, depth came from derivatives, and a whole number has no derivative. That's the line from Alpöge's note: multiplicity over the integers corresponds to something like differentiating whole numbers. The rest of the proof fills in that entry.

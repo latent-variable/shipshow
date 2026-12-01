@@ -1,3 +1,3 @@
-[curious, opening a new chapter, unhurried] We'll take the proof in five steps. One: a smaller world where the same square root was already proved. Two: the trick that proved it. Three: what that trick could mean for whole numbers. Four: a squeeze that caps the primes. And five: the chain that turns the squeeze into exactly one half.
+[curious, opening a new chapter, unhurried] We'll take the proof in five steps. The first is a smaller world, where the same square root was already proved.
 
-[clear, drawing the first picture] Step one. Take an equation: y squared equals x cubed, minus x, plus one. On an ordinary graph, its solutions trace a smooth curve. There are infinitely many points on it, so there's nothing to count.
+[clear, drawing the first picture] Take an equation: y squared equals x cubed, minus x, plus one. On an ordinary graph, its solutions trace a curve. There are infinitely many points on it, so there's nothing to count.

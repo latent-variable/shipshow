@@ -1,3 +1,7 @@
-[clear, doing the bookkeeping slowly] Now count. Stepanov's polynomial has degree a bit more than m times q. Each solution uses up m of it. So the number of solutions is at most the degree over m: about q, plus an overshoot. And the overshoot shrinks as m grows, like q over m. So why not make m enormous?
+[clear, doing the bookkeeping slowly] Now count. Stepanov's polynomial has degree a bit more than m times q. Each solution uses up m of it. So the number of solutions is at most the degree over m: about q, plus an overshoot.
 
-[clear, then the turn] Because deep roots aren't free. Forcing that depth puts conditions on the polynomial, and its only freedom is its coefficients. It's linear algebra: you need more unknowns than equations. The conditions pile up like m squared, so the polynomial has to grow, and that extra room adds about m to the count.
+[clear, naming the gain] And here's the gain from depth: the overshoot shrinks as m grows, like q over m. So why not make m enormous?
+
+[clear, then the turn] Because depth has a cost. Forcing that depth puts conditions on the polynomial, and its only freedom is its coefficients. It's linear algebra: you need more unknowns than equations.
+
+[clear, finishing the count] The conditions pile up like m squared, so the polynomial needs about m squared more degree. At m per solution, that's about m more solutions the count can't rule out. The cost is m.
