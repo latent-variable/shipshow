@@ -87,7 +87,7 @@ test("critics --run: the plan's critics by default, the next round on disk, --mo
   mkdirSync(join(dir, "review", "round-1"));
   const r = run("--model", "gpt-6-sol");
   assert.equal(r.status, 0, r.stderr + r.stdout);
-  assert.deepEqual(readdirSync(join(dir, "review", "round-2")).sort(), ["critic-accuracy.json", "critic-clarity.json", "critic-consistency.json", "critic-engagement.json", "critic-novelty.json", "critic-pacing.json", "critic-sync.json", "critic-visuals.json"]);
+  assert.deepEqual(readdirSync(join(dir, "review", "round-2")).sort(), ["critic-accuracy.json", "critic-clarity.json", "critic-consistency.json", "critic-engagement.json", "critic-novelty.json", "critic-outsider.json", "critic-pacing.json", "critic-sync.json", "critic-visuals.json"]);
   const x = recorded("critic-accuracy");
   assert.equal(x.argv[x.argv.indexOf("-m") + 1], "gpt-6-sol", "--model is the Codex model, not the plan's");
   assert.ok(x.stdin.includes("Round 2 of the critic loop"));

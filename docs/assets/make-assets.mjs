@@ -157,7 +157,7 @@ function critics() {
   const list = [
     ["Accuracy", "Is every claim true?"], ["Clarity", "Will they follow it?"], ["Pacing", "Can they keep up?"],
     ["Sync", "Is it shown when it’s said?"], ["Visuals", "Is every frame readable?"], ["Consistency", "One name for one thing?"],
-    ["Engagement", "Would they keep watching?"], ["Novelty", "Could they predict it?"], ["Decision", "Can they make the call?"],
+    ["Engagement", "Would they keep watching?"], ["Novelty", "Could they predict it?"], ["Outsider", "Could an engineer from another field follow it?"], ["Decision", "Can they make the call?"],
     ["Grounding", "Is the evidence real?"],
   ];
   const cw = 386, chh = 128, gx = 21, gy = 18, x0 = 40, y0 = 196;
@@ -167,7 +167,10 @@ function critics() {
   <g transform="translate(${x} ${y})">
     <rect width="${cw}" height="${chh}" rx="14" fill="url(#panel)" stroke="${C.line}" stroke-width="1.5"/>
     <text x="24" y="50" class="sg" font-size="27" font-weight="700" letter-spacing="-.6" fill="${C.ink}">${esc(name.toUpperCase())}</text>
-    <text x="24" y="96" class="sg" font-size="25" font-weight="500" fill="#d6e0ee">${esc(q)}</text>
+    ${q.length > 30
+      ? `<text x="24" y="86" class="sg" font-size="22" font-weight="500" fill="#d6e0ee">${esc(q.slice(0, q.lastIndexOf(" ", 24)))}</text>
+    <text x="24" y="114" class="sg" font-size="22" font-weight="500" fill="#d6e0ee">${esc(q.slice(q.lastIndexOf(" ", 24) + 1))}</text>`
+      : `<text x="24" y="96" class="sg" font-size="25" font-weight="500" fill="#d6e0ee">${esc(q)}</text>`}
     <text x="${cw - 24}" y="48" class="jb" font-size="20" font-weight="700" text-anchor="end" fill="${C.ember}">${String(i + 1).padStart(2, "0")}</text>
   </g>`;
   }).join("");
@@ -176,7 +179,7 @@ function critics() {
   <text x="40" y="118" class="sg" font-size="36" font-weight="700" letter-spacing="-1" fill="${C.ink}">FRESH AGENTS, ONE QUESTION EACH.</text>
   <text x="40" y="160" class="sg" font-size="26" font-weight="500" fill="#d6e0ee">The agent that made the video never judges it.</text>
   ${cards}`;
-  return page(W, H, "The critics", "Ten critics, each a fresh agent with one question: Accuracy, is every claim true? Clarity, will they follow it? Pacing, can they keep up? Sync, is it shown when it is said? Visuals, is every frame readable? Consistency, one name for one thing? Engagement, would they keep watching? Novelty, could they predict it? Decision, can they make the call? Grounding, is the evidence real? The agent that made the video never judges it.", body, { horizon: false });
+  return page(W, H, "The critics", "Eleven critics, each a fresh agent with one question: Accuracy, is every claim true? Clarity, will they follow it? Pacing, can they keep up? Sync, is it shown when it is said? Visuals, is every frame readable? Consistency, one name for one thing? Engagement, would they keep watching? Novelty, could they predict it? Outsider, could an engineer from another field follow it? Decision, can they make the call? Grounding, is the evidence real? The agent that made the video never judges it.", body, { horizon: false });
 }
 
 for (const [name, svg] of [["hero.svg", hero()], ["how-it-works.svg", howItWorks()], ["critics.svg", critics()]]) {
