@@ -81,19 +81,24 @@ const CUTS = { seed: 20261124, n: 4000, C: [500, 290], R: 420, unit: 160, w1: [[
 }
 
 // 05a: the 3-4-5 triangle, 120 units per unit; a line splits the shared bit when it crosses the triangle, and then it
-// crosses exactly two of its sides.
-const TRI = { seed: 345, n: 4000, unit: 120, A: [180, 540], B: [660, 540], Cc: [180, 180], C: [340, 420], R: 470 };
+// crosses exactly two of its sides. In the same run, a wire of length 6 (perimeter 12 as a thin shape, there and back, the
+// same as the triangle's 3 + 4 + 5) is hit about as often as the triangle.
+const TRI = { seed: 345, n: 4000, unit: 120, A: [180, 560], B: [660, 560], Cc: [180, 200], W6: [[90, 90], [810, 90]], C: [450, 340], R: 490 };
 {
   const rnd = mulberry32(TRI.seed);
-  let cross = 0, sides = 0;
+  let cross = 0, sides = 0, wire6 = 0;
   const S = [[TRI.A, TRI.B], [TRI.B, TRI.Cc], [TRI.Cc, TRI.A]];
+  TRI.at = {};
   for (let i = 0; i < TRI.n; i++) {
     const L = line(rnd, TRI.C, TRI.R);
     const k = S.filter(([a, b]) => splits(L, TRI.C, a, b)).length;
     if (k) cross++;
     sides += k;
+    if (splits(L, TRI.C, ...TRI.W6)) wire6++;
+    if ([50, 200, 1000].includes(i + 1)) TRI.at[i + 1] = [cross, sides, wire6];
   }
-  TRI.cross = cross; TRI.sides = sides;
+  TRI.cross = cross; TRI.sides = sides; TRI.wire6 = wire6;
+  TRI.w6len = r2(Math.hypot(TRI.W6[1][0] - TRI.W6[0][0], TRI.W6[1][1] - TRI.W6[0][1]) / TRI.unit);
   TRI.sideLens = [[TRI.A, TRI.B], [TRI.B, TRI.Cc], [TRI.Cc, TRI.A]].map(([a, b]) => r2(Math.hypot(a[0] - b[0], a[1] - b[1]) / TRI.unit));
 }
 

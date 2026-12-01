@@ -51,12 +51,14 @@
   },
   "pauses": {
     "01-hook": 1,
-    "02c-claim": 0.6,
+    "02c-claim": 1.2,
     "04c-question": 0.8,
+    "05a-triangle": 0.8,
+    "05ab-six": 1.4,
     "05b-hull": 0.8,
     "06b-exist": 0.6,
     "07f-family": 0.8,
-    "08c-question": 1.2,
+    "08c-question": 1.6,
     "08d-me": 1.4
   },
   "moods": {
