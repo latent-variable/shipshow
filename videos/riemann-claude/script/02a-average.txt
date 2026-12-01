@@ -1,3 +1,3 @@
-[clear, stepping back to see the bigger picture] But step back, and a pattern appears. Up to a hundred, there are 25 primes. Up to a thousand, 168. Up to a million, 78,498.
+[clear, stepping back to see the bigger picture] Step back, and a pattern appears. Draw the count as a staircase, one step up for every prime.
 
-[clear, explaining the pattern as it is drawn] Draw that count as a staircase, one step up for every prime. The steps come less and less often: up to a thousand, about one number in six is prime, and up to a million, one in thirteen. And the staircase hugs a smooth curve. That smooth thinning out is the prime number theorem, proved in 1896. It gives the average.
+[clear, explaining the pattern as it is drawn] The steps come less and less often: up to a thousand, about one number in six is prime, and up to a million, one in thirteen. And the staircase hugs a smooth curve. That's the prime number theorem, proved in 1896. It gives the average.

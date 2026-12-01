@@ -1,3 +1,1 @@
-[warm, hands-on, setting out what we need] We need two pictures: how the primes wobble, and one line on a map. Start with the primes.
-
-[curious, looking closely, a little puzzled] Up close, they look random. Eleven and thirteen sit side by side. But after 113, there's nothing until 127: thirteen numbers in a row, and not one prime.
+[curious, looking closely, a little puzzled] Start with the primes up close. They look random. Eleven and thirteen sit side by side. But after 113, there's nothing until 127: thirteen numbers in a row, and not one prime.

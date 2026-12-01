@@ -1,5 +1,5 @@
-[clear, tying up the logic] One worry: the sum over inert primes also feels zeros of related functions. Doesn't bounding it need the hypothesis for those too? It doesn't. The bound is built first, for every choice of number system. Only then, given a supposed zero off the line, is the number system picked so that its related functions have no zeros nearby. Most choices work.
+[clear, tying up the logic] One worry: the sum over inert primes also feels the zeros of those L-functions that come with d. Doesn't bounding it need the hypothesis for them too? It doesn't. The bound is built first, for every choice of d. Only then, given a supposed zero off the line, is d picked so that its L-functions have no zeros nearby. Zeros that far from the line are rare, so almost every d works.
 
 [clear, the last step] Swap in a modulus, and nothing else changes: the generalized hypothesis for every Dirichlet L-function.
 
-[measured, honest about where the weight is] The hard part is three theorems: the vectors are short, there are enough of them, and the floor holds. The last is the deepest, with Hecke L-values and Euler systems. In the shortened proof, that's where the length of the code lies.
+[measured, honest about where the weight is] What's left is three theorems: the vectors are short, there are enough of them, and the floor holds. Rubinstein calls the floor the hard part; it uses the deepest tools in the proof. In the shortened proof, those three theorems are where the length of the code lies.

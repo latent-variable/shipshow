@@ -1,3 +1,3 @@
-[storyteller, warm, setting a scene from long ago] In 1859, Bernhard Riemann wrote a paper about counting primes. He used a function: a machine that takes a number in and gives a number out. It adds up one over every whole number, each raised to a power s. It's called the zeta function.
+[storyteller, warm, setting a scene from long ago] In 1859, Bernhard Riemann wrote a paper about counting primes. He used the zeta function: add up one over every whole number, each raised to a power s.
 
 [delighted, revealing a surprising connection] Euler had shown that the same sum can be written as a product over all the primes, so it secretly knows about them.

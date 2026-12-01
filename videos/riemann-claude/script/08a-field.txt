@@ -1,5 +1,5 @@
-[clear, fair, surveying a room] So what does the field make of it? Sutherland, who ran the checks: "the chance that anything is fishy here is approximately zero." Alex Kontorovich, at Rutgers, says the computer is "way pickier than I am", but that he still has to do the work to understand it. Terence Tao expects the digestion "will take some time." Kevin Buzzard calls the code, for now, "gobbledygook", and the theorem the foot of a mountain.
+[clear, fair, surveying a room] What does the field make of it? Sutherland, who ran the checks: "the chance that anything is fishy here is approximately zero." Terence Tao expects the digestion "will take some time."
 
 [even-handed, giving the critics their due] Not everyone is comfortable. Andrew Granville told Nature what was released is "garbled". Brian Conrad called releasing a proof its author doesn't fully understand "frankly completely outrageous."
 
-[wry, then thoughtful] And who gets the credit is wide open. Frank Calegari's version: "Levent found a book containing a proof and took it off the shelf. Now that we have the book, we can all try to read it."
+[wry, then thoughtful] And credit is wide open. Frank Calegari's version: "Levent found a book containing a proof and took it off the shelf. Now that we have the book, we can all try to read it."

@@ -1,5 +1,7 @@
-[thoughtful, naming the obstacle] Now try that with the whole numbers. There's no polynomial with the primes as its roots, and no obvious meaning for a root of order m. Alpöge puts it this way: multiplicity is hard to find over the integers. It's something like differentiating whole numbers.
+[thoughtful, naming the obstacle] Now try that with the whole numbers. There's no polynomial with the primes as its roots, and no obvious meaning for a root of order m. That's Alpöge's line from the start: something like differentiating whole numbers.
 
-[clear, a helpful simplification] Two old facts make the target smaller. In 1905, Edmund Landau showed you only need a ceiling: a zero off the line would push the error up and down, so capping the upward swings is enough.
+[clear, a helpful simplification] An old fact and a choice make the target smaller. In 1905, Edmund Landau showed you only need a one-sided cap: a zero off the line would push the error up and down, so capping the upward swings is enough.
 
-[clear, brisk] And the proof doesn't attack all the primes at once. It counts the primes that stay prime in a well-chosen number system, built from the square root of a negative number. They're called inert primes.
+[clear, brisk] And the proof counts only some of the primes: the ones that stay prime in a well-chosen number system. In the simplest example, the Gaussian integers, five splits as two plus i, times two minus i. But three, seven, and every prime of the form four k plus three stay prime. They're called inert.
+
+[clear, looking ahead] The proof uses a cousin, built from the square root of minus d, for a prime d it gets to choose. Inert primes are where it can force divisibility, as we'll see. And each choice of d brings its own L-functions, which matter at the end.

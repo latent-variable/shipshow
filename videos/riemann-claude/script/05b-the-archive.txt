@@ -1,1 +1,0 @@
-[amused, enjoying a joke that got taken seriously] He didn't post a paper. He posted the Lean files: the seventeen million lines, written for a proof checker called Lean. He also wrote that he amused himself and hit 250,000 pages, and several news reports repeated that as fact. He later said it was a joke: "I find big number extremely hilarious."

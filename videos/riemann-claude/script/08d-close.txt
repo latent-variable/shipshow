@@ -1,5 +1,5 @@
-[clear and unhurried, summing up, leaving room between the parts] So here's the shape of it. The primes wobble around their average, and the hypothesis says by about a square root. The proof borrows Stepanov's trick from curves: force divisibility, the way a polynomial is forced to vanish, and balance the gain against the cost. The chain of theta lifts plays the part of multiplicity, and the balance lands on exactly one half.
+[clear and unhurried, summing up, leaving room between the parts] So here's the shape of it. The primes wobble by about a square root. The proof borrows Stepanov's trick: force divisibility the way a polynomial is forced to vanish, then balance the gain against the cost. A chain of theta lifts plays the part of multiplicity, and the balance lands on exactly one half.
 
-[warm and slow, looking forward] Mathematicians have already started, on Terence Tao's blog, a group effort to write a proof people can read. Maynard expects to understand it within a year or two.
+[warm and slow, looking forward] On Terence Tao's blog, mathematicians have started a group effort to write a proof people can read. Maynard expects to understand it within a year or two.
 
 [warm and slow, quietly hopeful, the last line] The machines have checked the proof. Now the work is learning why it's true.

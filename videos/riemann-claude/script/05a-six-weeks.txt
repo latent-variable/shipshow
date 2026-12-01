@@ -1,5 +1,3 @@
-[storyteller, warm, a little in awe] On November 20th, Levent Alpöge, a mathematician at Anthropic, posted a four page note. It begins: "I believe I have, working with Claude, discovered a proof of the Riemann Hypothesis."
+[storyteller, warm, a little in awe] Alpöge works at Anthropic. On November 20th he posted a four page note that begins: "I believe I have, working with Claude, discovered a proof of the Riemann Hypothesis." His note's timeline runs about six weeks, from its first entry to the generalized hypothesis, and he writes that Claude far outpaced him near the finish line.
 
-[clear, telling it in his own words] By the timeline in his note, the work took about six weeks. He steered them to the right setting. Then, he writes, Claude far outpaced him near the finish line.
-
-[delighted, quoting him with relish] In his words: "Claude flew, and danced, and sparkled."
+[clear, brisk] Instead of a paper, he posted the proof as code for a proof checker called Lean: about seventeen million lines.
