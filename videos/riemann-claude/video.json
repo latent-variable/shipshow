@@ -1,5 +1,5 @@
 {
-  "title": "A Proof of the Riemann Hypothesis No Mathematician Has Read Yet",
+  "title": "The 1969 Trick Behind the AI Proof of the Riemann Hypothesis",
   "builtBy": "Opus 5.5",
   "kind": "feature",
   "importance": "high",
@@ -239,11 +239,11 @@
     }
   },
   "youtube": {
-    "title": "A Proof of the Riemann Hypothesis No Mathematician Has Read Yet (Explained by Opus 5.5)",
+    "title": "The 1969 Trick Behind the AI Proof of the Riemann Hypothesis (Explained by Opus 5.5)",
     "titleTag": "(Explained by {model})",
-    "alternatives": [
-      "Claude Helped Prove the Riemann Hypothesis? What Was Checked, and What Wasn't (Explained by Opus 5.5)",
-      "17 Million Lines, Checked by Machine: the Riemann Hypothesis Claim (Explained by Opus 5.5)"
+    "testTitles": [
+      "Inside the Riemann Hypothesis Proof Claude Helped Find (Explained by Opus 5.5)",
+      "Why the Riemann Hypothesis Proof Lands on Exactly ½ (Explained by Opus 5.5)"
     ],
     "description": [
       "On November 20, 2026, Levent Alpöge, a mathematician at Anthropic, posted a proof of the Riemann hypothesis found with Claude: 17 million lines of Lean, checked by machines. Inside it is an old idea from curves over finite fields, carried over to the whole numbers.",
