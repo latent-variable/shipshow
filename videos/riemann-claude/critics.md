@@ -41,10 +41,15 @@ bar still hold where they fit.
   floor and the main term cancelling; the chain with its counter, the cost rising like m², x/m + m meeting at √x beside Stepanov's;
   "bound first, d chosen after" in 07g. An idea that is only said is a finding.
 - **One idea per beat**, arriving as the voice names it.
-- **Engagement**: memes sparingly, about one per act (eight in about twenty minutes), at least one that moves; between them, a new
-  picture, a turn or a computed check landing (the factor bar, the curve meeting its minimum) is what holds this viewer. A stretch
-  over about forty seconds with nothing new on screen is a finding.
-- **Each act has its own feel**: a card or a slam, its own colours and calm bed (`duck: 1`, low volume).
+- **Engagement** (restated in round 1, after novelty-4 and engagement-5): a meme only where it carries the point, never on a
+  sincere line or on the frame that introduces a new idea; three remain (03d, 07b, which moves, and 07f). What holds this viewer
+  is the mathematics landing: a new picture, a turn, a computed check (the factor bar, the curve meeting its minimum, the live
+  q/m + m build, the ½ held alone). A stretch over about forty seconds with nothing new on screen is a finding.
+- **Each act has its own feel**: its own colours and calm bed (`duck: 1`, low volume). Only the proof's act opens on a title card;
+  the others open straight on their first picture (novelty-1).
+- **One colour contract**, declared once in `scenes.html` (the round 1 style block): gold the primes and the wobble (q/m + m and
+  x/m + m alike), blue the smooth curve, pink zeros and L-functions, violet finite fields, Stepanov and the chain, green checked,
+  coral a cost or caveat, white people, claims and bounds. A colour used for something else is a finding.
 - **Faces**: every person the script names is shown, by an openly licensed photo or a name card, never a borrowed image. Small
   photos are shown small.
 - **Names sound right**: Alpöge, Erdős, Stepanov, Deligne, Weil, Kontorovich, Calegari, Granville, Saha, Hooley, Cramér, Lean,

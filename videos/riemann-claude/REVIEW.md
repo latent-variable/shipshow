@@ -291,3 +291,109 @@ sheets: moved cues so no phase sits empty after a change (01, 04, 04a, 06b, 07b,
 Render: `out/riemann-claude.mp4`, 1198 s (19:58), -14.9 LUFS integrated.
 
 The critic rounds for cut 2 follow.
+
+## Cut 2, round 1: 0 blocking, 27 major; nine critics (accuracy Opus, the rest Sonnet)
+
+| Critic | Verdict | Blocking / major / minor | Model |
+|---|---|---|---|
+| accuracy | fail | 0 / 2 / 9 | Opus |
+| clarity | fail | 0 / 7 / 2 | Sonnet |
+| consistency | fail | 0 / 3 / 3 | Sonnet |
+| engagement | fail | 0 / 5 / 3 | Sonnet |
+| grounding | pass | 0 / 0 / 1 | Sonnet |
+| novelty | fail | 0 / 4 / 3 | Sonnet |
+| pacing | fail | 0 / 4 / 2 | Sonnet |
+| sync | pass | 0 / 0 / 6 | Sonnet |
+| visuals | fail | 0 / 2 / 3 | Sonnet |
+
+The orchestrator rewrote the script for the script-level findings (commit d5f59f3): the hook opens on the problem, acts 1 to 3 and
+the news are compressed, 04a is split (04b-lanes is new), 05b and 06b are retired, and the proof's key step says what is gained.
+The builder rebuilt the scenes and fixed the rest. 07-model now starts at 460 s (was 557 s); the narration is 1175 s (was 1198 s).
+
+**Accuracy**
+- acc-1 (major) fixed: the voice says "bases up to a small multiple of the square of its log"; the screen gives 2 (ln n)² and, for a
+  100-digit number, about 106,000.
+- acc-2 (major) fixed: "Maynard's verdict", and his caveat ("building on some of the ideas of some of the other recent
+  breakthroughs") is said and shown.
+- acc-3 fixed: the tower's base names the hypothesis and its generalized version.
+- acc-4 fixed: "odd n", and "the constant 2 is Bach's (1990)".
+- acc-5 fixed: "smooth projective varieties of any dimension"; caption "any dimension, 1974".
+- acc-6 fixed: "an old fact and a choice", on screen too.
+- acc-7 fixed: "What's left is three theorems"; "Rubinstein calls the floor the hard part"; "those three theorems are where the
+  length of the code lies".
+- acc-8 fixed: "His note's timeline runs about six weeks"; the screen says "by the timeline in his note".
+- acc-9 fixed: "Luke Sernau ... and collaborators" (RO p. 6); affiliations sourced in rows 5.1, R0, F-G, F-C, F-Ca.
+- acc-10 fixed: the 250,000 pages line is retired with 05b; "credit is wide open" has its row (F-Cr, Calegari).
+- acc-11 fixed: T1 cites WK-Riemann_hypothesis for "Sergei".
+
+**Clarity**
+- clarity-1 (major) fixed: 07e ends on the surplus as a thin gold sliver inside a dashed allowance, "the surplus measures the
+  error in the inert-prime sum"; 07f stacks m copies of it into the same allowance, each shrinking to 1/m (the gain, said as such),
+  then the m² cost and the budget, then the balance.
+- clarity-2 (major) fixed: "a one-sided cap" (Landau), "the cap" (Chebyshev); ceiling and floor only for the box.
+- clarity-3 (major) fixed: the 100! example is spoken and drawn (33 + 11 + 3 + 1 = 48 against 50); "the effect being measured".
+- clarity-4 (major) fixed: 07b names the Gaussian integers, 5 = (2 + i)(2 − i), the 4k + 3 primes as inert, the cousin ℚ(√−d), and
+  that inert primes are where divisibility can be forced.
+- clarity-5 (major) fixed: degree a bit more than m·q, overshoot q/m, extra room about m, each drawn (an illustration of Tao's
+  Prop. 4.5 and Lemma 4.7, marked as a gloss in sources.md).
+- clarity-6 (major) fixed: "each choice of d brings its own L-functions" in 07b; "almost every d works" in 07g; no unglossed names.
+- clarity-7 (major) fixed: 05b and 06b retired, 05a and 06 merged, 08a down to two reactions and two critics.
+- clarity-8 fixed: von Koch's card says "the same √x as the hypothesis itself".
+- clarity-9 fixed: the log-scale bar shows four primes fitting and seven bursting through 4¹⁰.
+
+**Consistency**
+- consistency-1 (major) fixed: q/m + m and x/m + m are both gold.
+- consistency-2 (major) fixed: violet for finite fields, Stepanov and the chain; blue only for the smooth curve and smooth values.
+- consistency-3 (major) fixed: Claude and complex multiplication are neutral; pink only for zeros, the line and L-functions.
+- consistency-4 fixed in 05a ("the generalized hypothesis"); in 08c the screen keeps "the extended hypothesis" beside the voice's
+  "the bigger family": accepted, the label names what the voice describes.
+- consistency-5 fixed: "the wobble in counting primes" (04 tower); "the wobble's bound: q / m + m" (07a legend).
+- consistency-6 fixed: "Stepanov determinant" no longer on screen.
+
+**Engagement**
+- engage-1, -2 (major) fixed by the script: the hook opens on 78,498 against 130 and poses the finite-field trick's missing
+  meaning; no roadmap.
+- engage-3 (major) fixed by the script: acts 1 to 3 compressed; 04a now starts at 312 s (was 362 s).
+- engage-4 (major) fixed: one news scene.
+- engage-5 (major) fixed: a moving meme at the 07b turn (Futurama Fry: "not sure if a root of order m / or differentiating whole
+  numbers"), the live q/m + m build in 07a, and the ½ held alone in 07f.
+- engage-6, -7, -8 fixed: the hook is rewritten, 02's roadmap is gone, the 08b meme is dropped.
+
+**Grounding**
+- grounding-1 accepted (minor, optional by its own fix): the excerpt's label shows file and lines; the pin is in sources.md.
+
+**Novelty**
+- novelty-1 (major) fixed: only the proof's act opens on a card ("the proof / How it works"); the others open on their first picture.
+- novelty-2 (major) fixed in part by the script (no dated news open, no roadmap); the close keeps the script's summing-up form,
+  declined: the script is final.
+- novelty-3 (major) fixed: 07a's q/m + m is built live as m sweeps from 1 to 40 and settles at 10; 07f's ½ stands alone with the
+  music cut for 3 s; 07f's slivers stack and shrink as m grows.
+- novelty-4 (major) fixed: eight memes cut to three (03d, 07b, 07f); critics.md restates the bar.
+- novelty-5 accepted (minor): the entrance mix is mostly fade, up and grow; the new pictures do the work.
+- novelty-6 declined (minor): the last line is the script's.
+- novelty-7 accepted (minor): "Here's" is the script's, under the three-use line.
+
+**Pacing**
+- pace-1 (major) declined in part: the packet's rate is speech-only, Drama 3's own delivery at the owner's speed 1.0; no lead or
+  pause changes it, and the script, now 2,619 words, is final. The sentence gap rose from 0.5 to 0.8 s, which gives the ear room.
+- pace-2 (major) fixed in part: footnotes shortened (04a, 07d, 07b), the AKS line and two 08a quotes gone, one formula per card.
+- pace-3 (major) fixed: 04a split in two; 08a shortened. 07a, 07c and 07d stay near a minute, each one idea in steps: declined.
+- pace-4 (major) fixed: `gap` 0.8 s; the voice step put 16 breaths between sentences that ran together.
+- pace-5 fixed: leads of 1 s where cards were dropped; act-end pauses shortened.
+- pace-6 accepted: the video is 1175 s.
+
+**Sync**: sync-1 (the AKS line) removed; sync-2 (02b meme) removed; sync-3: the 07f meme lands on the quote's last word; sync-4:
+the hook is rewritten; sync-5: von Koch's and Cramér's photos arrive at their names; sync-6: "no" arrives with "built".
+
+**Visuals**
+- visuals-1 (major) fixed: each phase's centrepiece arrives on its first cue (07-model's grid, 07b's two pictures, the 07e box, the
+  07f chain, the 07g map, 04b's lanes); lone chips became titles at 48 to 58 px.
+- visuals-2 (major) fixed in part: bigger cards and type (07g theorems, 08a, 08b, 08c, 04b); a phase whose items arrive one by one
+  still fills its upper two thirds before the last item lands: accepted.
+- visuals-3 fixed: the axiom row 32 px, theorem small print 30 px; portrait sublabels kept at 28 px.
+- visuals-4 fixed: "the theorem ✓" at full brightness with a green border.
+- visuals-5 fixed: the loupe starts inside the bar.
+
+Voice: 45 lines re-voiced. Four hear-back flags are Whisper's spellings (Rubenstein, Lemniscate sign, Alperje, Dirichlet L
+function); one "drawled" flag in 07c measured the length of "forty six thousand, one hundred and eighty nine", not a pause. The
+07c paragraph's direction gained "without stalling" before that was clear; its words are unchanged.
