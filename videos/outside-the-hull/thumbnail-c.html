@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>outside-the-hull thumbnail (Test &amp; Compare 3 of 3)</title>
+<style>
+  /* Test & Compare 3 of 3 (D115). Nothing generated. The frame is split by the blue band: the violet sites inside it on the
+     left, empty space outside on the right, and OpenAI's gold point sitting on the band itself, pushing it out a little. On
+     the line, not past it: the video's verdict is open (nobody has published a check; sources.md 08). The band is the true hull
+     of everything drawn (art/thumb-hull.js), the gold point included, so the point is a corner of the band. */
+  @font-face { font-family: "Anton"; src: url("../../themes/stadium/fonts/anton-latin-400-normal.woff2") format("woff2"); }
+  @font-face { font-family: "Inter"; font-weight: 800; src: url("../../themes/stadium/fonts/inter-latin-800-normal.woff2") format("woff2"); }
+  html, body { margin: 0; width: 1280px; height: 720px; overflow: hidden; }
+  body { position: relative; background: radial-gradient(ellipse 60% 80% at 78% 50%, #2c3d35 0%, #1c2924 60%, #121a17 100%); }
+  svg { position: absolute; inset: 0; }
+  .w { position: absolute; font-family: "Anton", Impact, sans-serif; line-height: 1; white-space: nowrap; color: #f2f0e6;
+    -webkit-text-stroke: 5px #08100c; paint-order: stroke fill; text-shadow: 0 8px 0 #08100c, 0 14px 40px rgba(0,0,0,0.7); }
+  .violet { color: #d9ceff; }
+  .gold { color: #ffd66b; }
+  .label { position: absolute; font-family: "Inter", Helvetica, Arial, sans-serif; font-weight: 800; white-space: nowrap; color: #fff;
+    -webkit-text-stroke: 4px #08100c; paint-order: stroke fill; text-shadow: 0 6px 24px rgba(0,0,0,0.9); }
+</style></head>
+<body>
+  <svg id="pic" width="1280" height="720" viewBox="0 0 1280 720">
+    <defs>
+      <radialGradient id="glow"><stop offset="0" stop-color="#ffd66b" stop-opacity="0.85"/><stop offset="0.35" stop-color="#ffd66b" stop-opacity="0.35"/><stop offset="1" stop-color="#ffd66b" stop-opacity="0"/></radialGradient>
+      <filter id="bandglow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="9"/></filter>
+    </defs>
+  </svg>
+  <div class="w violet" style="left: 40px; top: 30px; font-size: 150px">INSIDE</div>
+  <div class="w gold" style="right: 40px; top: 30px; font-size: 150px">OUTSIDE?</div>
+  <div class="label" style="left: 690px; top: 468px; font-size: 96px">OpenAI</div>
+  <script src="art/thumb-hull.js"></script>
+  <script>
+    const svg = document.getElementById("pic"), { cloud, hull, el, poly } = Hull;
+    const sites = cloud({ cx: 280, cy: 430, rx: 270, ry: 260, n: 30, seed: 5, gap: 64, avoid: [[0, 0, 520, 210]] });
+    const star = [655, 390];
+    // Nails off the top and bottom of the frame keep the band's right side near-vertical, so it splits the frame; the gold
+    // point bends it out by a little.
+    const nails = [[575, -40], [575, 760], [-40, -40], [-40, 760]];
+    const band = poly(hull(sites.concat(nails, [star])));
+    el("polygon", { points: band, fill: "rgba(10,16,13,0.45)", stroke: "none" }, svg);
+    el("circle", { cx: star[0], cy: star[1], r: 190, fill: "url(#glow)" }, svg);
+    el("polygon", { points: band, fill: "none", stroke: "#8fd3f4", "stroke-width": 28, "stroke-linejoin": "round", opacity: 0.55, filter: "url(#bandglow)" }, svg);
+    el("polygon", { points: band, fill: "none", stroke: "#8fd3f4", "stroke-width": 14, "stroke-linejoin": "round" }, svg);
+    for (const [x, y] of sites) el("circle", { cx: x, cy: y, r: 14, fill: "#c3b1ff", stroke: "#08100c", "stroke-width": 3 }, svg);
+    el("circle", { cx: star[0], cy: star[1], r: 60, fill: "#ffd66b", stroke: "#08100c", "stroke-width": 6 }, svg);
+    el("circle", { cx: star[0] - 18, cy: star[1] - 18, r: 16, fill: "#fff8d8" }, svg);
+  </script>
+</body></html>
