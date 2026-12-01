@@ -1,5 +1,5 @@
-[storyteller, warm, a little in awe] Then, on November 20th, Levent Alpöge, a mathematician at Anthropic, posted a four page note. It begins: "I believe I have, working with Claude, discovered a proof of the Riemann Hypothesis."
+[storyteller, warm, a little in awe] On November 20th, Levent Alpöge, a mathematician at Anthropic, posted a four page note. It begins: "I believe I have, working with Claude, discovered a proof of the Riemann Hypothesis."
 
-[clear, telling it in his own words] By the timeline in his note, the work took about six weeks. He set the direction. Then, he writes, Claude far outpaced him near the finish line.
+[clear, telling it in his own words] By the timeline in his note, the work took about six weeks. He steered them to the right setting. Then, he writes, Claude far outpaced him near the finish line.
 
 [delighted, quoting him with relish] In his words: "Claude flew, and danced, and sparkled."

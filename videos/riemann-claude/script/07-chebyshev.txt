@@ -1,3 +1,0 @@
-[curious, inviting the viewer to try a trick with one number] I couldn't find a plain account of how the whole proof works. But it builds on a squeeze, a trick that goes back to Pafnuty Chebyshev, in 1850, and you can follow it with one number.
-
-[clear and steady, walking a friend through some arithmetic] Count the ways to choose ten things out of twenty. It's 184,756. Every prime between ten and twenty divides it: eleven, thirteen, seventeen and nineteen. Multiply those four together and you get 46,189.

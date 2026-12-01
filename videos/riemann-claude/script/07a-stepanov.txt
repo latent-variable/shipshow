@@ -1,0 +1,7 @@
+[clear and steady, a craftsman showing a tool] In 1969, Sergei Stepanov found an elementary way to get that square root. The tool is a polynomial that vanishes at every solution, and not just vanishes: it touches zero to order m, like a double root, or a triple root, at each one.
+
+[clear, doing the bookkeeping] A polynomial of degree D can't have more than D roots, counted with multiplicity. So each solution uses up m of them, and the count is at most D divided by m. Bigger m, sharper bound.
+
+[clear, then the turn] But you pay for it. Forcing every root to be that deep takes conditions that grow like m squared, and the polynomial has only so many coefficients to spend.
+
+[quietly delighted, watching two curves meet] So the error looks like q over m, plus m. Push m up to the square root of q, the two sides balance, and out comes the square root. Remember that shape.

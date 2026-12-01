@@ -1,0 +1,7 @@
+[building, the key idea arriving] Here's where Stepanov comes back. Before the volume is formed, each vector passes through a chain of m steps called theta lifts. Each lift adds the guaranteed divisibility once more. That's the integers' version of a root of order m.
+
+[clear, the same bookkeeping as before] The gain grows like m. The costs grow like m squared, and they have to fit inside a budget of about x. So the error looks like x over m, plus m. The two balance at m equal to the square root of x, and the error comes out at the square root. Real part one half.
+
+[clear, still one squeeze] There's still only one squeeze, on one volume. The chain is what goes into it.
+
+[amused, sharing a lovely aside] Alpöge writes that the length of the chain, the square root of x, was Claude's suggestion. Then he adds: "And yet, what else could it be?"

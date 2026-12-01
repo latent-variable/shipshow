@@ -1,0 +1,7 @@
+[clear and brisk, laying results down one by one like cards] If this proof stands, here's some of what stops being conditional.
+
+[clear, one card at a time] The count of primes stays within about the square root of x, times a logarithm, of its smooth curve, forever. That's Helge von Koch, from 1901. Gaps between consecutive primes are at most about the square root of the prime, times a log. That's Harald Cramér.
+
+[clear, with a little relish] The proof also covers the generalized version for Dirichlet L-functions, which sort the primes into lanes, like primes ending in one, three, seven or nine. So every lane gets its fair share, with the same square-root error. And Gary Miller's primality test from 1976 becomes proven: to decide whether a number is prime, it's enough to try a few bases, with the count growing only like the square of the number's digits.
+
+[delighted, landing a strange one] And one that sounds like it has nothing to do with zeros: add up the divisors of any whole number above 5040, and the total stays below a simple bound. Guy Robin showed in 1984 that this is true exactly when the Riemann hypothesis is.

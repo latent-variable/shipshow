@@ -1,9 +1,3 @@
 [clear, with a sense of history] That's how it became famous: on David Hilbert's list of great problems in 1900, and one of the Clay Institute's Millennium Prize Problems in 2000, worth a million dollars.
 
-[thoughtful, explaining why mathematicians care, with concrete examples] Mathematicians didn't wait for a proof. Many results assume it, because it gives the primes a form of randomness. Assume it, and Helge von Koch showed the prime count stays as close to its smooth curve as it possibly could. Assume a generalized version, and Miller showed in 1976 that a simple test for whether a number is prime is guaranteed to be fast.
-
-[quiet, letting the length land] A problem open for 167 years.
-
-[quiet, letting the contrast land] And the work behind the new claim, by its own timeline, took about six weeks.
-
-[low, pointing back to where we began] That's where the seventeen million lines come from.
+[thoughtful, explaining why mathematicians care] But the prize was never the point. Mathematicians didn't wait for a proof. They assumed it, and built on top. Abhishek Saha, at Queen Mary, puts the count at hundreds of results.

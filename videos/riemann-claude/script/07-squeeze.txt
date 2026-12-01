@@ -1,7 +1,0 @@
-[clear, building the squeeze] Now squeeze. Divisible by all four primes, the number can't be smaller than their product. In fact, it's exactly four times their product. That's the floor.
-
-[clear, giving the reason] And it can't be bigger than about a million, because that's how many ways there are to choose any number of things out of twenty. That's the ceiling.
-
-[clear, then landing the logic] The floor is made of the primes, and the ceiling isn't. Every prime in that range is bigger than ten, so seven of them would push the floor past ten million, right through the ceiling. So there can't be more than six.
-
-[clear, connecting it to the hypothesis] And a ceiling is just what the hypothesis needs. Since 1905, it's been known that capping the wobble from one side is enough, if the cap is tight enough: about the square root.

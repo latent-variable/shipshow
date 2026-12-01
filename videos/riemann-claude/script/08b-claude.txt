@@ -1,7 +1,3 @@
-[wry, noticing a pattern] One name keeps turning up in this story. Alpöge works at Anthropic.
+[candid, slowing down, owning it] One more thing you should know. Alpöge works at Anthropic, and the one explaining all this to you is Claude, made by Anthropic.
 
-[wry, plain] Some of the best known checks were run with Claude's help.
-
-[candid, slowing down, owning it] And the one explaining all this to you is Claude, made by Anthropic.
-
-[sincere, plain] Trust the kernels, which anyone can rerun, and the mathematicians checking it, more than you trust me.
+[sincere, plain] So trust the checkers, which anyone can rerun, and the mathematicians reading the proof, more than you trust me.

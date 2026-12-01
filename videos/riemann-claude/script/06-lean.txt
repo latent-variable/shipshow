@@ -1,5 +1,3 @@
-[clear, explaining a new tool carefully to someone who has never seen it] Lean is a proof checker. Think of a strict referee at a chess game: it doesn't need the strategy, it only checks that every move follows the rules. In Lean, every step has to follow from steps already checked, all the way down to three basic axioms, the starting rules everything else rests on.
+[clear, explaining a tool briefly] Lean is a proof checker. Every step has to follow from steps already checked, all the way down to three basic axioms, and the check lists any extra assumption the proof needed. This one needed none. And the statement it proves was matched to the Riemann hypothesis exactly as Lean's shared library, Mathlib, writes it.
 
-[dry, then reassuring] Skip a step, and the proof would quietly need one more starting rule, and the check lists every one. This proof needed none.
-
-[building, with quiet excitement] Andrew Sutherland at MIT was the first to get the whole thing through, before noon on November 20th. Lean's small core checking programs are called kernels. Two of them, written independently, both accepted it.
+[building, with quiet excitement] Andrew Sutherland at MIT got the whole thing through first, before noon on November 20th. Two independent checking programs accepted it.

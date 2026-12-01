@@ -1,0 +1,5 @@
+[curious, opening a new chapter, unhurried] To see how it works, start somewhere the hypothesis was already proved: curves over finite fields.
+
+[clear, building the picture] Take an equation like y squared equals x cubed plus one, but do the arithmetic modulo a prime q, so every number wraps around like a clock. Count the solutions. You'd expect about q of them, and the real count wobbles around q.
+
+[clear, landing the parallel] In the 1940s, André Weil proved how big the wobble can be: about the square root of q. It's the same square root the primes are supposed to have. Weil saw this as the Riemann hypothesis for curves, and in 1974 Pierre Deligne proved it for every variety over a finite field.

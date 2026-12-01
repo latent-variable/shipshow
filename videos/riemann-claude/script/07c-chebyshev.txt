@@ -1,0 +1,5 @@
+[curious, inviting the viewer to try one number] The ceiling comes from a principle Pafnuty Chebyshev used in 1850: a number divisible by many primes can't be small.
+
+[clear and steady, walking through the arithmetic] Here's Paul Erdős's version of it. Choose ten things out of twenty: 184,756 ways. Every prime between ten and twenty divides it, so 11 times 13 times 17 times 19, which is 46,189, fits inside it. And it's at most four to the tenth, about a million. Too many big primes, and their product would burst through that ceiling. So the primes are capped from above.
+
+[clear, then candid about the flaw] Here's why that never reached the hypothesis. How many times a prime divides a factorial gets rounded down, once for every power of the prime. Each rounding shaves off a sliver, and the slivers add up to as much as the signal. Chebyshev's method traps the weighted prime count between two constant multiples of x, and no closer.

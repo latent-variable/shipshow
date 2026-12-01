@@ -1,0 +1,5 @@
+[thoughtful, naming the obstacle] Now try that with the whole numbers. There's no polynomial with the primes as its roots, and no obvious meaning for a root of order m. Alpöge puts it this way: multiplicity is hard to find over the integers. It's something like differentiating whole numbers.
+
+[clear, a helpful simplification] Two old facts make the target smaller. In 1905, Edmund Landau showed you only need a ceiling: a zero off the line would push the error up and down, so capping the upward swings is enough.
+
+[clear, brisk] And the proof doesn't attack all the primes at once. It counts the primes that stay prime in a well-chosen number system, built from the square root of a negative number. They're called inert primes.

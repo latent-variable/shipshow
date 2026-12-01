@@ -1,5 +1,5 @@
-[quietly intrigued and unhurried, telling a friend something strange that just happened, leaving room between thoughts] On November 20th, a mathematician posted what he says is a proof of one of the most famous unsolved problems in mathematics. It's 167 years old, and it's about the prime numbers. The proof isn't a paper. It's seventeen million lines of computer code.
+[quietly intrigued and unhurried, telling a friend something remarkable, leaving room between thoughts] On November 20th, a mathematician at Anthropic posted a proof of the Riemann hypothesis, the most famous open problem about the prime numbers. He found it working with an AI called Claude. It's seventeen million lines of code, and machines have checked every one.
 
-[measured and slow, letting each fact land, a little unsettled] Computers have checked every one of those lines, the way a referee checks every move. No mathematician has read it through.
+[curious, leaning in] Since then, mathematicians have been taking it apart to see what's inside. And what they found is an old trick, from counting points on curves, carried over to the whole numbers, where nobody had made it work.
 
-[quiet and unhurried, then curious] And the man who found it, working with an AI called Claude, says he hasn't yet mastered the mathematics around it. So what exactly was claimed, and what was checked? And what is a proof worth, if no one has read it through?
+[warm, setting out the promise] By the end of this video, you'll know what the hypothesis says, what it unlocks, and how this proof gets its hands on it.

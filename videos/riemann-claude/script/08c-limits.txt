@@ -1,7 +1,3 @@
-[measured, listing the limits plainly] The generalized part covers one family: primes sorted into lanes, like primes ending in one, three, seven or nine. Even bigger versions are still open.
+[measured, listing the limits plainly] Some things stay open. The proof covers Dirichlet L-functions, not the bigger family for every number field, so results that need that, like Christopher Hooley's proof of Artin's conjecture on primitive roots, are still conditional. Alpöge writes that he expects that case too, with more time.
 
-[measured, plain] Clay's prize waits at least two years after publication, and Clay still lists the problem as active. And a separate, human-written attempt appeared the same day, with problems noted within two days.
-
-[even-handed, careful to separate fact from opinion] Alpöge posted the day after Anthropic's shares began trading. He calls the timing horrible, and says the cynical reading of it is false.
-
-[plain, handing it over] That part, you can judge for yourself.
+[measured, plain] Clay's prize waits at least two years after publication, and Clay still lists the problem as active.

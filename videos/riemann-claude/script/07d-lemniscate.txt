@@ -1,0 +1,5 @@
+[intrigued, showing a beautiful example] The fix is a better source of divisible numbers: functions with an extra symmetry, called complex multiplication. Rubinstein's illustration is the lemniscate sine. Its derivatives at zero are whole numbers: one, minus twelve, 3024, minus 4,390,848.
+
+[clear, checking a prediction against a number] Take the seventeenth derivative, an eleven digit number. A theorem guarantees a minimum number of times each prime of the form four k plus three divides it: three, six times; seven, twice; eleven, once. Factor it, and there they are, exactly that often. Primes like five and thirteen, which split in the Gaussian integers, don't divide it at all.
+
+[clear, landing the point] The rounding now happens once per prime, not once per prime power. That's the sliver Chebyshev couldn't afford.

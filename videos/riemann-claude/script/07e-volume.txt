@@ -1,0 +1,5 @@
+[clear, raising the stakes] One number still isn't enough. So in the shortened proof, the squeeze runs on a volume instead: many vectors, built from these functions, and the squared volume of the box they span, a Gram determinant.
+
+[clear, pointing at each side of the box] The ceiling is old and simple: a box is no bigger than the product of its side lengths. The floor is the higher-dimensional version of "a whole number that isn't zero is at least one", fed by all that guaranteed divisibility.
+
+[quietly amazed] And both bounds are measured against the same enormous quantity. It sits on both sides, and cancels, without anyone ever computing it.
