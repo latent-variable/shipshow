@@ -1494,6 +1494,20 @@ test("package: thumbnail.html first, then up to two Test & Compare variants; non
     /4 thumbnail pages.*at most 3/, "Test & Compare takes three");
 });
 
+test("package: up to two test titles beside the title, each held to YouTube's limits and the person's tag", async () => {
+  const { testTitles } = await import("../bin/package.mjs");
+  const tag = (t) => (t.endsWith("(Explained by Opus 5.5)") ? null : 'lacks "(Explained by Opus 5.5)"');
+  const ok = testTitles({ title: "A (Explained by Opus 5.5)", testTitles: ["B (Explained by Opus 5.5)", "C (Explained by Opus 5.5)"] }, tag);
+  assert.deepEqual(ok, { titles: ["A (Explained by Opus 5.5)", "B (Explained by Opus 5.5)", "C (Explained by Opus 5.5)"], problems: [] });
+  assert.deepEqual(testTitles({ title: "A (Explained by Opus 5.5)" }, tag).titles, ["A (Explained by Opus 5.5)"], "none set, one title");
+  const p = (testTitles) => testTitles.problems.join("\n");
+  assert.match(p(testTitles({ title: "A", testTitles: ["B", "C", "D"] }, () => null)), /4 titles to test; .* at most 3/);
+  assert.match(p(testTitles({ title: "A", testTitles: ["A"] }, () => null)), /repeats a title/);
+  assert.match(p(testTitles({ title: "A", testTitles: ["x".repeat(101)] }, () => null)), /101 characters/);
+  assert.match(p(testTitles({ title: "A", testTitles: ["a <b>"] }, () => null)), /< or >/);
+  assert.match(p(testTitles({ title: "A (Explained by Opus 5.5)", testTitles: ["B"] }, tag)), /test title "B": lacks/, "a variant carries the tag too");
+});
+
 test("package: every linked GitHub repo, and a warning for one viewers cannot open", async () => {
   const { githubRepos, repoWarnings } = await import("../bin/package.mjs");
   const text = "Code: https://github.com/latent-variable/doom-weights. Also github.com/latent-variable/doom-weights/blob/main/README.md, " +

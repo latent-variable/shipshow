@@ -38,6 +38,26 @@ export function thumbnailPages(files) {
   return { pages, problem: null };
 }
 
+/** The titles Test & Compare tries: youtube.title, then youtube.testTitles (at most two more, none repeating). Each is held
+ *  to what YouTube takes and to the person's title tag, so a variant never goes up that the main title could not. Returns
+ *  { titles, problems }. */
+export function testTitles(yt, tagCheck) {
+  const extra = yt.testTitles || [];
+  if (!Array.isArray(extra)) return { titles: [yt.title], problems: ["youtube.testTitles must be a list of titles"] };
+  const titles = [yt.title, ...extra];
+  const problems = [];
+  if (titles.length > MAX_THUMBNAILS) problems.push(`${titles.length} titles to test; YouTube's Test & Compare takes at most ${MAX_THUMBNAILS}`);
+  if (new Set(titles).size !== titles.length) problems.push("youtube.testTitles repeats a title");
+  for (const t of extra) {
+    if (typeof t !== "string" || !t) { problems.push("youtube.testTitles holds an empty title"); continue; }
+    if (t.length > 100) problems.push(`test title "${t}" is ${t.length} characters; YouTube takes 100`);
+    if (/[<>]/.test(t)) problems.push(`test title "${t}" has < or >, which YouTube refuses`);
+    const tag = tagCheck(t);
+    if (tag) problems.push(`test title "${t}": ${tag}`);
+  }
+  return { titles, problems };
+}
+
 /** "m:ss" (or "h:mm:ss") for a time in seconds, as YouTube writes a chapter. */
 export function stamp(seconds) {
   const s = Math.floor(seconds), h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), r = String(s % 60).padStart(2, "0");
@@ -175,8 +195,11 @@ if (isEntry(import.meta.url)) {
   const description = descriptionText(yt, ch, credits);
   const problems = youtubeProblems({ title: yt.title, description, chapters: ch, total: timing.total });
   if (problems.length) die(`not packaged, YouTube would refuse or ignore it:\n  ${problems.join("\n  ")}`);
-  const tagProblem = titleTagProblem(yt.title, yt.titleTag, localConfig().youtube?.titleTag, cfg.kind, cfg.builtBy);
+  const tagCheck = (t) => titleTagProblem(t, yt.titleTag, localConfig().youtube?.titleTag, cfg.kind, cfg.builtBy);
+  const tagProblem = tagCheck(yt.title);
   if (tagProblem) die(`not packaged: ${tagProblem}`);
+  const { titles, problems: titleProblems } = testTitles(yt, tagCheck);
+  if (titleProblems.length) die(`not packaged:\n  ${titleProblems.join("\n  ")}`);
   const builtIn = JSON.parse(readFileSync(join(REPO, "bin", "omnivoice-voices.json"), "utf8")).builtIn;
   const voiceProblem = voiceCreditProblem(cfg, existsSync(join(dir, "sources.md")) ? readFileSync(join(dir, "sources.md"), "utf8") : "", builtIn);
   if (voiceProblem) die(`not packaged: ${voiceProblem}`);
@@ -231,6 +254,7 @@ if (isEntry(import.meta.url)) {
     "TITLE",
     "",
     yt.title,
+    ...(titles.length > 1 ? ["", "Test & Compare these titles too (the one above goes up first)", ...titles.slice(1).map((t) => `  ${t}`)] : []),
     ...(yt.alternatives?.length ? ["", "Other titles considered", ...yt.alternatives.map((t) => `  ${t}`)] : []),
     "",
     "DESCRIPTION",
