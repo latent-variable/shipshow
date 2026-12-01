@@ -27,14 +27,16 @@ export const MAX_THUMBNAILS = 3;
  *  thumbnail-c.html in letter order. Returns { pages, problem }: no thumbnail.html, or more pages than Test & Compare
  *  takes, is a problem, so a folder never asks the owner to upload a thumbnail YouTube cannot use. */
 export function thumbnailPages(files) {
-  const variants = files.filter((f) => /^thumbnail-[a-z]\.html$/.test(f)).sort();
+  const lettered = files.filter((f) => /^thumbnail-[a-z]\.html$/.test(f)).sort();
+  const variants = lettered.filter((f) => /^thumbnail-[bc]\.html$/.test(f));
+  const stray = lettered.filter((f) => !variants.includes(f));
+  if (stray.length) {
+    return { pages: [], problem: `${stray.join(", ")}: the variants are thumbnail-b.html and thumbnail-c.html (Test & Compare takes ${MAX_THUMBNAILS} in all)` };
+  }
   if (!files.includes("thumbnail.html")) {
     return { pages: [], problem: "no thumbnail.html: a 1280 by 720 page (publish skill)" + (variants.length ? `; ${variants.join(", ")} are variants of it` : "") };
   }
   const pages = ["thumbnail.html", ...variants];
-  if (pages.length > MAX_THUMBNAILS) {
-    return { pages, problem: `${pages.length} thumbnail pages (${pages.join(", ")}); YouTube's Test & Compare takes at most ${MAX_THUMBNAILS}` };
-  }
   return { pages, problem: null };
 }
 

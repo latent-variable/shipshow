@@ -1491,7 +1491,8 @@ test("package: thumbnail.html first, then up to two Test & Compare variants; non
     ["thumbnail.html", "thumbnail-b.html", "thumbnail-c.html"], "the main page first, variants in letter order, other names ignored");
   assert.match(thumbnailPages(["thumbnail-b.html"]).problem, /no thumbnail\.html.*thumbnail-b\.html are variants/, "a variant alone is not a thumbnail");
   assert.match(thumbnailPages(["thumbnail.html", "thumbnail-b.html", "thumbnail-c.html", "thumbnail-d.html"]).problem,
-    /4 thumbnail pages.*at most 3/, "Test & Compare takes three");
+    /thumbnail-d\.html: the variants are thumbnail-b\.html and thumbnail-c\.html/, "a fourth page is refused by name");
+  assert.match(thumbnailPages(["thumbnail.html", "thumbnail-x.html"]).problem, /thumbnail-x\.html/, "only b and c are variants, so a stray letter is never uploaded");
 });
 
 test("package: up to two test titles beside the title, each held to YouTube's limits and the person's tag", async () => {
