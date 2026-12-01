@@ -245,3 +245,39 @@ of the dashed drop line.
 
 The floor passed: accuracy (re-check, 0 blocking, 0 major) and grounding (round 3, pass). The plan's cap of three rounds is reached;
 every open finding from every round is fixed, accepted or declined above, each with its reason. Final length 952 s (15:52).
+
+---
+
+# Cut 2 (2026-11-30)
+
+## Why a second cut
+
+**The owner rejected cut 1's framing.** Cut 1 was about whether to trust a machine-checked proof nobody had read; its idea act
+stopped at "a squeeze, repeated". The owner wants the breakthrough explained (local/preferences.md, *A breakthrough video explains
+the breakthrough itself*): why RH and GRH matter mathematically, what the result unlocks, and how the proof actually works, for a
+viewer who studied maths at college and has already seen the headlines and the arguments. Whether it is legit becomes one beat;
+experts appear briefly, to say why a step is remarkable.
+
+**Cut 1 had a factual error.** It said the squeeze is "repeated about the square root of x times". The shortened proof has one Gram
+determinant, formed after each vector passes a chain of about √x theta lifts (Rubinstein's outline, p. 33: "there is still one Gram
+determinant"). 07f now says and shows one squeeze on one volume, with the chain going into it.
+
+## What changed
+
+- **Script**: final and written before the build (29 scenes, about 2,700 words). Act 1 to 3 are cut 1's, with a new hook and a
+  shorter 02; act 3 gains 04a, five results that stop being conditional. Act 5 is new: the finite-field model (07), Stepanov's
+  multiplicity and q/m + m (07a), the obstacle over the integers with Landau and inert primes (07b), Chebyshev's principle and why it
+  stalls (07c), complex multiplication and A₁₇ (07d), the Gram box (07e), the chain and the square root (07f), no circularity and the
+  three theorems (07g), what is new (07h). Act 6 is the field, the disclosure, the limits and the close.
+- **Research**: `sources.md` rewritten for cut 2 from three research reports (the mathematics, with page-cited quotes and a traps
+  table; the people and their photos; the reactions). The outline is now v1.5.7, 49 pages; Granville and Maynard are verified in
+  Nature; Conrad is quoted as Calegari quotes the New York Times; Sarnak is left out (the tie to this proof is weak); the "gap at the
+  prime 2" in Masullo's draft is left out (unsettled). Every number is recomputed by `art/cut2.py`.
+- **Pictures**: every mechanism is drawn, mostly computed at render time from its formula (the curve mod 13 and its wobble against
+  ±2√q, roots of order 1 to 3, the degree count, q/m + m, Legendre's slivers for 100! and 3, the lemniscate, A₁₇'s factor bar, the
+  chain with its counter, x/m + m beside q/m + m). Illustrations and schematics say so on screen.
+- **Faces**: 17 openly licensed photos; name cards for Saha, Robin, Sernau, Rubinstein, Stepanov, Granville, Conrad and Hooley, who
+  have none on Commons.
+- **critics.md** restated for this audience and the traps.
+
+The critic rounds for cut 2 follow.

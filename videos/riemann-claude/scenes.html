@@ -102,49 +102,93 @@
   .cal > div b { display: block; font-family: var(--font-display); font-size: 48px; color: var(--ink); }
   .cal > div.on { border-color: var(--accent); }
 </style>
+<style>
+  /* Cut 2: the mechanism's pictures. The colour rules above hold: gold the primes and a ceiling, blue the smooth and the
+     finite-field side, pink the zeros, green only what passed a check, coral only a caveat, a cost or something open.
+     Plots marked "computed" are drawn by the script below from the formula they name; "illustration" marks a schematic. */
+  .pcard { display: flex; gap: 24px; align-items: center; background: var(--card); border: var(--border) solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 18px 26px; }
+  .pcard.colm { flex-direction: column; align-items: center; text-align: center; }
+  .pcard .q { font-family: var(--font-display); font-size: 36px; line-height: 1.25; }
+  .pcard .q small, .pcard .who small { display: block; font-family: var(--font-mono); font-size: 28px; color: var(--muted); margin-top: 8px; line-height: 1.25; }
+  .pcard .who { font-family: var(--font-display); font-size: 38px; font-weight: 600; line-height: 1.15; }
+  .grid2 { display: grid; grid-template-columns: 800px 800px; gap: 22px; }
+  .grid2 .pcard { height: 270px; padding: 16px 22px; }
+  .grid2 .pcard .q { font-size: 31px; }
+  .tower { display: flex; flex-direction: column-reverse; gap: 8px; width: 640px; }
+  .tower > div { padding: 12px 18px; border-radius: 10px; background: var(--card); border: 1.5px solid var(--line); font-size: 32px; font-weight: 700; text-align: center; }
+  .tower > .base { border: 4px dashed var(--bad); color: var(--bad); font-family: var(--font-mono); font-size: 30px; }
+  .fbar { display: flex; width: 1500px; height: 96px; }
+  .fbar > div { position: relative; height: 96px; box-sizing: border-box; border: 3px solid var(--line); background: rgba(242, 240, 230, 0.05); display: flex; align-items: center; justify-content: center; font-family: "Fraunces", var(--font-display); font-size: 40px; font-weight: 600; color: var(--muted); }
+  .fbar > .pred { border-color: var(--accent); color: var(--accent); background: rgba(255, 214, 107, 0.16); }
+  .fbar .sub { position: absolute; top: 0; bottom: 0; width: 0; border-left: 2px dashed rgba(255, 214, 107, 0.7); }
+  .preds { display: flex; gap: 26px; }
+  .theorem { width: 480px; min-height: 236px; padding: 22px 26px; background: var(--card); border: var(--border) solid var(--line); border-radius: var(--radius); box-sizing: border-box; }
+  .theorem b { display: block; font-family: var(--font-display); font-size: 46px; color: var(--accent); }
+  .theorem span { display: block; font-size: 36px; font-weight: 700; margin-top: 10px; line-height: 1.25; }
+  .theorem small { display: block; font-family: var(--font-mono); font-size: 28px; color: var(--muted); margin-top: 10px; line-height: 1.25; }
+  .hblock { display: inline-flex; align-items: center; justify-content: center; height: 92px; border-radius: 10px; font-family: "Fraunces", var(--font-display); font-size: 48px; font-weight: 600; box-sizing: border-box; }
+  .hblock.h { width: 820px; background: rgba(255, 214, 107, 0.2); border: 4px solid var(--accent); color: var(--accent); position: relative; }
+  .hblock.s { padding: 0 24px; background: var(--card); border: 2px solid var(--line); font-size: 40px; }
+  .hblock .x { position: absolute; left: -10px; right: -10px; top: 44px; height: 7px; background: var(--bad); transform-origin: left center; }
+  .eqrow { display: flex; align-items: center; gap: 18px; }
+  .eqrow .lab { width: 190px; font-size: 38px; font-weight: 800; text-align: right; }
+  .legend { display: flex; gap: 34px; font-size: 30px; font-weight: 700; }
+  .legend i { display: inline-block; width: 40px; height: 6px; border-radius: 3px; vertical-align: middle; margin-right: 10px; }
+  .steps3 { display: flex; flex-direction: column; gap: 18px; width: 760px; }
+  .steps3 > div { font-size: 36px; font-weight: 700; line-height: 1.25; padding: 14px 22px; border-radius: 12px; background: var(--card); border: 1.5px solid var(--line); }
+  .steps3 > div small { display: block; font-family: var(--font-mono); font-size: 28px; font-weight: 400; color: var(--muted); margin-top: 6px; }
+  .pchips { display: flex; flex-wrap: wrap; gap: 12px; width: 1500px; justify-content: center; }
+  .pchips > span { font-family: var(--font-mono); font-size: 36px; padding: 10px 18px; border-radius: 12px; border: 2px solid var(--line); background: var(--card); color: var(--ink); text-align: center; }
+  .pchips > span small { display: block; font-size: 28px; color: var(--muted); }
+  .derivs { display: flex; gap: 22px; }
+  .derivs .chip { font-family: "Fraunces", var(--font-display); font-size: 40px; }
+</style>
 
-<!-- 01: the hook. The wall of Lean lines and the magnifying glass are there from the first word. -->
+<!-- 01: the hook. The claim, the wall of Lean lines under the loupe, then the trick from curves carried to the whole numbers, then the promise. -->
 <section data-scene="01-hook" data-mood="hook">
   <div class="phase" id="p01a">
-    <div class="stage" style="gap: 24px">
-      <div class="row" style="gap: 30px">
+    <div class="stage" style="gap: 22px">
+      <div class="row" style="gap: 26px">
         <div class="chip" data-cue="+0.3" data-anim="left">20 November 2026</div>
-        <div class="chip gold" data-cue="prime" data-anim="grow">about the prime numbers</div>
+        <div class="chip" data-cue="mathematician" data-anim="up">a mathematician at Anthropic</div>
+        <div class="chip pink" data-cue="Claude" data-anim="right">working with Claude, an AI</div>
       </div>
-      <div class="wall"><div class="lines"></div><div class="done" id="done01"></div><img class="loupe" id="loupe01" src="assets/art/loupe.png" alt=""></div>
-      <div class="row" style="gap: 60px; align-items: flex-start">
-        <div><div class="counter center" data-cue="167" data-anim="count">167 years</div><div class="undr" data-cue="167" data-anim="fade">1859 → 2026</div></div>
-        <div><div class="counter center" data-cue="seventeen" data-anim="count">17,374,215</div><div class="undr" data-cue="seventeen" data-anim="fade">lines of Lean, in 175,187 files</div></div>
+      <div class="big center" style="font-size: 72px" data-cue="proof" data-anim="up">a proof of the Riemann hypothesis</div>
+      <div class="wall" style="height: 300px"><div class="lines"></div><div class="done" id="done01"></div><img class="loupe" id="loupe01" src="assets/art/loupe.png" alt="" style="width: 270px; height: 270px; top: 15px"></div>
+      <div class="row" style="gap: 60px; align-items: center">
+        <div><div class="counter center" style="font-size: 96px" data-cue="seventeen" data-anim="count">17,374,215</div><div class="undr" data-cue="seventeen" data-anim="fade">lines of Lean, in 175,187 files</div></div>
+        <div class="chip good" data-cue="machines" data-anim="grow">✓ every line checked by machines</div>
       </div>
     </div>
   </div>
   <div class="phase" id="p01b">
-    <div class="stage" style="gap: 26px">
-      <div class="wall" style="height: 300px"><div class="lines"></div><div class="done" id="done01b" style="transform: scaleX(1)"></div></div>
-      <div class="row">
-        <div class="chip good" data-cue="Computers" data-anim="right">✓ every line checked by computer</div>
-        <div class="chip bad" data-cue="read" data-anim="left" data-drop="2">read through by a mathematician: not yet</div>
+    <div class="stage" style="gap: 30px">
+      <div class="tag" data-cue="inside" data-anim="fade">inside: an old trick</div>
+      <div class="row" style="gap: 40px; align-items: center">
+        <div class="col" style="align-items: center; gap: 14px" data-cue="curves" data-anim="fade">
+          <svg id="curve01" width="420" height="420" viewBox="0 0 420 420"></svg>
+          <div class="chip blue">counting points on a curve <small>y² = x³ + 1, arithmetic mod 31</small></div>
+        </div>
+        <svg width="240" height="80" viewBox="0 0 240 80" data-cue="carried" data-anim="draw"><path d="M10,40 L222,40 M196,16 L226,40 L196,64" stroke="var(--ink)" stroke-width="6" fill="none" stroke-linecap="round"/></svg>
+        <div class="col" style="align-items: center; gap: 14px" data-cue="whole" data-anim="fade">
+          <svg id="line01" width="600" height="200" viewBox="0 0 600 200"><line class="ax" x1="20" y1="120" x2="580" y2="120"/><text x="20" y="175">1</text><text x="580" y="175" text-anchor="end">60</text></svg>
+          <div class="chip gold">the whole numbers <small>the primes marked</small></div>
+        </div>
       </div>
+      <div class="chip bad" data-cue="nobody" data-anim="up">where nobody had made it work</div>
     </div>
   </div>
   <div class="phase" id="p01c">
-    <div class="stage">
-      <div class="row">
-        <div class="namecard" data-cue="man" data-anim="up"><b>Levent Alpöge</b><small>a mathematician at Anthropic</small></div>
-        <div class="chip" data-cue="Claude" data-anim="grow">working with Claude, an AI</div>
-      </div>
-      <div class="card quote" data-cue="says#2" data-anim="up">“… before having mastered a massive neighbourhood around its mathematics.”<small>Levent Alpöge, alpo.ge/remark.pdf, p. 2</small></div>
+    <div class="stage" style="gap: 30px">
+      <div class="chip" style="font-size: 52px" data-cue="says" data-anim="left">what the hypothesis says</div>
+      <div class="chip gold" style="font-size: 52px" data-cue="unlocks" data-anim="right">what it unlocks</div>
+      <div class="chip pink" style="font-size: 52px" data-cue="hands" data-anim="left">how this proof gets its hands on it</div>
     </div>
   </div>
-  <div class="phase" id="p01d">
-    <div class="stage">
-      <div class="big center" style="font-size: 92px" data-cue="claimed" data-anim="up">What was claimed?<br>What was checked?</div>
-      <div class="big center" style="font-size: 64px; color: var(--accent)" data-cue="worth" data-anim="up">What is a proof worth, unread?</div>
-    </div>
-  </div>
+  <i class="mk" id="mk01since" data-cue="Since" data-anim="fade"></i>
 </section>
 
-<!-- 02: two pictures to come; what a prime is; up close they look random. -->
+<!-- 02: two pictures to come; up close the primes look random: the twins 11 and 13, then thirteen numbers with no prime. -->
 <section data-scene="02-primes" data-mood="primes">
   <div class="chapter" data-cue="+0.0" data-anim="fade"><div class="kicker" data-cue="+0.2" data-anim="fade">part one</div><div class="title" data-cue="+0.4" data-anim="up">The primes</div><div class="rule" data-cue="+0.8" data-anim="grow"></div></div>
   <div class="phase" id="p02x">
@@ -158,25 +202,15 @@
   </div>
   <div class="phase" id="p02a">
     <div class="stage" style="gap: 22px">
-      <div class="row" style="gap: 40px">
-        <div class="chip" data-cue="Six" data-anim="left">6 = 2 × 3 <small>not a prime</small></div>
-        <div class="chip gold" data-cue="Seven" data-anim="right">7 <small>a prime</small></div>
-      </div>
       <div style="position: relative">
-        <div class="grid140" id="grid02" data-cue="So" data-anim="fade"></div>
+        <div class="grid140" id="grid02" data-cue="Up" data-anim="fade"></div>
         <div class="gapmark" id="twin02" data-cue="side" data-anim="grow" style="border-color: var(--accent-2)"></div>
         <div class="gapmark" id="gap02" data-cue="113" data-anim="grow"></div>
         <i class="mk" id="mk02r" data-cue="random" data-anim="fade"></i>
-        <i class="mk" id="mk02two" data-cue="two#3" data-anim="fade"></i><i class="mk" id="mk02three" data-cue="three#2" data-anim="fade"></i><i class="mk" id="mk02five" data-cue="five" data-anim="fade"></i><i class="mk" id="mk02eleven" data-cue="eleven" data-anim="fade"></i><i class="mk" id="mk02thirteen" data-cue="thirteen" data-anim="fade"></i>
       </div>
       <div class="row" style="gap: 8px" data-cue="row" data-anim="stagger">
         <div class="chip" style="font-size: 30px; padding: 8px 10px; border-style: dashed; border-color: var(--muted)">114</div><div class="chip" style="font-size: 30px; padding: 8px 10px; border-style: dashed; border-color: var(--muted)">115</div><div class="chip" style="font-size: 30px; padding: 8px 10px; border-style: dashed; border-color: var(--muted)">116</div><div class="chip" style="font-size: 30px; padding: 8px 10px; border-style: dashed; border-color: var(--muted)">117</div><div class="chip" style="font-size: 30px; padding: 8px 10px; border-style: dashed; border-color: var(--muted)">118</div><div class="chip" style="font-size: 30px; padding: 8px 10px; border-style: dashed; border-color: var(--muted)">119</div><div class="chip" style="font-size: 30px; padding: 8px 10px; border-style: dashed; border-color: var(--muted)">120</div><div class="chip" style="font-size: 30px; padding: 8px 10px; border-style: dashed; border-color: var(--muted)">121</div><div class="chip" style="font-size: 30px; padding: 8px 10px; border-style: dashed; border-color: var(--muted)">122</div><div class="chip" style="font-size: 30px; padding: 8px 10px; border-style: dashed; border-color: var(--muted)">123</div><div class="chip" style="font-size: 30px; padding: 8px 10px; border-style: dashed; border-color: var(--muted)">124</div><div class="chip" style="font-size: 30px; padding: 8px 10px; border-style: dashed; border-color: var(--muted)">125</div><div class="chip" style="font-size: 30px; padding: 8px 10px; border-style: dashed; border-color: var(--muted)">126</div>
       </div>
-    </div>
-  </div>
-  <div class="phase" id="p02b">
-    <div class="stage">
-      <figure class="ss-shot" data-shot="https://www.claymath.org/millennium/riemann-hypothesis/" data-find="The distribution of such prime numbers among all natural numbers does not follow any regular pattern" data-lines="0" data-width="1000" data-cue="Clay" data-anim="up"></figure>
     </div>
   </div>
 </section>
@@ -248,7 +282,7 @@
       </div>
     </div>
   </div>
-  <div class="meme-wrap pop" data-overlap="ok" data-cue="If" data-anim="pop"><figure class="ss-meme" data-meme="nice"><span>the wobble at a million: 130</span><span>so I got that goin' for me</span></figure></div>
+  <div class="meme-wrap pop" data-overlap="ok" data-layout-allow-overlap data-cue="If" data-anim="pop"><figure class="ss-meme" data-meme="nice"><span>the wobble at a million: 130</span><span>so I got that goin' for me</span></figure></div>
 </section>
 
 <!-- 03: Riemann, the machine, the sum and the product, the map, the formula (6.4, V8, WK). -->
@@ -399,10 +433,10 @@
       <div class="big center" style="font-size: 64px" data-cue="percent" data-anim="up">ten trillion out of infinitely many = <span style="color: var(--bad)">0%</span></div>
     </div>
   </div>
-  <div class="meme-wrap pop" data-overlap="ok" data-cue="somewhere" data-anim="pop"><figure class="ss-meme" data-meme="dwight"><span>ten trillion zeros checked. so it's proved.</span><span>false. infinity is bigger.</span></figure></div>
+  <div class="meme-wrap pop" data-overlap="ok" data-layout-allow-overlap data-cue="somewhere" data-anim="pop"><figure class="ss-meme" data-meme="dwight"><span>ten trillion zeros checked. so it's proved.</span><span>false. infinity is bigger.</span></figure></div>
 </section>
 
-<!-- 04: the stakes, two concrete consequences (6.8, 6.9), the lanes, and the scale. -->
+<!-- 04: the stakes. Hilbert and Clay, the prize struck through, then results built on the hypothesis as an assumption, and Saha's count. -->
 <section data-scene="04-stakes" data-mood="stakes">
   <div class="chapter" data-cue="+0.0" data-anim="fade"><div class="kicker" data-cue="+0.2" data-anim="fade">part three</div><div class="title" data-cue="+0.4" data-anim="up">Why it matters</div><div class="rule" data-cue="+0.8" data-anim="grow"></div></div>
   <div class="phase" id="p04a">
@@ -411,76 +445,95 @@
       <div class="col" style="gap: 30px">
         <div class="chip" data-cue="list" data-anim="left">1900 <small>Hilbert's list of great problems</small></div>
         <div class="chip" data-cue="Clay" data-anim="grow">2000 <small>a Millennium Prize Problem</small></div>
-        <div class="counter" style="color: var(--accent)" data-cue="million" data-anim="count">$1,000,000</div>
+        <div style="position: relative; align-self: flex-start"><div class="counter" style="color: var(--accent)" data-cue="million" data-anim="count">$1,000,000</div><div id="strike04" style="position: absolute; left: -12px; right: -12px; top: 52%; height: 8px; border-radius: 4px; background: var(--bad); transform-origin: left center; transform: scaleX(0)"></div></div>
       </div>
     </div>
   </div>
   <div class="phase" id="p04b">
-    <div class="stage" style="gap: 26px">
-      <div class="card quote center" style="font-size: 46px" data-cue="assume" data-anim="up">“many results assume it in order to provide a form of randomness in the primes”<small>Anthropic, 10 Aug</small></div>
-      <div class="chip" data-cue="Koch" data-anim="right">assume it → the prime count stays as close to the curve as possible <small>Helge von Koch</small></div>
-      <div class="chip" data-cue="Miller" data-anim="left">assume a generalized version → a guaranteed-fast test for primes <small>Miller, 1976</small></div>
-      <svg width="1100" height="130" viewBox="0 0 1100 130" data-cue="test" data-anim="fade">
-        <rect x="10" y="30" width="230" height="70" rx="12" fill="none" stroke="var(--muted)" stroke-width="3"/>
-        <text class="lbl" x="125" y="76" text-anchor="middle">a number</text>
-        <path d="M250,65 L410,65" stroke="var(--ink)" stroke-width="4" fill="none"/><path d="M398,55 L412,65 L398,75" stroke="var(--ink)" stroke-width="4" fill="none"/>
-        <rect x="420" y="20" width="260" height="90" rx="14" fill="none" stroke="var(--accent)" stroke-width="4"/>
-        <text class="lbl" x="550" y="76" text-anchor="middle" style="fill: var(--accent)">the test</text>
-        <path d="M690,65 L850,65" stroke="var(--ink)" stroke-width="4" fill="none"/><path d="M838,55 L852,65 L838,75" stroke="var(--ink)" stroke-width="4" fill="none"/>
-        <text class="lbl" x="870" y="76">prime or not, fast</text>
-      </svg>
+    <div class="stage" style="flex-direction: row; gap: 70px; align-items: center">
+      <div class="col" style="gap: 14px; align-items: center">
+        <div class="tower" data-cue="built" data-anim="stagger">
+          <div class="base">the Riemann hypothesis: assumed, not proved</div>
+          <div>the error in counting primes</div><div>gaps between primes</div><div>primes in arithmetic progressions</div><div>a fast primality test</div><div style="color: var(--muted)">… hundreds more</div>
+        </div>
+        <div class="src" data-cue="built" data-anim="fade">a few of the results, all in the next scene</div>
+      </div>
+      <div class="col" style="gap: 22px; width: 820px">
+        <div class="namecard" style="width: 100%; min-height: 0" data-cue="Abhishek" data-anim="up"><b>Abhishek Saha</b><small>Queen Mary University of London</small></div>
+        <div class="card" style="font-size: 40px; line-height: 1.28" data-cue="hundreds" data-anim="up">“hundreds of other mathematical results have been proved assuming this hypothesis is true”<div class="src" style="margin-top: 12px">to Al Jazeera, 21 Nov 2026</div></div>
+      </div>
     </div>
   </div>
-  <div class="phase" id="p04d">
-    <div class="stage" style="gap: 40px">
-      <div style="width: 1500px">
-        <div class="tag" data-cue="problem#3" data-anim="fade">167 years: 1859 → 2026</div>
-        <div id="span04" style="height: 70px; margin-top: 12px; border-radius: 10px; background: var(--muted); opacity: 0.8; transform-origin: left center"></div>
-      </div>
-      <div style="width: 1500px">
-        <div class="tag" data-cue="six" data-anim="fade">about six weeks: 6 October → 16 November 2026</div>
-        <div style="position: relative; height: 70px; margin-top: 12px">
-          <div id="sliver04" data-cue="six" data-anim="grow" style="position: absolute; right: 0; top: 0; width: 4px; height: 70px; border-radius: 2px; background: var(--accent); box-shadow: 0 0 24px 6px rgba(255, 214, 107, 0.8)"></div>
-          <div class="src" style="position: absolute; right: 30px; top: 18px" data-cue="six" data-anim="fade">← to scale: about 1/1,450 of the bar above</div>
+  <i class="mk" id="mk04never" data-cue="never" data-anim="fade"></i>
+  <i class="mk" id="mk04math" data-cue="Mathematicians" data-anim="fade"></i>
+</section>
+
+<!-- 04a: what stops being conditional, laid down like cards: von Koch, Cramér, the lanes, Miller, Robin. -->
+<section data-scene="04a-unlocked">
+  <div class="phase" id="p04aa">
+    <div class="stage" style="gap: 26px">
+      <div class="tag" data-cue="conditional" data-anim="fade">if the proof stands, these stop being conditional</div>
+      <div class="row" style="gap: 30px; align-items: stretch">
+        <div class="pcard colm" style="width: 780px" data-cue="count" data-anim="up">
+          <figure class="ss-portrait ss-portrait-gray" data-commons="File:Helge von Koch.jpg" style="--portrait-height: 250px"></figure>
+          <div class="who">Helge von Koch, 1901<small>the prime count stays near its smooth curve</small></div>
+          <div class="math" style="font-size: 44px">|π(<i>x</i>) − li(<i>x</i>)| &lt; √<i>x</i> · log <i>x</i> / 8π</div>
+          <div class="src">for every x ≥ 2657 (Schoenfeld's explicit form, 1976)</div>
+        </div>
+        <div class="pcard colm" style="width: 780px" data-cue="Gaps" data-anim="up">
+          <figure class="ss-portrait ss-portrait-gray" data-commons="File:Harald Cramér.jpeg" style="--portrait-height: 250px"></figure>
+          <div class="who">Harald Cramér<small>gaps between consecutive primes</small></div>
+          <div class="math" style="font-size: 44px"><i>p</i><sub style="font-size: 0.55em">n+1</sub> − <i>p</i><sub style="font-size: 0.55em">n</sub> &lt; (4/π) · √<i>p</i><sub style="font-size: 0.55em">n</sub> · log <i>p</i><sub style="font-size: 0.55em">n</sub></div>
+          <div class="src">Dudek's explicit form, for every n ≥ 2</div>
         </div>
       </div>
     </div>
   </div>
-  <div class="phase" id="p04e">
-    <div class="stage" style="gap: 24px">
-      <div class="wall" data-cue="seventeen" data-anim="zoom"><div class="lines"></div></div>
-      <div class="chip" data-cue="seventeen" data-anim="up">the Lean files: 17,374,215 lines</div>
+  <div class="phase" id="p04ab">
+    <div class="stage" style="gap: 22px">
+      <div class="chip pink" data-cue="generalized" data-anim="grow">the generalized hypothesis, for Dirichlet L-functions</div>
+      <div class="col" style="gap: 12px" data-cue="lanes" data-anim="fade">
+        <div class="lane"><div class="digit">…1</div><div class="bar" id="bar1" style="width: 880px"></div><div class="n">19,617</div></div>
+        <div class="lane"><div class="digit">…3</div><div class="bar" id="bar3" style="width: 882px"></div><div class="n">19,665</div></div>
+        <div class="lane"><div class="digit">…7</div><div class="bar" id="bar7" style="width: 880px"></div><div class="n">19,621</div></div>
+        <div class="lane"><div class="digit">…9</div><div class="bar" id="bar9" style="width: 879px"></div><div class="n">19,593</div></div>
+      </div>
+      <div class="src" data-cue="lanes" data-anim="fade">primes up to 1,000,000, by last digit (computed)</div>
+      <div class="chip" data-cue="share" data-anim="up">each lane: a quarter of the primes, give or take about √x <small>π(x; 10, a) = li(x)/4 + O(x^(1/2 + ε))</small></div>
     </div>
   </div>
-  <div class="meme-wrap pop" data-overlap="ok" id="meme04" data-cue="years" data-anim="pop"><figure class="ss-meme" data-meme="aint-got-time"><span>167 years?</span><span>ain't nobody got time for that</span></figure></div>
+  <div class="phase" id="p04ac">
+    <div class="stage" style="flex-direction: row; gap: 60px">
+      <figure class="ss-portrait" data-commons="File:Gary Miller May 2004.jpg" data-cue="Gary" data-anim="pop" style="--portrait-height: 440px"><figcaption>Gary Miller<small>Carnegie Mellon · photo 2004</small></figcaption></figure>
+      <div class="col" style="gap: 24px; width: 980px">
+        <div class="chip" data-cue="Gary" data-anim="left">Miller's primality test, 1976 <small>becomes proven, not conditional</small></div>
+        <div class="card" data-cue="decide" data-anim="up"><div class="math" style="font-size: 40px">prime ⇔ it passes for every base <i>a</i> ≤ 2 (ln <i>n</i>)²</div><div class="src" style="margin-top: 10px">Bach's constant; GRH for quadratic characters (Schoof, Thm 1.2)</div></div>
+        <div class="chip gold" data-cue="digits" data-anim="grow">a 100-digit number: about 106,000 bases <small>the count grows like the digits, squared</small></div>
+        <div class="src" data-cue="digits" data-anim="fade">a polynomial-time test needing no hypothesis exists already (AKS, 2002); what is new is that Miller's is proven</div>
+      </div>
+    </div>
+  </div>
+  <div class="phase" id="p04ad">
+    <div class="stage" style="gap: 28px">
+      <div class="namecard" style="width: auto; min-height: 0; padding: 18px 40px" data-cue="Guy" data-anim="up"><b>Guy Robin, 1984</b><small>Robin's criterion</small></div>
+      <div class="card center" data-cue="divisors" data-anim="up"><div class="math" style="font-size: 56px">σ(<i>n</i>) &lt; e<sup>γ</sup> · <i>n</i> · ln ln <i>n</i> &nbsp;for every <i>n</i> &gt; 5040</div><div class="src" style="margin-top: 10px">σ(n): the sum of n's divisors. γ: Euler's constant, 0.577…</div></div>
+      <div class="chip" data-cue="5040" data-anim="grow">n = 5040: σ = 19,344, over the bound of 19,237 <small>the last exception, if the hypothesis holds (computed)</small></div>
+      <div class="chip pink" data-cue="exactly" data-anim="grow">true for every n &gt; 5040 ⇔ the Riemann hypothesis</div>
+    </div>
+  </div>
+  <i class="mk" id="mk04aalso" data-cue="also" data-anim="fade"></i>
+  <i class="mk" id="mk04asounds" data-cue="sounds" data-anim="fade"></i>
 </section>
 
-<!-- 05: no title card. The date slams in during the act's silent lead; then August, three months earlier (5.6). -->
-<section data-scene="05-august" data-mood="claim">
+<!-- 05a: the date slams in during the act's silent lead; then Alpöge's own account (1.2, 1.7, 2.3). -->
+<section data-scene="05a-six-weeks" data-mood="claim">
   <div class="phase" id="p05x">
-    <div class="stage"><div class="big center" style="font-size: 150px; color: var(--accent)" data-cue="+0.2" data-anim="slam">20 November</div><div class="chip" style="font-size: 44px" data-cue="earlier" data-anim="grow">three months earlier: 10 August</div></div>
+    <div class="stage"><div class="big center" style="font-size: 150px; color: var(--accent)" data-cue="+0.2" data-anim="slam">20 November</div></div>
   </div>
-  <div class="phase" id="p05a">
-    <div class="stage" style="flex-direction: row; gap: 80px">
-      <div class="bars">
-        <div class="b"><div class="chip" data-cue="41.6%" data-anim="right" style="font-size: 44px">41.6%</div><div class="fill" id="bar416" style="height: 208px; background: var(--good)" data-cue="41.6%" data-anim="grow"></div><div class="src center" data-cue="41.6%" data-anim="fade">proved by 2020</div></div>
-        <div class="b"><div class="chip" data-cue="67.2%" data-anim="left" style="font-size: 44px">67.2%</div><div class="fill" id="bar672" style="height: 336px; background: var(--muted)" data-cue="67.2%" data-anim="grow"></div><div class="src center" data-cue="67.2%" data-anim="fade">Anthropic, Aug</div></div>
-        <div class="b" data-cue="share" data-anim="fade"><div class="chip" style="font-size: 44px; opacity: 0.6">100%</div><div class="fill" style="height: 500px; background: none; border: 4px dashed var(--bad); border-bottom: none"></div><div class="src center">the hypothesis</div></div>
-      </div>
-      <div class="col" style="width: 660px">
-        <div class="tag" data-cue="share" data-anim="fade">share of zeros proved to sit on the line</div>
-        <div class="card" style="font-size: 36px; line-height: 1.3" data-cue="plainly" data-anim="up">“We don't expect that the techniques Claude used will lead to proving the Riemann hypothesis.”<div class="src" style="margin-top: 12px">Anthropic, 10 Aug</div></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 05a: Alpöge's own account (1.2, 1.7, 2.3). -->
-<section data-scene="05a-six-weeks">
   <div class="phase" id="p05aa">
     <div class="stage">
       <div class="row" style="gap: 40px">
-        <div class="namecard" data-cue="Levent" data-anim="up"><b>Levent Alpöge</b><small>a mathematician at Anthropic</small></div>
+        <figure class="ss-portrait" data-commons="File:Levent Alpöge 2024 MFO.jpg" data-cue="Levent" data-anim="pop" style="--portrait-height: 260px"><figcaption>Levent Alpöge<small>a mathematician at Anthropic · photo 2024</small></figcaption></figure>
         <div class="chip" data-cue="four" data-anim="grow">a 4-page note <small>alpo.ge/remark.pdf</small></div>
       </div>
       <div class="card quote" data-cue="begins" data-anim="up">“I believe I have, working with Claude, discovered a proof of the Riemann Hypothesis.”<small>Alpöge, p. 1</small></div>
@@ -491,12 +544,12 @@
       <svg width="1500" height="200" viewBox="0 0 1500 200" data-cue="work#2" data-anim="fade">
         <line x1="40" y1="100" x2="1460" y2="100" stroke="var(--muted)" stroke-width="4"/>
         <g data-cue="weeks" data-anim="stagger"><circle cx="40" cy="100" r="14" fill="var(--accent)"/><circle cx="277" cy="100" r="9" fill="var(--muted)"/><circle cx="513" cy="100" r="9" fill="var(--muted)"/><circle cx="750" cy="100" r="9" fill="var(--muted)"/><circle cx="987" cy="100" r="9" fill="var(--muted)"/><circle cx="1223" cy="100" r="9" fill="var(--muted)"/><circle cx="1460" cy="100" r="14" fill="var(--accent-3)"/></g>
-        <text class="lbl" x="40" y="60" text-anchor="start" data-cue="work#2" data-anim="fade">6 October</text>
-        <text class="lbl" x="1460" y="60" text-anchor="end" data-cue="weeks" data-anim="fade">16 November</text>
+        <text class="lbl" x="40" y="60" text-anchor="start" data-cue="work#2" data-anim="fade">6 October: “Stepanov determinant”</text>
+        <text class="lbl" x="1460" y="60" text-anchor="end" data-cue="weeks" data-anim="fade">16 November: “GRH”</text>
         <text x="750" y="160" text-anchor="middle" data-cue="weeks" data-anim="fade">about six weeks, by the timeline in his note</text>
       </svg>
       <div class="row" style="gap: 26px">
-        <div class="chip" data-cue="direction" data-anim="left">Alpöge: set the direction</div>
+        <div class="chip" data-cue="steered" data-anim="left">Alpöge: steered to the right setting</div>
         <div class="chip" data-cue="outpaced" data-anim="right">Claude: far outpaced him <small>near the finish line</small></div>
       </div>
     </div>
@@ -504,7 +557,7 @@
   <div class="phase" id="p05ac">
     <div class="stage"><div class="big center" style="font-size: 100px; color: var(--ink)" data-cue="flew" data-anim="zoom">“Claude flew, and danced,<br>and sparkled.”</div><div class="src" data-cue="flew" data-anim="fade">Alpöge, p. 1</div></div>
   </div>
-  <div class="meme-wrap pop" data-overlap="ok" id="meme05a" data-cue="proof" data-anim="zoom"><figure class="ss-meme" data-meme="happening"><span>a proof of the Riemann hypothesis?</span><span>it's happening</span></figure></div>
+  <div class="meme-wrap pop" data-overlap="ok" data-layout-allow-overlap id="meme05a" data-cue="proof" data-anim="zoom"><figure class="ss-meme" data-meme="happening"><span>a proof of the Riemann hypothesis?</span><span>it's happening</span></figure></div>
 </section>
 
 <!-- 05b: the Lean files, and the joke (1.9). -->
@@ -521,20 +574,15 @@
       <div class="stamp" data-cue="joke" data-anim="slam">a joke</div>
     </div>
   </div>
-  <div class="meme-wrap pop" data-overlap="ok" data-cue="find" data-anim="pop"><figure class="ss-meme" data-meme="seagull"><span>250,000</span><span>pages!</span></figure></div>
+  <div class="meme-wrap pop" data-overlap="ok" data-layout-allow-overlap data-cue="find" data-anim="pop"><figure class="ss-meme" data-meme="seagull"><span>250,000</span><span>pages!</span></figure></div>
 </section>
 
-<!-- 06: what Lean is, the axiom list, and who checked it (4.1, 4.2, 4.3). -->
+<!-- 06: what Lean is, the axioms, the statement it proves (Mathlib's), and who compiled it first (4.1 to 4.5). -->
 <section data-scene="06-lean" data-mood="check">
   <div class="chapter" data-cue="+0.0" data-anim="fade"><div class="kicker" data-cue="+0.2" data-anim="fade">part four</div><div class="title" data-cue="+0.4" data-anim="up">The checker</div><div class="rule" data-cue="+0.8" data-anim="grow"></div></div>
-  <div class="phase" id="p06a">
-    <div class="stage" style="gap: 26px">
-      <div class="board" id="board06" data-cue="chess" data-anim="pop"></div>
-      <div class="chip" data-cue="rules" data-anim="right">every move follows the rules?</div>
-    </div>
-  </div>
   <div class="phase" id="p06b">
     <div class="stage" style="gap: 24px">
+      <div class="chip" data-cue="checker" data-anim="grow">Lean: a proof checker</div>
       <div class="stair" data-cue="step" data-anim="stagger">
         <div class="axiom" data-cue="axioms" data-anim="pop">three axioms: propext · Classical.choice · Quot.sound</div>
         <div>step ✓</div><div>step ✓</div><div>step ✓</div><div>step ✓</div><div style="border-color: var(--good); color: var(--good)">the theorem ✓</div>
@@ -542,333 +590,634 @@
     </div>
   </div>
   <div class="phase" id="p06c">
-    <div class="stage" style="flex-direction: row; gap: 60px">
-      <img src="assets/art/flag.png" alt="" style="height: 520px" data-cue="Skip" data-anim="up">
-      <div class="col" style="gap: 26px">
-        <div class="chip" data-cue="lists" data-anim="right">the check lists every starting rule a theorem rests on</div>
-        <div class="chip bad" data-cue="Skip" data-anim="left">skip a step → one more starting rule</div>
-        <div class="chip good" data-cue="none" data-anim="grow">extra starting rules here: none</div>
+    <div class="stage" style="gap: 24px">
+      <div class="row" style="gap: 24px">
+        <div class="chip" data-cue="lists" data-anim="right">the check lists every extra assumption</div>
+        <div class="chip good" data-cue="none" data-anim="grow">extra assumptions here: none</div>
       </div>
+      <pre class="ss-code" style="font-size: 28px; max-width: 1700px" data-source="Mathlib/NumberTheory/LSeries/RiemannZeta.lean" data-ranges="185-186" data-cue="statement" data-anim="up">def RiemannHypothesis : Prop :=
+  ∀ (s : ℂ) (_ : riemannZeta s = 0) (_ : ¬∃ n : ℕ, s = -2 * (n + 1)) (_ : s ≠ 1), s.re = 1 / 2</pre>
+      <div class="chip" data-cue="matched" data-anim="right">matched to Mathlib's own statement <small>every zero of ζ except −2, −4, −6 …: real part ½</small></div>
     </div>
   </div>
   <div class="phase" id="p06d">
-    <div class="stage">
-      <div class="row" style="gap: 40px">
-        <div class="namecard" data-cue="Andrew" data-anim="up"><b>Andrew Sutherland</b><small>MIT · first to compile it, before noon, 20 Nov</small></div>
-      </div>
-      <div class="row" style="gap: 30px">
-        <div class="chip" data-cue="accepted" data-anim="left">kernel: nanoda</div>
-        <div class="chip" data-cue="accepted" data-anim="right">kernel: con-leche</div>
+    <div class="stage" style="flex-direction: row; gap: 60px">
+      <figure class="ss-portrait" data-commons="File:Andrew Sutherland at MIT in 2016.jpg" data-cue="Andrew" data-anim="pop" style="--portrait-height: 420px"><figcaption>Andrew Sutherland<small>MIT · photo 2016</small></figcaption></figure>
+      <div class="col" style="gap: 26px">
+        <div class="chip good" data-cue="noon" data-anim="left">✓ compiled first, before noon on 20 Nov</div>
+        <div class="row" style="gap: 24px">
+          <div class="chip" data-cue="independent" data-anim="left">kernel: nanoda</div>
+          <div class="chip" data-cue="independent" data-anim="right">kernel: con-leche</div>
+        </div>
         <div class="chip good" data-cue="accepted" data-anim="grow">✓ both accepted it</div>
       </div>
-      <div class="row" style="gap: 30px">
-        <div class="chip good" data-cue="noon" data-anim="left">✓ compiled, before noon on 20 Nov</div>
-      </div>
     </div>
   </div>
-  <div class="meme-wrap pop" data-overlap="ok" id="meme06" data-cue="core" data-anim="zoom"><figure class="ss-meme" data-meme="bongo"><span>the kernels</span><span>checking 17 million lines</span></figure></div>
 </section>
 
-<!-- 06a: the statement it proves. Excerpt copied with gh api at the pin in sources.md. -->
-<section data-scene="06a-statement">
-  <div class="stage" style="gap: 24px">
-    <div class="chip" data-cue="proves" data-anim="left">a checker proves only what it is asked</div>
-    <pre class="ss-code" style="font-size: 28px; max-width: 1700px" data-source="Mathlib/NumberTheory/LSeries/RiemannZeta.lean" data-ranges="185-186" data-cue="+0.3" data-anim="up">def RiemannHypothesis : Prop :=
-  ∀ (s : ℂ) (_ : riemannZeta s = 0) (_ : ¬∃ n : ℕ, s = -2 * (n + 1)) (_ : s ≠ 1), s.re = 1 / 2</pre>
-    <div class="chip bad" data-cue="wrong" data-anim="left">a word defined wrong → a proof of the wrong thing</div>
-    <div class="chip" data-cue="matched" data-anim="right">so: matched to Mathlib's own statement</div>
-    <div class="chip pink" data-cue="every" data-anim="grow">every zero of ζ, except −2, −4, −6 …: half a step east, real part ½</div>
-    <div class="chip gold" data-cue="comment" data-anim="grow">the comment above it: “… worth a million dollars” <small>Mathlib, RiemannZeta.lean, line 182</small></div>
-  </div>
-</section>
-
-<!-- 06b: the endorsement (4.4). -->
+<!-- 06b: the endorsement (4.4), then Sernau's rewrite and Rubinstein's outline, the guide from here on. -->
 <section data-scene="06b-confidence">
-  <div class="stage">
-    <figure class="ss-shot" data-shot="https://leanprover-community.github.io/blog/posts/riemann-hypothesis/" data-find="We have full confidence" data-lines="1" data-width="620" data-cue="wrote" data-anim="up"></figure>
-    <div class="src" data-cue="wrote" data-anim="fade">Lean FRO and the Mathlib Initiative, 21 Nov</div>
-  </div>
-</section>
-
-<!-- 07: no title card. The act opens on the vise, open and empty, then Chebyshev's squeeze on one number (C8, RO R1, R2, step 1). -->
-<section data-scene="07-chebyshev" data-mood="idea">
-  <div class="phase" id="p07x">
+  <div class="phase" id="p06ba">
     <div class="stage">
-      <div class="vise" style="width: 1250px; height: 714px" data-cue="+0.0" data-anim="fade">
-        <svg viewBox="0 0 1344 768" width="1250" height="714"><image href="assets/art/vise.png" width="1344" height="768"/></svg>
-      </div>
+      <figure class="ss-shot" data-shot="https://leanprover-community.github.io/blog/posts/riemann-hypothesis/" data-find="We have full confidence" data-lines="1" data-width="620" data-cue="wrote" data-anim="up"></figure>
+      <div class="src" data-cue="wrote" data-anim="fade">Lean FRO and the Mathlib Initiative, 21 Nov</div>
     </div>
   </div>
-  <div class="phase" id="p07a">
-    <div class="stage" style="flex-direction: row; gap: 70px">
-      <figure class="ss-portrait ss-portrait-gray" data-commons="File:Pafnuty Lvovich Chebyshev.jpg" data-cue="Pafnuty" data-anim="pop"><figcaption>Pafnuty Chebyshev<small>photo, about 1890</small></figcaption></figure>
-      <div class="col" style="gap: 24px; align-items: center">
-        <svg width="760" height="110" viewBox="0 0 760 110" data-cue="choose" data-anim="fade"><g id="dots07"></g></svg>
-        <div><div class="counter center" style="color: var(--accent)" data-cue="184,756" data-anim="count">184,756</div><div class="undr" data-cue="184,756" data-anim="fade">ways to choose 10 things out of 20</div></div>
-        <div class="row" style="gap: 18px">
-          <span class="chip gold" data-cue="eleven" data-anim="pop">11</span><span class="chip gold" data-cue="thirteen" data-anim="pop">13</span><span class="chip gold" data-cue="seventeen" data-anim="pop">17</span><span class="chip gold" data-cue="nineteen" data-anim="pop">19</span>
-        </div>
-        <div class="math" style="font-size: 54px" data-cue="Multiply" data-anim="left">11 × 13 × 17 × 19 = 46,189</div>
-      </div>
-    </div>
-  </div>
-  <div class="meme-wrap pop" data-overlap="ok" id="meme07" data-cue="1850" data-anim="zoom"><figure class="ss-meme" data-meme="jd"><span>a trick from 1850</span><span>still squeezing primes</span></figure></div>
-</section>
-
-<!-- 07-squeeze: the vise closes on the number, then the link to the hypothesis (C8, RO R1, R2, R9). -->
-<section data-scene="07-squeeze">
-  <div class="phase" id="p07b">
-    <div class="stage" style="gap: 0">
-      <div class="vise" id="vise07" style="width: 1100px; height: 628px; margin-top: 40px">
-        <svg viewBox="0 0 1344 768" width="1100" height="628">
-          <defs>
-            <clipPath id="vl07"><polygon points="0,0 745,0 745,330 760,330 760,768 0,768"/></clipPath>
-            <clipPath id="vr07"><polygon points="745,0 1344,0 1344,768 760,768 760,330 745,330"/></clipPath>
-          </defs>
-          <image href="assets/art/vise.png" width="1344" height="768" clip-path="url(#vl07)"/>
-          <g id="jaw07"><image href="assets/art/vise.png" width="1344" height="768" clip-path="url(#vr07)"/></g>
-        </svg>
-        <div class="workpiece" style="left: 439px; top: 80px; width: 162px; height: 170px; font-size: 36px" data-cue="squeeze" data-anim="pop">184,756</div>
-        <div class="jawlabel floor" style="left: -290px; top: 40px" data-cue="Divisible" data-anim="up">floor: at least 46,189<small>divisible by 11, 13, 17 and 19</small></div>
-        <div class="jawlabel ceiling" style="right: -290px; top: 40px; text-align: right" data-cue="bigger" data-anim="up">ceiling: about a million<small>2²⁰ = 1,048,576 ways to choose any number of things out of 20</small></div>
-      </div>
-      <div class="math" style="font-size: 60px; margin-top: -50px; position: relative" data-cue="exactly" data-anim="up">184,756 = 4 × 46,189</div>
-    </div>
-  </div>
-  <div class="phase" id="p07bm">
+  <div class="phase" id="p06bb">
     <div class="stage" style="gap: 26px">
-      <div class="chip gold" data-cue="made" data-anim="grow">the floor is made of the primes; the ceiling isn't</div>
-      <div class="row" style="gap: 14px; height: 86px" id="gt07">
-        <span class="chip gold" style="font-size: 34px; opacity: 0">p &gt; 10</span><span class="chip gold" style="font-size: 34px; opacity: 0">× p &gt; 10</span><span class="chip gold" style="font-size: 34px; opacity: 0">× p &gt; 10</span><span class="chip gold" style="font-size: 34px; opacity: 0">× p &gt; 10</span><span class="chip gold" style="font-size: 34px; opacity: 0">× p &gt; 10</span><span class="chip gold" style="font-size: 34px; opacity: 0">× p &gt; 10</span><span class="chip bad" style="font-size: 34px; opacity: 0" id="gt07seven">× p &gt; 10</span>
+      <div class="row" style="gap: 40px; align-items: flex-start">
+        <div class="col" style="gap: 18px; width: 780px">
+          <div class="namecard" style="width: 100%; min-height: 0" data-cue="Luke" data-anim="up"><b>Luke Sernau</b><small>Anthropic · 25 Nov</small></div>
+          <div data-cue="300,000" data-anim="fade">
+            <div class="src">the original: 17,374,215 lines</div>
+            <div style="height: 40px; width: 760px; border-radius: 8px; background: var(--muted); opacity: 0.75; margin: 6px 0 14px"></div>
+            <div class="src">the rewrite: about 300,000 lines (readable edition), to scale</div>
+            <div id="short06" style="height: 40px; width: 13px; border-radius: 4px; background: var(--accent); margin-top: 6px"></div>
+          </div>
+        </div>
+        <div class="col" style="gap: 18px; width: 780px">
+          <div class="namecard" style="width: 100%; min-height: 0" data-cue="Michael" data-anim="up"><b>Michael Rubinstein</b><small>University of Waterloo</small></div>
+          <div class="card" style="font-size: 36px; line-height: 1.3" data-cue="outline" data-anim="up">An outline of the shortened proof of the Riemann Hypothesis<div class="src" style="margin-top: 10px">v1.5.7, 29 Nov 2026 · 49 pages · written with AI models, reshaped by Rubinstein; not refereed</div></div>
+        </div>
       </div>
-      <svg width="1500" height="250" viewBox="0 -60 1500 250" data-cue="made" data-anim="fade">
-        <rect x="0" y="20" width="1400" height="80" rx="10" fill="var(--card)" stroke="var(--line)" stroke-width="2"/>
-        <rect id="bar07" x="0" y="20" width="0" height="80" rx="10" fill="var(--ink)" fill-opacity="0.8"/>
-        <line x1="1138" y1="-10" x2="1138" y2="130" stroke="var(--accent)" stroke-width="6"/>
-        <text class="lbl" x="1130" y="-24" text-anchor="end" style="fill: var(--accent)">ceiling: 1,048,576</text>
-        <text x="0" y="-24">floor, with every prime more than 10</text>
-        <text x="189" y="160" text-anchor="middle">10</text><text x="568" y="160" text-anchor="middle">1,000</text><text x="946" y="160" text-anchor="middle">100,000</text><text x="1324" y="160" text-anchor="middle">10,000,000</text>
-      </svg>
-      <i class="mk" id="mk07every" data-cue="Every" data-anim="fade"></i><i class="mk" id="mk07seven" data-cue="seven" data-anim="fade"></i><i class="mk" id="mk07through" data-cue="through" data-anim="fade"></i>
-      <div class="chip" data-cue="six" data-anim="up">so at most six primes between 10 and 20 <small>there are four: 11, 13, 17 and 19</small></div>
-      <div class="src" data-cue="six" data-anim="fade">Chebyshev's principle, 1850; this example is Erdős's version (Rubinstein's outline, §5); the count of six is our arithmetic</div>
+      <div class="chip gold" data-cue="guide" data-anim="grow">our guide from here on</div>
     </div>
   </div>
-  <div class="phase" id="p07c">
+  <i class="mk" id="mk06bwithin" data-cue="Within" data-anim="fade"></i>
+</section>
+
+<!-- 07: the model. A curve over a finite field: the clock, the solutions mod 13, the computed wobble against Weil's band; Weil and Deligne. -->
+<section data-scene="07-model" data-mood="idea">
+  <div class="chapter" data-cue="+0.0" data-anim="fade"><div class="kicker" data-cue="+0.2" data-anim="fade">part five</div><div class="title" data-cue="+0.4" data-anim="up">How it works</div><div class="rule" data-cue="+0.8" data-anim="grow"></div></div>
+  <div class="phase" id="p07ma">
+    <div class="stage" style="gap: 26px">
+      <div class="chip blue" data-cue="curves" data-anim="grow">already proved: curves over finite fields</div>
+      <div class="row" style="gap: 50px; align-items: center">
+        <div class="col" style="align-items: center; gap: 10px" data-cue="clock" data-anim="fade">
+          <svg id="clock07" width="360" height="360" viewBox="0 0 360 360"></svg>
+          <div class="src">mod 13: 12 + 1 wraps to 0</div>
+        </div>
+        <div class="col" style="align-items: center; gap: 10px" data-cue="Count" data-anim="fade">
+          <svg id="grid07" width="400" height="400" viewBox="0 0 400 400"></svg>
+          <div class="src">every solution with x, y from 0 to 12 (computed)</div>
+        </div>
+        <div class="col" style="gap: 24px; width: 560px">
+          <div class="math" style="font-size: 64px; color: var(--accent-2)" data-cue="equation" data-anim="up"><i>y</i>² = <i>x</i>³ + 1</div>
+          <div class="chip" data-cue="modulo" data-anim="left">arithmetic modulo a prime <i>q</i></div>
+          <div class="chip blue" data-cue="expect" data-anim="grow">expect about <i>q</i> solutions <small>mod 13: 11 of them</small></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="phase" id="p07mb">
+    <div class="stage" style="gap: 18px">
+      <svg id="chart07" width="1300" height="440" viewBox="0 0 1300 440" data-cue="wobbles" data-anim="fade">
+        <line class="ax" x1="60" y1="220" x2="1260" y2="220"/>
+        <text x="1260" y="262" text-anchor="end">the prime q, up to 400 →</text>
+        <text x="60" y="30">solutions − q, for y² = x³ + 1 (computed)</text>
+        <text class="lbl" x="1250" y="60" text-anchor="end" style="fill: var(--accent-2)" data-cue="square#2" data-anim="fade">Weil's band: ± 2√q</text>
+        <path id="bandU07" fill="none" stroke="var(--accent-2)" stroke-width="4" stroke-dasharray="12 9"/>
+        <path id="bandL07" fill="none" stroke="var(--accent-2)" stroke-width="4" stroke-dasharray="12 9"/>
+        <g id="dots07m"></g>
+      </svg>
+      <div class="row" style="gap: 40px; align-items: center">
+        <figure class="ss-portrait ss-portrait-gray" data-commons="File:Weil.jpg" data-cue="André" data-anim="pop" style="--portrait-height: 230px"><figcaption>André Weil<small>curves, 1940s</small></figcaption></figure>
+        <div class="col" style="gap: 14px; width: 560px">
+          <div class="chip" data-cue="same" data-anim="left">the same √ the primes should have</div>
+          <div class="chip blue" data-cue="curves#2" data-anim="left">“the Riemann hypothesis for curves”</div>
+        </div>
+        <figure class="ss-portrait ss-portrait-gray" data-commons="File:Deligne.jpg" data-cue="Pierre" data-anim="pop" style="--portrait-height: 230px"><figcaption>Pierre Deligne<small>every variety, 1974</small></figcaption></figure>
+      </div>
+    </div>
+  </div>
+  <i class="mk" id="mk07mwob" data-cue="wobbles" data-anim="fade"></i>
+</section>
+
+<!-- 07a: Stepanov. Roots of order m, the degree count, the m² price, then q/m + m with its minimum at √q (Tao §4; ZG p. 32). -->
+<section data-scene="07a-stepanov">
+  <div class="phase" id="p07aa">
+    <div class="stage" style="gap: 26px">
+      <div class="namecard" style="width: auto; min-height: 0; padding: 16px 40px" data-cue="Sergei" data-anim="up"><b>Sergei Stepanov, 1969</b><small>an elementary proof of the square root</small></div>
+      <div class="row" style="gap: 30px">
+        <div class="col" style="align-items: center; gap: 10px" data-cue="vanishes" data-anim="fade"><svg id="pm1" width="440" height="240" viewBox="0 0 440 240"></svg><div class="chip" style="font-size: 32px">order 1: crosses</div></div>
+        <div class="col" style="align-items: center; gap: 10px" data-cue="double" data-anim="fade"><svg id="pm2" width="440" height="240" viewBox="0 0 440 240"></svg><div class="chip" style="font-size: 32px">order 2: touches</div></div>
+        <div class="col" style="align-items: center; gap: 10px" data-cue="triple" data-anim="fade"><svg id="pm3" width="440" height="240" viewBox="0 0 440 240"></svg><div class="chip" style="font-size: 32px">order 3: flattens</div></div>
+      </div>
+      <div class="src" data-cue="each" data-anim="fade">dots: the solutions; the polynomial vanishes to order m at every one (illustration)</div>
+    </div>
+  </div>
+  <div class="phase" id="p07ab">
     <div class="stage" style="gap: 30px">
-      <div class="big center" style="font-size: 72px" data-cue="just" data-anim="up">a ceiling is what the hypothesis needs</div>
-      <div class="chip" data-cue="1905" data-anim="left">Landau, 1905: capping the wobble from one side is enough</div>
-      <div class="chip gold" data-cue="tight" data-anim="grow">if the cap is tight enough: about the square root</div>
+      <div class="tag" data-cue="degree" data-anim="fade">degree D = 24 · order m = 3 (illustration)</div>
+      <svg id="deg07" width="1440" height="170" viewBox="0 0 1440 170" data-cue="degree" data-anim="fade"></svg>
+      <div class="chip" data-cue="multiplicity" data-anim="grow">at most D roots, counted with multiplicity</div>
+      <div class="math" style="font-size: 60px" data-cue="divided" data-anim="up">solutions ≤ <span class="frac"><span><i>D</i></span><span><i>m</i></span></span> = <span class="frac"><span>24</span><span>3</span></span> = 8</div>
+      <div class="chip gold" data-cue="sharper" data-anim="grow">bigger m, sharper bound</div>
     </div>
   </div>
-</section>
-
-<!-- 07a: the new proof's squeeze, as Rubinstein's outline states it (RO R3, R4). -->
-<section data-scene="07a-the-squeeze">
-  <div class="stage" style="gap: 14px">
-    <div class="row" style="gap: 24px">
-      <div class="chip gold" data-cue="divisible" data-anim="left">built to be divisible by the primes it controls</div>
-      <div class="chip" data-cue="counting" data-anim="grow">a whole number that isn't 0 is at least 1</div>
-    </div>
-    <div class="vise" style="width: 1000px; height: 571px; margin-top: 50px" data-cue="+0.1" data-anim="fade">
-      <svg viewBox="0 0 1344 768" width="1000" height="571">
-        <defs>
-          <clipPath id="vl07a"><polygon points="0,0 745,0 745,330 760,330 760,768 0,768"/></clipPath>
-          <clipPath id="vr07a"><polygon points="745,0 1344,0 1344,768 760,768 760,330 745,330"/></clipPath>
-        </defs>
-        <image href="assets/art/vise.png" width="1344" height="768" clip-path="url(#vl07a)"/>
-        <g id="jaw07a"><image href="assets/art/vise.png" width="1344" height="768" clip-path="url(#vr07a)"/></g>
-      </svg>
-      <div class="workpiece" id="block07a" style="left: 400px; top: 76px; width: 146px; height: 150px; font-size: 28px; line-height: 1.15" data-cue="enormous" data-anim="zoom">?</div>
-      <div class="jawlabel floor" style="left: -290px; top: 20px" data-cue="floor" data-anim="up">floor<small>a stronger, higher-dimensional form of “a whole number that isn't zero is at least 1”</small></div>
-      <div class="jawlabel ceiling" style="right: -290px; top: 20px; text-align: right" data-cue="size" data-anim="up">ceiling<small>from its size</small></div>
-      <div class="stamp" style="position: absolute; left: 300px; top: 250px; font-size: 40px" data-cue="cancels" data-anim="slam">cancels out</div>
-    </div>
-    <div class="row" style="gap: 24px; margin-top: -50px; position: relative">
-      <div class="chip" data-cue="description" data-anim="right">what it is: no plain description I could find</div>
-      <div class="chip" data-cue="huge" data-anim="right">one huge amount, in both bounds</div>
-    </div>
-  </div>
-  <div class="meme-wrap pop" data-overlap="ok" id="meme07a" data-cue="couldn" data-anim="zoom"><figure class="ss-meme" data-meme="box"><span>the enormous quantity</span><span>what's in the box?!</span></figure></div>
-</section>
-
-<!-- 07b: the chain and the square root (RO R5), and Alpöge's aside (2.5). -->
-<section data-scene="07b-the-chain">
-  <div class="phase" id="p07ba">
+  <div class="phase" id="p07ac">
     <div class="stage" style="gap: 20px">
-      <div class="row" style="gap: 14px" data-cue="chain" data-anim="stagger">
-        <div class="chip gold">squeeze 1</div><div class="big" style="font-size: 44px">→</div><div class="chip gold">squeeze 2</div><div class="big" style="font-size: 44px">→</div><div class="chip gold">squeeze 3</div><div class="big" style="font-size: 44px">→</div><div class="chip gold">…</div><div class="big" style="font-size: 44px">→</div><div class="chip gold">step <i>m</i></div>
-      </div>
-      <svg width="1200" height="470" viewBox="-20 -20 1220 480" data-cue="stronger" data-anim="fade">
-        <line class="ax" x1="0" y1="420" x2="1150" y2="420"/><line class="ax" x1="0" y1="0" x2="0" y2="420"/>
-        <text x="1150" y="460" text-anchor="end">steps in the chain, m →</text>
-        <path d="M0,420 L1150,180" fill="none" stroke="var(--ink)" stroke-width="6" data-cue="stronger" data-anim="draw"/>
-        <text class="lbl" x="1150" y="150" text-anchor="end" style="fill: var(--ink)" data-cue="stronger" data-anim="fade">gain: grows like m</text>
-        <path d="M0,420 Q 420,420 700,140 T 860,-20" fill="none" stroke="var(--bad)" stroke-width="6" data-cue="costs" data-anim="draw"/>
-        <text class="lbl" x="880" y="20" style="fill: var(--bad)" data-cue="costs" data-anim="fade">costs: grow like m²</text>
-        <line x1="0" y1="120" x2="1150" y2="120" stroke="var(--muted)" stroke-width="4" stroke-dasharray="14 10" data-cue="faster" data-anim="fade"/>
-        <text x="20" y="104" data-cue="faster" data-anim="fade">what the costs are allowed</text>
-        <line x1="725" y1="120" x2="725" y2="420" stroke="var(--accent)" stroke-width="5" data-cue="best" data-anim="draw"/>
-        <text class="lbl" x="745" y="395" style="fill: var(--accent); font-size: 40px" data-cue="best" data-anim="fade">m ≈ √x</text>
+      <div class="tag" data-cue="pay" data-anim="fade">the price (illustration)</div>
+      <svg id="cond07" width="1100" height="440" viewBox="0 0 1100 440">
+        <line class="ax" x1="60" y1="400" x2="1060" y2="400"/>
+        <text x="1060" y="436" text-anchor="end">order m →</text>
+        <g id="condbars07" data-cue="conditions" data-anim="stagger" fill="var(--bad)" fill-opacity="0.75"><rect x="137" y="394.5" width="70" height="5.5" rx="3"/><rect x="249" y="378" width="70" height="22" rx="6"/><rect x="361" y="350.5" width="70" height="49.5" rx="6"/><rect x="473" y="312" width="70" height="88" rx="6"/><rect x="585" y="262.5" width="70" height="137.5" rx="6"/><rect x="697" y="202" width="70" height="198" rx="6"/><rect x="809" y="130.5" width="70" height="269.5" rx="6"/><rect x="921" y="48" width="70" height="352" rx="6"/></g>
+        <g data-cue="coefficients" data-anim="fade"><line x1="60" y1="150" x2="1060" y2="150" stroke="var(--accent)" stroke-width="5" stroke-dasharray="14 10"/><text class="lbl" x="70" y="132" style="fill: var(--accent)">coefficients to spend</text></g>
+        <text class="lbl" x="1060" y="40" text-anchor="end" style="fill: var(--bad)" data-cue="conditions" data-anim="fade">conditions: grow like m²</text>
       </svg>
-      <div class="chip gold" data-cue="exactly" data-anim="left">√x: the square root the hypothesis needs <small>Rubinstein's outline, step 10</small></div>
+    </div>
+  </div>
+  <div class="phase" id="p07ad">
+    <div class="stage" style="gap: 14px">
+      <div class="legend">
+        <span data-cue="error" data-anim="fade"><i style="background: var(--accent-2)"></i>q / m: the bound, sharper with m</span>
+        <span data-cue="plus" data-anim="fade"><i style="background: var(--bad)"></i>m: the price</span>
+        <span data-cue="Push" data-anim="fade"><i style="background: var(--accent)"></i>the error: q / m + m</span>
+      </div>
+      <svg id="bal07" width="1240" height="470" viewBox="0 0 1240 470">
+        <line class="ax" x1="40" y1="420" x2="1200" y2="420"/><line class="ax" x1="40" y1="20" x2="40" y2="420"/>
+        <text x="1200" y="458" text-anchor="end">m →</text>
+        <text x="48" y="458">q = 100 (computed)</text>
+        <path id="b07a" fill="none" stroke="var(--accent-2)" stroke-width="5"/>
+        <path id="b07b" fill="none" stroke="var(--bad)" stroke-width="5"/>
+        <path id="b07c" fill="none" stroke="var(--accent)" stroke-width="7"/>
+        <g data-cue="balance" data-anim="pop"><line x1="320" y1="348" x2="320" y2="420" stroke="var(--accent)" stroke-width="4" stroke-dasharray="8 6"/><circle cx="320" cy="348" r="14" fill="var(--accent)"/></g>
+        <text class="lbl" x="340" y="330" style="fill: var(--accent)" data-cue="out" data-anim="fade">least at m = √q = 10: error 2√q</text>
+      </svg>
+      <div class="chip gold" data-cue="Remember" data-anim="grow">remember this shape</div>
+    </div>
+  </div>
+  <i class="mk" id="mk07auses" data-cue="uses" data-anim="fade"></i>
+</section>
+
+<!-- 07b: the obstacle over the integers (AL p. 1), Landau's one-sided ceiling (RO step 1), and inert primes, shown in ℤ[i] (ZG p. 8). -->
+<section data-scene="07b-integers">
+  <div class="phase" id="p07ba">
+    <div class="stage" style="gap: 26px">
+      <div class="chip gold" data-cue="whole" data-anim="grow">now the whole numbers</div>
+      <div class="row" style="gap: 24px">
+        <div class="chip bad" data-cue="polynomial" data-anim="left">no polynomial with the primes as its roots</div>
+        <div class="chip bad" data-cue="obvious" data-anim="right">a root of order m: no obvious meaning</div>
+      </div>
+      <div class="card quote" style="font-size: 48px" data-cue="Alpöge" data-anim="up">“… multiplicity is hard to find over the integers, corresponding to something like differentiating whole numbers.”<small>Alpöge, p. 1</small></div>
     </div>
   </div>
   <div class="phase" id="p07bb">
-    <div class="stage"><div class="card quote" data-cue="suggestion" data-anim="up">“Claude's suggested length of chain … was √X.”<small>Alpöge, p. 1</small></div></div>
-  </div>
-  <div class="meme-wrap pop" data-overlap="ok" data-cue="else" data-anim="pop"><figure class="ss-meme" data-meme="interesting"><span>I don't always pick a chain length</span><span>but when I do, it's √x</span></figure></div>
-</section>
-
-<!-- 07c: as far as plain words go (RO R6, R7). -->
-<section data-scene="07c-honest">
-  <div class="stage">
-    <div class="card" style="width: 1300px" data-cue="sketch" data-anim="up">
-      <div class="big" style="font-size: 46px">An outline of the shortened proof</div>
-      <div class="src" style="margin-top: 10px">Michael Rubinstein (Waterloo), version 1.5.7, 29 Nov</div>
-      <div style="font-size: 36px; margin-top: 18px; line-height: 1.3" data-cue="mostly" data-anim="fade">“they did most of the writing for this document, though I reshaped it …” <span class="src">(the AI models)</span></div>
+    <div class="stage" style="flex-direction: row; gap: 50px">
+      <figure class="ss-portrait ss-portrait-gray" data-commons="File:Edmund Landau.jpg" data-cue="Edmund" data-anim="pop" style="--portrait-height: 330px"><figcaption>Edmund Landau<small>1905</small></figcaption></figure>
+      <div class="col" style="gap: 16px; align-items: center">
+        <div class="tag" data-cue="Two" data-anim="fade">two old facts make the target smaller</div>
+        <svg id="landau07" width="1000" height="440" viewBox="0 0 1000 440">
+          <line class="ax" x1="0" y1="220" x2="1000" y2="220"/>
+          <path id="lwave07" fill="none" stroke="var(--bad)" stroke-width="5"/>
+          <path id="lceil07" fill="none" stroke="var(--accent)" stroke-width="6"/>
+          <text class="lbl" x="990" y="40" text-anchor="end" style="fill: var(--accent)" data-cue="ceiling" data-anim="fade">a ceiling: about √x</text>
+          <text class="lbl" x="10" y="420" style="fill: var(--bad)" data-cue="push" data-anim="fade">a zero off the line: swings both ways</text>
+          <text x="990" y="262" text-anchor="end">illustration</text>
+        </svg>
+        <div class="chip" data-cue="enough" data-anim="grow">capping the upward swings is enough <small>Rubinstein, step 1</small></div>
+      </div>
     </div>
-    <div class="chip" data-cue="three" data-anim="grow">its three biggest theorems: proved only in the Lean files</div>
   </div>
+  <div class="phase" id="p07bc">
+    <div class="stage" style="gap: 24px">
+      <div class="chip" data-cue="square" data-anim="grow">a number system built from √−1: the Gaussian integers, a + b·i</div>
+      <div class="pchips" id="inert07" data-cue="stay" data-anim="fade">
+        <span class="in">3</span><span class="sp">5<small>(2+i)(2−i)</small></span><span class="in">7</span><span class="in">11</span><span class="sp">13<small>(3+2i)(3−2i)</small></span><span class="sp">17<small>(4+i)(4−i)</small></span><span class="in">19</span><span class="in">23</span><span class="sp">29<small>(5+2i)(5−2i)</small></span><span class="in">31</span><span class="sp">37<small>(6+i)(6−i)</small></span><span class="sp">41<small>(5+4i)(5−4i)</small></span><span class="in">43</span><span class="in">47</span>
+      </div>
+      <div class="chip gold" data-cue="inert" data-anim="grow">inert primes: they stay prime <small>here: 3, 7, 11, 19, 23, 31, 43, 47, the primes 4k + 3</small></div>
+      <div class="src" data-cue="inert" data-anim="fade">an illustration in ℤ[i]; the proof uses ℚ(√−d) for a prime d ≡ 9239 mod 18480 (Rubinstein, §2)</div>
+    </div>
+  </div>
+  <i class="mk" id="mk07bnow" data-cue="Two" data-anim="fade"></i>
+  <i class="mk" id="mk07bproof" data-cue="attack" data-anim="fade"></i>
 </section>
 
-<!-- 07d: step back. What just happened, at scale (1.1, 4.1, 5.1, 5.2, V1). -->
-<section data-scene="07d-step-back" data-mood="recap">
+<!-- 07c: Chebyshev's principle in Erdős's version, n = 10 (RO §5; C8), then why it stalls: the floors of Legendre's formula, 100! and p = 3. -->
+<section data-scene="07c-chebyshev">
+  <div class="phase" id="p07ca">
+    <div class="stage" style="flex-direction: row; gap: 60px">
+      <figure class="ss-portrait ss-portrait-gray" data-commons="File:Pafnuty Lvovich Chebyshev.jpg" data-cue="Pafnuty" data-anim="pop"><figcaption>Pafnuty Chebyshev<small>photo, about 1890</small></figcaption></figure>
+      <div class="chip gold" style="font-size: 46px; white-space: normal; max-width: 820px" data-cue="divisible" data-anim="up">a number divisible by many primes can't be small</div>
+    </div>
+  </div>
+  <div class="phase" id="p07cb">
+    <div class="stage" style="flex-direction: row; gap: 60px">
+      <figure class="ss-portrait ss-portrait-gray" data-commons="File:Paul Erdős.jpg" data-cue="Paul" data-anim="pop" style="--portrait-height: 340px"><figcaption>Paul Erdős<small>photo 1992</small></figcaption></figure>
+      <div class="col" style="gap: 20px; align-items: center">
+        <svg width="760" height="110" viewBox="0 0 760 110" data-cue="Choose" data-anim="fade"><g id="dots07"></g></svg>
+        <div><div class="counter center" style="color: var(--accent)" data-cue="184,756" data-anim="count">184,756</div><div class="undr" data-cue="184,756" data-anim="fade">ways to choose 10 things out of 20</div></div>
+        <div class="row" style="gap: 18px" data-cue="Every" data-anim="stagger">
+          <span class="chip gold">11</span><span class="chip gold">13</span><span class="chip gold">17</span><span class="chip gold">19</span>
+        </div>
+        <div class="math" style="font-size: 50px" data-cue="46,189" data-anim="left">11 × 13 × 17 × 19 = 46,189 &nbsp;<span style="color: var(--muted); font-size: 0.7em">(184,756 = 4 × 46,189)</span></div>
+        <div class="math" style="font-size: 50px; color: var(--accent)" data-cue="four" data-anim="left">184,756 ≤ 4<sup>10</sup> = 1,048,576</div>
+      </div>
+    </div>
+  </div>
+  <div class="phase" id="p07cc">
+    <div class="stage" style="gap: 26px">
+      <svg width="1500" height="250" viewBox="0 -60 1500 250">
+        <rect x="0" y="20" width="1400" height="80" rx="10" fill="var(--card)" stroke="var(--line)" stroke-width="2"/>
+        <rect id="ghost07" x="0" y="20" width="1324" height="80" rx="10" fill="var(--bad)" fill-opacity="0.75" style="opacity: 0"/>
+        <rect id="bar07" x="0" y="20" width="0" height="80" rx="10" fill="var(--ink)" fill-opacity="0.85"/>
+        <line x1="1138" y1="-10" x2="1138" y2="130" stroke="var(--accent)" stroke-width="6"/>
+        <text class="lbl" x="1130" y="-24" text-anchor="end" style="fill: var(--accent)">ceiling: 4¹⁰ = 1,048,576</text>
+        <text x="0" y="-24">product of the primes between 10 and 20 (log scale)</text>
+        <text x="189" y="160" text-anchor="middle">10</text><text x="568" y="160" text-anchor="middle">1,000</text><text x="946" y="160" text-anchor="middle">100,000</text><text x="1324" y="160" text-anchor="middle">10,000,000</text>
+      </svg>
+      <div class="row" style="gap: 24px">
+        <div class="chip" data-cue="Too" data-anim="left">four of them: 46,189, under the ceiling</div>
+        <div class="chip bad" data-cue="burst" data-anim="right">seven primes above 10: over 10,000,000, through it</div>
+      </div>
+      <div class="chip gold" data-cue="capped" data-anim="grow">so the primes are capped from above</div>
+      <div class="src" data-cue="capped" data-anim="fade">Chebyshev's principle, 1850; this example is Erdős's version (Rubinstein's outline, §5); the arithmetic is ours</div>
+    </div>
+  </div>
+  <div class="phase" id="p07cd">
+    <div class="stage" style="gap: 18px">
+      <div class="tag" data-cue="factorial" data-anim="fade">how many times 3 divides 100!</div>
+      <!-- 30 px per unit: each bar is a/p^k, white up to its floor, the coral end is the part rounded away (cut2.json legendre_100_3). -->
+      <svg id="leg07" width="1500" height="370" viewBox="0 0 1500 370" data-cue="rounded" data-anim="fade">
+        <text x="0" y="56" style="fill: var(--ink)">100/3 = 33.33</text><rect x="310" y="22" width="990" height="48" rx="6" fill="var(--ink)" fill-opacity="0.75"/><rect class="slv" x="1300" y="22" width="10" height="48" fill="var(--bad)"/><text x="1330" y="56" style="fill: var(--ink)">→ 33</text><text class="slvt" x="1420" y="56" style="fill: var(--bad); opacity: 0">−0.33</text>
+        <text x="0" y="146" style="fill: var(--ink)">100/9 = 11.11</text><rect x="310" y="112" width="330" height="48" rx="6" fill="var(--ink)" fill-opacity="0.75"/><rect class="slv" x="640" y="112" width="3.3" height="48" fill="var(--bad)"/><text x="670" y="146" style="fill: var(--ink)">→ 11</text><text class="slvt" x="760" y="146" style="fill: var(--bad); opacity: 0">−0.11</text>
+        <text x="0" y="236" style="fill: var(--ink)">100/27 = 3.70</text><rect x="310" y="202" width="90" height="48" rx="6" fill="var(--ink)" fill-opacity="0.75"/><rect class="slv" x="400" y="202" width="21.1" height="48" fill="var(--bad)"/><text x="450" y="236" style="fill: var(--ink)">→ 3</text><text class="slvt" x="530" y="236" style="fill: var(--bad); opacity: 0">−0.70</text>
+        <text x="0" y="326" style="fill: var(--ink)">100/81 = 1.23</text><rect x="310" y="292" width="30" height="48" rx="6" fill="var(--ink)" fill-opacity="0.75"/><rect class="slv" x="340" y="292" width="7" height="48" fill="var(--bad)"/><text x="370" y="326" style="fill: var(--ink)">→ 1</text><text class="slvt" x="450" y="326" style="fill: var(--bad); opacity: 0">−0.23</text>
+      </svg>
+      <div class="row" style="gap: 24px">
+        <div class="chip" data-cue="rounded" data-anim="left">33 + 11 + 3 + 1 = 48 <small>rounded down at 3, 9, 27, 81</small></div>
+        <div class="chip blue" data-cue="signal" data-anim="right">smooth: 100/3 + 100/9 + … = 50 <small>lost to rounding here: 2</small></div>
+      </div>
+      <div class="chip bad" data-cue="traps" data-anim="up">so: c₁·x ≤ ψ(x) ≤ c₂·x, and no closer <small>ψ(x): the weighted prime count</small></div>
+    </div>
+  </div>
+  <div class="meme-wrap pop" data-overlap="ok" data-layout-allow-overlap id="meme07c" data-cue="small" data-anim="zoom"><figure class="ss-meme" data-meme="jd"><span>a trick from 1850</span><span>still squeezing primes</span></figure></div>
+  <i class="mk" id="mk07cwhy" data-cue="Here's#2" data-anim="fade"></i>
+  <i class="mk" id="mk07csliver" data-cue="sliver" data-anim="fade"></i>
+</section>
+
+<!-- 07d: the lemniscate sine, Rubinstein's illustration only (RO §6): the derivatives, A₁₇'s factors against the prediction. -->
+<section data-scene="07d-lemniscate">
   <div class="phase" id="p07da">
-    <div class="stage" style="gap: 22px">
-      <div class="chip" style="font-size: 46px" data-cue="167" data-anim="left">a famous question, open for 167 years</div>
-      <div class="chip" style="font-size: 46px" data-cue="trillion" data-anim="right">ten trillion zeros checked, no proof</div>
-      <div class="chip" style="font-size: 46px" data-cue="weeks" data-anim="left">about six weeks: a mathematician and an AI</div>
-      <div class="chip good" style="font-size: 46px" data-cue="Seventeen" data-anim="grow">17,374,215 lines, compiled the day they were posted</div>
+    <div class="stage" style="gap: 24px">
+      <div class="chip pink" data-cue="symmetry" data-anim="grow">complex multiplication: sl(i·z) = i·sl(z)</div>
+      <svg id="lem07" width="900" height="300" viewBox="-450 -150 900 300" data-cue="lemniscate" data-anim="fade"><path id="lempath07" fill="none" stroke="var(--accent-3)" stroke-width="7"/></svg>
+      <div class="src" data-cue="lemniscate" data-anim="fade">the lemniscate: Rubinstein's illustration (§6), not a step of the proof</div>
+      <div class="derivs">
+        <div class="chip" data-cue="one" data-anim="up">1</div><div class="chip" data-cue="twelve" data-anim="up">−12</div><div class="chip" data-cue="3024" data-anim="up">3,024</div><div class="chip" data-cue="4,390,848" data-anim="up">−4,390,848</div>
+      </div>
+      <div class="src" data-cue="derivatives" data-anim="fade">the 1st, 5th, 9th and 13th derivatives of sl at 0 (computed; the others are 0)</div>
     </div>
   </div>
   <div class="phase" id="p07db">
-    <div class="stage" style="gap: 20px">
-      <div class="bars" style="height: 600px; gap: 330px">
-        <div class="b"><div class="chip" style="font-size: 30px">Alpöge: 17,374,215 lines <small>in all, 20 Nov</small></div><div class="fill" style="height: 440px; background: var(--muted)"></div></div>
-        <div class="b"><div class="chip" style="font-size: 30px" data-cue="readable" data-anim="grow">readable: 299,902 lines of code <small>477,124 lines in all</small></div><div class="fill" id="short07" style="height: 12px; background: var(--muted); opacity: 0"></div></div>
-        <div class="b"><div class="chip" style="font-size: 30px" data-cue="compact" data-anim="grow">compact: 76,149 lines of code <small>112,827 lines in all</small></div><div class="fill" id="short07c" style="height: 3px; background: var(--muted); opacity: 0"></div></div>
+    <div class="stage" style="gap: 22px">
+      <div class="row" style="gap: 30px; align-items: center">
+        <div class="math" style="font-size: 64px; color: var(--accent-3)" data-cue="seventeenth" data-anim="up">A<sub style="font-size: 0.5em">17</sub> = 21,224,560,896</div>
+        <div class="chip" data-cue="theorem" data-anim="left">for each prime p = 4k + 3, at least: p<sup>⌊17p/(p²−1)⌋</sup></div>
       </div>
-      <div class="src" data-cue="Sernau" data-anim="fade">Sernau's rewrite, 25 Nov; bar heights are lines in all, to scale</div>
-
+      <div class="preds">
+        <div class="chip gold" data-cue="three#2" data-anim="up">3: ⌊6.375⌋ = 6</div>
+        <div class="chip gold" data-cue="seven#2" data-anim="up">7: ⌊2.48⌋ = 2</div>
+        <div class="chip gold" data-cue="eleven#2" data-anim="up">11: ⌊1.56⌋ = 1</div>
+      </div>
+      <div class="fbar" data-cue="Factor" data-anim="fade">
+        <div style="width: 350px">2<sup>8</sup></div>
+        <div class="pred" style="width: 416px">3<sup>6</sup><i class="sub" style="left: 69px"></i><i class="sub" style="left: 139px"></i><i class="sub" style="left: 208px"></i><i class="sub" style="left: 277px"></i><i class="sub" style="left: 347px"></i></div>
+        <div class="pred" style="width: 245px">7<sup>2</sup><i class="sub" style="left: 123px"></i></div>
+        <div class="pred" style="width: 151px">11</div>
+        <div style="width: 338px">211</div>
+      </div>
+      <div class="src" data-cue="Factor" data-anim="fade">A₁₇ = 2⁸ · 3⁶ · 7² · 11 · 211 (computed); widths to scale, by each factor's share of the digits; 2 and 211 are not predicted</div>
+      <div class="row" style="gap: 24px">
+        <div class="chip bad" data-cue="five" data-anim="left">5 and 13: divide it 0 times</div>
+        <div class="chip" data-cue="split" data-anim="right">they split: 5 = (2+i)(2−i), 13 = (3+2i)(3−2i)</div>
+      </div>
+      <div class="src" data-cue="split" data-anim="fade">the prediction is a minimum; a split prime can divide another A (157 divides A₁₀₁: Rubinstein, p. 17)</div>
     </div>
   </div>
   <div class="phase" id="p07dc">
-    <div class="stage" style="gap: 24px">
-      <div class="namecard" data-cue="James" data-anim="up"><b>James Maynard</b><small>Oxford · Fields Medal 2022</small></div>
-      <figure class="ss-shot" data-shot="https://www.ibm.com/think/news/anthropic-claude-riemann-hypothesis-math-proof" data-find="If this fully checks out, it is clearly a historic milestone in mathematics" data-lines="0" data-width="640" data-cue="IBM" data-anim="up"></figure>
+    <div class="stage" style="gap: 30px">
+      <div class="card" style="width: 1500px" data-cue="once#2" data-anim="up"><div class="tag">complex multiplication: rounded once per prime</div><div class="math" style="font-size: 52px; margin-top: 10px">⌊ a · (1/p + 1/p³ + 1/p⁵ + …) ⌋ = ⌊ a·p / (p² − 1) ⌋</div></div>
+      <div class="card" style="width: 1500px" data-cue="power" data-anim="up"><div class="tag">factorials (Legendre): rounded once per prime power</div><div class="math" style="font-size: 52px; margin-top: 10px; color: var(--muted)">⌊ a/p ⌋ + ⌊ a/p² ⌋ + ⌊ a/p³ ⌋ + …</div></div>
+      <div class="chip gold" data-cue="sliver" data-anim="grow">the slivers Chebyshev couldn't afford: one per prime now</div>
     </div>
   </div>
-  <div class="meme-wrap pop" data-overlap="ok" id="meme07d" data-cue="76,000" data-anim="pop"><figure class="ss-meme" data-meme="ive"><span>17 million lines</span><span>113 thousand lines</span></figure></div>
-  <i class="mk" id="mk07five" data-cue="Five" data-anim="fade"></i>
+  <i class="mk" id="mk07dtake" data-cue="Take" data-anim="fade"></i>
+  <i class="mk" id="mk07drounding" data-cue="rounding" data-anim="fade"></i>
 </section>
 
-<!-- 08: no title card first. The act opens on Radziwiłł's words in a long hush (4.8). -->
-<section data-scene="08-why" data-mood="verdict">
-  <div class="stage" style="gap: 30px">
-    <div class="card quote center" style="max-width: 1500px; font-size: 62px" data-cue="+0.1" data-anim="fade">“The object of mathematics as the rest of science is really the question <span data-cue="why" data-anim="highlight">‘why?’</span> and this doesn't answer it at all.”</div>
-    <div class="namecard" data-cue="Maksym" data-anim="up"><b>Maksym Radziwiłł</b><small>New York University · as quoted by Quanta Magazine</small></div>
+<!-- 07e: the shortened proof's object (RO §8, §9): a Gram determinant, Hadamard's lid and the product-formula floor, one main term h that cancels. -->
+<section data-scene="07e-volume">
+  <div class="phase" id="p07ea">
+    <div class="stage" style="flex-direction: row; gap: 30px">
+      <svg width="520" height="480" viewBox="60 60 520 460" data-cue="vectors" data-anim="fade">
+        <path d="M120,460 L440,490 L410,260 L90,230 Z" fill="var(--accent)" fill-opacity="0.14"/>
+        <path d="M440,490 L550,340 L520,110 L410,260 Z" fill="var(--accent)" fill-opacity="0.09"/>
+        <path d="M90,230 L410,260 L520,110 L200,80 Z" fill="var(--accent)" fill-opacity="0.2"/>
+        <path d="M120,460 L230,310 L550,340 M230,310 L200,80" fill="none" stroke="var(--muted)" stroke-width="3" stroke-dasharray="8 8"/>
+        <path d="M440,490 L550,340 L520,110 L410,260 Z M90,230 L200,80 L520,110 M120,460 L90,230 L410,260 L440,490" fill="none" stroke="var(--ink)" stroke-width="3"/>
+        <g stroke="var(--accent-2)" stroke-width="7" fill="none" stroke-linecap="round"><path d="M120,460 L432,489"/><path d="M120,460 L226,316"/><path d="M120,460 L91,238"/></g>
+        <circle cx="120" cy="460" r="9" fill="var(--accent-2)"/>
+        <text class="lbl" x="300" y="512" style="fill: var(--accent-2)">v₁</text><text class="lbl" x="186" y="378" style="fill: var(--accent-2)">v₂</text><text class="lbl" x="66" y="352" style="fill: var(--accent-2)">v₃</text>
+      </svg>
+      <svg width="240" height="480" viewBox="0 0 240 480">
+        <line x1="120" y1="50" x2="120" y2="430" stroke="var(--line)" stroke-width="4"/>
+        <g data-cue="ceiling" data-anim="fade"><line x1="30" y1="50" x2="210" y2="50" stroke="var(--accent)" stroke-width="8"/><text class="lbl" x="120" y="32" text-anchor="middle" style="fill: var(--accent)">ceiling</text></g>
+        <g data-cue="floor" data-anim="fade"><line x1="30" y1="430" x2="210" y2="430" stroke="var(--ink)" stroke-width="8"/><text class="lbl" x="120" y="472" text-anchor="middle">floor</text></g>
+        <g data-cue="Gram" data-anim="fade"><circle cx="120" cy="240" r="18" fill="var(--accent)" fill-opacity="0.5" stroke="var(--accent)" stroke-width="3"/><text class="lbl" x="150" y="252">H</text></g>
+      </svg>
+      <div class="col" style="gap: 20px; width: 780px">
+        <div class="chip" data-cue="shortened" data-anim="left">the shortened proof: many vectors</div>
+        <div class="card" data-cue="Gram" data-anim="up"><div class="math" style="font-size: 46px">H = det(⟨v<sub style="font-size: 0.55em">i</sub>, v<sub style="font-size: 0.55em">j</sub>⟩) = volume²</div><div class="src" style="margin-top: 8px">a Gram determinant: the squared volume of the box the vectors span</div></div>
+        <div class="chip gold" style="white-space: normal" data-cue="ceiling" data-anim="up">ceiling: H ≤ |v₁|² · |v₂|² · |v₃|² ··· <small>no bigger than the product of its sides (Hadamard)</small></div>
+        <div class="chip" style="white-space: normal" data-cue="floor" data-anim="up">floor: “a nonzero whole number is at least 1”, in higher dimensions <small>the product formula, fed by the guaranteed divisibility</small></div>
+      </div>
+    </div>
+  </div>
+  <div class="phase" id="p07eb">
+    <div class="stage" style="gap: 28px">
+      <div class="tag" data-cue="both" data-anim="fade">both bounds, against one enormous quantity, h</div>
+      <div class="eqrow" data-cue="enormous" data-anim="up"><div class="lab" style="color: var(--accent)">ceiling</div><div class="hblock h">h<i class="x" id="x07a" style="transform: scaleX(0)"></i></div><div class="hblock s">− gain</div><div class="hblock s">+ small</div></div>
+      <div class="eqrow" data-cue="sides" data-anim="up"><div class="lab">floor</div><div class="hblock h">h<i class="x" id="x07b" style="transform: scaleX(0)"></i></div><div class="hblock s">− small</div></div>
+      <div class="chip gold" data-cue="cancels" data-anim="grow">left over: the gain is at most the small terms <small>the inequality that controls the primes</small></div>
+      <div class="src" data-cue="cancels" data-anim="fade">schematic, after Rubinstein §9: h “cancels without being evaluated”</div>
+    </div>
+  </div>
+  <div class="meme-wrap pop" data-overlap="ok" data-layout-allow-overlap id="meme07e" data-cue="without" data-anim="zoom"><figure class="ss-meme" data-meme="box"><span>the enormous quantity, never computed</span><span>what's in the box?!</span></figure></div>
+</section>
+
+<!-- 07f: the chain of m theta lifts before the one determinant (RO §10, p. 33), gain m against cost m², x/m + m beside Stepanov's q/m + m. -->
+<section data-scene="07f-chain">
+  <div class="phase" id="p07fa">
+    <div class="stage" style="gap: 26px">
+      <div class="chip blue" data-cue="Stepanov" data-anim="grow">Stepanov comes back</div>
+      <svg id="chain07" width="1500" height="240" viewBox="0 0 1500 240" data-cue="chain" data-anim="fade">
+        <g fill="none" stroke="var(--accent-2)" stroke-width="4"><rect x="160" y="75" width="120" height="90" rx="12"/><rect x="340" y="75" width="120" height="90" rx="12"/><rect x="520" y="75" width="120" height="90" rx="12"/><rect x="700" y="75" width="120" height="90" rx="12"/><rect x="880" y="75" width="120" height="90" rx="12"/><rect x="1160" y="75" width="120" height="90" rx="12"/></g>
+        <g class="lbl" text-anchor="middle"><text x="220" y="133">θ₁</text><text x="400" y="133">θ₂</text><text x="580" y="133">θ₃</text><text x="760" y="133">θ₄</text><text x="940" y="133">θ₅</text><text x="1080" y="133">…</text><text x="1220" y="133">θₘ</text></g>
+        <text x="760" y="40" text-anchor="middle">a chain of m theta lifts</text>
+        <circle id="vec07" cx="60" cy="120" r="22" fill="var(--accent-2)"/>
+        <text class="lbl" x="60" y="200" text-anchor="middle" style="fill: var(--accent-2)">a vector</text>
+        <text class="lbl" x="1430" y="200" text-anchor="middle">then into the box</text>
+        <rect x="1380" y="70" width="100" height="100" rx="10" fill="var(--accent)" fill-opacity="0.2" stroke="var(--accent)" stroke-width="4"/>
+      </svg>
+      <div class="chip gold" id="ctr07" data-cue="adds" data-anim="grow">guaranteed divisibility, counted: <span style="display: inline-grid; text-align: left; min-width: 3.2em"><span class="cn" style="grid-area: 1 / 1">× 1</span><span class="cn" style="grid-area: 1 / 1; opacity: 0">× 2</span><span class="cn" style="grid-area: 1 / 1; opacity: 0">× 3</span><span class="cn" style="grid-area: 1 / 1; opacity: 0">× 4</span><span class="cn" style="grid-area: 1 / 1; opacity: 0">× 5</span><span class="cn" style="grid-area: 1 / 1; opacity: 0">× m</span></span></div>
+      <div class="chip blue" data-cue="version" data-anim="grow">the integers' version of a root of order m</div>
+    </div>
+  </div>
+  <div class="phase" id="p07fb">
+    <div class="stage" style="gap: 14px">
+      <svg id="gc07" width="1150" height="470" viewBox="0 0 1150 470">
+        <line class="ax" x1="40" y1="420" x2="1110" y2="420"/><line class="ax" x1="40" y1="20" x2="40" y2="420"/>
+        <text x="1110" y="458" text-anchor="end">lifts in the chain, m →</text>
+        <path id="gain07" fill="none" stroke="var(--accent)" stroke-width="6"/>
+        <path id="cost07" fill="none" stroke="var(--bad)" stroke-width="6"/>
+        <g data-cue="budget" data-anim="fade"><line x1="40" y1="110" x2="1110" y2="110" stroke="var(--muted)" stroke-width="4" stroke-dasharray="14 10"/><text x="1100" y="94" text-anchor="end">the budget: about x</text><line x1="887" y1="110" x2="887" y2="420" stroke="var(--accent)" stroke-width="4" stroke-dasharray="8 6"/><text class="lbl" x="870" y="400" text-anchor="end" style="fill: var(--accent)">m up to about √x</text></g>
+        <text class="lbl" x="1100" y="290" text-anchor="end" style="fill: var(--accent)" data-cue="gain" data-anim="fade">gain: grows like m</text>
+        <text class="lbl" x="560" y="60" style="fill: var(--bad)" data-cue="costs" data-anim="fade">costs: grow like m²</text>
+        <text x="48" y="458">illustration</text>
+      </svg>
+    </div>
+  </div>
+  <div class="phase" id="p07fc">
+    <div class="stage" style="gap: 20px">
+      <div class="row" style="gap: 60px">
+        <div class="col" style="align-items: center; gap: 8px">
+          <div class="tag">Stepanov: curves over a finite field</div>
+          <svg id="sbs1" width="680" height="360" viewBox="0 0 680 360"><line class="ax" x1="20" y1="320" x2="660" y2="320"/><path id="sbs1c" fill="none" stroke="var(--accent-2)" stroke-width="6"/><circle cx="196" cy="268" r="11" fill="var(--accent-2)"/><text class="lbl" x="214" y="250" style="fill: var(--accent-2)">√q</text></svg>
+          <div class="math" style="font-size: 50px; color: var(--accent-2)">q / m + m</div>
+        </div>
+        <div class="col" style="align-items: center; gap: 8px" data-cue="error" data-anim="fade">
+          <div class="tag">the proof: the whole numbers</div>
+          <svg id="sbs2" width="680" height="360" viewBox="0 0 680 360"><line class="ax" x1="20" y1="320" x2="660" y2="320"/><path id="sbs2c" fill="none" stroke="var(--accent)" stroke-width="6"/><circle cx="196" cy="268" r="11" fill="var(--accent)" data-cue="balance" data-anim="pop"/><text class="lbl" x="214" y="250" style="fill: var(--accent)" data-cue="balance" data-anim="fade">√x</text></svg>
+          <div class="math" style="font-size: 50px; color: var(--accent)">x / m + m</div>
+        </div>
+      </div>
+      <div class="chip pink" style="font-size: 46px" data-cue="Real" data-anim="grow">error about √x: real part ½</div>
+      <div class="src">the side-by-side is ours; each half is from its source (Tao's survey §4; Rubinstein §10; the zeta guide, p. 5)</div>
+    </div>
+  </div>
+  <div class="phase" id="p07fd">
+    <div class="stage" style="gap: 26px">
+      <svg width="1300" height="360" viewBox="0 0 1300 360">
+        <g fill="none" stroke="var(--accent-2)" stroke-width="3">
+          <rect x="20" y="30" width="80" height="60" rx="8"/><rect x="130" y="30" width="80" height="60" rx="8"/><rect x="240" y="30" width="80" height="60" rx="8"/><rect x="350" y="30" width="80" height="60" rx="8"/>
+          <rect x="20" y="150" width="80" height="60" rx="8"/><rect x="130" y="150" width="80" height="60" rx="8"/><rect x="240" y="150" width="80" height="60" rx="8"/><rect x="350" y="150" width="80" height="60" rx="8"/>
+          <rect x="20" y="270" width="80" height="60" rx="8"/><rect x="130" y="270" width="80" height="60" rx="8"/><rect x="240" y="270" width="80" height="60" rx="8"/><rect x="350" y="270" width="80" height="60" rx="8"/>
+        </g>
+        <g font-size="30" text-anchor="middle"><text x="490" y="70">…</text><text x="490" y="190">…</text><text x="490" y="310">…</text></g>
+        <g stroke="var(--ink)" stroke-width="4" fill="none"><path d="M540,60 L800,170"/><path d="M540,180 L800,180"/><path d="M540,300 L800,190"/></g>
+        <rect x="820" y="80" width="200" height="200" rx="14" fill="var(--accent)" fill-opacity="0.22" stroke="var(--accent)" stroke-width="5"/>
+        <text class="lbl" x="920" y="190" text-anchor="middle" style="fill: var(--accent)">H</text>
+        <text x="1050" y="170">one Gram</text><text x="1050" y="208">determinant</text>
+        <text x="20" y="356">each vector: its own chain of m lifts</text>
+      </svg>
+      <div class="stamp" data-cue="only" data-anim="slam">one squeeze, on one volume</div>
+      <div class="src" data-cue="goes" data-anim="fade">“there is still one Gram determinant” (Rubinstein, p. 33)</div>
+    </div>
+  </div>
+  <div class="phase" id="p07fe">
+    <div class="stage"><div class="card quote" data-cue="Alpöge" data-anim="up">“… Claude's suggested length of chain of theta lifts, in view of each mimicking multiplicity, was √X. (And yet, what else could it be?)”<small>Alpöge, p. 1</small></div></div>
+  </div>
+  <div class="meme-wrap pop" data-overlap="ok" data-layout-allow-overlap id="meme07f" data-cue="else" data-anim="pop"><figure class="ss-meme" data-meme="interesting"><span>I don't always pick a chain length</span><span>but when I do, it's √x</span></figure></div>
+  <i class="mk" id="mk07fgain" data-cue="gain" data-anim="fade"></i>
+  <i class="mk" id="mk07fcosts" data-cue="costs" data-anim="fade"></i>
+  <i class="mk" id="mk07ferror" data-cue="error" data-anim="fade"></i>
+  <i class="mk" id="mk07fonly" data-cue="only" data-anim="fade"></i>
+</section>
+
+<!-- 07g: no circularity (RO §3, §4): the bound first, then d chosen per supposed zero; GRH by swapping in a modulus; where the weight is. -->
+<section data-scene="07g-zeros">
+  <div class="phase" id="p07ga">
+    <div class="stage" style="flex-direction: row; gap: 50px">
+      <svg width="700" height="600" viewBox="0 0 700 600" data-cue="worry" data-anim="fade">
+        <rect x="100" y="20" width="400" height="500" fill="var(--accent-3)" fill-opacity="0.07"/>
+        <line class="ax" x1="40" y1="520" x2="680" y2="520"/><line class="ax" x1="100" y1="20" x2="100" y2="540"/>
+        <line x1="300" y1="20" x2="300" y2="520" stroke="var(--accent-3)" stroke-width="5" stroke-dasharray="16 10"/>
+        <text x="300" y="565" text-anchor="middle">½</text><text x="500" y="565" text-anchor="middle">1</text><text x="100" y="565" text-anchor="middle">0</text>
+        <g data-cue="given" data-anim="pop"><circle cx="420" cy="200" r="15" fill="var(--bad)"/><text class="lbl" x="440" y="190" style="fill: var(--bad)">ρ?</text></g>
+        <g data-cue="picked" data-anim="fade"><rect x="370" y="150" width="100" height="370" fill="var(--accent)" fill-opacity="0.12" stroke="var(--accent)" stroke-width="4"/></g>
+        <g data-cue="nearby" data-anim="stagger"><circle cx="300" cy="90" r="9" fill="var(--accent-2)"/><circle cx="300" cy="250" r="9" fill="var(--accent-2)"/><circle cx="300" cy="330" r="9" fill="var(--accent-2)"/><circle cx="318" cy="430" r="9" fill="var(--accent-2)"/><circle cx="300" cy="470" r="9" fill="var(--accent-2)"/><circle cx="335" cy="170" r="9" fill="var(--accent-2)"/></g>
+        <text x="690" y="600" text-anchor="end">illustration</text>
+      </svg>
+      <div class="steps3">
+        <div data-cue="worry" data-anim="up">the sum also feels the zeros of related functions, the twists<small>so does it need the hypothesis for them? no</small></div>
+        <div data-cue="built" data-anim="up">1 · the bound is built, for every choice of d</div>
+        <div data-cue="given" data-anim="up">2 · given a supposed zero ρ off the line</div>
+        <div data-cue="picked" data-anim="up">3 · d is picked: no twist zeros in a box around ρ<small>zero-density: most choices of d work</small></div>
+        <div class="stamp" style="align-self: flex-start" data-cue="Most" data-anim="slam">bound first, d chosen after</div>
+      </div>
+    </div>
+  </div>
+  <div class="phase" id="p07gb">
+    <div class="stage" style="gap: 26px">
+      <div class="chip" data-cue="Swap" data-anim="left">swap in a modulus: Q becomes Q × the modulus</div>
+      <div class="chip" data-cue="nothing" data-anim="right">nothing else changes <small>Rubinstein, step 15</small></div>
+      <div class="chip pink" style="font-size: 46px" data-cue="generalized" data-anim="grow">the generalized hypothesis, for every Dirichlet L-function</div>
+    </div>
+  </div>
+  <div class="phase" id="p07gc">
+    <div class="stage" style="gap: 26px">
+      <div class="row" style="gap: 28px; align-items: stretch">
+        <div class="theorem" data-cue="short" data-anim="up"><b>A</b><span>the vectors are short</span><small>an upper bound</small></div>
+        <div class="theorem" data-cue="enough" data-anim="up"><b>B</b><span>there are enough of them</span><small>an upper bound</small></div>
+        <div class="theorem" style="border-color: var(--accent)" data-cue="floor" data-anim="up"><b>C</b><span>the floor holds</span><small data-cue="deepest" data-anim="fade">the deepest: Hecke L-values, Euler systems</small></div>
+      </div>
+      <div class="src" data-cue="length" data-anim="fade">the outline states A, B and C and sketches their proofs; in the shortened Lean development, this is where the length lies (Rubinstein, p. 6)</div>
+    </div>
+  </div>
+  <i class="mk" id="mk07gswap" data-cue="Swap" data-anim="fade"></i>
+  <i class="mk" id="mk07ghard" data-cue="hard" data-anim="fade"></i>
+</section>
+
+<!-- 07h: step back; what is classical and what is new (RO p. 42); Maynard on Numberphile (NP), and Deligne. -->
+<section data-scene="07h-remarkable">
+  <div class="phase" id="p07ha">
+    <div class="stage" style="gap: 26px">
+      <div class="row" style="gap: 40px; align-items: stretch">
+        <div class="card" style="width: 700px" data-cue="classical" data-anim="up"><div class="tag">classical</div><div style="font-size: 40px; font-weight: 700; margin-top: 12px; line-height: 1.35">Landau, 1905<br>Chebyshev's principle, 1850<br>zero-density for the twists</div></div>
+        <div class="card" style="width: 820px; border-color: var(--accent)" data-cue="new" data-anim="up"><div class="tag" style="color: var(--accent)">new</div><div style="font-size: 40px; font-weight: 700; margin-top: 12px; line-height: 1.35">volumes (Gram determinants) built from chains of theta lifts, and their floor</div></div>
+      </div>
+      <div class="src" data-cue="new" data-anim="fade">“What is new is the global object and its lower bound” (Rubinstein, p. 42)</div>
+    </div>
+  </div>
+  <div class="phase" id="p07hb">
+    <div class="stage" style="gap: 22px">
+      <div class="row" style="gap: 40px; align-items: center">
+        <figure class="ss-portrait" data-commons="File:James Maynard MFO 2013.jpg" data-cue="James" data-anim="pop" style="--portrait-height: 230px"><figcaption>James Maynard<small>Oxford · Fields medal 2022</small></figcaption></figure>
+        <div class="card" style="font-size: 38px; line-height: 1.3; width: 1100px" data-cue="analysis" data-anim="up">“I always believed that the Riemann hypothesis kind of required deep analysis and deep algebra and you needed insights from both sides.”<div class="src" style="margin-top: 10px" data-cue="Numberphile" data-anim="fade">Numberphile, 27 Nov 2026 (from the captions)</div></div>
+      </div>
+      <div class="row" style="gap: 40px; align-items: center">
+        <figure class="ss-portrait ss-portrait-gray" data-commons="File:Deligne.jpg" data-cue="Deligne" data-anim="pop" style="--portrait-height: 220px"><figcaption>Pierre Deligne</figcaption></figure>
+        <div class="col" style="gap: 16px">
+          <div class="chip" data-cue="simple" data-anim="left">inside it, Maynard says: a simple new proof of Deligne's theorem</div>
+          <div class="chip bad" data-cue="nobody" data-anim="left">written up: not yet <small>Alpöge's note, p. 2: “a sign-only proof of Weil and Deligne”</small></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="phase" id="p07hc">
+    <div class="stage"><div class="big center" style="font-size: 84px" data-cue="verdict" data-anim="zoom">“… no one was really close to this”</div><div class="src" data-cue="verdict" data-anim="fade">James Maynard, Numberphile</div></div>
   </div>
 </section>
 
-<!-- 08a: the card arrives after the quote; what the check gives, and the closed book it can't open (4.6, V1). -->
-<section data-scene="08a-trust">
-  <div class="chapter" data-cue="+0.0" data-anim="fade"><div class="kicker" data-cue="+0.2" data-anim="fade">part five</div><div class="title" data-cue="+0.4" data-anim="up">Checked, not understood</div><div class="rule" data-cue="+0.8" data-anim="grow"></div></div>
-  <div class="stage" style="flex-direction: row; gap: 80px">
-    <div class="list" style="width: 760px">
-      <div data-cue="Every" data-anim="up"><span class="ok">✓</span> every step follows from the ones before</div>
-      <div data-cue="kernels" data-anim="up"><span class="ok">✓</span> independent kernels agree</div>
-      <div data-cue="anyone" data-anim="up"><span class="ok">✓</span> anyone can run them again</div>
-      <div class="chip" style="display: block; margin-top: 20px; white-space: normal; font-size: 34px" data-cue="Maynard" data-anim="left">Maynard: real understanding will take a lot of work <small>to IBM Think</small></div>
-    </div>
-    <div class="col" style="align-items: center; gap: 14px">
-      <img src="assets/art/book.png" alt="" style="height: 460px" data-cue="why" data-anim="up">
-      <div class="chip bad" data-cue="why" data-anim="right">why it's true: not yet read</div>
+<!-- 08a: what the field says, each in their own words with their source (reactions.md). -->
+<section data-scene="08a-field" data-mood="verdict">
+  <div class="chapter" data-cue="+0.0" data-anim="fade"><div class="kicker" data-cue="+0.2" data-anim="fade">part six</div><div class="title" data-cue="+0.4" data-anim="up">The field</div><div class="rule" data-cue="+0.8" data-anim="grow"></div></div>
+  <div class="phase" id="p08aa">
+    <div class="stage">
+      <div class="grid2">
+        <div class="pcard" data-cue="Sutherland" data-anim="up"><figure class="ss-portrait" data-commons="File:Andrew Sutherland at MIT in 2016.jpg" style="--portrait-height: 190px"></figure><div class="q">“the chance that anything is fishy here is approximately zero”<small>Andrew Sutherland, MIT · Scientific American</small></div></div>
+        <div class="pcard" data-cue="Alex" data-anim="up"><figure class="ss-portrait" data-commons="File:Kontorovich 2011.jpg" style="--portrait-height: 190px"></figure><div class="q">“way pickier than I am … But I have to do the work.”<small>Alex Kontorovich, Rutgers · AP</small></div></div>
+        <div class="pcard" data-cue="Terence" data-anim="up"><figure class="ss-portrait" data-commons="File:Terence C. Tao Oberwolfach 2012.jpg" style="--portrait-height: 190px"></figure><div class="q">“I imagine the digestion process will take some time”<small>Terence Tao, UCLA · his blog, 20 Nov</small></div></div>
+        <div class="pcard" data-cue="Kevin" data-anim="up"><figure class="ss-portrait" data-commons="File:Kevin buzzard in 2007.jpg" style="--portrait-height: 200px"></figure><div class="q">“millions of lines of gobbledygook” … “at the foot of a mountain”<small>Kevin Buzzard, Imperial · Al Jazeera</small></div></div>
+      </div>
     </div>
   </div>
+  <div class="phase" id="p08ab">
+    <div class="stage" style="gap: 26px">
+      <div class="tag" data-cue="comfortable" data-anim="fade">not everyone is comfortable</div>
+      <div class="row" style="gap: 30px; align-items: stretch">
+        <div class="pcard colm" style="width: 760px" data-cue="Andrew" data-anim="up"><div class="namecard" style="width: 100%; min-height: 0; border-width: 4px"><b>Andrew Granville</b><small>Université de Montréal</small></div><div class="q" style="font-size: 46px">“What he released is garbled”<small>to Nature, 20 Nov</small></div></div>
+        <div class="pcard colm" style="width: 760px" data-cue="Brian" data-anim="up"><div class="namecard" style="width: 100%; min-height: 0; border-width: 4px"><b>Brian Conrad</b><small>Stanford</small></div><div class="q" style="font-size: 46px">“frankly completely outrageous”<small>New York Times, as quoted by Frank Calegari</small></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="phase" id="p08ac">
+    <div class="stage" style="flex-direction: row; gap: 50px">
+      <figure class="ss-portrait" data-commons="File:Calegari frank.jpg" data-cue="Frank#2" data-anim="pop" style="--portrait-height: 300px"><figcaption>Frank Calegari<small>University of Chicago</small></figcaption></figure>
+      <div class="card" style="font-size: 42px; line-height: 1.3; width: 820px" data-cue="Frank#2" data-anim="up">“Levent found a book containing a proof and took it off the shelf. Now that we have the book, we can all try to read it.”<div class="src" style="margin-top: 10px">his blog, 23 Nov</div></div>
+      <img src="assets/art/book.png" alt="" style="height: 340px" data-cue="book" data-anim="up">
+    </div>
+  </div>
+  <i class="mk" id="mk08anot" data-cue="Not" data-anim="fade"></i>
+  <i class="mk" id="mk08acredit" data-cue="credit" data-anim="fade"></i>
 </section>
 
-<!-- 08b: the narrator's conflict of interest, as a reveal: the top of the stack is a blank that fills with the narrator (2.11, 7.9, A14). -->
+<!-- 08b: the narrator's conflict of interest, said plainly (1.1, 7.9, A14). -->
 <section data-scene="08b-claude">
-  <div class="stage" style="gap: 16px">
+  <div class="stage" style="gap: 18px">
+    <div class="chip" style="font-size: 44px" data-cue="works" data-anim="grow">Alpöge: a mathematician at Anthropic</div>
     <div style="display: grid; justify-items: center">
       <div class="chip" style="grid-area: 1 / 1; font-size: 44px; border-style: dashed; color: var(--muted)" id="slot08" data-cue="+0.2" data-anim="fade">explained by: ?</div>
-      <div class="chip" style="grid-area: 1 / 1; font-size: 44px; border-color: var(--ink)" data-cue="Claude#2" data-anim="slam">explained by Claude: me <small>Opus 5.5, made by Anthropic</small></div>
+      <div class="chip" style="grid-area: 1 / 1; font-size: 44px; border-color: var(--ink)" data-cue="Claude" data-anim="slam">explained by Claude: me <small>Opus 5.5, made by Anthropic</small></div>
     </div>
-    <div class="chip" style="font-size: 44px" data-cue="turning" data-anim="right">a proof found with Claude</div>
-    <div class="chip" style="font-size: 44px" data-cue="works" data-anim="grow">Alpöge: a mathematician at Anthropic</div>
-    <div class="chip" style="font-size: 44px" data-cue="checks" data-anim="left">checked partly with Claude <small>Claude Code, per Sutherland's and Rubinstein's pages</small></div>
-    <div class="stamp" style="margin-top: 24px; font-size: 36px" data-cue="Trust" data-anim="slam">trust the kernels and the mathematicians checking it more than me</div>
+    <div class="chip" style="font-size: 40px" data-cue="checkers" data-anim="left">the checks: anyone can run them again <small>some were run with Claude Code (Sutherland's and Rubinstein's pages)</small></div>
+    <div class="stamp" style="margin-top: 20px; font-size: 36px" data-cue="trust" data-anim="slam">trust the checkers and the mathematicians more than me</div>
   </div>
-  <div class="meme-wrap pop" data-overlap="ok" id="meme08b" data-cue="run" data-anim="pop"><figure class="ss-meme" data-meme="keanu"><span>what if the narrator</span><span>is a Claude too</span></figure></div>
+  <div class="meme-wrap pop" data-overlap="ok" data-layout-allow-overlap id="meme08b" data-cue="thing" data-anim="pop"><figure class="ss-meme" data-meme="keanu"><span>what if the narrator</span><span>is a Claude too</span></figure></div>
 </section>
 
-<!-- 08c: the limits, then the timing on a calendar (1.6, 6.12, 1.12, 1.13, 5.8, V12, 1.8). -->
+<!-- 08c: the limits (RO step 15; Moree p. 10; AL p. 1; Clay). -->
 <section data-scene="08c-limits">
   <div class="phase" id="p08ca">
-    <div class="stage" style="gap: 20px">
-      <div class="col" style="gap: 12px" data-cue="sorted" data-anim="fade">
-        <div class="lane"><div class="digit">…1</div><div class="bar" id="bar1" style="width: 880px"></div><div class="n">19,617</div></div>
-        <div class="lane"><div class="digit">…3</div><div class="bar" id="bar3" style="width: 882px"></div><div class="n">19,665</div></div>
-        <div class="lane"><div class="digit">…7</div><div class="bar" id="bar7" style="width: 880px"></div><div class="n">19,621</div></div>
-        <div class="lane"><div class="digit">…9</div><div class="bar" id="bar9" style="width: 879px"></div><div class="n">19,593</div></div>
+    <div class="stage" style="gap: 22px">
+      <div class="chip" data-cue="covers" data-anim="left">covered: Dirichlet L-functions <small>the hypothesis and its generalized version</small></div>
+      <div class="chip bad" data-cue="bigger" data-anim="right">not covered: Dedekind zeta functions <small>the extended hypothesis, one for every number field</small></div>
+      <div class="row" style="gap: 26px; align-items: center">
+        <div class="namecard" style="width: 420px; min-height: 0" data-cue="Christopher" data-anim="up"><b>Christopher Hooley</b><small>Artin's conjecture on primitive roots</small></div>
+        <div class="chip bad" style="white-space: normal; max-width: 900px" data-cue="conditional" data-anim="grow">still conditional <small>it assumes the hypothesis for Dedekind zeta functions of certain number fields (Moree's survey, p. 10)</small></div>
       </div>
-      <div class="src" data-cue="sorted" data-anim="fade">primes up to 1,000,000, by last digit</div>
-      <div class="row" style="gap: 24px">
-        <div class="chip" data-cue="family" data-anim="left">claimed: Dirichlet L-functions <small>the lanes</small></div>
-        <div class="chip bad" data-cue="bigger" data-anim="right">still open: the extended and grand versions</div>
-      </div>
-      <div class="row" style="gap: 24px">
-        <div class="chip" data-cue="prize" data-anim="left">Clay's prize <small>at least 2 years after publication</small></div>
-        <div class="chip bad" data-cue="active" data-anim="right">Clay, 30 Nov: “Active”</div>
-      </div>
-      <div class="chip" data-cue="attempt" data-anim="grow">same day: Alessandro Masullo, 940 pages, human-written <small>problems noted by 22 Nov (John Baez's blog)</small></div>
+      <div class="card quote" style="font-size: 44px" data-cue="expects" data-anim="up">“… and I expect, with more time, the Extended Riemann Hypothesis too.”<small>Alpöge, p. 1</small></div>
     </div>
   </div>
   <div class="phase" id="p08cb">
     <div class="stage" style="gap: 26px">
-      <div class="cal" data-cue="days" data-anim="stagger">
-        <div>Wed<b>18</b></div><div class="on" id="d19">Thu<b>19</b></div><div class="on" id="d20">Fri<b>20</b></div><div>Sat<b>21</b></div><div>Sun<b>22</b></div><div>Mon<b>23</b></div><div>Tue<b>24</b></div>
-      </div>
-      <div class="row" style="gap: 24px">
-        <div class="chip" data-cue="shares" data-anim="left">19 Nov <small>Anthropic's shares begin trading</small></div>
-        <div class="chip" data-cue="posted" data-anim="grow">20 Nov <small>Alpöge posts his claimed proof</small></div>
-      </div>
-      <div class="card quote" style="font-size: 42px" data-cue="horrible" data-anim="up">“The precise timing is horrible.” “There is an obvious cynical view … but it is false”<small>Alpöge, p. 2</small></div>
-      <div class="stamp" style="font-size: 38px" data-cue="judge" data-anim="slam">your call</div>
+      <div class="chip" style="font-size: 46px" data-cue="prize" data-anim="left">Clay's prize <small>at least 2 years after publication, and general acceptance</small></div>
+      <div class="chip bad" style="font-size: 46px" data-cue="active" data-anim="right">Clay, 30 Nov: “Active”</div>
     </div>
   </div>
+  <i class="mk" id="mk08cclay" data-cue="Clay's" data-anim="fade"></i>
 </section>
 
-<!-- 08d: where it stands, and what comes next. The close does not call back to the hook. -->
-<section data-scene="08d-close">
+<!-- 08d: the shape of it, then what comes next. The close does not call back to the hook. -->
+<section data-scene="08d-close" data-mood="recap">
   <div class="phase" id="p08da">
-    <div class="stage" style="gap: 28px; align-items: flex-start; padding-left: 160px">
-      <div class="tag" data-cue="+0.1" data-anim="fade">where it stands, 30 November 2026</div>
-      <div class="big" style="font-size: 58px"><span style="color: var(--muted)" data-cue="+0.2" data-anim="left">Claimed:</span> <span data-cue="Claimed" data-anim="right">a proof of the hypothesis, and its generalized version for one family</span></div>
-      <div class="big" style="font-size: 58px"><span style="color: var(--good)" data-cue="+0.4" data-anim="left">Checked:</span> <span data-cue="Checked" data-anim="right">every line, by machines</span></div>
-      <div class="big" style="font-size: 58px"><span style="color: var(--bad)" data-cue="+0.6" data-anim="left">Not yet:</span> <span data-cue="Not" data-anim="right">read through, or a full proof people can read</span></div>
-      <i class="mk" id="mk08dm" data-cue="Mathematicians" data-anim="fade"></i>
+    <div class="stage" style="gap: 26px; align-items: flex-start; padding-left: 160px">
+      <div class="tag" data-cue="+0.1" data-anim="fade">the shape of it</div>
+      <div class="big" style="font-size: 54px" data-cue="wobble" data-anim="right"><span style="color: var(--accent)">the primes</span> wobble by about √x</div>
+      <div class="big" style="font-size: 54px" data-cue="borrows" data-anim="right"><span style="color: var(--accent-2)">Stepanov:</span> force vanishing; balance gain against cost</div>
+      <div class="big" style="font-size: 54px" data-cue="chain" data-anim="right"><span style="color: var(--accent)">the proof:</span> theta lifts play multiplicity</div>
+      <div class="big" style="font-size: 54px" data-cue="lands" data-anim="right"><span style="color: var(--accent-3)">the balance:</span> exactly ½</div>
     </div>
   </div>
   <div class="phase" id="p08db">
-    <div class="stage" style="gap: 30px">
-      <img src="assets/art/book.png" alt="" style="height: 300px" data-cue="Mathematicians" data-anim="up">
-      <div class="chip" data-cue="Tao" data-anim="left">“G.R.H. Polymath”: a call for a human-readable proof <small>a guest post on Terence Tao's blog, 24 Nov</small></div>
-      <div class="chip" data-cue="intuition" data-anim="right">“My intuition insists it will be massively simplified.” <small>Alpöge, p. 1</small></div>
-      <div class="big center" style="font-size: 80px; color: var(--accent)" data-cue="learn" data-anim="zoom">Then we may learn why it's true.</div>
+    <div class="stage" style="gap: 28px">
+      <img src="assets/art/book.png" alt="" style="height: 280px" data-cue="Mathematicians" data-anim="up">
+      <div class="chip" data-cue="Terence" data-anim="left">“G.R.H. Polymath”: a call for a human-readable proof <small>a guest post on Terence Tao's blog, 24 Nov</small></div>
+      <div class="chip" data-cue="Maynard" data-anim="right">“maybe in a year's time, maybe it will take me two years” <small>James Maynard, Numberphile</small></div>
+      <div class="big center" style="font-size: 78px; color: var(--accent)" data-cue="learning" data-anim="zoom">Now the work is learning why it's true.</div>
     </div>
   </div>
-  <div class="meme-wrap pop" data-overlap="ok" id="meme08d" data-cue="simplified" data-anim="zoom"><figure class="ss-meme" data-meme="sohappy"><span>a readable proof</span><span>I would be so happy</span></figure></div>
+  <div class="meme-wrap pop" data-overlap="ok" data-layout-allow-overlap id="meme08d" data-cue="read" data-anim="zoom"><figure class="ss-meme" data-meme="sohappy"><span>a proof people can read</span><span>I would be so happy</span></figure></div>
 </section>
 
 <script>
   // Seconds of silence before an act card's scene starts speaking: video.json lead (0.5) plus its leads entry.
-  const LEADS = { "02-primes": 2.3, "03-riemann": 1.6, "04-stakes": 1.4, "06-lean": 1.4, "08a-trust": 1.0 };
+  const LEADS = { "02-primes": 2.3, "03-riemann": 1.6, "04-stakes": 1.4, "06-lean": 1.4, "07-model": 2.3, "08a-field": 2.0 };
   const at = (sel) => cueAt(sel);
   const swap = (from, to, when) => {
     tl.to(from, { opacity: 0, duration: 0.3 }, when - 0.35);
     if (to) { tl.set(to, { opacity: 0 }, 0); tl.to(to, { opacity: 1, duration: 0.3 }, when - 0.35); }
+  };
+  const NS = "http://www.w3.org/2000/svg";
+  const mk = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent.appendChild(e); return e; };
+  const P = (pts) => pts.map((p, i) => (i ? "L" : "M") + p[0].toFixed(1) + "," + p[1].toFixed(1)).join(" ");
+  const setD = (id, d) => document.getElementById(id).setAttribute("d", d);
+  // A computed path draws itself from time t (pathLength 1, so the dash covers the whole path).
+  const draw = (sel, t, dur = 1.2) => {
+    const e = document.querySelector(sel);
+    e.setAttribute("pathLength", "1");
+    tl.set(e, { strokeDasharray: 1, strokeDashoffset: 1 }, 0);
+    tl.to(e, { strokeDashoffset: 0, duration: dur, ease: "power1.inOut" }, t);
+  };
+  const isPrime = (n) => { if (n < 2) return false; for (let d = 2; d * d <= n; d++) if (n % d === 0) return false; return true; };
+  // Points of y² = x³ + 1 over the integers mod q, affine: how many x, y in 0..q-1 satisfy it.
+  const onCurve = (q) => {
+    const sq = new Map();
+    for (let y = 0; y < q; y++) { const s = (y * y) % q; sq.set(s, (sq.get(s) || 0) + 1); }
+    let n = 0;
+    for (let x = 0; x < q; x++) n += sq.get((x * x % q * x + 1) % q) || 0;
+    return n;
   };
   document.querySelectorAll(".mk").forEach((m) => { m.style.display = "none"; });
   // A pop-up meme's dim runs under the caption strip, past the scene window, but the wipe leaves the window clipped to
@@ -883,34 +1232,34 @@
     tl.to(ch, { opacity: 0, duration: 0.4 }, sceneStart(id) + 0.5 + (LEADS[id] || 2.3) - 0.35);
   });
 
-  // 01: the loupe passes over the wall from the first word, the lines turning green behind it.
+  // 01: the loupe passes over the wall, the lines turning green behind it; then a curve mod 31 beside the primes to 60.
   tl.fromTo("#loupe01", { x: -260 }, { x: 1440, duration: 14, ease: "none" }, sceneStart("01-hook"));
   tl.fromTo("#done01", { scaleX: 0 }, { scaleX: 1, duration: 14, ease: "none" }, sceneStart("01-hook") + 0.4);
   tl.to("#loupe01", { opacity: 0, duration: 0.8 }, sceneStart("01-hook") + 11.4);
-  swap("#p01a", "#p01b", at("#p01b .chip.good"));
-  swap("#p01b", "#p01c", at("#p01c .namecard"));
-  swap("#p01c", "#p01d", at("#p01d .big"));
+  swap("#p01a", "#p01b", at("#mk01since"));
+  swap("#p01b", "#p01c", at("#p01c .chip"));
+  (() => {
+    const svg = document.getElementById("curve01"), q = 31, c = 12, o = 24;
+    mk("rect", { x: o - 6, y: o - 6, width: q * c + 12, height: q * c + 12, rx: 8, fill: "none", stroke: "#41544b", "stroke-width": 2 }, svg);
+    for (let x = 0; x < q; x++) for (let y = 0; y < q; y++) if ((y * y) % q === (x * x % q * x + 1) % q) mk("circle", { cx: o + x * c + c / 2, cy: o + (q - 1 - y) * c + c / 2, r: 5, fill: "#8fd3f4" }, svg);
+    const line = document.getElementById("line01");
+    for (let n = 2; n <= 60; n++) if (isPrime(n)) mk("line", { x1: 20 + (n - 1) * 560 / 59, y1: 70, x2: 20 + (n - 1) * 560 / 59, y2: 120, stroke: "#ffd66b", "stroke-width": 4 }, line);
+  })();
 
   // 02: the two pictures, then the grid of 1 to 140 with the primes lit.
-  swap("#p02x", "#p02a", at("#p02a .chip"));
+  swap("#p02x", "#p02a", at("#p02a .grid140"));
   const grid = document.getElementById("grid02");
-  const isPrime = (n) => { if (n < 2) return false; for (let d = 2; d * d <= n; d++) if (n % d === 0) return false; return true; };
   for (let n = 1; n <= 140; n++) { const c = document.createElement("div"); c.textContent = n; if (isPrime(n)) c.className = "p"; grid.appendChild(c); }
   const cell = (n) => grid.children[n - 1];
   const place = (el, a, b) => { const A = cell(a), B = cell(b); el.style.left = (A.offsetLeft - 6) + "px"; el.style.top = (A.offsetTop - 4) + "px"; el.style.width = (B.offsetLeft + B.offsetWidth - A.offsetLeft + 12) + "px"; el.style.height = (A.offsetHeight + 8) + "px"; };
   place(document.getElementById("twin02"), 11, 13);
   place(document.getElementById("gap02"), 114, 126);
   const lit = { backgroundColor: "rgba(255, 214, 107, 0.22)", borderColor: "#ffd66b", color: "#ffd66b", duration: 0.3 };
-  [[2, "#mk02two"], [3, "#mk02three"], [5, "#mk02five"], [11, "#mk02eleven"], [13, "#mk02thirteen"]].forEach(([n, mk]) => tl.to(cell(n), lit, at(mk)));
-  tl.to(cell(6), { borderColor: "#b9c5bd", duration: 0.3 }, at("#p02a [data-cue='Six']"));
-  tl.to(cell(7), lit, at("#p02a [data-cue='Seven']"));
   tl.to([...grid.children].filter((c) => c.className === "p"), { ...lit, duration: 0.25, stagger: 0.04 }, at("#mk02r"));
-  swap("#p02a", "#p02b", at("#p02b .ss-shot"));
 
   // 02a: the number line reveals its ticks to 100, then to 1,000, as the counts are said; then the staircase grows.
   tl.to("#nlrect", { attr: { width: 170 }, duration: 1.2, ease: "none" }, at("#p02aa .counter"));
   tl.to("#nlrect", { attr: { width: 1520 }, duration: 3.2, ease: "none" }, at("#p02aa [data-cue='thousand']"));
-  // 02a: the counts, then the staircase grows left to right.
   swap("#p02aa", "#p02ab", at("#p02ab svg"));
   const st = document.getElementById("stair02a");
   tl.set(st, { strokeDasharray: 2400, strokeDashoffset: 2400 }, 0);
@@ -927,88 +1276,183 @@
   // 03a: Riemann's formula climbs the staircase as zeros are added; the counter follows.
   const W = (id) => document.getElementById(id).getAttribute("d");
   const zn = document.querySelectorAll("#zcount .zn");
-  [["#mk3", "w3"], ["#mk10", "w10"], ["#mk30", "w30"], ["#mk100", "w100"]].forEach(([mk, id], i) => {
-    const t = at(mk);
+  [["#mk3", "w3"], ["#mk10", "w10"], ["#mk30", "w30"], ["#mk100", "w100"]].forEach(([m, id], i) => {
+    const t = at(m);
     tl.to("#wave03", { attr: { d: W(id) }, duration: 1.2, ease: "power2.inOut" }, t);
     tl.to(zn[i], { opacity: 0, duration: 0.15 }, t);
     tl.to(zn[i + 1], { opacity: 1, duration: 0.15 }, t);
   });
 
-  // 03d, 04.
+  // 03d.
   swap("#p03da", "#p03db", at("#p03db .big"));
-  swap("#p04a", "#p04b", at("#p04b .card"));
-  swap("#p04b", "#p04d", at("#p04d .tag"));
-  tl.fromTo("#span04", { scaleX: 0 }, { scaleX: 1, duration: 2.2, ease: "power2.inOut" }, at("#p04d .tag"));
-  tl.to("#meme04", { opacity: 0, duration: 0.3 }, at("#sliver04") - 0.4);
-  swap("#p04d", "#p04e", at("#p04e .wall"));
 
-  // 05: the date in the silent lead, then the bars.
-  swap("#p05x", "#p05a", at("#p05a .tag"));
+  // 04: the prize struck through, then the tower of results resting on an assumption.
+  tl.to("#strike04", { scaleX: 1, duration: 0.5, ease: "power2.out" }, at("#mk04never"));
+  swap("#p04a", "#p04b", at("#mk04math"));
+
+  // 04a: von Koch and Cramér; the lanes; Miller; Robin.
+  swap("#p04aa", "#p04ab", at("#mk04aalso"));
+  tl.fromTo(["#bar1", "#bar3", "#bar7", "#bar9"], { scaleX: 0 }, { scaleX: 1, duration: 1.2, stagger: 0.2, ease: "power2.out" }, at("[data-scene='04a-unlocked'] .col[data-cue='lanes']") + 0.1);
+  swap("#p04ab", "#p04ac", at("#p04ac .ss-portrait"));
+  swap("#p04ac", "#p04ad", at("#mk04asounds"));
+
+  // 05a: the date in the silent lead, then Alpöge, the timeline, his words.
+  swap("#p05x", "#p05aa", at("#p05aa .ss-portrait"));
   tl.to("#meme05a", { opacity: 0, duration: 0.3 }, at("#p05ab svg") - 0.4);
   swap("#p05aa", "#p05ab", at("#p05ab svg"));
   swap("#p05ab", "#p05ac", at("#p05ac .big"));
 
-  // 06: a chess board (64 squares, three pieces); the stair of steps; the flag; the people and the kernels.
-  const board = document.getElementById("board06");
-  const pieces = { 4: "♚", 27: "♟", 60: "♔" };
-  for (let i = 0; i < 64; i++) {
-    const sq = document.createElement("div");
-    sq.style.background = ((Math.floor(i / 8) + i) % 2 === 0) ? "#e8e2cf" : "#7d9a83";
-    sq.textContent = pieces[i] || "";
-    board.appendChild(sq);
-  }
-  swap("#p06a", "#p06b", at("#p06b .stair"));
-  swap("#p06b", "#p06c", at("#p06c .chip.bad"));
-  swap("#p06c", "#p06d", at("#p06d .namecard"));
-  tl.to("#meme06", { opacity: 0, duration: 0.3 }, at("#p06d [data-cue='accepted']") - 0.4);
+  // 06: the stair of steps; the statement; Sutherland and the kernels.
+  swap("#p06b", "#p06c", at("#p06c [data-cue='lists']"));
+  swap("#p06c", "#p06d", at("#p06d .ss-portrait"));
 
-  // 07: the empty vise, then the number, then the vise closes on it, then the link to the hypothesis.
+  // 06b: the statement, then the rewrite shrinking to scale and the outline.
+  swap("#p06ba", "#p06bb", at("#mk06bwithin"));
+  tl.fromTo("#short06", { width: 760 }, { width: 13, duration: 1.6, ease: "power3.inOut", immediateRender: false }, at("[data-scene='06b-confidence'] [data-cue='300,000']"));
+
+  // 07-model: a 13-hour clock, the solutions mod 13, then the wobble for every prime q up to 400 against ±2√q.
+  (() => {
+    const ck = document.getElementById("clock07");
+    mk("circle", { cx: 180, cy: 180, r: 150, fill: "none", stroke: "#8fd3f4", "stroke-width": 5 }, ck);
+    for (let k = 0; k < 13; k++) {
+      const a = (k / 13) * 2 * Math.PI, t = mk("text", { x: (180 + 118 * Math.sin(a)).toFixed(1), y: (180 - 118 * Math.cos(a) + 11).toFixed(1), "text-anchor": "middle" }, ck);
+      t.textContent = k; t.style.fill = "#f2f0e6"; t.style.fontSize = "30px";
+    }
+    mk("line", { id: "hand07", x1: 180, y1: 180, x2: 180, y2: 96, stroke: "#ffd66b", "stroke-width": 6, "stroke-linecap": "round" }, ck);
+    const g = document.getElementById("grid07"), q = 13, c = 28, o = 18;
+    for (let i = 0; i <= q; i++) {
+      mk("line", { x1: o + i * c, y1: o, x2: o + i * c, y2: o + q * c, stroke: "#41544b", "stroke-width": 1 }, g);
+      mk("line", { x1: o, y1: o + i * c, x2: o + q * c, y2: o + i * c, stroke: "#41544b", "stroke-width": 1 }, g);
+    }
+    for (let x = 0; x < q; x++) for (let y = 0; y < q; y++) if ((y * y) % q === (x * x % q * x + 1) % q) mk("circle", { class: "sol07", cx: o + x * c + c / 2, cy: o + (q - 1 - y) * c + c / 2, r: 9, fill: "#8fd3f4" }, g);
+    const X = (qq) => 60 + (qq / 400) * 1200, Y = (v) => 220 - v * 4.5;
+    const dots = document.getElementById("dots07m");
+    for (let qq = 5; qq <= 400; qq++) if (isPrime(qq)) mk("circle", { cx: X(qq).toFixed(1), cy: Y(onCurve(qq) - qq).toFixed(1), r: 6, fill: "#f2f0e6" }, dots);
+    const band = (s) => P(Array.from({ length: 200 }, (_, i) => { const qq = 1 + i * 2; return [X(qq), Y(s * 2 * Math.sqrt(qq))]; }));
+    setD("bandU07", band(1)); setD("bandL07", band(-1));
+  })();
+  tl.fromTo("#hand07", { rotation: 0, svgOrigin: "180 180" }, { rotation: 360, svgOrigin: "180 180", duration: 2.4, ease: "power1.inOut", immediateRender: false }, at("[data-scene='07-model'] [data-cue='clock']") + 0.3);
+  tl.from("#grid07 .sol07", { opacity: 0, duration: 0.2, stagger: 0.12 }, at("[data-scene='07-model'] [data-cue='Count']") + 0.2);
+  swap("#p07ma", "#p07mb", at("#mk07mwob"));
+  tl.from("#dots07m circle", { opacity: 0, duration: 0.15, stagger: 0.025 }, at("#mk07mwob") + 0.2);
+  tl.set(["#bandU07", "#bandL07"], { opacity: 0 }, 0);
+  tl.to(["#bandU07", "#bandL07"], { opacity: 1, duration: 0.6 }, at("[data-scene='07-model'] [data-cue='square#2']"));
+
+  // 07a: order m at three roots; the degree count; the m² price; q/m + m.
+  (() => {
+    [1, 2, 3].forEach((m) => {
+      const svg = document.getElementById("pm" + m);
+      mk("line", { x1: 10, y1: 120, x2: 430, y2: 120, stroke: "#b9c5bd", "stroke-width": 3 }, svg);
+      const f = (x) => Math.pow((x - 1) * (x - 2.5) * (x - 4), m);
+      const xs = Array.from({ length: 241 }, (_, i) => 0.7 + i * 3.6 / 240);
+      const top = Math.max(...xs.map((x) => Math.abs(f(x))));
+      mk("path", { d: P(xs.map((x) => [10 + (x - 0.7) * 420 / 3.6, 120 - f(x) / top * 100])), fill: "none", stroke: "#ffd66b", "stroke-width": 5 }, svg);
+      [1, 2.5, 4].forEach((r) => mk("circle", { cx: (10 + (r - 0.7) * 420 / 3.6).toFixed(1), cy: 120, r: 11, fill: "#8fd3f4" }, svg));
+    });
+    const dg = document.getElementById("deg07");
+    for (let k = 0; k < 24; k++) mk("rect", { class: "dg", x: 20 + k * 58, y: 80, width: 50, height: 60, rx: 6, fill: "rgba(242, 240, 230, 0.04)", stroke: "#b9c5bd", "stroke-width": 2 }, dg);
+    for (let s = 0; s < 8; s++) mk("circle", { class: "dgs", cx: 20 + s * 174 + 79, cy: 36, r: 13, fill: "#8fd3f4" }, dg);
+    // The 07a condition bars are static in the markup: height 5.5·m² for m = 1 to 8 (a schematic of growth like m²).
+    const BX = (m) => 40 + m * 28, BY = (v) => 420 - v * 3.6;
+    const ms = Array.from({ length: 157 }, (_, i) => 1 + i * 0.25);
+    setD("b07a", P(ms.map((m) => [BX(m), BY(100 / m)])));
+    setD("b07b", P([[BX(0), BY(0)], [BX(40), BY(40)]]));
+    setD("b07c", P(ms.map((m) => [BX(m), BY(100 / m + m)])));
+  })();
+  swap("#p07aa", "#p07ab", at("#p07ab .tag"));
+  tl.set("#deg07 .dgs", { opacity: 0 }, 0);
+  document.querySelectorAll("#deg07 .dg").forEach((r, k) => {
+    const s = Math.floor(k / 3), t = at("#mk07auses") + s * 0.18;
+    tl.to(r, { attr: { fill: s % 2 ? "rgba(143, 211, 244, 0.55)" : "rgba(143, 211, 244, 0.3)" }, duration: 0.2 }, t);
+    if (k % 3 === 0) tl.to(document.querySelectorAll("#deg07 .dgs")[s], { opacity: 1, duration: 0.2 }, t);
+  });
+  swap("#p07ab", "#p07ac", at("#p07ac .tag"));
+  swap("#p07ac", "#p07ad", at("#p07ad .legend [data-cue='error']"));
+  draw("#b07a", at("#p07ad .legend [data-cue='error']"));
+  draw("#b07b", at("#p07ad .legend [data-cue='plus']"));
+  draw("#b07c", at("#p07ad .legend [data-cue='Push']"));
+
+  // 07b: the obstacle; Landau's ceiling against a wave that swings both ways; inert primes lit in ℤ[i].
+  swap("#p07ba", "#p07bb", at("#mk07bnow"));
+  (() => {
+    const us = Array.from({ length: 400 }, (_, i) => i / 399), X = (u) => 20 + u * 960;
+    setD("lceil07", P(us.map((u) => [X(u), 220 - 140 * Math.sqrt(u)])));
+    setD("lwave07", P(us.map((u) => [X(u), 220 - 190 * Math.pow(u, 0.75) * Math.sin(2 * Math.PI * 6 * Math.sqrt(u))])));
+  })();
+  draw("#lceil07", at("[data-scene='07b-integers'] [data-cue='ceiling']"));
+  draw("#lwave07", at("[data-scene='07b-integers'] [data-cue='push']"), 2.2);
+  swap("#p07bb", "#p07bc", at("#mk07bproof"));
+  tl.to("#inert07 .in", { borderColor: "#ffd66b", color: "#ffd66b", backgroundColor: "rgba(255, 214, 107, 0.16)", duration: 0.3, stagger: 0.08 }, at("#inert07") + 0.4);
+  tl.to("#inert07 .sp", { opacity: 0.45, duration: 0.4 }, at("#inert07") + 0.4);
+
+  // 07c: Chebyshev, Erdős's n = 10, the floor against the ceiling on a log scale, then Legendre's slivers.
   const dots = document.getElementById("dots07");
   for (let i = 0; i < 20; i++) {
-    const c = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+    const c = document.createElementNS(NS, "circle");
     c.setAttribute("cx", 20 + i * 38); c.setAttribute("cy", 55); c.setAttribute("r", 14);
     c.setAttribute("fill", "none"); c.setAttribute("stroke", "#b9c5bd"); c.setAttribute("stroke-width", 3);
     dots.appendChild(c);
   }
-  [0, 2, 3, 6, 8, 11, 12, 15, 17, 19].forEach((i, k) => tl.to(dots.children[i], { attr: { fill: "#ffd66b" }, duration: 0.2 }, at("#p07a svg") + 0.3 + k * 0.12));
-  swap("#p07x", "#p07a", at("#p07a .ss-portrait"));
-  tl.to("#meme07", { opacity: 0, duration: 0.3 }, at("#p07a svg") - 0.4);
-  tl.to("#jaw07", { x: -16, duration: 1.2, ease: "power2.inOut" }, at("#p07b .workpiece") + 0.6);
-  // 07-squeeze: the floor grows a decade for each prime over 10; the seventh breaks through the ceiling, then it snaps back to six.
-  swap("#p07b", "#p07bm", at("#p07bm .chip.gold"));
-  const gt = document.querySelectorAll("#gt07 .chip");
-  const tEvery = at("#mk07every"), tSeven = at("#mk07seven"), step07 = (tSeven - tEvery) / 6;
-  tl.set("#bar07", { attr: { fill: "var(--ink)" } }, 0);
-  gt.forEach((c, k) => {
-    tl.to(c, { opacity: 1, duration: 0.25 }, tEvery + k * step07);
-    tl.to("#bar07", { attr: { width: 189 * (k + 1) }, duration: 0.4, ease: "power2.out" }, tEvery + k * step07);
-  });
-  tl.set("#bar07", { attr: { fill: "var(--bad)" } }, at("#mk07through"));
-  tl.to("#bar07", { attr: { width: 1134 }, duration: 0.7, ease: "power2.inOut" }, at("[data-scene='07-squeeze'] [data-cue='six']"));
-  tl.set("#bar07", { attr: { fill: "var(--ink)" } }, at("[data-scene='07-squeeze'] [data-cue='six']") + 0.7);
-  tl.to("#gt07seven", { opacity: 0, duration: 0.4 }, at("[data-scene='07-squeeze'] [data-cue='six']"));
-  swap("#p07bm", "#p07c", at("#p07c .big"));
+  [0, 2, 3, 6, 8, 11, 12, 15, 17, 19].forEach((i, k) => tl.to(dots.children[i], { attr: { fill: "#ffd66b" }, duration: 0.2 }, at("#p07cb svg") + 0.3 + k * 0.12));
+  tl.to("#meme07c", { opacity: 0, duration: 0.3 }, at("#p07cb .ss-portrait") - 0.4);
+  swap("#p07ca", "#p07cb", at("#p07cb .ss-portrait"));
+  swap("#p07cb", "#p07cc", at("#p07cc [data-cue='Too']"));
+  // 189 px a decade from 1: log10(46,189) = 4.66 puts the four primes' product at 882 px; the ceiling 4^10 at 1,138.
+  tl.set("#bar07", { attr: { width: 0 } }, 0);
+  tl.to("#bar07", { attr: { width: 882 }, duration: 1, ease: "power2.out" }, at("#p07cc [data-cue='Too']"));
+  tl.to("#ghost07", { opacity: 1, duration: 0.5 }, at("#p07cc [data-cue='burst']"));
+  swap("#p07cc", "#p07cd", at("#mk07cwhy"));
+  tl.to("#leg07 .slvt", { opacity: 1, duration: 0.3, stagger: 0.15 }, at("#mk07csliver"));
+  tl.fromTo("#leg07 .slv", { attr: { "fill-opacity": 1 } }, { attr: { "fill-opacity": 0.35 }, duration: 0.35, yoyo: true, repeat: 3, immediateRender: false }, at("#mk07csliver"));
 
-  // 07a, 07b.
-  tl.to("#jaw07a", { x: -12, duration: 1.2, ease: "power2.inOut" }, at("[data-scene='07a-the-squeeze'] [data-cue='size']"));
-  tl.to("#block07a", { boxShadow: "0 0 90px rgba(255, 214, 107, 0.95)", duration: 0.6, yoyo: true, repeat: 1 }, at("[data-scene='07a-the-squeeze'] [data-cue='cancels']"));
-  swap("#p07ba", "#p07bb", at("#p07bb .card"));
+  // 07d: the lemniscate draws itself; the predictions, then the factors.
+  setD("lempath07", P(Array.from({ length: 361 }, (_, i) => { const t = i * Math.PI / 180, d = 1 + Math.sin(t) ** 2; return [400 * Math.cos(t) / d, 400 * Math.sin(t) * Math.cos(t) / d]; })) + " Z");
+  draw("#lempath07", at("#lem07"), 2.2);
+  swap("#p07da", "#p07db", at("#mk07dtake"));
+  swap("#p07db", "#p07dc", at("#mk07drounding"));
 
-  // 07d: the scale, the shrinking lines with the meme on them, then Maynard.
-  swap("#p07da", "#p07db", at("#mk07five"));
-  tl.fromTo("#short07", { height: 440, opacity: 1 }, { height: 12, opacity: 1, duration: 1.6, ease: "power3.inOut", immediateRender: false }, at("#p07db [data-cue='readable']"));
-  tl.fromTo("#short07c", { height: 440, opacity: 1 }, { height: 3, opacity: 1, duration: 1.6, ease: "power3.inOut", immediateRender: false }, at("#p07db [data-cue='compact']") - 0.6);
-  tl.to("#meme07d", { opacity: 0, duration: 0.3 }, at("#p07dc .ss-shot") - 0.3);
-  swap("#p07db", "#p07dc", at("#p07dc .namecard"));
+  // 07e: the box and its bounds, then the main term struck out on both sides.
+  swap("#p07ea", "#p07eb", at("#p07eb .tag"));
+  tl.to(["#x07a", "#x07b"], { scaleX: 1, duration: 0.5, ease: "power2.out" }, at("#p07eb .chip[data-cue='cancels']"));
+  tl.to("#p07eb .hblock.h", { opacity: 0.45, duration: 0.5 }, at("#p07eb .chip[data-cue='cancels']") + 0.3);
+
+  // 07f: one vector through the chain, the counter ticking once per lift; gain against cost; the two shapes side by side.
+  (() => {
+    const t0 = at("#ctr07") - 0.6, step = 0.75;
+    [220, 400, 580, 760, 940, 1220].forEach((x, k) => tl.to("#vec07", { attr: { cx: x }, duration: 0.45, ease: "power1.inOut" }, t0 + k * step));
+    tl.to("#vec07", { attr: { cx: 1430 }, duration: 0.6, ease: "power1.inOut" }, t0 + 6 * step);
+    const cn = document.querySelectorAll("#ctr07 .cn");
+    cn.forEach((c, k) => { if (k) { tl.to(cn[k - 1], { opacity: 0, duration: 0.1 }, t0 + k * step + 0.45); tl.to(c, { opacity: 1, duration: 0.1 }, t0 + k * step + 0.45); } });
+    const GX = (u) => 40 + u * 1070, GY = (v) => 420 - v * 380, us = Array.from({ length: 101 }, (_, i) => i / 100);
+    setD("gain07", P(us.map((u) => [GX(u), GY(0.35 * u)])));
+    setD("cost07", P(us.filter((u) => u <= 0.899).map((u) => [GX(u), GY(1.3 * u * u)])));
+    const Q = (m) => [20 + m * 17.6, 320 - (100 / m + m) * 2.6];
+    ["sbs1c", "sbs2c"].forEach((id) => setD(id, P(Array.from({ length: 141 }, (_, i) => Q(1 + i * 0.25)))));
+  })();
+  swap("#p07fa", "#p07fb", at("#mk07fgain"));
+  draw("#gain07", at("#mk07fgain"));
+  draw("#cost07", at("#mk07fcosts"));
+  swap("#p07fb", "#p07fc", at("#mk07ferror"));
+  draw("#sbs2c", at("#mk07ferror") + 0.2, 1.4);
+  swap("#p07fc", "#p07fd", at("#mk07fonly"));
+  swap("#p07fd", "#p07fe", at("#p07fe .card"));
+
+  // 07g, 07h.
+  swap("#p07ga", "#p07gb", at("#mk07gswap"));
+  swap("#p07gb", "#p07gc", at("#mk07ghard"));
+  swap("#p07ha", "#p07hb", at("#p07hb .ss-portrait"));
+  swap("#p07hb", "#p07hc", at("#p07hc .big"));
+
+  // 08a: the four, then the two critics, then Calegari's book.
+  swap("#p08aa", "#p08ab", at("#mk08anot"));
+  swap("#p08ab", "#p08ac", at("#mk08acredit"));
 
   // 08b: the meme asks the question, then steps aside as the blank chip fills with the narrator.
-  tl.to("#meme08b", { opacity: 0, duration: 0.3 }, at("[data-scene='08b-claude'] [data-cue='Claude#2']") - 0.5);
-  tl.to("#slot08", { opacity: 0, duration: 0.2 }, at("[data-scene='08b-claude'] [data-cue='Claude#2']"));
+  tl.to("#meme08b", { opacity: 0, duration: 0.3 }, at("[data-scene='08b-claude'] [data-cue='Claude']") - 0.5);
+  tl.to("#slot08", { opacity: 0, duration: 0.2 }, at("[data-scene='08b-claude'] [data-cue='Claude']"));
 
   // 08c, 08d.
-  tl.fromTo(["#bar1", "#bar3", "#bar7", "#bar9"], { scaleX: 0 }, { scaleX: 1, duration: 1.2, stagger: 0.2, ease: "power2.out" }, at("[data-scene='08c-limits'] .col[data-cue]") + 0.1);
-  swap("#p08ca", "#p08cb", at("#p08cb .cal") + 0.7);
-  tl.to("#meme07a", { opacity: 0, duration: 0.3 }, at("[data-scene='07a-the-squeeze'] [data-cue='size']") - 0.4);
-  tl.to("#meme08d", { opacity: 0, duration: 0.3 }, at("#p08db .big") - 0.4);
-  swap("#p08da", "#p08db", at("#mk08dm"));
+  swap("#p08ca", "#p08cb", at("#mk08cclay"));
+  tl.to("#meme08d", { opacity: 0, duration: 0.3 }, at("#p08db [data-cue='Maynard']") - 0.4);
+  swap("#p08da", "#p08db", at("#p08db img"));
 </script>

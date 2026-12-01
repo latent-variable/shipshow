@@ -1,49 +1,52 @@
-# This video's own bar
+# This video's own bar (cut 2)
 
-Every critic applies these on top of its skill. The owner asked for this one to exceed videos/kakeya-every-dimension (2026-11-30):
-its bar, and its owner's notes in its REVIEW.md, carry over here as findings when missed, and the video should be at that level or
-simpler, so a general viewer understands how remarkable this is and why it matters.
+Every critic applies these on top of its skill. Cut 2's subject is the mathematics itself, for a viewer who studied maths at
+college and has seen the headlines and the arguments: why RH and GRH matter, what the result unlocks, and how the proof works.
+Experts appear briefly, to say why a step is remarkable. The owner's notes on cut 1 (REVIEW.md, *Cut 2*) and the kakeya-every-dimension
+bar still hold where they fit.
 
 ## Truth (accuracy and grounding judge these first)
 
-- **Every number and every quote traces to `sources.md`.** A number on screen or in the voice that is not in a numbered row
-  (claims 1 to 7, V1 to V13, R1 to R8, C1 to C12) is a finding at any size. A quote must be word for word what the source row
-  quotes; a quote from a row marked **second-hand** or "summary" is blocking. Granville, Conrey, Bridson, Sarnak and Conrad are
-  never quoted or named (V2, V3).
-- **The video never claims the proof is accepted, refereed or understood.** It is "announced, checked by machines, not yet
-  read through by a mathematician" (4.21, 7.1). "Proved" without that frame, "solved", "mathematicians agree" or "the
-  hypothesis is now true" in the voice or on screen is blocking. The Lean FRO's "full confidence" is theirs, quoted as theirs.
-- **Opinion is labelled.** Maynard's "if this fully checks out", Tao's "digestion", Radziwiłł's "why?", Alpöge's account of his
-  own role and his timing remarks are said as theirs. The narrator's own judgements ("very strong", "as far as plain words can
-  go") are said as the narrator's. The timing is laid out as two dates and Alpöge's own words, and left to the viewer.
-- **The proof's idea goes no further than RO and A.** The squeeze, the floor and ceiling, the cancelling amount, the chain of
-  theta lifts and the square root are RO's (R1 to R5) and Alpöge's (2.5, 3.1). Any added mechanism is blocking.
-- **The generalized part is Dirichlet L-functions only** (1.6, 7.4); the extended and grand versions are open.
-- **Nothing about cryptography or encryption** (6.10), in voice, on screen or in the description.
-- **The narrator discloses that it is Claude, made by Anthropic**, the company Alpöge works for, and that some checks ran with
-  Claude Code (08a). Missing it, or moving it into the hook, is a finding.
-- **Computed numbers are the builder's runs** (C1 to C12) and the charts are drawn from `art/numbers.json` by `art/fill.py`;
-  the 03c curves are labelled "illustration". A chart that misstates its data is a finding.
-- **Code on screen** (06a) is two excerpts copied at the pins in `sources.md`, *Shown on screen*; grounding checks them.
+- **Every number and every quote traces to `sources.md`**, to a row in *Claims, by scene* or *Computed*. A number or quote with no
+  row is a finding at any size. A quote must be word for word what its row quotes; a row marked **summary** is never quoted.
+  Conrad's words are quoted only "as quoted by Frank Calegari"; Sarnak is never named.
+- **The mechanism goes no further than RO, ZG, A and Tao's survey**, and the traps in the math brief hold exactly:
+  - one Gram determinant, formed after each vector passes a chain of about √x theta lifts; never a squeeze repeated √x times;
+  - the ½ comes from a gain linear in m against a cost quadratic in m; not from symmetry or a square root inside the determinant;
+  - the bound is one-sided, on a sum over inert primes; no hypothesis is assumed for the twists (d is chosen after the bound);
+  - the main term h is never computed, and no Gram entry is;
+  - the lemniscate sine is an illustration only; the CM prediction is a minimum; split primes can divide other A_n;
+  - the Gram determinant is the shortened proof's object; "where the length lies" is said of the shortened development only;
+  - GRH is for Dirichlet L-functions only; Hooley's Artin stays conditional;
+  - the simple proof of Deligne's theorem is Maynard's and Alpöge's claim, with no write-up; it is said as theirs;
+  - the C(20,10) example is Erdős's version of Chebyshev's principle, and the screen says so.
+- **Builder's glosses are glosses.** The side-by-side of q/m + m and x/m + m, the y² = x³ + 1 example, the tower of results, the
+  gain-and-cost plot, the box and the h schematic are the builder's pictures; each is labelled "illustration", "schematic" or
+  "computed" on screen when a viewer could take it for data.
+- **"If this proof stands."** The video never says the proof is refereed, accepted or understood. Consequences are said as what
+  "stops being conditional" if it stands. "Proved" for the Lean check is fine; "solved", "mathematicians agree" are blocking.
+- **The narrator discloses that it is Claude, made by Anthropic**, the company Alpöge works for (08b), and that some checks ran
+  with Claude Code. Not in the hook.
+- **Code on screen** (06-lean): two lines of Mathlib at the pin in `sources.md`; grounding checks them.
+- **Nothing about cryptography.**
 
 ## Teaching (clarity, engagement and pacing judge these)
 
-- **The hook is the problem and the strangeness in the first thirty seconds**: a famous old problem about the primes, a proof
-  as seventeen million lines, checked by machines, read by no one. The AI disclosure is not the hook.
-- **No term the viewer never got.** Prime, average, wobble, square root, function, zero, complex number (as a point on a map),
-  the line, Lean, axiom, kernel and Mathlib are each said in everyday words before they are used. A term used before it is
-  explained is a finding.
-- **No leaps.** The step from "the primes wobble" to "the zeros sit on a line" is shown (the waves rebuild the staircase in
-  03a, the line and the wobble tied in 03c); the squeeze is performed on one number before it is scaled up.
-- **The pictures are the ideas**: the waves climbing the staircase (03a), the zeros on the map (03b), the vise closing on a
-  number (07, 07a), the stack of paper for the joke (05b), the magnifying glass over the lines (01). An idea that is only said
-  is a finding.
-- **Fun, plainly**: jokes from the facts said straight (zero percent of infinity; "big number"; Mathlib's million-dollar comment;
-  Claude explaining Claude), never slang or a label that tells the viewer how to feel. A stretch over about forty seconds with no
-  joke, picture gag or turn is an engagement finding, except in the trust act, where caveats come first.
-- **Each act has its own feel**: a wordless title card, its own colours and its own calm bed (`duck: 1`, low volume). An act
-  that looks or sounds like its neighbour is a finding.
-- **The ending answers the title's question** (where it stands today) and hands the viewer the open question.
-- **Names sound right**: Alpöge, Radziwiłł, Chebyshev, Pafnuty, Mathlib, Sernau, Rubinstein. Check the voice step's LISTEN lines
-  and the packet's *Second listen*.
+- **The viewer studied maths at college.** Complex numbers, derivatives, a polynomial's roots, log and square root need no
+  definition. Multiplicity, a finite field (as clock arithmetic), inert primes, complex multiplication, a Gram determinant and a
+  theta lift are each said in plain words when first used (a theta lift is named as a step in a chain, and that is enough). A term
+  used before it is explained, or explained to a level below this viewer, is a finding.
+- **The pictures carry the explanation.** Stepanov's roots of order m, the degree count and q/m + m with its minimum at √q; the
+  Chebyshev floor and ceiling and the rounding slivers; A₁₇'s factor bar with the predicted exponents; the box with its ceiling and
+  floor and the main term cancelling; the chain with its counter, the cost rising like m², x/m + m meeting at √x beside Stepanov's;
+  "bound first, d chosen after" in 07g. An idea that is only said is a finding.
+- **One idea per beat**, arriving as the voice names it.
+- **Engagement**: memes sparingly, about one per act (nine in about twenty minutes), at least one that moves; between them, a new
+  picture, a turn or a computed check landing (the factor bar, the curve meeting its minimum) is what holds this viewer. A stretch
+  over about forty seconds with nothing new on screen is a finding.
+- **Each act has its own feel**: a card or a slam, its own colours and calm bed (`duck: 1`, low volume).
+- **Faces**: every person the script names is shown, by an openly licensed photo or a name card, never a borrowed image. Small
+  photos are shown small.
+- **Names sound right**: Alpöge, Erdős, Stepanov, Deligne, Weil, Kontorovich, Calegari, Granville, Saha, Hooley, Cramér, Lean,
+  Mathlib. Check the voice step's LISTEN lines and the packet's *Second listen*.
 - **No overlaps or clipping**: no text over text or over a picture unless a scene means it, and every label inside the frame.
