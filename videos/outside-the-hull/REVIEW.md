@@ -125,3 +125,33 @@ that mislabelled a result (below).
 Every decline rests on one of these: the owner fixed the narrator's speed at 1.0; the owner dropped memes from the last
 explainer; the owner asked for what was built on the paper and for the criticism; the subject chooses the verdict act and the
 closing band.
+
+## Re-checks past the cap
+
+**Accuracy: pass, 0 blocking, 0 major, 2 minor (Opus, the changed scenes only).** accuracy-27 and accuracy-28 are fixed; both
+Lichtman cards match the source word for word. The two new minors are fixed: six check marks on the papers in 08c could read
+as six verified results and now say "claimed" (accuracy-29); a `sources.md` row still said "a known limit" (accuracy-30).
+
+**Visuals: pass, 0 blocking, 0 major, 3 minor (Sonnet, the changed scenes only).** visuals-r3-1 to r3-4 are fixed. Accepted, all
+minor: two beats that are a chip on a quiet frame (the date in 02c, the Lean line in 07da), a grid label crossing the shadow
+line during the rotation in 05b, and top-heavy layouts. The critic did not open 02c, 04aa or 07f; the builder (Fable) looked at
+02c's two cards and 08c's six tiles in the frames, which is a builder's glance and not a critic's verdict.
+
+Clarity, pacing and engagement each failed round 3 on one major (the Lean line; the Lichtman card), fixed after the round and
+not re-run: the cap was reached and neither is on the floor. They are recorded as fixed, not as passed.
+
+Narration: 35 scenes, 361 sentences, 1,770 s (29:30). Hear-back flags one take at 97% (02b, the Euler sentence); the second
+listen flags only the letters x and y in 03c, which are site names. Nobody has listened by ear.
+
+Critic spend: about 1.6M tokens in round 1, 1.7M in round 2, 1.6M in round 3 and 0.3M for the two re-checks.
+
+## The upload package: pass with fixes
+
+A fresh package critic (Sonnet) failed the first package on 0 blocking, 4 major, 6 minor; facts, chapters, the quote and the
+credits held. Fixed: the titles repeated the thumbnails' words (the lead title now names the tensor paper and the 9/4 claim);
+thumbnail A's band was not the hull of its dots and its speed lines stated "outside" as fact; thumbnail C did not show the
+topic; the description announced itself. Also fixed: "in the plane" on half the band, "I could not find a published check",
+the voice named as synthetic in the credits, Euler's picture credited as a painting. Not re-judged after the fixes.
+
+Final render: `out/outside-the-hull.mp4`, 1,770 s (29:30), -14.61 LUFS integrated. `npm run check` passes and `npm run overlaps`
+finds none.

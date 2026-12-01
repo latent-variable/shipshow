@@ -138,3 +138,19 @@ builder computed (*Computed*).
 - Thomas Wolf's reply on X: read only as a search snippet.
 - Terence Tao has not commented on this paper in anything found; the video says "on Terence Tao's blog, a guest post", never "Tao said".
 - Lichtman's affiliation: not confirmed from a primary page, so the video says only "the number theorist".
+
+## Voice, music, photos and captures
+
+`fable-styled`: Kokoro-82M's voice bm_fable (Apache 2.0) as the reference clip, cloned and performed by Fish Audio Drama 3 (Fish
+Audio Community License); a synthetic voice with no person behind it. Credit: "Narration: Kokoro-82M voice bm_fable (Apache 2.0),
+performed by Fish Audio Drama 3 (built with Fish Audio)." The narration says it is Claude (08d). Music: the calm beds made for
+riemann-claude with ACE-Step 1.5, levelled; checked for singing with faster-whisper (no words heard).
+
+Photos (Wikimedia Commons, through the build's licence gate): Leonhard Euler, portrait by Jakob Emanuel Handmann, public domain,
+https://commons.wikimedia.org/wiki/File:Leonhard_Euler.jpg; Volker Strassen, photo by David Eppstein, CC BY-SA 3.0,
+https://commons.wikimedia.org/wiki/File:Strassen_Knuth_Prize_lecture.jpg; Scott Aaronson, photo by Easy n, public domain,
+https://commons.wikimedia.org/wiki/File:Scott_Aaronson.jpg. Lichtman, Guillen, Lozano-Robledo and Williams have name cards: no
+freely licensed photo was found, and no face was generated.
+
+Captures (real pages, 2026-12-01, never committed): the paper's README and the repository README on github.com/openai/math;
+Guillen's post on terrytao.wordpress.com; the community page on mathcommunity.github.io.

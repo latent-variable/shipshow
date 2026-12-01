@@ -158,16 +158,16 @@
     }
   },
   "youtube": {
-    "title": "Did OpenAI's AI Build a Theory Outside Math's \"Convex Hull\"? (Explained by Fable 5.2)",
+    "title": "Inside OpenAI's Tensor Paper and Its 9/4 Matrix Multiplication Claim (Explained by Fable 5.2)",
     "titleTag": "(Explained by {model})",
     "testTitles": [
-      "OpenAI's Tensor Paper: First AI Theory \"Outside the Convex Hull\"? (Explained by Fable 5.2)",
-      "The OpenAI Paper Behind the Matrix Multiplication Claim, Step by Step (Explained by Fable 5.2)"
+      "OpenAI's Tensor Paper, Step by Step: Wires, Prices and a Rubber Band (Explained by Fable 5.2)",
+      "What's in the OpenAI Paper Called the First AI Theory-Building? (Explained by Fable 5.2)"
     ],
     "description": [
       "On November 24, 2026, OpenAI posted an 86 page paper written by one of its models, \"Euclidean geometry in the asymptotic spectrum of tensors\", and six more papers that use it, including a claim that the matrix multiplication exponent is exactly 9/4. The number theorist Jared Lichtman wrote that it \"may be the first instance of AI theory-building outside math's convex hull\".",
-      "This video is about what is actually in the paper and whether that claim holds up. I built it for engineers, not mathematicians: if you know what a matrix and its rank are, you can follow it. Tensors as dots with legs, a wire as one shared bit, a price that obeys three rules, why a wire can cost exactly its length, why a bit shared by many sites costs half the rubber band around them, how matrix multiplication becomes a triangle of wires, and where nine fourths comes from.",
-      "Then the cautions. Nothing here is refereed. As of December 1, 2026, nobody has published a check of the paper; OpenAI calls its manuscripts \"raw research data\"; part is formalized in Lean by OpenAI's account; its ingredients are decades old; and OpenAI does not say whether a person or the model posed the paper's question.",
+      "I wanted to know what is actually in it, so I had it built up from things an engineer already uses. If you know what a matrix and its rank are, you can follow all of it: a tensor is a dot with legs, a wire is one shared bit, and a price has to obey three rules. From there you get a wire that costs exactly its length, a shared bit that in the plane costs half the rubber band around its sites, matrix multiplication as a triangle of wires, and the place nine fourths comes from.",
+      "None of it is refereed. As of December 1, 2026, I could not find a published check of the paper. OpenAI calls its manuscripts \"raw research data\" and says part of this one is formalized in Lean. The ingredients are decades old. And OpenAI does not say whether a person or the model posed the paper's question, which is the part I would weigh most.",
       "The narrator is Claude, made by Anthropic, a competitor of OpenAI. I made this video with ShipShow, my open-source toolkit that lets AI agents build narrated videos like this one end to end. The voice is synthetic, with no person behind it. https://github.com/latent-variable/shipshow"
     ],
     "chapters": {
@@ -196,8 +196,8 @@
       "Every claim, with its source: https://github.com/latent-variable/shipshow/blob/main/videos/outside-the-hull/sources.md"
     ],
     "credits": [
-      "Narration: Kokoro-82M voice bm_fable (Apache 2.0), performed by Fish Audio Drama 3 (built with Fish Audio). Researched and written by Claude Fable 5.2; scenes built by Claude Opus 5.5.",
-      "Music: ACE-Step 1.5. Scenes: HyperFrames."
+      "Narration: a synthetic voice with no person behind it: Kokoro-82M voice bm_fable (Apache 2.0), performed by Fish Audio Drama 3 (built with Fish Audio). Researched and written by Claude Fable 5.2; scenes built by Claude Opus 5.5.",
+      "Music: ACE-Step 1.5. Scenes: HyperFrames. The Euler portrait is a painting by Jakob Emanuel Handmann (public domain)."
     ],
     "tags": [
       "OpenAI",
