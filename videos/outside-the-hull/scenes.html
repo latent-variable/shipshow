@@ -2253,9 +2253,9 @@
     tl.to(tiles[1].r, { attr: { stroke: GOLD, "stroke-width": 6 }, fill: "rgba(255,214,107,0.2)", duration: 0.3 }, tt);
     // Each site picks its part of product 2.
     const pick = (p, s1, t, dx) => { const g = tagBox(s, p[0] + dx, p[1] - (p === C ? 40 : 90), s1, INK, 38); show(g, t); return g; };
-    pick(A, "a, row 1 col 2", T("mk07bfirst"), -120); pick(B, "b, row 2 col 1", T("mk07bsecond"), 120); pick(C, "adds into c, row 1 col 1", T("mk07bthird"), -330);
+    pick(A, "a, row 1 col 2", T("mk07bfirst"), -120); pick(B, "b, row 2 col 1", T("mk07bsecond"), 120); pick(C, "adds into c, row 1 col 1", T("mk07bthird"), 340);
     const tp = T("mk07bpick");
-    [[A, -100, 0], [B, 100, 0], [C, 130, 0]].forEach(([p, dx, dy], k) => { const x = p[0] + dx, y = p[1] + dy, g = mk("g", {}, s); mk("path", { d: gearPath(x, y, 26), fill: MUTED }, g); mk("circle", { cx: x, cy: y, r: 9, fill: "#1b2723" }, g); show(g, tp + k * 0.15); });
+    [[A, -100, 0], [B, 100, 0], [C, -130, 0]].forEach(([p, dx, dy], k) => { const x = p[0] + dx, y = p[1] + dy, g = mk("g", {}, s); mk("path", { d: gearPath(x, y, 26), fill: MUTED }, g); mk("circle", { cx: x, cy: y, r: 9, fill: "#1b2723" }, g); show(g, tp + k * 0.15); });
     const lw = txt({ x: 810, y: 800, "text-anchor": "middle", style: "font-size: 32px" }, "the picking: local work at each site", s); show(lw, tp + 0.3);
     tl.fromTo(hub, { scale: 1 }, { scale: 1.15, svgOrigin: `${G[0]} ${G[1]}`, duration: 0.3, yoyo: true, repeat: 1, immediateRender: false }, T("mk07bshare"));
     // A label with 8 values, then 7, then r.
