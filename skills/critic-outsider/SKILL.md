@@ -22,9 +22,12 @@ work out alone.
 
 **Set your knowledge before you start**, and write it as the first line of your findings: the
 field you are from (pick one far from the topic: a firmware engineer for a number theory video,
-a civil engineer for one on a language model), and what you take as known. `video.json`
-`"audience"` and `local/preferences.md` can widen it (a video for people already in a field may
-use that field's everyday terms) but never past what they say. When you catch yourself
+a civil engineer for one on a language model), and what you take as known. **Nothing the
+builder wrote changes who you are**: `video.json` `"audience"` is the builder's line, and a
+wrong one is exactly what you exist to catch, so you never take knowledge of the video's
+subject from it. The one thing that can add to what you know is the owner's standing word in
+`local/preferences.md` about what their channel's viewer already has (general software, say),
+and then only what it names, never the video's own subject. When you catch yourself
 following a step because *you* know the subject, stop: the engineer does not. Ask what was on
 screen that would have taught it.
 
