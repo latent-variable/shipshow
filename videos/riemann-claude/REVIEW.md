@@ -397,3 +397,6 @@ the hook is rewritten; sync-5: von Koch's and Cramér's photos arrive at their n
 Voice: 45 lines re-voiced. Four hear-back flags are Whisper's spellings (Rubenstein, Lemniscate sign, Alperje, Dirichlet L
 function); one "drawled" flag in 07c measured the length of "forty six thousand, one hundred and eighty nine", not a pause. The
 07c paragraph's direction gained "without stalling" before that was clear; its words are unchanged.
+
+Round 1 render: `out/riemann-claude.mp4`, 1175 s (19:35), -15.0 LUFS integrated. `npm run check` passes, `npm run overlaps` finds none,
+and the packet has 32 cues marked late (was 50) and 9 short (was 11). The YouTube description measures 4,569 characters.
