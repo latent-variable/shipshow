@@ -1,0 +1,7 @@
+[clear, reasoning it through] How many solutions should there be? For each x, the right side is some number on the clock. About half the time it's a perfect square, and then two values of y work. The other half, none do. So for a clock of size q, you'd expect about q solutions.
+
+[clear, showing the data] With seven, we got eleven. With a clock of 101, there are 99. Try prime after prime, and the count wobbles around q. It's coin flips again.
+
+[clear, landing the parallel] And the wobble has a limit. For curves like this one, it's never more than twice the square root of q. Helmut Hasse proved that in the 1930s. In the 1940s, André Weil proved the matching bound for every curve, and in 1974 Pierre Deligne proved the analogue for smooth projective varieties of any dimension.
+
+[quiet, turning to the real question] So in this smaller world, the Riemann hypothesis is a theorem. What matters for us is how it can be proved.

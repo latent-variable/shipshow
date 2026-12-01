@@ -1,0 +1,11 @@
+[clear, the same bookkeeping as before] But like deep roots, a long chain isn't free. Each lift also brings error terms the divisibility doesn't pay for, and across the chain they pile up like m squared. They have to fit inside a budget of about x, where x is how far out we're counting.
+
+[clear, two formulas side by side] In counting terms, the error looks like x over m, plus m. Put it next to Stepanov's: q over m, plus m. It's the same shape, so it has the same minimum: m equals the square root of x, and an error the size of the square root of x.
+
+[clear, one concrete case] For x equal to a million, that's a chain of about a thousand lifts, and an error on the scale of a thousand.
+
+[slow and firm, the conclusion] An error that small leaves no room for a zero to the right of real part one half. The zeros come in mirror pairs across that line, so none can sit to the left either. That's the Riemann hypothesis.
+
+[thoughtful, a note on how delicate it is] And the balance is delicate. Had the cost come out as m squared instead of m, the same calculus would stop at two thirds. Alpöge's note says that's where you'd expect it to stop.
+
+[amused, sharing a lovely aside] He also writes that the length of the chain, the square root of x, was Claude's suggestion. Then he adds: "And yet, what else could it be?"

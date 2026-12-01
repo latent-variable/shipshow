@@ -1,7 +1,0 @@
-[clear, raising the stakes] One number still isn't enough. So in the shortened proof, the squeeze runs on a volume instead: many vectors, built from these functions, and the squared volume of the box they span, a Gram determinant.
-
-[clear, pointing at each side of the box] The box gets a ceiling and a floor. First, the guaranteed divisibility is divided out of every vector, so the vectors come out shorter. The ceiling is old and simple: a box is no bigger than the product of its side lengths, and shorter sides mean a lower ceiling. The floor is the higher-dimensional version of "a whole number that isn't zero is at least one".
-
-[quietly amazed] Both are measured against the same enormous quantity. It sits on both sides, and cancels, without anyone ever computing it.
-
-[clear, naming what is left] What's left is thin: the ceiling can't drop below the floor, so the surplus of divisibility divided out can't exceed a few small terms. And that surplus is what measures the error in the sum over inert primes.

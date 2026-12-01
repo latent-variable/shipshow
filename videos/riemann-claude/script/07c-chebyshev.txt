@@ -1,7 +1,0 @@
-[curious, inviting the viewer to try one number] The cap comes from a principle Pafnuty Chebyshev used in 1850: a number divisible by many primes can't be small.
-
-[clear and steady, walking through the arithmetic without stalling] Take Paul Erdős's version of it. Choose ten things out of twenty: 184,756 ways. Every prime between ten and twenty divides it, so 11 times 13 times 17 times 19, which is 46,189, fits inside it. And it's at most four to the tenth, about a million. Too many big primes, and their product would burst through. It's a squeeze: divisibility pushes the number up, its size holds it down, and the primes are capped from above.
-
-[clear, then candid about the flaw] That never reached the hypothesis, and the reason is rounding. To count how often three divides a hundred factorial, add a hundred over three, rounded down, then a hundred over nine, rounded down, and so on. The smooth answer is fifty. The rounded one is 48.
-
-[clear, landing the problem] Each rounding loses a sliver, once for every power of every prime, and the slivers add up to as much as the effect being measured. So Chebyshev's method traps the prime count between two multiples of x, and no closer.

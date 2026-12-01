@@ -1,0 +1,7 @@
+[clear, explaining a new idea gently] Riemann's move was to let the power s be a complex number, with a real part and an imaginary part. If you've met phasors, you already know what that does. A whole number raised to a complex power is an arrow. The real part of s sets the arrow's length. The imaginary part sets its angle.
+
+[clear, watching the arrows] So zeta adds up arrows, tip to tail. Change s, and every arrow shrinks or turns, and the total moves.
+
+[clear, honest about a catch] One catch: the sum only settles down when the real part of s is bigger than one. But there's only one way to extend the function to the rest of the plane and keep it differentiable. It works everywhere except the single point s equals one, and that extension is what mathematicians mean by zeta.
+
+[intrigued] A zero is an input where the extended function comes out to exactly zero.

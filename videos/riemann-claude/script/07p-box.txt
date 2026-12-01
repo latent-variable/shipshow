@@ -1,0 +1,7 @@
+[clear, raising the stakes] One number still isn't enough to run the squeeze. So the shortened proof squeezes a volume instead. Here's the idea in two dimensions.
+
+[patient, drawing it] Take two arrows with whole-number coordinates: six, three. And two, four. They span a parallelogram, and its area is a determinant: six times four, minus three times two. Eighteen.
+
+[clear, three facts one at a time] Three things are true of that area. A ceiling: it's never more than the product of the two lengths, which here is thirty. A floor: it's a whole number, and it isn't zero, so it's at least one. And divisibility: the first arrow is three times a shorter arrow, two, one. So three divides the area.
+
+[building, the squeeze reappearing] Now divide that three out. The arrow gets shorter. The area drops to six, and the ceiling drops from thirty to ten. But the floor hasn't moved: the area is still a whole number that isn't zero. The more divisibility you pull out, the lower the ceiling falls, and it can never fall below the floor. So the divisibility is capped. It's Chebyshev's squeeze, in a box.

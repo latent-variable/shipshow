@@ -1,0 +1,5 @@
+[clear, setting up a prediction] Here's the payoff. A theorem guarantees a minimum number of times each inert prime, each prime of the form four k plus three, divides these numbers. For the seventeenth derivative, the guarantee is: three, at least six times. Seven, at least twice. Eleven, at least once.
+
+[clear, checking the prediction against a number] The seventeenth derivative is an eleven digit number. Factor it. Three to the sixth. Seven squared. Eleven. There they are. And five and thirteen, the primes that split, don't divide this one at all.
+
+[clear, landing the point] The guarantee is rounded once per prime, not once for every power of every prime. That's the sliver Chebyshev couldn't afford. And it's the missing dictionary entry starting to appear: a way to force divisibility, at the inert primes.

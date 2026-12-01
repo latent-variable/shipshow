@@ -2,4 +2,4 @@
 
 [curious, leaning in] There's a place where the same square root was proved long ago: curves over finite fields. It was later proved again with a simple trick: force a polynomial to vanish many times over. Over the whole numbers, that trick had no obvious meaning. Levent Alpöge says it's something like differentiating whole numbers.
 
-[warm, quietly confident] This month, Alpöge, working with Claude, posted a proof that finds a meaning for it, and proof checkers have accepted it. Here's how it works.
+[warm, quietly confident] This month, Alpöge, working with Claude, posted a proof that finds a meaning for it, and proof checkers have accepted it. Here's how it works, built up one piece at a time. If you remember some calculus, you can follow every step.

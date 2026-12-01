@@ -1,3 +1,3 @@
-[storyteller, warm, setting a scene from long ago] In 1859, Bernhard Riemann wrote a paper about counting primes. He used the zeta function: add up one over every whole number, each raised to a power s.
+[storyteller, warm, setting a scene from long ago] In 1859, Bernhard Riemann wrote a paper about counting primes. His tool was the zeta function, and it's simple to write down. Pick a power, called s. Then add up one over every whole number raised to that power.
 
-[delighted, revealing a surprising connection] Euler had shown that the same sum can be written as a product over all the primes, so it secretly knows about them.
+[clear, trying one value] Try s equals two. One, plus a quarter, plus a ninth, plus a sixteenth, and on forever. The total settles at about 1.645, which Euler showed is pi squared over six.

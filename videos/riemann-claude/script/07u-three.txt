@@ -1,0 +1,1 @@
+[measured, honest about where the weight is] What we've skipped is three theorems: the vectors are short, there are enough of them, and the floor holds. Rubinstein calls the floor the hard part; it uses the deepest tools in the proof. In the shortened proof, those three theorems are where the length of the code lies.

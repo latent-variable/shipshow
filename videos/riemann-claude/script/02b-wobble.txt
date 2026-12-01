@@ -1,5 +1,3 @@
 [curious, zooming in on a small discrepancy] Look closer, and the real count wobbles around that curve. That wobble is the whole question.
 
 [clear, posing the real question as a statement] The hypothesis says it stays on the scale of the square root of how far you've counted. Up to a million, that's about a thousand, and the real wobble is 130.
-
-[warm, landing the payoff] If the hypothesis is true, the primes stay that tame forever.

@@ -1,0 +1,5 @@
+[clear, looking ahead] The proof uses a cousin of that grid, built from the square root of minus d, for a prime d it gets to choose. It counts only the inert primes, because those are where it can force divisibility, as we'll see.
+
+[clear, reassuring] Counting only those loses nothing that matters: a zero of zeta off the line still shows up in the inert-prime sum, making it swing. The one catch is that each choice of d brings its own L-functions, cousins of zeta with zeros of their own, and those show up too. We'll come back to them.
+
+[clear, restating the target] So the target is now an upper bound, on a sum over inert primes.

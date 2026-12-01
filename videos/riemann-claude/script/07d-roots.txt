@@ -1,0 +1,7 @@
+[clear and steady, a craftsman laying out tools] Step two: the trick. In 1969, Sergei Stepanov found a way to get that square root using little more than polynomials. It rests on two facts you already know.
+
+[clear] Fact one. A polynomial can't have more roots than its degree. A cubic crosses zero at most three times.
+
+[clear, a little slower] Fact two. Roots can be deep. At a double root, the graph touches zero and turns back, and that one root uses up two of the degree. A triple root uses three. And a root of order m uses up m. Order m means the value and the first m minus one derivatives are all zero there.
+
+[clear, drawing the consequence] Put the two together. If every root of a polynomial has order m, the number of roots is at most the degree divided by m. The deeper the roots, the fewer can fit.
