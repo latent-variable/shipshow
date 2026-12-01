@@ -128,6 +128,7 @@
   .hblock.s { padding: 0 24px; background: var(--card); border: 2px solid var(--line); font-size: 40px; }
   .hblock .x { position: absolute; left: -10px; right: -10px; top: 44px; height: 7px; background: var(--bad); transform-origin: left center; }
   .eqrow { display: flex; align-items: center; gap: 18px; }
+  #p07eb .eqrow { width: 1300px; }
   .eqrow .lab { width: 190px; font-size: 38px; font-weight: 800; text-align: right; }
   .legend { display: flex; gap: 34px; font-size: 30px; font-weight: 700; }
   .legend i { display: inline-block; width: 40px; height: 6px; border-radius: 3px; vertical-align: middle; margin-right: 10px; }
@@ -189,7 +190,7 @@
       </div>
       <svg width="1400" height="230" viewBox="0 0 1400 230" data-cue="130" data-anim="fade">
         <rect x="100" y="40" width="1200" height="70" rx="10" fill="none" stroke="var(--ink)" stroke-width="4" stroke-dasharray="14 10" data-cue="hypothesis" data-anim="fade"/>
-        <text class="lbl" x="1300" y="30" text-anchor="end" data-cue="hypothesis" data-anim="fade">room the hypothesis allows: about √x, 1,000</text>
+        <text class="lbl" x="1300" y="22" text-anchor="end" data-cue="hypothesis" data-anim="fade">room the hypothesis allows: about √x, 1,000</text>
         <rect x="100" y="40" width="156" height="70" rx="10" fill="var(--accent)"/>
         <text class="lbl" x="100" y="160" style="fill: var(--accent)">the real wobble: 130</text>
         <text class="lbl" x="700" y="215" text-anchor="middle" data-cue="Why" data-anim="pop" style="font-size: 56px">Why so little?</text>
@@ -207,7 +208,7 @@
           <svg id="curve01" width="340" height="340" viewBox="0 0 420 420"></svg>
           <div class="chip violet" style="font-size: 34px">curves over finite fields <small>the square root: proved</small></div>
         </div>
-        <div class="col" style="align-items: center; gap: 12px" data-cue="vanish" data-anim="fade">
+        <div class="col" style="align-items: center; gap: 12px" data-cue="trick" data-anim="fade">
           <svg id="pm0" width="360" height="196" viewBox="0 0 440 240"></svg>
           <div class="chip violet" style="font-size: 34px; white-space: normal; max-width: 380px; text-align: center">force a polynomial to vanish many times</div>
         </div>
@@ -305,7 +306,6 @@
         <div class="math" style="font-size: 60px" data-cue="add" data-anim="up">ζ(<i>s</i>) = <span class="frac"><span>1</span><span>1<sup><i>s</i></sup></span></span> + <span class="frac"><span>1</span><span>2<sup><i>s</i></sup></span></span> + <span class="frac"><span>1</span><span>3<sup><i>s</i></sup></span></span> + …</div>
         <div class="chip pink" data-cue="zeta" data-anim="left">the zeta function</div>
         <div class="math" style="font-size: 50px; color: var(--accent)" data-cue="Euler" data-anim="up">= <span class="frac"><span>1</span><span>1 − 2<sup>−<i>s</i></sup></span></span> × <span class="frac"><span>1</span><span>1 − 3<sup>−<i>s</i></sup></span></span> × <span class="frac"><span>1</span><span>1 − 5<sup>−<i>s</i></sup></span></span> × …</div>
-        <div class="src" data-cue="product" data-anim="fade">a product over all the primes (Euler)</div>
       </div>
     </div>
   </div>
@@ -391,11 +391,11 @@
       <circle cx="775" cy="379.7" r="13" fill="var(--accent-3)" data-cue="found" data-anim="pop"/><text x="850" y="389" data-cue="found" data-anim="fade">30.4</text>
       <circle cx="775" cy="348.3" r="13" fill="var(--accent-3)" data-cue="found" data-anim="pop"/><text x="850" y="358" data-cue="found" data-anim="fade">32.9</text>
       <g data-cue="ever" data-anim="stagger"><circle cx="775" cy="290" r="11" fill="var(--accent-3)"/><circle cx="775" cy="248.6" r="11" fill="var(--accent-3)"/><circle cx="775" cy="218.5" r="11" fill="var(--accent-3)"/><circle cx="775" cy="160" r="11" fill="var(--accent-3)"/><circle cx="775" cy="137.8" r="11" fill="var(--accent-3)"/><circle cx="775" cy="80" r="11" fill="var(--accent-3)"/><circle cx="775" cy="40" r="11" fill="var(--accent-3)"/></g>
-      <text x="775" y="-8" text-anchor="middle" data-cue="half" data-anim="fade">½</text>
+      <text x="775" y="-8" text-anchor="middle" style="font-size: 40px" data-cue="half" data-anim="fade">1/2</text>
     </svg>
     <div class="col" style="width: 580px">
       <div class="chip pink" data-cue="interesting" data-anim="left">the interesting zeros <small>in a narrow strip</small></div>
-      <div class="chip pink" data-cue="half" data-anim="grow">all on one line <small>half a step east: real part ½</small></div>
+      <div class="chip pink" data-cue="half" data-anim="grow">all on one line <small>half a step east: real part 1/2</small></div>
       <div class="chip" style="font-size: 44px" data-cue="Every#2" data-anim="fade">all of them?</div>
     </div>
   </div>
@@ -484,7 +484,7 @@
       </div>
       <div class="pcard" style="width: 800px; min-height: 380px" data-cue="Gaps" data-anim="up">
         <div class="col" style="gap: 14px; flex: 1">
-          <div class="math" style="font-size: 44px; color: var(--accent); white-space: normal">gaps: <i>p</i><sub style="font-size: 0.55em">n+1</sub> − <i>p</i><sub style="font-size: 0.55em">n</sub><br>= O(√<i>p</i><sub style="font-size: 0.55em">n</sub> log <i>p</i><sub style="font-size: 0.55em">n</sub>)</div>
+          <div class="math" style="font-size: 44px; color: var(--accent); white-space: normal">gap after <i>p</i>:<br>O&#8202;(√<i>p</i> · log <i>p</i>)</div>
         </div>
         <figure class="ss-portrait ss-portrait-gray" data-commons="File:Harald Cramér.jpeg" data-cue="Harald" data-anim="pop" style="--portrait-height: 280px"><figcaption>Harald Cramér</figcaption></figure>
       </div>
@@ -519,11 +519,11 @@
   <div class="phase" id="p04bc">
     <div class="stage" style="gap: 30px">
       <div class="big center" style="font-size: 54px" data-cue="sounds" data-anim="fade">nothing to do with zeros?</div>
-      <div class="card center" data-cue="divisors" data-anim="up"><div class="math" style="font-size: 58px">σ(<i>n</i>) &lt; e<sup>γ</sup> · <i>n</i> · ln ln <i>n</i> &nbsp;for every <i>n</i> &gt; 5040</div><div class="src" style="margin-top: 10px">σ(n): the sum of the divisors of n; γ ≈ 0.577</div></div>
+      <div class="card center" data-cue="divisors" data-anim="up"><div class="math" style="font-size: 58px">σ(<i>n</i>) &lt; e<sup>γ</sup> · <i>n</i> · ln ln <i>n</i>, &nbsp;<i>n</i> &gt; 5040</div><div class="src" style="margin-top: 10px" data-cue="total" data-anim="fade">σ&#8202;(n): the sum of the divisors of n; γ ≈ 0.577</div></div>
       <div class="row" style="gap: 30px">
         <div class="namecard" style="width: auto; min-height: 0; padding: 18px 40px" data-cue="Guy" data-anim="up"><b>Guy Robin, 1984</b></div>
       </div>
-      <div class="chip pink" style="font-size: 44px" data-cue="exactly" data-anim="grow">true for every n &gt; 5040 ⇔ the Riemann hypothesis</div>
+      <div class="chip pink" style="font-size: 44px" data-cue="exactly" data-anim="grow">this bound ⇔ the Riemann hypothesis</div>
     </div>
   </div>
   <i class="mk" id="mk04bsounds" data-cue="sounds" data-anim="fade"></i>
@@ -581,7 +581,7 @@
     <div class="stage" style="gap: 28px">
       <pre class="ss-code" style="font-size: 28px; max-width: 1700px" data-source="Mathlib/NumberTheory/LSeries/RiemannZeta.lean" data-ranges="185-186" data-cue="statement" data-anim="up">def RiemannHypothesis : Prop :=
   ∀ (s : ℂ) (_ : riemannZeta s = 0) (_ : ¬∃ n : ℕ, s = -2 * (n + 1)) (_ : s ≠ 1), s.re = 1 / 2</pre>
-      <div class="chip good" style="font-size: 42px" data-cue="exactly" data-anim="grow">✓ exactly Mathlib's statement <small>every zero of ζ except −2, −4, −6 …: real part ½</small></div>
+      <div class="chip good" style="font-size: 42px" data-cue="exactly" data-anim="grow">✓ exactly Mathlib's statement <small>every zero of ζ except −2, −4, −6 …: real part 1/2</small></div>
     </div>
   </div>
   <div class="phase" id="p06c">
@@ -703,7 +703,7 @@
       <div class="legend">
         <span data-cue="error" data-anim="fade"><i style="background: var(--ff)"></i>q / m: the overshoot</span>
         <span data-cue="plus#2" data-anim="fade"><i style="background: var(--bad)"></i>m: the price</span>
-        <span data-cue="plus#2" data-anim="fade"><i style="background: var(--accent)"></i>their sum: the error, the wobble</span>
+        <span data-cue="plus#2" data-anim="fade"><i style="background: var(--accent)"></i>their sum: the error bound, the wobble's size</span>
       </div>
       <svg id="bal07" width="1240" height="470" viewBox="0 0 1240 470" data-cue="error" data-anim="fade">
         <line class="ax" x1="40" y1="420" x2="1200" y2="420"/><line class="ax" x1="40" y1="20" x2="40" y2="420"/>
@@ -743,10 +743,10 @@
         <div class="big center" style="font-size: 48px" data-cue="old" data-anim="fade">an old fact and a choice</div>
         <svg id="landau07" width="1000" height="440" viewBox="0 0 1000 440">
           <line class="ax" x1="0" y1="220" x2="1000" y2="220"/>
-          <path id="lwave07" fill="none" stroke="var(--bad)" stroke-width="5"/>
+          <path id="lwave07" fill="none" stroke="var(--accent-3)" stroke-width="5"/>
           <path id="lceil07" fill="none" stroke="var(--ink)" stroke-width="6"/>
           <text class="lbl" x="990" y="40" text-anchor="end" data-cue="cap" data-anim="fade">a one-sided cap: about √x</text>
-          <text class="lbl" x="10" y="420" style="fill: var(--bad)" data-cue="push" data-anim="fade">a zero off the line: swings both ways</text>
+          <text class="lbl" x="10" y="420" style="fill: var(--accent-3)" data-cue="push" data-anim="fade">a zero off the line: swings both ways</text>
           <text x="10" y="40">illustration</text>
         </svg>
         <div class="chip" style="font-size: 40px" data-cue="enough" data-anim="grow">capping the upward swings is enough</div>
@@ -770,7 +770,7 @@
       <div class="math" style="font-size: 84px" data-cue="cousin" data-anim="up">ℚ(√−<i>d</i>)</div>
       <div class="chip" style="font-size: 42px" data-cue="cousin" data-anim="fade">the proof's cousin: d, a prime it chooses</div>
       <div class="chip gold" style="font-size: 42px" data-cue="force" data-anim="grow">inert primes: where divisibility can be forced</div>
-      <div class="chip pink" style="font-size: 42px" data-cue="swing#2" data-anim="grow">a zeta zero off the line still makes the inert-prime sum swing</div>
+      <div class="chip pink" style="font-size: 42px" data-cue="zeta" data-anim="grow">a zeta zero off the line still makes the inert-prime sum swing</div>
       <div class="chip bad" style="font-size: 42px" data-cue="catch" data-anim="grow">the one catch: each d brings its own L-functions</div>
     </div>
   </div>
@@ -819,12 +819,12 @@
         <div class="chip bad" style="font-size: 38px" data-cue="burst" data-anim="right">seven primes above 10: past 10,000,000</div>
       </div>
       <div class="chip gold" style="font-size: 42px" data-cue="squeeze" data-anim="grow">a squeeze: divisibility pushes up, size holds down</div>
-      <div class="src" data-cue="capped" data-anim="fade">Chebyshev's principle, 1850; Erdős's version (Rubinstein's outline, §5); the arithmetic is ours</div>
+      <div class="src" style="max-width: 1430px; text-align: center" data-cue="capped" data-anim="fade">Chebyshev's principle, 1850; Erdős's version (Rubinstein's outline, §5); the arithmetic is ours</div>
     </div>
   </div>
   <div class="phase" id="p07cd">
     <div class="stage" style="gap: 20px">
-      <div class="big center" style="font-size: 48px" data-cue="why" data-anim="fade">how often 3 divides 100!</div>
+      <div class="big center" style="font-size: 48px" data-cue="reason" data-anim="fade">how often 3 divides 100!</div>
       <!-- 30 px per unit: each bar is 100/3^k, white up to its rounded-down value, the coral end is the part rounded away (cut2.json legendre_100_3). -->
       <svg id="leg07" width="1500" height="370" viewBox="0 0 1500 370" data-cue="three" data-anim="fade">
         <text x="0" y="56" style="fill: var(--ink)">100/3 = 33.33</text><rect x="310" y="22" width="990" height="48" rx="6" fill="var(--ink)" fill-opacity="0.75"/><rect class="slv" x="1300" y="22" width="10" height="48" fill="var(--bad)"/><text x="1330" y="56" style="fill: var(--ink)">→ 33</text><text class="slvt" x="1420" y="56" style="fill: var(--bad); opacity: 0">−0.33</text>
@@ -841,7 +841,7 @@
       <div class="col" style="align-items: center" data-cue="48" data-anim="zoom"><div class="bignum">48</div><div class="tag">rounded: 33 + 11 + 3 + 1</div></div>
     </div>
   </div>
-  <i class="mk" id="mk07cwhy" data-cue="why" data-anim="fade"></i>
+  <i class="mk" id="mk07cwhy" data-cue="reason" data-anim="fade"></i>
   <i class="mk" id="mk07csmooth" data-cue="smooth" data-anim="fade"></i>
   <i class="mk" id="mk07ceach" data-cue="Each" data-anim="fade"></i>
   <i class="mk" id="mk07csliver" data-cue="sliver" data-anim="fade"></i>
@@ -852,7 +852,7 @@
     <div class="stage" style="gap: 24px">
       <div class="chip" style="font-size: 40px" data-cue="symmetry" data-anim="grow">complex multiplication: sl(i·z) = i·sl(z), the Gaussian integers' i</div>
       <svg id="lem07" width="900" height="300" viewBox="-450 -150 900 300" data-cue="lemniscate" data-anim="fade"><path id="lempath07" fill="none" stroke="var(--ink)" stroke-width="7"/></svg>
-      <div class="src" data-cue="lemniscate" data-anim="fade">Rubinstein's illustration (§6), not a step of the proof</div>
+      <div class="src" data-cue="sine" data-anim="fade">Rubinstein's illustration (§6), not a step of the proof</div>
       <div class="derivs" data-cue="derivatives" data-anim="fade">
         <div class="chip" data-cue="one" data-anim="up">1</div><div class="chip" data-cue="twelve" data-anim="up">−12</div><div class="chip" data-cue="3024" data-anim="up">3,024</div><div class="chip" data-cue="4,390,848" data-anim="up">−4,390,848</div>
       </div>
@@ -1038,10 +1038,10 @@
         <rect x="100" y="20" width="400" height="500" fill="var(--accent-3)" fill-opacity="0.07"/>
         <line class="ax" x1="40" y1="520" x2="680" y2="520"/><line class="ax" x1="100" y1="20" x2="100" y2="540"/>
         <line x1="300" y1="20" x2="300" y2="520" stroke="var(--accent-3)" stroke-width="5" stroke-dasharray="16 10"/>
-        <text x="300" y="565" text-anchor="middle">½</text><text x="500" y="565" text-anchor="middle">1</text><text x="100" y="565" text-anchor="middle">0</text>
+        <text x="300" y="565" text-anchor="middle">1/2</text><text x="500" y="565" text-anchor="middle">1</text><text x="100" y="565" text-anchor="middle">0</text>
         <text x="690" y="40" text-anchor="end">illustration</text>
         <g data-cue="given" data-anim="pop"><circle cx="420" cy="200" r="15" fill="var(--bad)"/><text class="lbl" x="440" y="190" style="fill: var(--bad)">ρ?</text></g>
-        <g data-cue="picked" data-anim="fade"><rect x="370" y="150" width="100" height="370" fill="var(--ink)" fill-opacity="0.08" stroke="var(--ink)" stroke-width="4"/></g>
+        <g data-cue="picked" data-anim="fade"><rect x="370" y="150" width="130" height="370" fill="var(--ink)" fill-opacity="0.08" stroke="var(--ink)" stroke-width="4"/></g>
         <g data-cue="nearby" data-anim="stagger"><circle cx="300" cy="90" r="9" fill="var(--accent-3)"/><circle cx="300" cy="250" r="9" fill="var(--accent-3)"/><circle cx="300" cy="330" r="9" fill="var(--accent-3)"/><circle cx="318" cy="430" r="9" fill="var(--accent-3)"/><circle cx="300" cy="470" r="9" fill="var(--accent-3)"/><circle cx="335" cy="170" r="9" fill="var(--accent-3)"/></g>
       </svg>
       <div class="col" style="gap: 22px; width: 820px">
@@ -1123,7 +1123,7 @@
     <div class="stage" style="gap: 30px">
       <div class="big center" style="font-size: 52px" data-cue="Not" data-anim="fade">not everyone is comfortable</div>
       <div class="row" style="gap: 30px; align-items: stretch">
-        <div class="pcard colm" style="width: 800px" data-cue="Andrew" data-anim="up"><div class="namecard" style="width: 100%; min-height: 0; border-width: 4px"><b>Andrew Granville</b><small>Université de Montréal</small></div><div class="q" style="font-size: 50px">“What he released is garbled”<small>to Nature, 20 Nov</small></div></div>
+        <div class="pcard colm" style="width: 800px" data-cue="Andrew#2" data-anim="up"><div class="namecard" style="width: 100%; min-height: 0; border-width: 4px"><b>Andrew Granville</b><small>Université de Montréal</small></div><div class="q" style="font-size: 50px">“What he released is garbled”<small>to Nature, 20 Nov</small></div></div>
         <div class="pcard colm" style="width: 800px" data-cue="Brian" data-anim="up"><div class="namecard" style="width: 100%; min-height: 0; border-width: 4px"><b>Brian Conrad</b><small>Stanford</small></div><div class="q" style="font-size: 50px">“frankly completely outrageous”<small>New York Times, as quoted by Frank Calegari</small></div></div>
       </div>
     </div>
@@ -1192,7 +1192,7 @@
     </div>
   </div>
   <div class="phase" id="p08dc">
-    <div class="stage"><div class="big center" style="font-size: 96px; color: var(--accent); margin-top: -160px" data-cue="learning" data-anim="zoom">Now the work is learning why it's true.</div></div>
+    <div class="stage"><div class="big center" style="font-size: 96px; color: var(--accent); margin-top: -160px; text-wrap: balance; max-width: 1300px" data-cue="learning" data-anim="zoom">Now the work is learning why it's true.</div></div>
   </div>
 </section>
 
@@ -1373,21 +1373,27 @@
     const upTo = (f, m) => P(Array.from({ length: Math.max(2, Math.round((m - 1) * 4) + 1) }, (_, i) => { const x = 1 + i * 0.25; return [BX(x), BY(f(x))]; }));
     const fa = (m) => 100 / m, fb = (m) => m, fc = (m) => 100 / m + m;
     const set = (m) => {
-      setD("b07a", upTo(fa, m)); setD("b07b", upTo(fb, m)); setD("b07c", upTo(fc, m));
+      setD("b07c", upTo(fc, m));
       const ln = document.getElementById("mline07"); ln.setAttribute("x1", BX(m)); ln.setAttribute("x2", BX(m));
-      document.getElementById("mread07").textContent = `m = ${Math.round(m)}: ${Math.round(100 / m)} + ${Math.round(m)} = ${Math.round(100 / m + m)}`;
+      document.getElementById("mread07").textContent = `m = ${Math.round(m)}`;
     };
+    setD("b07a", upTo(fa, 40)); setD("b07b", upTo(fb, 40));
+    draw("#b07a", at("[data-scene='07a-stepanov'] .legend [data-cue='error']"), 1.2);
+    draw("#b07b", at("[data-scene='07a-stepanov'] .legend [data-cue='plus#2']"), 1.2);
+    tl.set("#b07c", { opacity: 0 }, 0);
+    tl.set("#b07c", { opacity: 1 }, at("#mk07apush"));
     set(1);
     const state = { m: 1 };
     const t0 = at("#mk07apush"), tBack = at("[data-scene='07a-stepanov'] [data-cue='balance']") - 1.2;
     tl.set(["#mline07", "#mread07"], { opacity: 1 }, t0);
     tl.to(state, { m: 40, duration: Math.max(1.2, tBack - t0 - 0.1), ease: "none", onUpdate: () => set(state.m) }, t0);
-    tl.to(state, { m: 10, duration: 1.2, ease: "power2.inOut", onUpdate: () => { const ln = document.getElementById("mline07"); ln.setAttribute("x1", BX(state.m)); ln.setAttribute("x2", BX(state.m)); document.getElementById("mread07").textContent = `m = ${Math.round(state.m)}: ${Math.round(100 / state.m)} + ${Math.round(state.m)} = ${Math.round(100 / state.m + state.m)}`; } }, at("[data-scene='07a-stepanov'] [data-cue='balance']") - 1.2);
+    tl.to(state, { m: 10, duration: 1.2, ease: "power2.inOut", onUpdate: () => { const ln = document.getElementById("mline07"); ln.setAttribute("x1", BX(state.m)); ln.setAttribute("x2", BX(state.m)); document.getElementById("mread07").textContent = Math.abs(state.m - 10) < 0.05 ? "m = 10: the two terms equal" : `m = ${Math.round(state.m)}`; } }, at("[data-scene='07a-stepanov'] [data-cue='balance']") - 1.2);
   })();
 
   // 07b: the obstacle (with Alpöge's line as a meme), Landau's one-sided cap, inert primes in ℤ[i], the proof's cousin.
   poly("pm4", 3, VIOLET);
   primeTicks("line07", 90, 140);
+  tl.to("#p07ba", { opacity: 0, duration: 0.3 }, at("#meme07b") + 0.3);
   tl.to("#meme07b", { opacity: 0, duration: 0.3 }, at("#mk07bold") - 0.4);
   swap("#p07ba", "#p07bb", at("#mk07bold"));
   (() => {
@@ -1398,7 +1404,7 @@
   draw("#lceil07", at("[data-scene='07b-integers'] [data-cue='cap']"));
   draw("#lwave07", at("[data-scene='07b-integers'] [data-cue='push']"), 2.2);
   swap("#p07bb", "#p07bc", at("#mk07bsome"));
-  tl.to("#inert07 .sp", { opacity: 0.45, duration: 0.4 }, at("[data-scene='07b-integers'] [data-cue='splits']"));
+  tl.to("#inert07 .sp", { opacity: 0.6, duration: 0.4 }, at("[data-scene='07b-integers'] [data-cue='splits']"));
   tl.to("#inert07 .in", { borderColor: GOLD, color: GOLD, backgroundColor: "rgba(255, 214, 107, 0.16)", duration: 0.3, stagger: 0.08 }, at("#mk07bthree"));
   swap("#p07bc", "#p07bd", at("#mk07bcousin"));
 
@@ -1426,7 +1432,7 @@
 
   // 07d: the lemniscate draws itself; the predictions, then the factors.
   setD("lempath07", P(Array.from({ length: 361 }, (_, i) => { const t = i * Math.PI / 180, d = 1 + Math.sin(t) ** 2; return [400 * Math.cos(t) / d, 400 * Math.sin(t) * Math.cos(t) / d]; })) + " Z");
-  draw("#lempath07", at("#lem07"), 2.2);
+  draw("#lempath07", at("#lem07"), 1.2);
   swap("#p07da", "#p07db", at("#mk07dtake"));
   swap("#p07db", "#p07dc", at("#mk07drounding"));
 
@@ -1474,6 +1480,7 @@
   swap("#p07fd", "#p07fh", at("#mk07freal"));
   swap("#p07fh", "#p07fe", at("#mk07fonly"));
   swap("#p07fe", "#p07fg", at("#p07fg .card"));
+  tl.to("#p07fg", { opacity: 0, duration: 0.3 }, at("#meme07f"));
 
   // 07g, 07h.
   // The order of choices: every d gets the bound; a few are spoiled near the supposed zero; one good d is picked.

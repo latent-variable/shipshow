@@ -449,8 +449,8 @@ cost. The builder rebuilt the scenes those lines touch and fixed the rest. The n
   Landau and von Koch lost theirs; "photo 1863", "photo about 1890").
 
 **Engagement**
-- engage-r2-1 (major) declined: the refresher is the script's, already cut in round 1; the script is final. 02b no longer repeats
-  the hook's numbers.
+- engage-r2-1 (major) declined: the refresher is the script's, already cut in round 1; the script is final. (Corrected after round 3:
+  02b's voice still says the hook's 1,000 and 130; engage-r3-2.)
 - engage-r2-2 (major) fixed by the script and the picture: the hook asks "Why so little?" over the 130 drawn to scale inside the
   hypothesis's room of 1,000, and both counts arrive at the first cue.
 - engage-r2-3 (major) declined: the owner asked for what the field is saying and for the main characters' faces.
@@ -473,7 +473,7 @@ cost. The builder rebuilt the scenes those lines touch and fixed the rest. The n
 **Pacing**
 - pace-r2-1 (major) fixed in part: 04b's 5040 card, 06's guide chip and its long small print, 07d's split small print and 04b's
   small print shortened or gone; 04a's formulas break where they read. 25 cues are marked late (23 in the round-2 packet,
-  32 in round 1's), each under 8 s past its scene; 07a's seven are the plot's labels read as one block. Accepted.
+  32 in round 1's), (corrected after round 3: 04a, 04b and 03-riemann ran 10 to 15 s past their scenes, not under 8 s; see pace-r3-1); 07a's seven are the plot's labels read as one block. Accepted.
 - pace-r2-2 (major) declined again, for round 1's reason: the owner fixed the narrator's speed at 1.0, and the script is final.
 - pace-r2-3 (major) fixed: 02a 9.8 s, 07e 10.2 s, 07g 8.2 s of stillness (were 12.6, 12.1, 12.7).
 - pace-r2-4 fixed: the in-act pauses after 03-riemann, 04a, 07e and 08b are 0.4 s shorter; 07-model's lead is 1.8 s (was 2.3).
@@ -498,3 +498,88 @@ Scenes changed since round 2 (round 3 judges these): 01-hook, 02a-average, 02b-w
 
 Round 2 render: `out/riemann-claude.mp4`, 1203 s (20:03), -14.95 LUFS integrated. `npm run check` passes, `npm run overlaps` finds
 none, and the packet has 25 cues marked late and 5 short (were 23 and 9). The YouTube description measures 4,569 characters.
+
+## Cut 2, round 3 (the cap): 1 blocking, 3 major; seven critics (sync and grounding passed in round 1)
+
+| Critic | Verdict | Blocking / major / minor |
+|---|---|---|
+| accuracy | pass | 0 / 0 / 3 |
+| clarity | pass | 0 / 0 / 4 |
+| consistency | pass | 0 / 0 / 3 |
+| engagement | fail | 0 / 1 / 3 |
+| novelty | fail | 0 / 1 / 2 |
+| pacing | fail | 0 / 1 / 3 |
+| visuals | fail | 1 / 2 / 7 |
+
+No critic round follows, so the builder checked each fix below in the rebuilt frames. The orchestrator changed two lines (commit
+06a110a): 07c's question became "That never reached the hypothesis, and the reason is rounding", and 08a opens cold on Sutherland.
+
+**Accuracy**
+- acc-r3-1 fixed: the 07a legend reads "their sum: the error bound, the wobble's size", and the readout shows only m, ending on
+  "m = 10: the two terms equal"; no sum is printed.
+- acc-r3-2 fixed: row U2 describes the screen (Cramér's O form).
+- acc-r3-3 fixed: 07g's box runs to real part 1.
+
+**Clarity**
+- clarity-r3-1, -2, -3 declined: each asks for a spoken clause, and the script is the orchestrator's.
+- clarity-r3-4 is a status note.
+
+**Consistency**
+- consistency-r3-1 fixed: 07b's swinging wave and its label are pink, a zero's colour.
+- consistency-r3-2 accepted (minor): "error terms" is the script's word; the picture ties each use.
+- consistency-r3-3 accepted (minor, optional by its own fix): a date line appears only where the builder has a photo date.
+
+**Engagement**
+- engage-r3-1 (major) declined: a figure for what a large error would look like at a million needs a source we do not have
+  (unconditional explicit bounds at that size are far below x^(3/4)).
+- engage-r3-2 confirmed and left to the orchestrator: 02b's voice says "Up to a million, that's about a thousand, and the real
+  wobble is 130", the hook's numbers again. The script is the orchestrator's; REVIEW.md round 2 and sources.md C3 are corrected.
+- engage-r3-3 fixed: the chip arrives on "zeta"; 07b's longest still stretch is now 8.7 s (was 10.8 s).
+- engage-r3-4 fixed: the polynomial arrives on "trick".
+
+**Novelty**
+- novelty-r3-1 (major) fixed by the script; the 07c title and its marker now cue on "reason".
+- novelty-r3-2 declined: "That's X." is the script's.
+- novelty-r3-3 accepted (minor): three acts open on a portrait; the script names a person first in each.
+
+**Pacing**
+- pace-r3-1 (major) fixed in part. 03-riemann loses the Euler caption that repeated the voice; 04a's gaps formula is the short
+  O(√p · log p) form; 04b's last card is the iff line alone, and its small print arrives on "total"; 04a and 04b hold 3.0 and 2.6 s
+  at their ends. The overruns are now 7.5 s (03-riemann, was 10.4), 2.2 s (04a, was 14.7) and 5.9 s (04b, was 11.6). Accepted: in
+  each the reading queue starts behind a portrait's on-screen credit (03-riemann's is a 12 s URL), which the packet counts as text a
+  viewer reads, and formulas with "=" or "<" are read at the code rate.
+- pace-r3-2 declined: the speed is the owner's 1.0, and the script is final.
+- pace-r3-3 accepted: 07a's plot labels, under 4 s.
+- pace-r3-4 is a status note.
+
+**Visuals**
+- visuals-r3-1 (blocking) fixed: the `turn` mood has no glow and violet blobs (07f to 07h use it). Measured on the rebuilt frames
+  against the median background behind each label: 07f "unpaid error terms" 6.9:1, "gain" 8.3:1, "the budget: about x" 9.1:1, "m up
+  to about √x" 13.6:1, "each vector: its own chain of m lifts" 8.7:1, "one Gram determinant" 9.3:1; 07g "ρ?" 5.1:1, "1/2" 9.3:1,
+  "illustration" 9.4:1, the two step lines 8.9 and 9.2:1, the spoiled d 7.8:1. The lowest is 5.0:1 against the 90th-percentile
+  background.
+- visuals-r3-2 (major) fixed: one half is "1/2" at full size on 03b's line and chip, 06's chip and 07g's axis; 07f's large ½ and
+  08d's "exactly ½" stay.
+- visuals-r3-3 (major) fixed: "ρ?" sits inside the box.
+- visuals-r3-4 fixed: the Alpöge quote fades when the 07f meme arrives; under the 07b meme the first phase fades too (`check` had
+  measured its hidden text).
+- visuals-r3-5 fixed: the lemniscate draws in 1.2 s on "lemniscate", and its note waits for "sine".
+- visuals-r3-6 fixed: q/m draws on its legend's cue, m on its own, and the sum appears with the sweep.
+- visuals-r3-7 fixed: both h rows share a left edge.
+- visuals-r3-8 accepted (minor): the 04b, 07c and 08d headings stand alone for 4 to 5 s before the first content.
+- visuals-r3-9 fixed: 07c's note is centred under the bar, 08d's line breaks in two balanced lines, and the hook's label clears the dashes.
+- visuals-r3-10 fixed in part: the split primes' factorisations are at 0.6 opacity; the kit's code header stays (provenance).
+
+## Cut 2, at the cap
+
+Every finding from cut 2's three rounds is recorded above as fixed, declined with its reason, or accepted with its severity and
+reason. The declines all rest on one of three reasons: the script is final (the orchestrator's lines), the owner fixed the narrator's
+speed at 1.0, or the owner asked for the field's reactions and the main characters' faces. One more rests on a missing source
+(engage-r3-1). The accepted findings are all minor, except the reading overruns in pace-r3-1 (major; the packet's queue counts credits
+and reads formulas at the code rate), the rest of pace-r2-1 and visuals-2 from round 1 (both fixed in part).
+
+The floor passed: accuracy passed in round 3 with three minors, all fixed, and grounding passed in round 1 with one minor accepted.
+
+Final render: `out/riemann-claude.mp4`, 1207 s (20:07), -14.96 LUFS integrated. `npm run check` passes with no contrast flags, `npm run
+overlaps` finds none, and the packet has 23 cues marked late (its three pacing scenes as above) and 2 short. The YouTube
+description measures 4,569 characters.
