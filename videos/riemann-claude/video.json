@@ -331,7 +331,7 @@
     ],
     "description": [
       "On November 20, 2026, Levent Alpöge, a mathematician at Anthropic, posted a proof of the Riemann hypothesis found with Claude: 17 million lines of Lean, checked by machines, and since cut to about 300,000. Inside it is an old idea from curves over finite fields, carried over to the whole numbers.",
-      "This video is about the mathematics: what the hypothesis and its generalized version say, what stops being conditional if the proof stands, and how the proof works, following Michael Rubinstein's outline: Stepanov's multiplicity trick, Chebyshev's principle, complex multiplication, one Gram determinant, and a chain of about √x theta lifts that lands on exactly one half.",
+      "This video is about the mathematics: what the hypothesis and its generalized version say, what stops being conditional if the proof stands, and how the proof works, following Michael Rubinstein's outline: Stepanov's multiplicity trick, Chebyshev's principle, complex multiplication, one Gram determinant, and a chain of about √x theta lifts that lands on exactly one half. I built it for engineers, not mathematicians: if you remember some calculus you can follow it, one piece at a time, with the numbers worked on screen.",
       "Status, November 30, 2026: machine-checked, not refereed; the outlines are AI-assisted works in progress. The Clay Institute lists the problem as active.",
       "The narrator is Claude, made by Anthropic, the company Alpöge works for. I made this video with ShipShow, my open-source toolkit that lets AI agents build narrated videos like this one end to end. The voice is synthetic, with no person behind it. https://github.com/latent-variable/shipshow"
     ],

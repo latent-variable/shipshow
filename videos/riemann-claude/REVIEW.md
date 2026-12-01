@@ -583,3 +583,151 @@ The floor passed: accuracy passed in round 3 with three minors, all fixed, and g
 Final render: `out/riemann-claude.mp4`, 1207 s (20:07), -14.96 LUFS integrated. `npm run check` passes with no contrast flags, `npm run
 overlaps` finds none, and the packet has 23 cues marked late (its three pacing scenes as above) and 2 short. The YouTube
 description measures 4,569 characters.
+
+# Cut 3 (2026-12-01)
+
+## Why a third cut
+
+**The owner watched cut 2 and said it was built for the wrong viewer.** His note: "this explanation would probably be good if you're
+a mathematician, but I want engineers to understand it ... give them a little bit more time to breathe ... the visuals need to be a
+little bit more enhanced to help convey the ideas ... you're forcing the viewers to make mental leaps that aren't intuitive." His
+example: the curve was reduced modulo a prime without ever being plotted first. The viewer is now a working engineer, or anyone
+with college maths or AP calculus, and the length follows the explanation. The same bar is now standing for every explainer
+(`local/preferences.md`, *The channel's viewer is an engineer, never a specialist*), and a new critic judges it:
+`critic-outsider`, an engineer from outside the video's field (PR #223).
+
+## What changed
+
+- **Script**: rewritten from the top by Fable 5.2 (`builtBy`), 49 scenes and about 6,140 words (cut 2: 29 scenes, about 2,700).
+  Every idea is built on something the viewer already has, each worked example goes one step per paragraph so the voice pauses
+  after each number, and every skipped step is said to be skipped. New ground: the staircase, the average and the wobble with
+  real counts (02 to 02c); the zeta function from its sum, the Euler product, the arrows, the zeros as waves (03 to 03h); clock
+  arithmetic, the curve plotted on the plane and then on the 7 by 7 grid, the count against Hasse's bound (07a to 07ca); roots
+  and depth, Fermat's little theorem by hand, Stepanov's polynomial, the gain term q/m against the cost term m (07d to 07g); the
+  dictionary between polynomials and whole numbers (07h); Chebyshev's squeeze with 184,756 and why rounding sinks it (07l, 07m);
+  the Gaussian integers and inert primes (07ma, 07mb); the lemniscate and A₁₇ (07n, 07o); the box in two dimensions with real
+  numbers (07p); the two bounds and h cancelling (07q, 07qa); the chain, x/m + m and the ½ (07r to 07sa).
+- **Pictures**: all rebuilt by an Opus builder from the script; every plot is computed (`art/cut3.py`, `art/cut3-data.py`); a
+  roadmap of the five steps stays in the corner through the proof; each step has its own look and steps 4 and 5 their own music
+  bed. Illustrations, schematics and stand-in numbers say so on screen.
+- **sources.md** rewritten for the new claims; **critics.md** restated for the engineer and the pictures the cut must have.
+- **Title tag**: "(Explained by Fable 5.2)".
+
+Narration: Drama 3, `fable-styled`, speed 1.0; 2,470 s (41:10), 473 sentences. Hear-back flags only names and numbers heard as
+digits. The second listen flags 07s-half as spelling out "MA"; the hear-back transcript of that take reads as scripted, and nobody
+has listened to it by ear: **the owner should listen at about 34:40**.
+
+## Cut 3, round 1: 0 blocking, 48 major; ten critics (accuracy and outsider Opus, the rest Sonnet)
+
+| Critic | Verdict | Blocking / major / minor |
+|---|---|---|
+| accuracy | fail | 0 / 6 / 5 |
+| clarity | fail | 0 / 5 / 5 |
+| consistency | fail | 0 / 4 / 7 |
+| engagement | fail | 0 / 6 / 4 |
+| grounding | pass | 0 / 0 / 4 |
+| novelty | fail | 0 / 4 / 2 |
+| outsider | fail | 0 / 5 / 7 |
+| pacing | fail | 0 / 6 / 1 |
+| sync | fail | 0 / 6 / 6 |
+| visuals | fail | 0 / 6 / 4 |
+
+Fixed, the ones that mattered:
+- **Accuracy**: the rounding losses were said to equal the wobble; they are as large as the prime count itself (07m). m² stood
+  for two different scalings in 07s. The 08b card named Opus 5.5. "This month" became "In November". The zeta label said "smooth".
+  The trivial zeros are every negative even number, not "a few".
+- **Outsider and clarity**: x/m + m was announced, not derived; the surplus was never defined; Stepanov's polynomial was built off
+  screen; the + m had no reason. 07e, 07f, 07g, 07qa, 07r, 07s and 07sa were rewritten, 07c, 07q and 07s split, and the Gaussian
+  scenes moved to sit right before the lemniscate.
+- **Sync**: 07mb lit 5 and 13 as inert for d = 7, against the Gaussian rule a scene earlier; it now claims no specific d.
+- **Visuals, pacing, engagement, novelty**: pictures centred and enlarged, no scene opens on an empty frame, callback pictures at
+  scene openings, the one meme removed, a look per step, colour and naming strays.
+
+Declined: the narrator's speed (the owner fixes 1.0; density was answered with paragraph and scene splits); jokes on a schedule;
+cutting the Euler product or Robin's result (the owner asked for what is built on the hypothesis).
+
+## Cut 3, round 2: 0 blocking, 10 major; nine critics (accuracy, outsider and clarity Opus, the rest Sonnet)
+
+| Critic | Verdict | Blocking / major / minor |
+|---|---|---|
+| accuracy | fail | 0 / 1 / 5 |
+| clarity | pass | 0 / 0 / 5 |
+| consistency | pass | 0 / 0 / 5 |
+| engagement | fail | 0 / 1 / 3 |
+| novelty | fail | 0 / 2 / 2 |
+| outsider | fail | 0 / 1 / 4 |
+| pacing | fail | 0 / 3 / 3 |
+| sync | pass | 0 / 0 / 3 |
+| visuals | fail | 0 / 2 / 2 |
+
+Grounding passed in round 1 and was not re-run. The outsider could restate all five steps. Fixed:
+- **Accuracy (major)**: 07qa's stand-in errors of 1 contradicted 07s's error of about x. The stand-ins are now h = a trillion,
+  each error term a million, surplus at most two million, followed by "on its own, this bound is far too loose", which is what the
+  chain then sharpens. The entries of the vectors are "whole numbers of a more general kind", not whole numbers.
+- **Outsider (major)**: as described, Stepanov's polynomial vanished at all 49 grid points. 07e now says he looks at it only
+  along the curve, and the grid greys the 38 other points.
+- **Clarity minors**: the gain term is worked (degree m·q plus a few q, over m); the division on the clock is spoken; the rule
+  for 3 is worked; why one number is not enough.
+- **Pacing, visuals, engagement, novelty**: clipped chips, late text (63 cues to 58, the worst from 20 s to about 5 s), no short
+  cues left, still stretches cut to 10.8 s at most, entrances varied, steps 4 and 5 given their own music bed.
+
+Declined, in addition to round 1's: the spoken "Step two / three / four / five" openers (the roadmap is the video's spine); the
+face-and-quote cards in 08a to 08c (the owner asked for the faces).
+
+## Cut 3, round 3 (the cap): 0 blocking, 2 major; six critics (pacing Sonnet, the rest Opus)
+
+| Critic | Verdict | Blocking / major / minor |
+|---|---|---|
+| accuracy | pass | 0 / 0 / 4 |
+| engagement | pass | 0 / 0 / 2 |
+| novelty | pass | 0 / 0 / 2 |
+| outsider | pass | 0 / 0 / 4 |
+| pacing | pass | 0 / 0 / 4 |
+| visuals | fail | 0 / 2 / 5 |
+
+The outsider, a firmware engineer with no number theory, restated every act and "nowhere lost the thread".
+
+| Finding | Severity | Outcome |
+|---|---|---|
+| visuals-15: 07mb's bare axis for 8 s; 07qa's "schematic" note over nothing | major | fixed: the wave draws from "Counting"; the note arrives with its chart |
+| visuals-16: 03a's exponents drawn as "1/2 s" | major | fixed: each term wrapped so the superscript applies |
+| visuals-18, 19, 20 | minor | fixed (07q's entries violet and inside the box; 07n's pictures held until "flip"; non-breaking expressions) |
+| visuals-10: a dim caption in 07v | minor | declined: the still was taken 0.15 s into the caption's fade-in |
+| visuals-17: three first beats still sit in the upper half | minor, taste | accepted |
+| acc-c3r3-1: "the surplus is exactly what we're after" | minor | fixed: "measures", re-voiced |
+| acc-c3r3-2: the h inequalities lose their "schematic" note | minor | fixed: a "simplified" note stays under them |
+| acc-c3r3-3: sources.md row ids and stale wording | minor | fixed |
+| acc-c3r3-4: "which is eight ... round that down" heard as rounding 8 | minor | fixed: the arithmetic is spoken in order (51, 8, six and three eighths, six) |
+| outsider-r3-2: 07p's falling ceiling reads as literal | minor | fixed: labelled as a what-if, with 30/d ≥ 1 |
+| outsider-r3-3: "gain" named a growing thing in 07r | minor | fixed: "the gain: divided by m, like Stepanov's q/m" |
+| outsider-r3-1: why the plot in 07m weights each prime by its log | minor | accepted: the title says the weight is there; explaining it is a detour |
+| outsider-r3-4: "the ones whose coordinates sit on the clock" | minor, taste | accepted: the line is correct, and the critic says leaving it is fine |
+| pacing-r3-1: text 4 to 6 s late in 04, 03b, 03d, 03a, 06, 07l | minor | partly fixed (03d and 04 cued earlier); the rest accepted, each costs a beat, not an idea |
+| pacing-r3-2: no silence to check 18 × 7 + 2 | minor | fixed: each check is its own paragraph, re-voiced |
+| pacing-r3-3: a 6.4 s seam between acts, 4.8 s seams inside | minor | accepted: the owner asked for room to breathe |
+| pacing-r3-4: 07e holds two ideas in 111 s | minor, taste | accepted: its picture turns every 8 to 10 s and the outsider followed it |
+| engagement-15: six stretches of 10 to 10.8 s | minor | fixed in 07e, 07p and 07v by moving pieces onto later words |
+| engagement-16: the million example leaves the curves | minor, taste | accepted |
+| novelty-10: the climax uses the "That's the X" stamp | minor | declined: "That's the Riemann hypothesis" is the line the video is built to reach |
+| novelty-11: "Try ..." and "Now ..." openers | minor | partly fixed (07qa opens "Put in stand-in numbers") |
+
+## Cut 3, at the cap
+
+The floor passed: accuracy in round 3, grounding in round 1. Sync, consistency and clarity passed in round 2; outsider, pacing,
+engagement and novelty in round 3. Visuals failed round 3 on two objective majors, both small bugs and both fixed after the round;
+a fresh visuals critic re-checked the changed scenes (below). Nothing blocking was found in any round of cut 3.
+
+Every decline rests on one of these: the owner fixed the narrator's speed at 1.0; the owner asked for what is built on the
+hypothesis, for the faces, and for room to breathe; the roadmap's spoken step numbers are the video's spine; the climax line is the
+payoff.
+
+**Visuals re-check of the final pass: pass, 0 blocking, 0 major, 2 minor (Sonnet, the changed scenes only).** visuals-15, 16, 18
+and 19 are fixed; visuals-10 was a still taken 0.03 s into a caption's fade-in, so the decline stands; visuals-20 is fixed except
+the Gauss card's empty space. Accepted, all minor: loose label spacing in 07e, an empty lower half and a wrapped name in 07v, a
+floating parallelogram in 07p, and a card stack close to a two-line caption in 07q.
+
+With that, all ten critics have passed cut 3.
+
+Critic spend: about 2.2M tokens in round 1, 1.7M in round 2, 1.1M in round 3 and 0.2M for the re-check.
+
+Final render: `out/riemann-claude.mp4`, 2,470 s (41:10), -14.96 LUFS integrated. `npm run check` passes and `npm run overlaps` finds none.
