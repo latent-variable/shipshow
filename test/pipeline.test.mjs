@@ -1484,6 +1484,31 @@ test("package: a title carries the person's tag, naming the model that built the
   assert.equal(titleTagProblem("How It Broke", undefined, undefined, "feature", undefined), null, "no tag set, nothing checked");
 });
 
+test("package: thumbnail.html first, then up to two Test & Compare variants; none, or a fourth, is refused", async () => {
+  const { thumbnailPages } = await import("../bin/package.mjs");
+  assert.deepEqual(thumbnailPages(["video.json", "thumbnail.html"]), { pages: ["thumbnail.html"], problem: null });
+  assert.deepEqual(thumbnailPages(["thumbnail-c.html", "thumbnail.html", "thumbnail-b.html", "thumbnail-notes.html"]).pages,
+    ["thumbnail.html", "thumbnail-b.html", "thumbnail-c.html"], "the main page first, variants in letter order, other names ignored");
+  assert.match(thumbnailPages(["thumbnail-b.html"]).problem, /no thumbnail\.html.*thumbnail-b\.html are variants/, "a variant alone is not a thumbnail");
+  assert.match(thumbnailPages(["thumbnail.html", "thumbnail-b.html", "thumbnail-c.html", "thumbnail-d.html"]).problem,
+    /thumbnail-d\.html: the variants are thumbnail-b\.html and thumbnail-c\.html/, "a fourth page is refused by name");
+  assert.match(thumbnailPages(["thumbnail.html", "thumbnail-x.html"]).problem, /thumbnail-x\.html/, "only b and c are variants, so a stray letter is never uploaded");
+});
+
+test("package: up to two test titles beside the title, each held to YouTube's limits and the person's tag", async () => {
+  const { testTitles } = await import("../bin/package.mjs");
+  const tag = (t) => (t.endsWith("(Explained by Opus 5.5)") ? null : 'lacks "(Explained by Opus 5.5)"');
+  const ok = testTitles({ title: "A (Explained by Opus 5.5)", testTitles: ["B (Explained by Opus 5.5)", "C (Explained by Opus 5.5)"] }, tag);
+  assert.deepEqual(ok, { titles: ["A (Explained by Opus 5.5)", "B (Explained by Opus 5.5)", "C (Explained by Opus 5.5)"], problems: [] });
+  assert.deepEqual(testTitles({ title: "A (Explained by Opus 5.5)" }, tag).titles, ["A (Explained by Opus 5.5)"], "none set, one title");
+  const p = (testTitles) => testTitles.problems.join("\n");
+  assert.match(p(testTitles({ title: "A", testTitles: ["B", "C", "D"] }, () => null)), /4 titles to test; .* at most 3/);
+  assert.match(p(testTitles({ title: "A", testTitles: ["A"] }, () => null)), /repeats a title/);
+  assert.match(p(testTitles({ title: "A", testTitles: ["x".repeat(101)] }, () => null)), /101 characters/);
+  assert.match(p(testTitles({ title: "A", testTitles: ["a <b>"] }, () => null)), /< or >/);
+  assert.match(p(testTitles({ title: "A (Explained by Opus 5.5)", testTitles: ["B"] }, tag)), /test title "B": lacks/, "a variant carries the tag too");
+});
+
 test("package: every linked GitHub repo, and a warning for one viewers cannot open", async () => {
   const { githubRepos, repoWarnings } = await import("../bin/package.mjs");
   const text = "Code: https://github.com/latent-variable/doom-weights. Also github.com/latent-variable/doom-weights/blob/main/README.md, " +

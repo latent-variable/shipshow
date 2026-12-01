@@ -17,6 +17,7 @@ and find where every fact came from. The owner uploads; you hand over a folder h
 | Field | The bar |
 |---|---|
 | `title` | Says the topic the viewer searches for (AI coding, not just "compilers") and why it is worth a click, under 100 characters, with the hook in the first 50 or so (mobile cuts the rest). It complements the thumbnail and never repeats it. A claim still being checked is attributed or quoted, never the channel's own: "Opus 5.5 Explains OpenAI's Paper: The Exponential Time Hypothesis Is False" read as the channel asserting it; "OpenAI Says the Exponential Time Hypothesis Is False (Opus 5.5 Explains)" did not (eth-is-false's package critic, 2026-10-28). It keeps the owner's `youtube.titleTag` from `local/config.json` (Lino's: "(Explained by {model})", 2026-11-02), with `{model}` the model that built the video, which the builder records in `video.json` `builtBy`: the model you are, never the one an earlier video names (Fable 5.5 builds one, its title says Fable 5.5). `npm run package` refuses a title without it, and a rewritten title carries it too |
+| `testTitles` | Up to two more titles, when the owner wants YouTube's Test & Compare on titles too. Each meets every rule for `title` (true, attributed, the tag) and complements every thumbnail; `npm run package` checks each like the title (D115) |
 | `alternatives` | One or two other titles considered. Every one must be true: a false alternative gets picked later |
 | `description` | Paragraphs in the author's own voice, as they talk to camera (`narration-writing`): what the video argues, what it covers, and the tool it was made with. No announcing ("In this video we will"), no cadence line to close on |
 | `chapters` | `{"<scene>": "title"}` at each act's first scene. YouTube shows chapters only from 0:00, three or more, each ten seconds or longer; `npm run package` refuses a configured chapter list that fails those rules. Chapters may be omitted, in which case no chapter markers are added |
@@ -35,6 +36,9 @@ clone or invented voice that `sources.md` never names (D74), so the credits neve
 
 A 1280 by 720 page beside the video, rendered by `npm run package`. It is the click, so it has to be incredibly good: "mid" is
 a failure, not a pass (the owner on qwen-phones-home, 2026-10-29, after three rounds of fair, accurate, unclickable drafts).
+When the owner likes more than one concept, put the others in `thumbnail-b.html` and `thumbnail-c.html`: YouTube's Test &
+Compare tries up to three on one video, and `npm run package` renders them all (D115). Each variant meets every rule below,
+and the title complements every one of them.
 
 - **Make the viewer need to know what happened.** The thumbnail asks; the video answers. Lead with the most alarming thing that
   is true and undisputed, and a reaction to it ("WAIT... WHAT?!", "WHY BEIJING?!"), never the verdict or the argument ("Spy or
