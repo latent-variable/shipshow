@@ -13,6 +13,7 @@
     "86": "eighty six",
     "111": "one hundred and eleven",
     "2.83": "two point eight three",
+    "1.41": "one point four one",
     "2.81": "two point eight one",
     "2.37": "two point three seven",
     "2.25": "two point two five",
@@ -41,25 +42,22 @@
     "ambient": "blobs dust vignette grain"
   },
   "leads": {
-    "02-band": 1.6,
-    "03-tensor": 1.6,
-    "05-cuts": 1.6,
-    "07-matmul": 1.6,
-    "08-outside": 1.8
+    "02-band": 1.2,
+    "03-tensor": 1.2,
+    "05-cuts": 1.2,
+    "06-catch": 1.2,
+    "07-matmul": 1.2,
+    "08-outside": 1.4
   },
   "pauses": {
-    "01-hook": 1.6,
-    "02c-claim": 1.2,
-    "04b-distance": 1,
-    "04c-question": 1.4,
-    "05a-triangle": 1.2,
-    "05b-hull": 1.6,
-    "06-catch": 1.4,
-    "07b-ratio": 1.2,
-    "07c-tripod": 1.4,
-    "08-outside": 1.6,
-    "08c-question": 1.4,
-    "08d-me": 1.6
+    "01-hook": 1,
+    "02c-claim": 0.6,
+    "04c-question": 0.8,
+    "05b-hull": 0.8,
+    "06b-exist": 0.6,
+    "07f-family": 0.8,
+    "08c-question": 1.2,
+    "08d-me": 1.4
   },
   "moods": {
     "hook": {

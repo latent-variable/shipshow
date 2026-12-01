@@ -67,7 +67,11 @@ const CUTS = { seed: 20261124, n: 4000, C: [500, 290], R: 420, unit: 160, w1: [[
 {
   const rnd = mulberry32(CUTS.seed);
   let h1 = 0, h2 = 0;
-  for (let i = 0; i < CUTS.n; i++) { const L = line(rnd, CUTS.C, CUTS.R); if (splits(L, CUTS.C, ...CUTS.w1)) h1++; if (splits(L, CUTS.C, ...CUTS.w2)) h2++; }
+  CUTS.at = {};
+  for (let i = 0; i < CUTS.n; i++) {
+    const L = line(rnd, CUTS.C, CUTS.R); if (splits(L, CUTS.C, ...CUTS.w1)) h1++; if (splits(L, CUTS.C, ...CUTS.w2)) h2++;
+    if ([100, 300, 600, 1000, 1500, 2000, 3000].includes(i + 1)) CUTS.at[i + 1] = [h1, h2, r2(h2 / h1)];
+  }
   const len = (w) => Math.hypot(w[1][0] - w[0][0], w[1][1] - w[0][1]) / CUTS.unit;
   CUTS.len1 = r2(len(CUTS.w1)); CUTS.len2 = r2(len(CUTS.w2));
   CUTS.hits1 = h1; CUTS.hits2 = h2; CUTS.ratio = r2(h2 / h1);
