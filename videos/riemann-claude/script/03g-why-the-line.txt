@@ -1,0 +1,5 @@
+[clear, connecting two pictures the viewer already has] Now the two pictures connect. A zero's real part sets how fast its wave grows. On the line, the real part is one half, so the wave grows like x to the one half: the square root. That's the wobble from before.
+
+[serious, showing what could go wrong] Suppose one zero sat further east, at real part 0.8. Its wave would grow like x to the 0.8. Out at a million, the square root is a thousand, while x to the 0.8 is over sixty thousand. Sooner or later, the primes would stray far outside coin-flip range.
+
+[clear, tying the knot] So the line and the wobble are one question, asked two ways.

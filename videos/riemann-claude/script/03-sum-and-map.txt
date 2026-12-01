@@ -1,3 +1,0 @@
-[clear, explaining a new idea gently] That sum only works far enough east on a flat map of numbers, where every point is so far east and so far north. Mathematicians call those points complex numbers, and they extend the function to the whole map. A zero is a point where the function comes out to zero.
-
-[intrigued, building to the big idea] Riemann's exact formula for counting primes starts from the smooth curve, and adds a wave for every zero, each one a finer layer of detail.

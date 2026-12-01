@@ -1,0 +1,11 @@
+[quietly delighted, watching two curves meet] So the bound on the wobble has two parts. The gain term, q over m, which falls as m grows. And the cost term, m, which rises. If you remember calculus, you know what to do: take the derivative, set it to zero. The minimum is at m equals the square root of q.
+
+[clear, plugging in numbers] Plug in a hundred for q, just to see the shape. With m equals one, the total is 101.
+
+[clear] With m equals five, it's 25.
+
+[clear] With m equals ten, the two parts are equal, and the total is twenty.
+
+[clear] Push on to twenty, and it's back up to 25.
+
+[clear, landing it] So in this proof, the square root isn't a mystery. It's the bottom of a trade-off between a gain and a cost. Remember that shape: q over m, plus m.

@@ -1,0 +1,5 @@
+[intrigued, showing a beautiful example] So where do numbers with forced divisibility come from? From functions with an extra symmetry. Rubinstein's illustration is the lemniscate sine. The ordinary sine comes from arc length on a circle. The lemniscate sine is the same idea on a figure-eight curve, the lemniscate.
+
+[clear, comparing two symmetries] It has a symmetry the ordinary sine doesn't. For sine, flip the sign of the input, and the output flips sign. For the lemniscate sine, multiply the input by i, a quarter turn, and the output makes a quarter turn too. That's called complex multiplication. And because it's multiplication by i, it ties this function to the Gaussian integers.
+
+[clear] Now take its derivatives at zero, the numbers its Taylor series is built from. They're whole numbers: one, minus twelve, 3024, minus 4,390,848.

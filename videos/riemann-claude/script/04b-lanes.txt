@@ -1,0 +1,3 @@
+[clear, with a little relish] The proof also covers the generalized version for Dirichlet L-functions, which sort the primes into lanes, like primes ending in one, three, seven or nine. Every lane gets its fair share, with the same square-root error. And Gary Miller's primality test becomes proven: to decide whether a number is prime, it's enough to run one quick check for each base, each test number, up to a small multiple of the square of its log.
+
+[delighted, landing a strange one] And one that sounds like it has nothing to do with zeros: add up the divisors of any whole number above 5040, and the total stays below a simple bound. Guy Robin showed in 1984 that this holds exactly when the Riemann hypothesis does.

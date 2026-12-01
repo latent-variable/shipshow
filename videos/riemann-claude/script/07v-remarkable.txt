@@ -1,0 +1,5 @@
+[slowing down, stepping back to see the whole] Step back. The analytic half is classical: Landau, Chebyshev's principle from 1850. Rubinstein's outline says what's new is the global object and its floor: volumes built from chains of theta lifts.
+
+[sincere, giving an expert his due] James Maynard, a Fields medallist, said on Numberphile that he'd always believed a proof would need deep analysis and deep algebra, with insights from both sides. He also says that inside this one there's a remarkably simple new proof of Deligne's theorem, the finite-field result from step one in its full generality, something mathematicians had tried hard to find. Alpöge's note mentions it too, but nobody has written it up yet.
+
+[quiet, letting it land] Maynard's verdict: "no one was really close to this." Though he adds that it builds on ideas from other recent breakthroughs.

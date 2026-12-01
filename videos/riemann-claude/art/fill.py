@@ -2,7 +2,7 @@
 
 Every <path data-fill="KEY" d="..."> in scenes.html gets its d from here; run after editing a chart:
     python3 -I videos/riemann-claude/art/fill.py
-Plot boxes are in the SVG's own units (origin top left, y down). The 03c curves are illustrations, labelled so.
+Plot boxes are in the SVG's own units (origin top left, y down). The 03g curves are illustrations, labelled so. Cut 3 keys are art/cut3.py's.
 """
 import json
 import math
@@ -32,8 +32,8 @@ def stairs(steps, x0, x1, sx, sy, H):
 
 fills = {}
 
-# 02a: the prime count to 1,000 and the smooth curve li(x). Box 1100 x 560, x 0..1000, y 0..180.
-W, H = 1100, 560
+# 02a: the prime count to 1,000 and the smooth curve li(x). Box 900 x 560 (cut 3: narrower, beside Gauss's rule), x 0..1000, y 0..180.
+W, H = 900, 560
 sx = lambda x: x / 1000 * W
 sy = lambda y: H - y / 180 * H
 primes1000 = [p for p in D["first_primes"]]  # only the first 40; rebuild from the staircase samples instead
@@ -45,14 +45,13 @@ for i in range(1, len(stair)):
     pts.append((sx(x), sy(stair[i])))
 fills["stair1000"] = path(pts)
 fills["li1000"] = path([(sx(i * 5), sy(v)) for i, v in enumerate(D["li_to_1000"]) if i * 5 >= 10])
-
+# 02a: the "168 primes below 1,000" label, checked against a sieve.
 # 02a: every prime up to 1,000 as a tick on a number line 1,500 wide (1.5 units per number), from the sieve below.
 _s = bytearray([1]) * 1001
 _s[0] = _s[1] = 0
 for i in range(2, 32):
     if _s[i]:
         _s[i * i :: i] = bytearray(len(_s[i * i :: i]))
-fills["ticks1000"] = " ".join(f"M{p * 1.5:.1f},48 V112" for p in range(1001) if _s[p])
 assert sum(_s) == 168
 
 # 03a: the staircase to 60 and Riemann's formula with 0, 3, 10, 30 and 100 zeros. Box 1400 x 560, x 2..60, y -1..18.
@@ -102,12 +101,12 @@ fills["root-"] = path([(sx(x), sy(-math.sqrt(x))) for x in range(0, N + 1, step)
 D_check = li(1_000_000) - 78498
 assert abs(D_check - 129.5) < 0.5, D_check
 
-# 03c (illustration): a wave whose size grows like x^(1/2) against one growing like x^(3/4). Box 1300 x 440.
+# 03g (illustration): a wave whose size grows like x^(1/2) against one growing like x^0.8 (cut 3: real part 0.8). Box 1300 x 440.
 W, H = 1300, 440
 sx = lambda x: (x - 1) / 399 * W
-sy = lambda y: H / 2 - y / 95 * (H / 2)
+sy = lambda y: H / 2 - y / 150 * (H / 2)
 g = D["zero_heights_first10"][0]
-for name, a in (("half", 0.5), ("east", 0.75)):
+for name, a in (("half", 0.5), ("east", 0.8)):
     fills["env-" + name] = path([(sx(x), sy(x ** a)) for x in range(1, 401, 2)])
     fills["wave-" + name] = path([(sx(1 + i * 0.5), sy((1 + i * 0.5) ** a * math.cos(g * math.log(1 + i * 0.5)))) for i in range(0, 799)])
 

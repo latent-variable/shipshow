@@ -17,4 +17,9 @@ cut vise
 cut loupe
 cut book
 cut flag
-ls -la assets/art/raw
+# The files scenes.html draws, from the raw outputs (the build restores raw/ from the picture cache in a fresh worktree).
+fin() { [ -f "assets/art/$2" ] || sips -s format "$3" "assets/art/raw/$1" --out "assets/art/$2" >/dev/null; }
+fin loupe-cut-image.png loupe.png png
+fin book-cut-image.png book.png png
+fin stack-image.png stack.jpg jpeg
+ls -la assets/art/raw assets/art

@@ -1,0 +1,5 @@
+[delighted, revealing a surprising connection] Euler also found something stranger. The same total can be written as a product, with one factor for each prime: a factor for two, a factor for three, a factor for five, and so on.
+
+[clear, explaining why it works] Here's why. Each factor is a geometric series. The factor for two holds one over every power of two. Multiply all the factors out, and you get one over every possible product of prime powers. And every whole number is a product of prime powers in exactly one way. So every whole number shows up exactly once.
+
+[quiet, letting it land] A sum over all the numbers equals a product over the primes. That's how zeta knows about primes.

@@ -1,0 +1,13 @@
+[clear and slow, lining up two inequalities] Now watch the two bounds meet. Measured in logarithms, both come out as the same enormous quantity, plus corrections. Call the enormous quantity h.
+
+[clear, defining the key word] The divisibility we divided out came from the inert primes. Its smooth, average part is already inside h. Whatever the inert primes delivered beyond their average, call that the surplus.
+
+[clear, the two lines] The ceiling says: the box is at most h, minus the surplus, plus an error term. The floor says: the box is at least h, minus an error term.
+
+[quietly amazed] Put the floor under the ceiling, and h is on both sides. It cancels, without anyone ever computing it.
+
+[clear, with stand-in numbers] Put in stand-in numbers. Say h is a trillion, and each error term is a million: small next to h. Then the ceiling is a trillion, minus the surplus, plus a million. The floor is a trillion, minus a million. So the surplus can't be more than two million.
+
+[clear, naming what is left] That's the result: the surplus is at most a couple of error terms. And the surplus measures what we're after: how far the inert primes run above their smooth average.
+
+[candid, the catch] But there's a catch. Those error terms are small next to h, and not small next to what we want. On its own, this bound is far too loose.

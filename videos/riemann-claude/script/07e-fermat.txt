@@ -1,0 +1,19 @@
+[curious, asking the obvious question] But our solutions live on a clock. What do they have to do with the roots of a polynomial? The link is a fact from 1640, called Fermat's little theorem. On a clock of prime size q, raise any number to the power q, and you get the same number back.
+
+[clear, checking it by hand] Try the clock of seven. Two to the seventh is 128.
+
+[clear, unhurried] That's eighteen sevens, plus two.
+
+[clear, steady] Three to the seventh is 2,187.
+
+[clear, unhurried] That's 312 sevens, plus three.
+
+[clear, a small smile] It works for all seven numbers. They call it little, but it does a lot of work here.
+
+[clear, the key move] So the polynomial x to the q, minus x, is zero at every number on the clock. A fact about clock arithmetic has become a fact about roots.
+
+[clear, building the bridge slowly] Stepanov uses it like this. He builds a polynomial with two pairs of inputs, designed to be zero whenever the second pair equals the first. Then, for the second pair, he plugs in x to the q, and y to the q. At any point on the clock, Fermat says those are just x and y again, so the pairs match.
+
+[clear, one careful detail] One detail matters here. Stepanov only ever looks at this polynomial along the curve: at points that satisfy the equation. Among those, the ones whose coordinates sit on the clock are exactly our solutions. So the polynomial is zero at every solution.
+
+[clear, landing it] And he doesn't stop at zero. He designs it so every one of those roots is deep: order m.

@@ -1,0 +1,9 @@
+[curious, inviting the viewer to try one number] Step four: the squeeze. It's the translated fact one, put to work, and it goes back to Pafnuty Chebyshev in 1850: a number divisible by many primes can't be small.
+
+[clear and steady, walking through the arithmetic] Take Paul Erdős's version. Count the ways to choose ten things out of twenty. That's twenty factorial, over ten factorial squared, and it comes to 184,756.
+
+[clear, pointing at the primes] Look at the primes between ten and twenty: 11, 13, 17 and 19. Each one appears in twenty factorial on top, and nothing on the bottom can cancel it. So all four divide our number, and so does their product, 46,189.
+
+[clear, now the other side] Now its size. Our number is one of the terms you get by expanding one plus one, to the twentieth power. So it's less than two to the twentieth, about a million.
+
+[clear, landing the squeeze] That's the squeeze. Divisibility pushes the number up: it's at least the product of those primes. Its size holds it down. So the primes between ten and twenty can't be too many. Do the same between n and two n, for every n, and the primes are capped from above.

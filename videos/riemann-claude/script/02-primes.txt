@@ -1,3 +1,1 @@
-[warm, hands-on, setting out what we need for a curious friend] To see why this matters, you need two pictures: how the primes wobble, and one line on a map. Start with the primes. A prime is a whole number you can't get by multiplying two smaller whole numbers. Six is two times three, so six is not a prime. Seven is. So are two, three, five, eleven and thirteen.
-
-[curious, looking closely, a little puzzled] Up close, they look random. Eleven and thirteen sit side by side. But after 113, there's nothing until 127: thirteen numbers in a row, and not one prime. The Clay Institute, which offers a million dollars for this problem, says it plainly: the primes don't follow any regular pattern.
+[curious, looking closely, a little puzzled] Start with the primes up close. They look random. Eleven and thirteen sit side by side. But after 113, there's nothing until 127: thirteen numbers in a row, and not one prime.

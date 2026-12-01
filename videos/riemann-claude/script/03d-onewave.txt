@@ -1,0 +1,5 @@
+[building, the key connection] Riemann found an exact formula for counting primes. It starts from the smooth curve, then adds one correction for every zero. And each correction is a wave.
+
+[clear, splitting it into two familiar parts] Take a zero with real part beta and height gamma. Its wave is built from x raised to that complex power, and that splits the same way an arrow did: a size, x to the beta, times an oscillation. Measured against the logarithm of x, its frequency is gamma. The height of the zero is the pitch of the wave. Its real part sets how fast the wave grows.
+
+[warm, naming it] It works like a Fourier series for the primes, and the zeros are the frequencies.

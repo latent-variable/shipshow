@@ -1,0 +1,11 @@
+[clear, the same bookkeeping as before] But like Stepanov's deep roots, a long chain has a cost, and it's in those error terms. In simplified form, there are two. One is paid once, at the two ends of the chain, and its size is about x, where x is how far out we're counting. The other is paid at every lift, and along the chain it piles up like m squared.
+
+[clear and slow, one line of algebra] So: m times the surplus is at most x, plus m squared. Divide by m. The surplus is at most x over m, plus m.
+
+[clear, two formulas side by side] Put that next to Stepanov's: q over m, plus m. A gain term that falls, a cost term that rises. It's the same shape, so it has the same minimum: m equals the square root of x, and a bound the size of the square root of x.
+
+[clear, one concrete case] For x equal to a million, that's a chain of about a thousand lifts, and a bound on the scale of a thousand.
+
+[slow and firm, the conclusion] A bound that small leaves no room for a zero to the right of real part one half. And the zeros come in mirror pairs across that north-south line: a zero at 0.2 would have a partner at 0.8. So none can sit to the left either.
+
+[quiet, final] That's the Riemann hypothesis.

@@ -1,5 +1,3 @@
-[curious, zooming in on a small discrepancy] Look closer, and the real count wobbles around that curve. Up to a million, the curve expects about 78,628 primes. The real count is about 130 fewer.
+[curious, zooming in on a small discrepancy] Look closer, and the real count wobbles around that curve. That wobble is the whole question.
 
-[clear, posing the real question as a statement] The real question is how far the primes can stray from their average. The Riemann hypothesis gives an answer: about as little as possible, on the scale of the square root of how far you've counted. Up to a million, that's about a thousand. A wobble of a hundred thousand would be wild. The real one is 130.
-
-[warm, landing the payoff] If the hypothesis is true, the primes stay that tame forever.
+[clear, posing the real question as a statement] The hypothesis says it stays on the scale of the square root of how far you've counted. Up to a million, that's about a thousand, and the real wobble is 130.

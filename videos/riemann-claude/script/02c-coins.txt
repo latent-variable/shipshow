@@ -1,0 +1,3 @@
+[curious, offering a familiar comparison] Why would a square root be the natural size? Here's a way to feel it. Flip a million fair coins. You expect half a million heads, and you'll miss by a few hundred. The standard deviation is five hundred: half the square root of a million. A square-root error is the fingerprint of things with no pattern linking them.
+
+[warm, landing the payoff] So the hypothesis is saying something like this: beyond their smooth average, the primes are no wilder than coin flips. No hidden pattern pushes them further. If it's true, the primes stay that tame forever.

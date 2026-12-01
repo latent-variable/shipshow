@@ -1,0 +1,3 @@
+[clear, a helpful simplification] First, a simplification from Edmund Landau, in 1905, that makes the target smaller. Remember that a zero off the line makes a wave, and a wave swings both ways, up and down.
+
+[clear, landing it] So you don't have to control the error in both directions. Put a cap on it from above. A wave from a zero off the line would have to break through that cap sooner or later. So if the cap holds, that zero can't exist. An upper bound is enough.
