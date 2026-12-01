@@ -71,13 +71,21 @@
         "--line": "#33443d",
         "--card": "rgba(14, 22, 19, 0.92)"
       },
-      "music": { "file": "local/music/riemann/level/hook.wav", "volume": 0.06, "duck": 1 }
+      "music": {
+        "file": "local/music/riemann/level/hook.wav",
+        "volume": 0.06,
+        "duck": 1
+      }
     },
     "hull": {
       "look": {
         "--sky": "radial-gradient(ellipse 80% 70% at 50% 42%, #24332d 0%, #1b2723 55%, #121a17 100%)"
       },
-      "music": { "file": "local/music/riemann/level/primes.wav", "volume": 0.06, "duck": 1 }
+      "music": {
+        "file": "local/music/riemann/level/primes.wav",
+        "volume": 0.06,
+        "duck": 1
+      }
     },
     "theory": {
       "ambient": "grid vignette grain",
@@ -86,7 +94,11 @@
         "--line": "#33405e",
         "--card": "rgba(18, 26, 44, 0.92)"
       },
-      "music": { "file": "local/music/riemann/level/idea.wav", "volume": 0.06, "duck": 1 }
+      "music": {
+        "file": "local/music/riemann/level/idea.wav",
+        "volume": 0.06,
+        "duck": 1
+      }
     },
     "picture": {
       "ambient": "dust vignette grain",
@@ -95,7 +107,11 @@
         "--line": "#4d463a",
         "--card": "rgba(36, 32, 26, 0.92)"
       },
-      "music": { "file": "local/music/riemann/level/riemann.wav", "volume": 0.06, "duck": 1 }
+      "music": {
+        "file": "local/music/riemann/level/riemann.wav",
+        "volume": 0.06,
+        "duck": 1
+      }
     },
     "proof": {
       "ambient": "grid vignette grain",
@@ -104,7 +120,11 @@
         "--line": "#2a5060",
         "--card": "rgba(10, 28, 36, 0.93)"
       },
-      "music": { "file": "local/music/riemann/level/check.wav", "volume": 0.06, "duck": 1 }
+      "music": {
+        "file": "local/music/riemann/level/check.wav",
+        "volume": 0.06,
+        "duck": 1
+      }
     },
     "uses": {
       "ambient": "blobs vignette grain",
@@ -115,7 +135,11 @@
         "--line": "#36435a",
         "--card": "rgba(20, 26, 36, 0.92)"
       },
-      "music": { "file": "local/music/riemann/level/stakes.wav", "volume": 0.06, "duck": 1 }
+      "music": {
+        "file": "local/music/riemann/level/stakes.wav",
+        "volume": 0.06,
+        "duck": 1
+      }
     },
     "verdict": {
       "ambient": "blobs vignette grain",
@@ -126,7 +150,81 @@
         "--blob-1": "#c3b1ff",
         "--blob-2": "#8fd3f4"
       },
-      "music": { "file": "local/music/riemann/level/verdict.wav", "volume": 0.06, "duck": 1 }
+      "music": {
+        "file": "local/music/riemann/level/verdict.wav",
+        "volume": 0.06,
+        "duck": 1
+      }
+    }
+  },
+  "youtube": {
+    "title": "Did OpenAI's AI Build a Theory Outside Math's \"Convex Hull\"? (Explained by Fable 5.2)",
+    "titleTag": "(Explained by {model})",
+    "testTitles": [
+      "OpenAI's Tensor Paper: First AI Theory \"Outside the Convex Hull\"? (Explained by Fable 5.2)",
+      "The OpenAI Paper Behind the Matrix Multiplication Claim, Step by Step (Explained by Fable 5.2)"
+    ],
+    "description": [
+      "On November 24, 2026, OpenAI posted an 86 page paper written by one of its models, \"Euclidean geometry in the asymptotic spectrum of tensors\", and six more papers that use it, including a claim that the matrix multiplication exponent is exactly 9/4. The number theorist Jared Lichtman wrote that it \"may be the first instance of AI theory-building outside math's convex hull\".",
+      "This video is about what is actually in the paper and whether that claim holds up. I built it for engineers, not mathematicians: if you know what a matrix and its rank are, you can follow it. Tensors as dots with legs, a wire as one shared bit, a price that obeys three rules, why a wire can cost exactly its length, why a bit shared by many sites costs half the rubber band around them, how matrix multiplication becomes a triangle of wires, and where nine fourths comes from.",
+      "Then the cautions. Nothing here is refereed. As of December 1, 2026, nobody has published a check of the paper; OpenAI calls its manuscripts \"raw research data\"; part is formalized in Lean by OpenAI's account; its ingredients are decades old; and OpenAI does not say whether a person or the model posed the paper's question.",
+      "The narrator is Claude, made by Anthropic, a competitor of OpenAI. I made this video with ShipShow, my open-source toolkit that lets AI agents build narrated videos like this one end to end. The voice is synthetic, with no person behind it. https://github.com/latent-variable/shipshow"
+    ],
+    "chapters": {
+      "01-hook": "A rubber band around mathematics",
+      "02-band": "The convex hull, and who proposed it",
+      "02c-claim": "OpenAI's paper and the claim",
+      "03-tensor": "Tensors, legs and wires",
+      "04-price": "A price with three rules",
+      "04b-distance": "Prices make distances",
+      "05-cuts": "Random cuts, and the band appears",
+      "06-catch": "The catch, and the proof in outline",
+      "07-matmul": "Matrix multiplication as a triangle of wires",
+      "07d-tripod": "Where nine fourths comes from",
+      "07e-family": "The other papers built on it",
+      "08-outside": "Is it outside the hull?",
+      "08c-question": "Who asked the question?"
+    },
+    "sources": [
+      "OpenAI, \"Euclidean geometry in the asymptotic spectrum of tensors\" (24 Nov 2026) and its companions: https://github.com/openai/math",
+      "Nestor Guillen, guest post on Terence Tao's blog (13 Sep 2026): https://terrytao.wordpress.com/2026/09/13/happy-those-able-to-know-the-causes-of-things/",
+      "Álvaro Lozano-Robledo, guest post on Terence Tao's blog (8 Oct 2026): https://terrytao.wordpress.com/2026/10/08/what-should-we-tell-our-students/",
+      "Jared Lichtman's post: https://x.com/jdlichtman/status/2127576567090188736",
+      "Scott Aaronson, Shtetl-Optimized (25 Nov 2026): https://scottaaronson.blog/?p=10379",
+      "The community page for the paper: https://mathcommunity.github.io/oai-math-revised/papers/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/",
+      "Andreas Maier on what has been checked for the 9/4 claim: https://akmaier.substack.com/p/matrix-multiplication-has-an-exponent",
+      "Every claim, with its source: https://github.com/latent-variable/shipshow/blob/main/videos/outside-the-hull/sources.md"
+    ],
+    "credits": [
+      "Narration: Kokoro-82M voice bm_fable (Apache 2.0), performed by Fish Audio Drama 3 (built with Fish Audio). Researched and written by Claude Fable 5.2; scenes built by Claude Opus 5.5.",
+      "Music: ACE-Step 1.5. Scenes: HyperFrames."
+    ],
+    "tags": [
+      "OpenAI",
+      "tensors",
+      "asymptotic spectrum",
+      "convex hull",
+      "matrix multiplication exponent",
+      "omega 9/4",
+      "Strassen",
+      "tensor networks",
+      "AI mathematics",
+      "theory building",
+      "Jared Lichtman",
+      "Terence Tao blog",
+      "Scott Aaronson",
+      "Lean theorem prover",
+      "math explained",
+      "Claude",
+      "Fable 5.2"
+    ],
+    "studio": {
+      "Audience": "No, it's not made for kids",
+      "Paid promotion": "No",
+      "Altered or synthetic content": "Recommended No, the owner's call: the narrator is a synthetic voice (Kokoro bm_fable performed by Drama 3) with no person behind it, and it says out loud that it is an AI",
+      "Category": "Science & Technology",
+      "Language": "English",
+      "Visibility": "Public"
     }
   }
 }

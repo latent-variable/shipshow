@@ -2638,11 +2638,11 @@
     for (let k = 0; k < 6; k++) {
       const y = 22 + k * 50, g = mk("g", {}, s);
       mk("path", { d: `M338,160 L470,${y + 20}`, stroke: INK, "stroke-width": 3 }, g);
-      mk("rect", { x: 474, y, width: 120, height: 40, rx: 8, fill: "rgba(242,240,230,0.05)", stroke: INK, "stroke-width": 3 }, g);
-      txt({ class: "mth", x: 534, y: y + 31, "text-anchor": "middle", style: "font-size: 30px" }, "✓", g);
+      mk("rect", { x: 474, y, width: 150, height: 40, rx: 8, fill: "rgba(242,240,230,0.05)", stroke: INK, "stroke-width": 3 }, g);
+      txt({ class: "mth", x: 549, y: y + 30, "text-anchor": "middle", style: "font-size: 28px" }, "claimed", g);
       show(g, tsix + k * 0.12, 0.3);
     }
-    const sl = txt({ class: "lbl", x: 610, y: 170, style: "font-size: 30px" }, "6", s); show(sl, tsix + 0.8);
+    const sl = txt({ class: "lbl", x: 640, y: 170, style: "font-size: 30px" }, "6", s); show(sl, tsix + 0.8);
     // Who hands it the question? A "?" where the sender should be.
     const w = $("who08c"), ta = T("mk08casked");
     const qb = mk("g", {}, w);
