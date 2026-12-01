@@ -3,8 +3,8 @@
 <style>
   /* The YouTube thumbnail, 1280 by 720; thumbnail-b.html and thumbnail-c.html are the other two for Test & Compare (D115).
      Nothing generated: every dot, band and word is drawn here. The picture is the video's spine (02, 05b): violet sites, the
-     blue band that is their convex hull (computed by art/thumb-hull.js), and one gold point outside it with the band pulled
-     toward it. The claim stays a question: Lichtman wrote "may be the first instance" (sources.md L), nobody has published a
+     blue band that is their true convex hull (art/thumb-hull.js; a dot at every corner), and one gold point beyond it
+     with a clear gap. Nothing joins them: no speed line says it got out. The claim stays a question: Lichtman wrote "may be the first instance" (sources.md L), nobody has published a
      check, and OpenAI does not say who posed the question. Preview: node videos/outside-the-hull/art/thumb-render.mjs <dir>. */
   @font-face { font-family: "Anton"; src: url("../../themes/stadium/fonts/anton-latin-400-normal.woff2") format("woff2"); }
   @font-face { font-family: "Inter"; font-weight: 800; src: url("../../themes/stadium/fonts/inter-latin-800-normal.woff2") format("woff2"); }
@@ -26,26 +26,18 @@
     </defs>
   </svg>
   <div class="w" style="left: 46px; top: 26px; font-size: 168px">OUTSIDE THE <span class="blue">HULL</span><span class="gold">?</span></div>
-  <div class="label" style="left: 868px; top: 236px; font-size: 100px">OpenAI</div>
-  <div class="label" style="left: 236px; top: 418px; font-size: 64px; color: #e4dcff">KNOWN MATH</div>
+  <div class="label" style="left: 870px; top: 236px; font-size: 100px">OpenAI</div>
+  <div class="label" style="left: 132px; top: 408px; font-size: 80px; -webkit-text-stroke-width: 6px">KNOWN MATH</div>
   <script src="art/thumb-hull.js"></script>
   <script>
     const svg = document.getElementById("pic"), { cloud, hull, el, poly } = Hull;
-    const sites = cloud({ cx: 400, cy: 465, rx: 350, ry: 205, n: 34, seed: 11, gap: 58, avoid: [[200, 395, 735, 515]] });
-    const star = [1035, 455];
-    // The band is pulled toward the gold point but stops short of it: the hull of the sites plus a tip on the way there.
-    const right = sites.reduce((a, b) => (b[0] > a[0] ? b : a));
-    const tip = [right[0] + (star[0] - right[0]) * 0.52, right[1] + (star[1] - right[1]) * 0.52];
-    const band = poly(hull(sites.concat([tip])));
+    const sites = cloud({ cx: 420, cy: 470, rx: 390, ry: 210, n: 38, seed: 11, gap: 58, avoid: [[105, 392, 800, 512]] });
+    const star = [1075, 455];
+    // The band is the true hull of the dots drawn, a dot at every corner; the gold point is not one of them.
+    const band = poly(hull(sites));
     el("polygon", { points: band, fill: "rgba(143,211,244,0.10)", stroke: "#8fd3f4", "stroke-width": 26, "stroke-linejoin": "round", opacity: 0.55, filter: "url(#bandglow)" }, svg);
     el("polygon", { points: band, fill: "none", stroke: "#8fd3f4", "stroke-width": 13, "stroke-linejoin": "round" }, svg);
     for (const [x, y] of sites) el("circle", { cx: x, cy: y, r: 13, fill: "#c3b1ff", stroke: "#08100c", "stroke-width": 3 }, svg);
-    // Strain marks between the band's tip and the point.
-    const edge = star[0] - 54;
-    for (const k of [0.33, 0.66]) {
-      const x = tip[0] + (edge - tip[0]) * k, y = tip[1] + (star[1] - tip[1]) * k;
-      el("line", { x1: x, y1: y - 24, x2: x, y2: y + 24, stroke: "#8fd3f4", "stroke-width": 7, "stroke-linecap": "round", opacity: 0.85 }, svg);
-    }
     el("circle", { cx: star[0], cy: star[1], r: 170, fill: "url(#glow)" }, svg);
     el("circle", { cx: star[0], cy: star[1], r: 54, fill: "#ffd66b", stroke: "#08100c", "stroke-width": 6 }, svg);
     el("circle", { cx: star[0] - 16, cy: star[1] - 16, r: 15, fill: "#fff8d8" }, svg);
