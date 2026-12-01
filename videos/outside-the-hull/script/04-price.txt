@@ -1,4 +1,4 @@
-[curious, posing the question] How much is a wire worth? And a bigger tensor, with many legs at many sites? The answer builds on an idea from 1988, by Volker Strassen. He's the same Strassen as the fast matrix multiplication trick, and he comes back later.
+[measured, setting it up] The paper wants to put a price on a wire, and on any bigger tensor, with many legs at many sites. It builds on an idea from 1988, by Volker Strassen. He's the same Strassen as the fast matrix multiplication trick, and he comes back later.
 
 [measured, letting each rule land] Strassen asked for a number attached to every tensor, obeying three rules.
 
@@ -8,4 +8,4 @@
 
 [measured, rule three] Rule three: stack two tensors as separate blocks, like a block diagonal matrix, and their numbers add.
 
-[light, a footnote said aloud] And one convention, to fix the scale: a single shared label with r possible values gets the number r. Strassen called the set of all such numbers the asymptotic spectrum. It's the phrase in the paper's title.
+[light, a footnote said aloud] Strassen called the set of all such numbers the asymptotic spectrum. It's the phrase in the paper's title.

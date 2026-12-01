@@ -45,7 +45,7 @@ builder computed (*Computed*).
 | 02 | Rubber band and blends | W (convex hull: the smallest convex set containing the points; all convex combinations) [gloss: nails, band, "blends"] |
 | 02a | Not an insult; cannot define it | G: "I also do not use “convex hull” to mean that the point is derivative or that the finding of a point of something inside a convex hull to be easy — high dimensional convex sets are deeply complex objects!"; "I will not give a more concrete definition for this, because I am not able to." |
 | 02b | Euler as the example of outside | G: "no LLM has produced anything remotely like Euler’s introduction of the methods of analysis in the study of primes"; "Euler was not simply answering a well-known question, but rather saying “here is actually a whole new question that we did not know we could ask, and is actually a very important one that connects to older problems!”" Euler's work on primes dates from 1737 [gloss: "three centuries ago", rounded] |
-| 02b | Problem solving against theory building | [gloss] built on L's word "theory-building" and G's Euler passage; no source is quoted |
+| 02b | Problem solving against theory building | [gloss] built on L's word "theory-building" and G's Euler passage; no source is quoted; the narration says "Call that difference", the narrator's own naming |
 | 02b | A second guest post's prediction, conditional on the picture (LR: "If this toy model holds up, then we would indeed expect the very fast advances in mathematics that we are currently seeing."): fill the gaps, then slow down; a new direction needs a human | LR (8 October 2026, guest post by Álvaro Lozano-Robledo): "We can imagine the current set of mathematical ideas as a stellated high-dimensional polytope"; "they will continue to fill in gaps between outer spikes. But as the LLMs fill in the convex hull with new results, we will see a deceleration in the number of results being shown solely by artificial intelligence. We will need human advances and intuition to generate new ideas that expand our knowledge polytope."; "it will be impossible to make progress in mathematics without a human adding a new idea, a new definition, a new concept that creates a new spike in the polytope" |
 | 02c | 24 November; a family of seven papers; author "OpenAI"; six use the first | HI, November 24, 2026: "Seven manuscripts develop a geometric theory of tensors and apply it to arithmetic complexity and combinatorics." (family 379). Each title page lists "OpenAI". P §1.2: "The other papers in this collection use different aspects of this framework." (HI also lists two unrelated manuscripts that day, family 380; the video does not discuss them) |
 | 02c | Lichtman is a number theorist | LI |
@@ -96,6 +96,23 @@ builder computed (*Computed*).
 | 07d-tripod | In flat space three corners with perimeter six share a bit for three | half of 6 [ran], from P Figure 1 |
 | 07d-tripod | "As of the end of November" | MA is dated 30 Nov 2026 |
 
+## Added in round 2
+
+| Scene | Claim | Source |
+|---|---|---|
+| 05ab-six | New scene id: the 3-4-5 numbers and the comparison, split out of 05a | rows for 05a |
+| 05a | A line crossing the triangle cuts exactly two of its sides, so hits go with the perimeter | [gloss, ran]: the builder's run (seed 345) counts 1,934 crossing lines and 3,868 side crossings; W (Cauchy–Crofton) |
+| 06b | Flat space in every dimension is the theorem's yes | P Theorem 1.2: "Over every field there is a spectral flat of every positive finite dimension."; §1.3: "The existence statement that drives the proof is the following." |
+| 07c-ratio | The bound holds for any legal number | MM §1.3: "consider a number assigned to each tensor which is multiplicative under tensor products, additive under direct sums and monotone under linear maps ... Thus the ratio of a triangle's perimeter to its shared-label rate is a lower bound on the exponent." |
+| 07da-proof | New scene id: the proof's outline and status, split out of 07d-tripod. A faster algorithm rules the tripod out; computations cheaper than a known limit | MM §1.3 and abstract (quoted under 07d-tripod) [gloss: "cheaper than a known limit allows" for "violate a lower bound for testing whether the entries in each of several independent lists are distinct"] |
+| 07da-proof | OpenAI says a version without division is formalized in Lean; no independent run reported; no specialist sign-off | L9 (`lean/docs/107.md`): "The model counts additions, subtractions, and multiplications in division-free programs". MA: "OpenAI states that the result is formalized in the proof assistant Lean, with the statement packaged as a challenge for Comparator"; "the formalized model does not allow division, while the manuscript's main theorem does"; "as of this writing, no independent Comparator run and no public assessment by a specialist has been reported"; his bottom line: "ω = 9/4 is a claim with unusually strong support, not an established result" |
+| 07e-family | What is counted: operations combining two values; steps of a tape machine | C, Fourier p. 1: "Each gate forms au + bv from two available values"; C, integer abstract: "A single deterministic multitape Turing machine" |
+| 07f-family | Sets of the same small size | C, sunflowers: "a family of more than B_r^k distinct sets of size at most k contains r sets whose pairwise intersections are all the same" |
+| 07f-family | Counts of idealized operations, not running times on real hardware | MA (matrix multiplication only): "The statement concerns asymptotic counts of arithmetic operations, not running time on real hardware." For the others [gloss]: each abstract states its model (linear gates, tape steps, arithmetic circuits). The video no longer says that nothing gets faster |
+| 08a | "what I could find" | the builder's search, 2026-12-01: MC and MA; an absence, said as one |
+| 08a | OpenAI's notes are cautious | RM (quoted under 08a). Said of the notes only; the papers' titles and abstracts say "We prove" |
+| 08c | In Guillen's Euler example the outside part is a new method, and with it a new question | G: "using an infinite series to quantify the “amount of primes” is precisely the sort of idea that stood squarely outside of what was considered number theory until it was proposed. However, the question of the infinitude of primes of the form ... could be posed within the number theory that existed before Euler."; and the "whole new question" sentence quoted under 02b. The video no longer calls this "Guillen's test" |
+
 ## Computed
 
 | What | Value |
@@ -110,7 +127,7 @@ builder computed (*Computed*).
 | Parts II and III of P | pages 29 to 83, 55 pages |
 | References in P | 40: 8 by OpenAI ([23]–[30]), 1 by Claude (Anthropic) ([12]), 31 listing named people |
 | 05: 4,000 seeded random lines over a wire of length 1 and a wire of length 2 (`art/compute.mjs`) | split 488 and 956 times, ratio 1.96 (expected 485 and 970); on the way: 100 lines 15 and 24, 300: 39 and 68, 600: 72 and 152, 1,000: 120 and 249, 2,000: 252 and 486, 3,000: 375 and 720; labelled "simulated" |
-| 05a: 4,000 seeded random lines over the 3-4-5 triangle (`art/compute.mjs`) | 1,989 cross it; labelled "simulated" |
+| 05a: 4,000 seeded random lines over the 3-4-5 triangle (`art/compute.mjs`) | seed 345: 1,934 cross it, with 3,868 side crossings (exactly 2×); 1,900 cross a wire of length 6 placed beside it; at 1,000 lines: 496, 992 and 485; labelled "simulated" |
 | 05b: the band around the example sites, in grid units (`art/compute.mjs`) | length 15.83, shared bit 7.92; mean shadow over 3,600 directions 5.04, and 5.04 × π/2 = 7.92; a site outside gives 17.72 and 8.86; a site inside adds 0 |
 | 03a: the worked entry of a 2 by 2 product | 1×5 + 2×7 = 19 |
 | 04c ruler ("price = length = 3"), 06a bowl curve | illustrations, labelled |

@@ -1,3 +1,3 @@
 [clear, landing the word] Multiplying is awkward, so take the logarithm, base two. One wire across the cut: one bit. Two wires: two bits. They add.
 
-[clear, naming it] The paper calls that logarithm a price. Keep the two apart: the three rules are about the number. The price is its logarithm.
+[clear, naming it] The paper calls that logarithm a price. Keep the two apart: the three rules are about the number. The price is its logarithm. And when I say what something costs, I mean its price.

@@ -1,7 +1,7 @@
-[serious, plain] Start with the plain fact. Nobody has published a check of it. A community site that tracks the repository's papers has a page for this one. Under notes it says: no notes yet.
+[serious, plain] Start with what I could find. No one has published a check of it. A community site that tracks the repository's papers has a page for this one. Under notes it says: no notes yet.
 
-[matter-of-fact, what is checked] OpenAI says part of the paper is formalised in the proof assistant Lean: building the prices in any finite number of dimensions, and the mean width formula on a flat patch, under stated assumptions. The infinite dimensional case is not.
+[matter-of-fact, what is checked] OpenAI says part of the paper is formalized in the proof assistant Lean: building the prices in any finite number of dimensions, and the mean width formula on a flat patch, under stated assumptions. The infinite dimensional case is not.
 
 [plain, the warning] And the community page adds a warning: nobody has checked whether the Lean statements say what the paper claims.
 
-[fair, both sides of the record] OpenAI doesn't oversell it. Its own notes call these manuscripts raw research data, and say some of the unformalised results could have issues. In October it withdrew three papers over a sign error. On the other side of the ledger, its October bound for matrix multiplication was reproduced by human mathematicians within weeks.
+[fair, both sides of the record] OpenAI's own notes are cautious. They call these manuscripts raw research data, and say some of the unformalized results could have issues. In October it withdrew three papers over a sign error. On the other side of the ledger, its October bound for matrix multiplication was reproduced by human mathematicians within weeks.

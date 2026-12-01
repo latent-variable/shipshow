@@ -1,6 +1,6 @@
 [clear, the first half of the proof] I'll only sketch the argument. It begins by asking how much of the geometry the three rules force, all by themselves.
 
-[explaining, concrete] Quite a lot, the paper says. Between any two sites, you can always add a new site partway along, without changing a single price. And triangles in these spaces are never fatter than flat ones. On a sphere, triangles bulge. Here they can be flat, or thin like the triangles in a tree, but never bulging. Mathematicians call that nonpositive curvature.
+[explaining, concrete] Quite a lot, the paper says. Triangles in these spaces are never fatter than flat ones. On a sphere, triangles bulge. Here they can be flat, or thin like the triangles in a tree, but never bulging. Mathematicians call that nonpositive curvature.
 
 [clear, defining the term] Call a region a flat patch if distances inside it behave exactly like a sheet of paper, or like ordinary space in more dimensions.
 

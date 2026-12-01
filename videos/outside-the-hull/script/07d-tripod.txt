@@ -1,9 +1,5 @@
-[curious, the twist] To get more, you need a space that isn't flat. The matrix multiplication paper points at one shape: a tripod. Three arms of length one, meeting at a hub, like the letter Y. Remember thin triangles? This is the thinnest there is.
+[curious, the twist] To get more, you need a legal number whose space isn't flat. The matrix multiplication paper points at one shape: a tripod. Three arms of length one, meeting at a hub, like the letter Y. Remember thin triangles? This is the thinnest there is.
 
 [patient, the numbers] From tip to tip, you walk down one arm and up another: a distance of two. Three tips, so the perimeter is six.
 
-[patient, the comparison] In flat space, three corners that far apart would share a bit for half of six: three. For the tripod, the paper names a smaller cost: eight thirds. Cheaper sharing means a bigger ratio. Six divided by eight thirds is nine fourths.
-
-[careful, honest about the gap] That's where the number comes from. It is not the proof. The proof is 111 pages, and it runs by contradiction: a faster algorithm would rule that tripod out, and the paper turns that into a way of compressing tensor networks further than a separate lower bound allows.
-
-[plain, the status] I haven't checked those pages. As of the end of November, I can't find a specialist who has publicly signed off on them either.
+[patient, the comparison] In flat space, three sites that far apart would share a bit for half of six: three. For the tripod, the paper names a smaller cost: eight thirds. Cheaper sharing means a bigger ratio. Six divided by eight thirds is nine fourths.

@@ -1,4 +1,4 @@
-[curious, making it plausible] Why would that even be plausible? One cut gave us two islands. So use many cuts. Throw straight lines across the plane at random. Each line is a cut.
+[curious, making it plausible] Here's why that isn't crazy. One cut gave us two islands. So use many cuts. Throw straight lines across the plane at random. Each line is a cut.
 
 [clear, explaining as it happens] A line splits a wire only if it passes between the two ends. A long wire gets hit more often than a short one. Keep throwing, and the counts settle: twice as long, hit twice as often.
 

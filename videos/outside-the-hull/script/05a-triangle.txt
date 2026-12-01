@@ -2,8 +2,4 @@
 
 [patient, checking the cost of one cut] Cut one site off from the other two, and write the matrix. Two rows, for the lone site's bit. Four columns, for the other two. Only two entries are filled. Rank two. One bit, exactly like a wire.
 
-[patient, working it] So a random line costs one bit whenever it separates one site from the others. In other words, whenever the line crosses the triangle. And the chance that a random line crosses a shape like that is proportional to its perimeter.
-
-[clear, the numbers] Take a triangle with sides three, four and five. Its perimeter is twelve. A wire, seen as a very thin shape, has a perimeter of twice its length: there and back. To keep wires costing their length, the scale has to be half the perimeter. The shared bit costs six.
-
-[pointed, the comparison] Compare three separate wires, one along each side. Three plus four plus five: twelve. One bit that all three share costs half as much as three bits shared in pairs.
+[patient, working it] So a random line costs one bit whenever it separates one site from the others. In other words, whenever the line crosses the triangle. A line that crosses the triangle cuts exactly two of its sides. So the triangle gets hit in proportion to its three sides added up: its perimeter.
