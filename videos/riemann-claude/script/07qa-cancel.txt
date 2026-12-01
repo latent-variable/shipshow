@@ -6,8 +6,8 @@
 
 [quietly amazed] Put the floor under the ceiling, and h is on both sides. It cancels, without anyone ever computing it.
 
-[clear, with stand-in numbers] Try it with stand-in numbers. Say h is a trillion, and each error term is a million: small next to h. Then the ceiling is a trillion, minus the surplus, plus a million. The floor is a trillion, minus a million. So the surplus can't be more than two million.
+[clear, with stand-in numbers] Put in stand-in numbers. Say h is a trillion, and each error term is a million: small next to h. Then the ceiling is a trillion, minus the surplus, plus a million. The floor is a trillion, minus a million. So the surplus can't be more than two million.
 
-[clear, naming what is left] That's the result: the surplus is at most a couple of error terms. And the surplus is exactly what we're after: how far the inert primes run above their smooth average.
+[clear, naming what is left] That's the result: the surplus is at most a couple of error terms. And the surplus measures what we're after: how far the inert primes run above their smooth average.
 
 [candid, the catch] But there's a catch. Those error terms are small next to h, and not small next to what we want. On its own, this bound is far too loose.
