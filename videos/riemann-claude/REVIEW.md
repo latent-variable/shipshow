@@ -280,4 +280,14 @@ determinant"). 07f now says and shows one squeeze on one volume, with the chain 
   have none on Commons.
 - **critics.md** restated for this audience and the traps.
 
+## The builder's own pass (before any critic)
+
+Voiced with Drama 3: 56 lines, 76 runs, 4 under 97% on hear-back, each a name Whisper spelled its own way (Erdős, Rubinstein,
+lemniscate, Alpöge); the second listen flagged nothing. `npm run check` passes, `npm run overlaps` finds none. From the contact
+sheets: moved cues so no phase sits empty after a change (01, 04, 04a, 06b, 07b, 07c, 07g, 08a), cleared labels off curves (07-model,
+07a, 07b, 07f, 07g), fixed captions that wrapped under small photos, put the factor bar's exponents in as superscripts, and dropped
+07c's meme (it was up for two seconds). The YouTube description measures 4,905 characters with the photo credits.
+
+Render: `out/riemann-claude.mp4`, 1198 s (19:58), -14.9 LUFS integrated.
+
 The critic rounds for cut 2 follow.
