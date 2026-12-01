@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>riemann-claude thumbnail (Test &amp; Compare 2 of 3)</title>
+<link rel="stylesheet" href="assets/thumbnail/base.css">
+<style>
+  /* Test & Compare 2 of 3 (D115). chalk.jpg is MOSS-Image from art/thumb-chalk.txt; the portrait as in thumbnail.html.
+     The ½ is the video's payoff: the zeros' line, and where the proof's balance lands (07f). "Riemann was right?!" asks, and
+     the video answers: machine-checked, not yet read through. */
+  .bg { background-image: url("assets/thumbnail/chalk.jpg"); }
+  .shade { background: linear-gradient(90deg, rgba(0,0,0,0) 30%, rgba(0,0,0,0.55) 58%, rgba(0,0,0,0.8) 100%); }
+  .face { left: -60px; bottom: -40px; height: 720px; }
+  .half { position: absolute; left: 330px; top: 330px; font-family: Georgia, serif; font-size: 240px; line-height: 1; color: #ffd23f;
+    -webkit-text-stroke: 6px #000; paint-order: stroke fill; text-shadow: 0 10px 40px rgba(0,0,0,0.9); }
+  .claude { background: #d97757; }
+</style></head>
+<body>
+  <div class="bg"></div><div class="shade"></div>
+  <img class="face" src="assets/thumbnail/riemann-clean.png" alt="">
+  <div class="half">½</div>
+  <div class="w" style="right: 48px; top: 60px; font-size: 176px">Riemann</div>
+  <div class="w" style="right: 48px; top: 228px; font-size: 176px">was</div>
+  <div class="w y" style="right: 44px; top: 396px; font-size: 176px">right?!</div>
+  <div class="chip claude" style="right: 52px; top: 590px; font-size: 58px">a proof with Claude</div>
+</body></html>
