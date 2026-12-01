@@ -198,7 +198,7 @@
   .ln i { font-style: italic; }
   .ln.good { color: var(--good); }
   .ln small { font-family: var(--font-mono); font-size: 28px; font-weight: 400; color: var(--muted); margin-left: 12px; }
-  .terms { display: flex; align-items: center; gap: 10px; font-family: "Fraunces", var(--font-display); font-weight: 600; font-size: 44px; white-space: nowrap; }
+  .terms { display: flex; align-items: center; gap: 10px; font-family: "Fraunces", var(--font-display); font-weight: 600; font-size: 50px; white-space: nowrap; }
   .terms { padding-top: 16px; }
   .terms .lab { width: 360px; text-align: right; font-family: var(--font); font-weight: 800; font-size: 38px; color: var(--muted); margin-right: 8px; }
   .terms .t { padding: 4px 14px; border: 4px solid transparent; border-radius: 12px; }
@@ -206,29 +206,37 @@
   .tbl { display: grid; gap: 0; border: var(--border) solid var(--line); border-radius: 14px; overflow: hidden; background: var(--card); }
   .tbl > div { padding: 8px 22px; font-family: "Fraunces", var(--font-display); font-weight: 600; font-size: 38px; line-height: 1.35; border-top: 1.5px solid var(--line); white-space: nowrap; }
   .tbl > .th { font-family: var(--font-mono); font-weight: 400; font-size: 30px; color: var(--muted); border-top: 0; }
-  .dict { display: grid; grid-template-columns: 700px 700px; column-gap: 24px; row-gap: 12px; }
-  .dict > div { padding: 12px 24px; border-radius: 12px; background: var(--card); border: 2px solid var(--line); font-size: 38px; font-weight: 800; line-height: 1.25; }
-  .dict > div small { font-family: var(--font-mono); font-size: 28px; font-weight: 400; color: var(--muted); margin-left: 10px; }
+  .dict { display: grid; grid-template-columns: 790px 790px; column-gap: 24px; row-gap: 10px; }
+  .dict > div { padding: 10px 24px; border-radius: 12px; background: var(--card); border: 2px solid var(--line); font-size: 46px; font-weight: 800; line-height: 1.25; }
+  .dict > div small { font-family: var(--font-mono); font-size: 34px; font-weight: 400; color: var(--muted); margin-left: 10px; }
   .dict > .dh { background: none; border: 0; font-family: var(--font-mono); font-size: 32px; font-weight: 400; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); text-align: center; padding: 4px; }
   .dict > .miss { border: 4px dashed var(--bad); color: var(--bad); }
   .dict > .fill { border: 4px solid var(--ff); color: var(--ff); }
   .icon { display: flex; flex-direction: column; align-items: center; gap: 8px; width: 270px; }
-  .icon .icap { font-size: 30px; font-weight: 800; text-align: center; line-height: 1.2; }
-  .numgrid { display: grid; grid-template-columns: repeat(10, 78px); gap: 6px; }
-  .numgrid > div { position: relative; height: 54px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-family: var(--font-mono); font-size: 28px; color: var(--muted); background: rgba(242, 240, 230, 0.04); border: 1.5px solid transparent; box-sizing: border-box; }
-  .numgrid > div > i { position: absolute; top: 4px; width: 9px; height: 9px; border-radius: 50%; background: var(--accent); opacity: 0; }
-  .tally { display: flex; flex-direction: column; gap: 14px; width: 620px; }
+  .icon .icap { font-size: 36px; font-weight: 800; text-align: center; line-height: 1.2; }
+  .numgrid { display: grid; grid-template-columns: repeat(10, 96px); gap: 6px; }
+  #sq07j > span, #in07k > span { font-size: 48px; padding: 10px 20px; }
+  #sq07j > span small { font-size: 30px; }
+  #top07l > span, #bot07l > span { font-size: 46px; }
+  .numgrid > div { position: relative; height: 62px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-family: var(--font-mono); font-size: 34px; color: var(--muted); background: rgba(242, 240, 230, 0.04); border: 1.5px solid transparent; box-sizing: border-box; }
+  .numgrid > div > i { position: absolute; top: 4px; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); opacity: 0; }
+  .tally { display: flex; flex-direction: column; gap: 14px; width: 500px; }
   .tally > div { font-family: "Fraunces", var(--font-display); font-weight: 600; font-size: 40px; display: flex; justify-content: space-between; padding: 8px 20px; border-radius: 12px; background: var(--card); border: 2px solid var(--line); }
   .tally > div small { font-family: var(--font-mono); font-size: 28px; font-weight: 400; color: var(--muted); align-self: center; }
   .tally > .sum { border-color: var(--accent); color: var(--accent); font-size: 48px; }
   .fact { display: flex; gap: 18px; align-items: baseline; font-size: 36px; font-weight: 700; line-height: 1.25; padding: 10px 20px; border-radius: 12px; background: var(--card); border: 2px solid var(--line); }
   .fact b { font-family: var(--font-mono); font-size: 30px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; min-width: 190px; }
   #p07qb .eqrow { width: 1450px; }
+  #p03aa .terms { width: 1580px; }
+  #fbar07o, #fbar07o > div { height: 140px; }
+  #fbar07o > div { font-size: 56px; }
+  #p07oa .chip small { font-size: 36px; }
+  section[data-scene="07b-grid"] .card .ln { font-size: 42px; }
   #p07qb .eqrow .lab { width: 240px; }
   .hb { position: relative; display: inline-block; padding: 0 12px; border: 3px solid var(--ink); border-radius: 10px; }
   .hb > i { position: absolute; left: -6px; right: -6px; top: 48%; height: 7px; border-radius: 3px; background: var(--bad); transform: scaleX(0); transform-origin: left center; }
-  #tbl07e > div { font-size: 34px; padding: 3px 18px; }
-  section[data-scene="07h-dictionary"] .dict > div:not(.dh) { font-size: 34px; padding: 8px 22px; }
+  #tbl07e > div { font-size: 42px; padding: 3px 16px; }
+
 </style>
 <section data-scene="01-hook" data-mood="hook">
   <div class="phase" id="p01a">
@@ -254,16 +262,16 @@
     <div class="stage" style="gap: 28px">
       <div class="row" style="gap: 22px; align-items: center">
         <div class="col" style="align-items: center; gap: 12px" data-cue="place" data-anim="fade">
-          <svg id="curve01" width="340" height="340" viewBox="0 0 420 420"></svg>
+          <svg id="curve01" width="420" height="420" viewBox="0 0 420 420"></svg>
           <div class="chip violet" style="font-size: 34px">curves over finite fields <small>the square root: proved</small></div>
         </div>
         <div class="col" style="align-items: center; gap: 12px" data-cue="trick" data-anim="fade">
-          <svg id="pm0" width="360" height="196" viewBox="0 0 440 240"></svg>
+          <svg id="pm0" width="440" height="240" viewBox="0 0 440 240"></svg>
           <div class="chip violet" style="font-size: 34px; white-space: normal; max-width: 380px; text-align: center">force a polynomial to vanish many times</div>
         </div>
         <svg width="140" height="80" viewBox="0 0 140 80" data-cue="whole" data-anim="draw"><path d="M10,40 L122,40 M98,16 L128,40 L98,64" stroke="var(--ink)" stroke-width="6" fill="none" stroke-linecap="round"/></svg>
         <div class="col" style="align-items: center; gap: 12px" data-cue="whole" data-anim="fade">
-          <svg id="line01" width="440" height="147" viewBox="0 0 600 200"><line class="ax" x1="20" y1="120" x2="580" y2="120"/><text x="20" y="175">1</text><text x="580" y="175" text-anchor="end">60</text><text class="lbl" x="300" y="40" text-anchor="middle" style="fill: var(--bad)" data-cue="obvious" data-anim="fade">a root of order m: ?</text></svg>
+          <svg id="line01" width="520" height="173" viewBox="0 0 600 200"><line class="ax" x1="20" y1="120" x2="580" y2="120"/><text x="20" y="175">1</text><text x="580" y="175" text-anchor="end">60</text><text class="lbl" x="300" y="40" text-anchor="middle" style="fill: var(--bad)" data-cue="obvious" data-anim="fade">a root of order m: ?</text></svg>
           <div class="chip gold">the whole numbers</div>
         </div>
       </div>
@@ -333,7 +341,7 @@
         </div>
         <div class="card" style="padding: 18px 26px; border-color: var(--accent-2)" data-cue="integral" data-anim="up">
           <div class="math" style="font-size: 46px; color: var(--accent-2)">li(<i>x</i>) = ∫<sub style="font-size: 0.55em">0</sub><sup><i>x</i></sup> d<i>t</i> / ln <i>t</i></div>
-          <div class="src">adding up the chances, 1 in ln t at each t</div>
+          <div class="src">adding up the chances, 1 in ln t at each t; the integral passes t = 1 as a principal value</div>
         </div>
         <div class="chip blue" data-cue="1896" data-anim="left">prime number theorem <small>proved 1896</small></div>
       </div>
@@ -406,19 +414,19 @@
 <section data-scene="03-riemann" data-mood="riemann">
   <div class="phase" id="p03a">
     <div class="stage" style="flex-direction: row; gap: 60px">
-      <figure class="ss-portrait ss-portrait-gray" data-commons="File:Georg Friedrich Bernhard Riemann.jpeg" data-cue="Riemann" data-anim="pop"><figcaption>Bernhard Riemann<small>photo 1863</small></figcaption></figure>
+      <figure class="ss-portrait ss-portrait-gray" data-commons="File:Georg Friedrich Bernhard Riemann.jpeg" data-cue="Riemann" data-anim="pop" style="--portrait-height: 540px"><figcaption>Bernhard Riemann<small>photo 1863</small></figcaption></figure>
       <div class="col" style="gap: 30px; align-items: center">
-        <div class="chip pink" data-cue="zeta" data-anim="left">the zeta function, 1859</div>
-        <div class="chip" style="font-size: 40px" data-cue="Pick" data-anim="grow"><i>s</i>: a power you pick</div>
-        <div class="math" style="font-size: 64px" data-cue="add" data-anim="up">ζ(<i>s</i>) = <span class="frac"><span>1</span><span>1<sup><i>s</i></sup></span></span> + <span class="frac"><span>1</span><span>2<sup><i>s</i></sup></span></span> + <span class="frac"><span>1</span><span>3<sup><i>s</i></sup></span></span> + <span class="frac"><span>1</span><span>4<sup><i>s</i></sup></span></span> + …</div>
+        <div class="chip pink" style="font-size: 50px" data-cue="zeta" data-anim="left">the zeta function, 1859</div>
+        <div class="chip" style="font-size: 48px" data-cue="Pick" data-anim="grow"><i>s</i>: a power you pick</div>
+        <div class="math" style="font-size: 84px" data-cue="add" data-anim="up">ζ(<i>s</i>) = <span class="frac"><span>1</span><span>1<sup><i>s</i></sup></span></span> + <span class="frac"><span>1</span><span>2<sup><i>s</i></sup></span></span> + <span class="frac"><span>1</span><span>3<sup><i>s</i></sup></span></span> + <span class="frac"><span>1</span><span>4<sup><i>s</i></sup></span></span> + …</div>
         <div class="src" data-cue="add" data-anim="fade">one over every whole number, raised to the power s</div>
       </div>
     </div>
   </div>
   <div class="phase" id="p03r2">
     <div class="stage" style="gap: 26px">
-      <div class="math" style="font-size: 66px"><span data-cue="Try" data-anim="fade">ζ(2) =</span> <span data-cue="one#2" data-anim="up">1</span> <span data-cue="quarter" data-anim="up">+ <span class="frac"><span>1</span><span>4</span></span></span> <span data-cue="ninth" data-anim="up">+ <span class="frac"><span>1</span><span>9</span></span></span> <span data-cue="sixteenth" data-anim="up">+ <span class="frac"><span>1</span><span>16</span></span></span> <span data-cue="forever" data-anim="up">+ …</span></div>
-      <svg id="z2bar" width="1500" height="300" viewBox="0 0 1500 300" data-cue="Try" data-anim="fade">
+      <div class="math" style="font-size: 78px"><span data-cue="Try" data-anim="fade">ζ(2) =</span> <span data-cue="one#2" data-anim="up">1</span> <span data-cue="quarter" data-anim="up">+ <span class="frac"><span>1</span><span>4</span></span></span> <span data-cue="ninth" data-anim="up">+ <span class="frac"><span>1</span><span>9</span></span></span> <span data-cue="sixteenth" data-anim="up">+ <span class="frac"><span>1</span><span>16</span></span></span> <span data-cue="forever" data-anim="up">+ …</span></div>
+      <svg id="z2bar" width="1600" height="320" viewBox="0 0 1500 300" data-cue="Try" data-anim="fade">
         <line class="ax" x1="60" y1="250" x2="1480" y2="250"/>
         <text x="60" y="292" text-anchor="middle">0</text><text x="860" y="292" text-anchor="middle">1</text>
         <g id="z2segs"></g>
@@ -431,7 +439,7 @@
         </g>
         <g data-cue="Euler" data-anim="fade"><line x1="1376" y1="60" x2="1376" y2="262" stroke="var(--ink)" stroke-width="4" stroke-dasharray="10 8"/><text class="lbl" x="1490" y="40" text-anchor="end">π²/6 = 1.6449… (Euler)</text></g>
       </svg>
-      <div><div class="counter center" style="font-size: 96px" id="z2sum">1</div><div class="undr">the running total (computed)</div></div>
+      <div><div class="counter center" style="font-size: 110px" id="z2sum">1</div><div class="undr">the running total (computed)</div></div>
     </div>
   </div>
   <i class="mk" id="mk03try" data-cue="Try" data-anim="fade"></i>
@@ -446,7 +454,7 @@
 <!-- 03a: Euler's product. Each factor is a geometric series; one pick per factor builds each whole number exactly once. -->
 <section data-scene="03a-product">
   <div class="phase" id="p03aa">
-    <div class="stage" style="gap: 10px; align-items: flex-start">
+    <div class="stage" style="gap: 10px; align-items: center">
       <div class="math" style="font-size: 60px; align-self: center; line-height: 1.8"><span data-cue="product" data-anim="fade">ζ(<i>s</i>) =</span>
         <span class="frac" data-cue="two" data-anim="up" style="color: var(--accent)"><span>1</span><span>1 − 2<sup>−<i>s</i></sup></span></span> <span data-cue="three" data-anim="fade">×</span>
         <span class="frac" data-cue="three" data-anim="up" style="color: var(--accent)"><span>1</span><span>1 − 3<sup>−<i>s</i></sup></span></span> <span data-cue="five" data-anim="fade">×</span>
@@ -455,17 +463,17 @@
       <div class="terms" id="row2" data-cue="geometric" data-anim="up"><span class="lab">factor for 2 =</span><span class="t">1</span>+<span class="t">1/2<sup>s</sup></span>+<span class="t">1/4<sup>s</sup></span>+<span class="t">1/8<sup>s</sup></span>+<span class="t">1/16<sup>s</sup></span>+ …</div>
       <div class="terms" id="row3" data-cue="Multiply" data-anim="up"><span class="lab">factor for 3 =</span><span class="t">1</span>+<span class="t">1/3<sup>s</sup></span>+<span class="t">1/9<sup>s</sup></span>+<span class="t">1/27<sup>s</sup></span>+ …</div>
       <div class="terms" id="row5" data-cue="Multiply" data-anim="up"><span class="lab">factor for 5 =</span><span class="t">1</span>+<span class="t">1/5<sup>s</sup></span>+<span class="t">1/25<sup>s</sup></span>+ …</div>
-      <div class="terms" data-cue="possible" data-anim="left"><span class="lab">one pick each:</span>1/4<sup>s</sup> × 1/3<sup>s</sup> × 1 = <span style="color: var(--ink)">1/12<sup>s</sup></span><small style="font-family: var(--font-mono); font-size: 30px; font-weight: 400; color: var(--muted); margin-left: 18px">12 = 2² · 3</small></div>
-      <div class="terms" data-cue="exactly" data-anim="left"><span class="lab">another:</span>1/4<sup>s</sup> × 1/3<sup>s</sup> × 1/5<sup>s</sup> = <span style="color: var(--ink)">1/60<sup>s</sup></span><small style="font-family: var(--font-mono); font-size: 30px; font-weight: 400; color: var(--muted); margin-left: 18px">60 = 2² · 3 · 5, one way only</small></div>
-      <div class="terms" data-cue="shows" data-anim="up"><span class="lab">all picks:</span>1 + 1/2<sup>s</sup> + 1/3<sup>s</sup> + 1/4<sup>s</sup> + 1/5<sup>s</sup> + 1/6<sup>s</sup> + …<small style="font-family: var(--font-mono); font-size: 30px; font-weight: 400; color: var(--muted); margin-left: 18px">each n once</small></div>
+      <div class="terms" data-cue="possible" data-anim="left"><span class="lab">one pick each:</span>1/4<sup>s</sup> × 1/3<sup>s</sup> × 1 = <span style="color: var(--ink)">1/12<sup>s</sup></span><small style="font-family: var(--font-mono); font-size: 36px; font-weight: 400; color: var(--muted); margin-left: 18px">12 = 2² · 3</small></div>
+      <div class="terms" data-cue="exactly" data-anim="left"><span class="lab">another:</span>1/4<sup>s</sup> × 1/3<sup>s</sup> × 1/5<sup>s</sup> = <span style="color: var(--ink)">1/60<sup>s</sup></span><small style="font-family: var(--font-mono); font-size: 36px; font-weight: 400; color: var(--muted); margin-left: 18px">60 = 2² · 3 · 5, one way only</small></div>
+      <div class="terms" data-cue="shows" data-anim="up"><span class="lab">all picks:</span>1 + 1/2<sup>s</sup> + 1/3<sup>s</sup> + 1/4<sup>s</sup> + 1/5<sup>s</sup> + 1/6<sup>s</sup> + …<small style="font-family: var(--font-mono); font-size: 36px; font-weight: 400; color: var(--muted); margin-left: 18px">each n once</small></div>
     </div>
   </div>
   <div class="phase" id="p03ab">
     <div class="stage" style="gap: 40px">
       <div class="row" style="gap: 60px; align-items: center">
-        <div class="col" style="align-items: center; gap: 10px"><div class="math" style="font-size: 84px">Σ<sub style="font-size: 0.4em"><i>n</i></sub> <span class="frac"><span>1</span><span><i>n</i><sup><i>s</i></sup></span></span></div><div class="tag">a sum over all the numbers</div></div>
-        <div class="math" style="font-size: 84px">=</div>
-        <div class="col" style="align-items: center; gap: 10px"><div class="math" style="font-size: 84px; color: var(--accent)">Π<sub style="font-size: 0.4em"><i>p</i></sub> <span class="frac"><span>1</span><span>1 − <i>p</i><sup>−<i>s</i></sup></span></span></div><div class="tag" style="color: var(--accent)">a product over the primes</div></div>
+        <div class="col" style="align-items: center; gap: 10px"><div class="math" style="font-size: 110px">Σ<sub style="font-size: 0.4em"><i>n</i></sub> <span class="frac"><span>1</span><span><i>n</i><sup><i>s</i></sup></span></span></div><div class="tag">a sum over all the numbers</div></div>
+        <div class="math" style="font-size: 110px">=</div>
+        <div class="col" style="align-items: center; gap: 10px"><div class="math" style="font-size: 110px; color: var(--accent)">Π<sub style="font-size: 0.4em"><i>p</i></sub> <span class="frac"><span>1</span><span>1 − <i>p</i><sup>−<i>s</i></sup></span></span></div><div class="tag" style="color: var(--accent)">a product over the primes</div></div>
       </div>
       <div class="chip pink" style="font-size: 44px" data-cue="knows" data-anim="grow">how zeta knows about primes</div>
     </div>
@@ -481,7 +489,7 @@
 <section data-scene="03b-arrows">
   <div class="phase" id="p03ba">
     <div class="stage" style="flex-direction: row; gap: 50px">
-      <svg width="700" height="640" viewBox="0 0 700 640" data-cue="arrow" data-anim="fade">
+      <svg width="770" height="704" viewBox="0 0 700 640" data-cue="arrow" data-anim="fade">
         <line class="ax" x1="20" y1="360" x2="680" y2="360"/><line class="ax" x1="380" y1="20" x2="380" y2="620"/>
         <text x="680" y="400" text-anchor="end">real</text><text x="392" y="44">imaginary</text>
         <path d="M460,360 A80,80 0 0 0 337.9,292" fill="none" stroke="var(--accent-2)" stroke-width="5" data-cue="angle" data-anim="draw"/>
@@ -491,13 +499,13 @@
         <text class="lbl" x="420" y="260" style="fill: var(--accent-2)" data-cue="angle" data-anim="fade">angle −6 · ln 2</text>
         <text x="40" y="600">the arrow for 1/2ˢ at s = 1.5 + 6i</text>
       </svg>
-      <div class="col" style="gap: 26px; width: 820px">
+      <div class="col" style="gap: 26px; width: 780px">
         <div class="math" style="font-size: 60px" data-cue="complex" data-anim="up"><i>s</i> = <span style="color: var(--ink)">σ</span> + <i>i</i> <span style="color: var(--accent-2)">t</span></div>
         <div class="src" data-cue="complex" data-anim="fade">σ: the real part · t: the imaginary part</div>
         <div class="chip" style="font-size: 40px" data-cue="phasors" data-anim="left">like a phasor: a length and an angle</div>
         <div class="card" data-cue="arrow" data-anim="up">
           <div class="math" style="font-size: 50px">1/<i>n</i><sup><i>s</i></sup> = <i>n</i><sup>−σ</sup> · <i>e</i><sup>−<i>i t</i> ln <i>n</i></sup></div>
-          <div class="col" style="gap: 4px; align-items: flex-start; margin-top: 8px"><div class="undr" data-cue="length" data-anim="fade" style="white-space: nowrap">n<sup>−σ</sup>, the length: from the real part</div><div class="undr" style="color: var(--accent-2); white-space: nowrap" data-cue="angle" data-anim="fade">−t ln n, the angle: from the imaginary part</div></div>
+          <div class="col" style="gap: 4px; align-items: flex-start; margin-top: 8px"><div class="undr" data-cue="length" data-anim="fade" style="white-space: nowrap">length n<sup>−σ</sup>: the real part</div><div class="undr" style="color: var(--accent-2); white-space: nowrap" data-cue="angle" data-anim="fade">angle −t ln n: the imaginary part</div></div>
         </div>
       </div>
     </div>
@@ -590,11 +598,11 @@
     <div class="stage" style="gap: 30px">
       <div class="tag" data-cue="formula" data-anim="fade">Riemann's exact formula, as a picture</div>
       <div class="row" style="gap: 26px; align-items: center">
-        <div class="icon" style="width: 330px" data-cue="formula" data-anim="up"><svg width="320" height="200" viewBox="0 0 240 150"><path d="M10,140 L40,140 L40,118 L80,118 L80,96 L110,96 L110,74 L160,74 L160,52 L190,52 L190,30 L230,30" fill="none" stroke="var(--accent)" stroke-width="6"/></svg><div class="icap" style="color: var(--accent)">count of primes</div></div>
+        <div class="icon" style="width: 410px" data-cue="formula" data-anim="up"><svg width="400" height="250" viewBox="0 0 240 150"><path d="M10,140 L40,140 L40,118 L80,118 L80,96 L110,96 L110,74 L160,74 L160,52 L190,52 L190,30 L230,30" fill="none" stroke="var(--accent)" stroke-width="6"/></svg><div class="icap" style="color: var(--accent)">count of primes</div></div>
         <div class="math" style="font-size: 70px" data-cue="formula" data-anim="fade">=</div>
-        <div class="icon" style="width: 330px" data-cue="smooth" data-anim="up"><svg width="320" height="200" viewBox="0 0 240 150"><path d="M10,140 C70,110 150,60 230,28" fill="none" stroke="var(--accent-2)" stroke-width="6"/></svg><div class="icap" style="color: var(--accent-2)">the smooth curve</div></div>
+        <div class="icon" style="width: 410px" data-cue="smooth" data-anim="up"><svg width="400" height="250" viewBox="0 0 240 150"><path d="M10,140 C70,110 150,60 230,28" fill="none" stroke="var(--accent-2)" stroke-width="6"/></svg><div class="icap" style="color: var(--accent-2)">the smooth curve</div></div>
         <div class="math" style="font-size: 70px" data-cue="correction" data-anim="fade">−</div>
-        <div class="icon" data-cue="correction" data-anim="up" style="width: 420px"><svg width="400" height="200" viewBox="0 0 300 150"><path id="ico03d" d="" fill="none" stroke="var(--accent-3)" stroke-width="5"/></svg><div class="icap" style="color: var(--accent-3)">a wave for every zero</div></div>
+        <div class="icon" data-cue="correction" data-anim="up" style="width: 520px"><svg width="500" height="250" viewBox="0 0 300 150"><path id="ico03d" d="" fill="none" stroke="var(--accent-3)" stroke-width="5"/></svg><div class="icap" style="color: var(--accent-3)">a wave for every zero</div></div>
       </div>
       <div class="chip pink" style="font-size: 42px" data-cue="wave" data-anim="grow">each correction is a wave</div>
     </div>
@@ -602,12 +610,12 @@
   <div class="phase" id="p03da2">
     <div class="stage" style="gap: 18px">
       <div class="row" style="gap: 50px; align-items: center">
-        <div class="col" style="gap: 6px; align-items: center" data-cue="beta" data-anim="up"><div class="math" style="font-size: 56px; color: var(--accent-3)">ρ = β + <i>i</i>γ</div><div class="undr">β: real part · γ: height</div></div>
+        <div class="col" style="gap: 6px; align-items: center" data-cue="beta" data-anim="up"><div class="math" style="font-size: 68px; color: var(--accent-3)">ρ = β + <i>i</i>γ</div><div class="undr">β: real part · γ: height</div></div>
         <div class="row" style="gap: 14px; align-items: flex-start" data-cue="built" data-anim="up">
-          <div class="math" style="font-size: 60px"><i>x</i><sup>ρ</sup> =</div>
-          <div class="col" style="gap: 0; align-items: center"><div class="math" style="font-size: 60px; color: var(--accent-3)"><i>x</i><sup>β</sup></div><div class="undr" data-cue="size" data-anim="fade">size</div></div>
-          <div class="math" style="font-size: 60px">·</div>
-          <div class="col" style="gap: 0; align-items: center"><div class="math" style="font-size: 60px"><i>e</i><sup><i>i</i>γ ln <i>x</i></sup></div><div class="undr" data-cue="oscillation" data-anim="fade">oscillation</div><div class="undr" data-cue="Measured" data-anim="fade">frequency γ, in ln x</div></div>
+          <div class="math" style="font-size: 74px"><i>x</i><sup>ρ</sup> =</div>
+          <div class="col" style="gap: 0; align-items: center"><div class="math" style="font-size: 74px; color: var(--accent-3)"><i>x</i><sup>β</sup></div><div class="undr" data-cue="size" data-anim="fade">size</div></div>
+          <div class="math" style="font-size: 74px">·</div>
+          <div class="col" style="gap: 0; align-items: center"><div class="math" style="font-size: 74px"><i>e</i><sup><i>i</i>γ ln <i>x</i></sup></div><div class="undr" data-cue="oscillation" data-anim="fade">oscillation</div><div class="undr" data-cue="Measured" data-anim="fade">frequency γ, in ln x</div></div>
         </div>
       </div>
       <svg width="1400" height="440" viewBox="0 0 1400 440" data-cue="size" data-anim="fade">
@@ -677,7 +685,7 @@
      the readouts at a million are computed (C10). -->
 <section data-scene="03g-why-the-line">
   <div class="stage" style="gap: 20px">
-    <svg width="1300" height="480" viewBox="0 -20 1300 480" data-cue="+0.2" data-anim="fade">
+    <svg width="1500" height="554" viewBox="0 -20 1300 480" data-cue="+0.2" data-anim="fade">
       <line class="ax" x1="0" y1="220" x2="1300" y2="220"/>
       <path data-fill="env-half" d="M0.0,218.5 L6.5,217.5 L13.0,216.7 L19.5,216.1 L26.1,215.6 L32.6,215.1 L39.1,214.7 L45.6,214.3 L52.1,214.0 L58.6,213.6 L65.2,213.3 L71.7,213.0 L78.2,212.7 L84.7,212.4 L91.2,212.1 L97.7,211.8 L104.3,211.6 L110.8,211.3 L117.3,211.1 L123.8,210.8 L130.3,210.6 L136.8,210.4 L143.4,210.2 L149.9,209.9 L156.4,209.7 L162.9,209.5 L169.4,209.3 L175.9,209.1 L182.5,208.9 L189.0,208.7 L195.5,208.5 L202.0,208.4 L208.5,208.2 L215.0,208.0 L221.6,207.8 L228.1,207.6 L234.6,207.5 L241.1,207.3 L247.6,207.1 L254.1,207.0 L260.7,206.8 L267.2,206.6 L273.7,206.5 L280.2,206.3 L286.7,206.2 L293.2,206.0 L299.7,205.9 L306.3,205.7 L312.8,205.6 L319.3,205.4 L325.8,205.3 L332.3,205.1 L338.8,205.0 L345.4,204.8 L351.9,204.7 L358.4,204.5 L364.9,204.4 L371.4,204.3 L377.9,204.1 L384.5,204.0 L391.0,203.9 L397.5,203.7 L404.0,203.6 L410.5,203.5 L417.0,203.3 L423.6,203.2 L430.1,203.1 L436.6,203.0 L443.1,202.8 L449.6,202.7 L456.1,202.6 L462.7,202.5 L469.2,202.3 L475.7,202.2 L482.2,202.1 L488.7,202.0 L495.2,201.9 L501.8,201.7 L508.3,201.6 L514.8,201.5 L521.3,201.4 L527.8,201.3 L534.3,201.2 L540.9,201.0 L547.4,200.9 L553.9,200.8 L560.4,200.7 L566.9,200.6 L573.4,200.5 L579.9,200.4 L586.5,200.3 L593.0,200.2 L599.5,200.1 L606.0,199.9 L612.5,199.8 L619.0,199.7 L625.6,199.6 L632.1,199.5 L638.6,199.4 L645.1,199.3 L651.6,199.2 L658.1,199.1 L664.7,199.0 L671.2,198.9 L677.7,198.8 L684.2,198.7 L690.7,198.6 L697.2,198.5 L703.8,198.4 L710.3,198.3 L716.8,198.2 L723.3,198.1 L729.8,198.0 L736.3,197.9 L742.9,197.8 L749.4,197.7 L755.9,197.6 L762.4,197.5 L768.9,197.4 L775.4,197.3 L782.0,197.2 L788.5,197.1 L795.0,197.0 L801.5,196.9 L808.0,196.9 L814.5,196.8 L821.1,196.7 L827.6,196.6 L834.1,196.5 L840.6,196.4 L847.1,196.3 L853.6,196.2 L860.2,196.1 L866.7,196.0 L873.2,195.9 L879.7,195.9 L886.2,195.8 L892.7,195.7 L899.2,195.6 L905.8,195.5 L912.3,195.4 L918.8,195.3 L925.3,195.2 L931.8,195.2 L938.3,195.1 L944.9,195.0 L951.4,194.9 L957.9,194.8 L964.4,194.7 L970.9,194.6 L977.4,194.6 L984.0,194.5 L990.5,194.4 L997.0,194.3 L1003.5,194.2 L1010.0,194.1 L1016.5,194.1 L1023.1,194.0 L1029.6,193.9 L1036.1,193.8 L1042.6,193.7 L1049.1,193.6 L1055.6,193.6 L1062.2,193.5 L1068.7,193.4 L1075.2,193.3 L1081.7,193.2 L1088.2,193.2 L1094.7,193.1 L1101.3,193.0 L1107.8,192.9 L1114.3,192.8 L1120.8,192.8 L1127.3,192.7 L1133.8,192.6 L1140.4,192.5 L1146.9,192.4 L1153.4,192.4 L1159.9,192.3 L1166.4,192.2 L1172.9,192.1 L1179.4,192.1 L1186.0,192.0 L1192.5,191.9 L1199.0,191.8 L1205.5,191.8 L1212.0,191.7 L1218.5,191.6 L1225.1,191.5 L1231.6,191.4 L1238.1,191.4 L1244.6,191.3 L1251.1,191.2 L1257.6,191.1 L1264.2,191.1 L1270.7,191.0 L1277.2,190.9 L1283.7,190.9 L1290.2,190.8 L1296.7,190.7" fill="none" stroke="var(--accent-3)" stroke-width="3" stroke-dasharray="10 8" data-cue="square" data-anim="fade"/>
       <path data-fill="wave-half" d="M0.0,218.5 L1.6,218.5 L3.3,221.9 L4.9,217.9 L6.5,222.5 L8.1,218.9 L9.8,217.8 L11.4,222.3 L13.0,222.4 L14.7,218.2 L16.3,216.5 L17.9,219.1 L19.5,222.8 L21.2,223.9 L22.8,221.8 L24.4,218.3 L26.1,215.9 L27.7,215.8 L29.3,218.0 L31.0,221.2 L32.6,223.8 L34.2,225.0 L35.8,224.3 L37.5,222.1 L39.1,219.3 L40.7,216.7 L42.4,214.9 L44.0,214.4 L45.6,215.2 L47.2,217.1 L48.9,219.5 L50.5,222.1 L52.1,224.2 L53.8,225.7 L55.4,226.2 L57.0,225.8 L58.6,224.5 L60.3,222.7 L61.9,220.4 L63.5,218.2 L65.2,216.1 L66.8,214.4 L68.4,213.4 L70.1,213.0 L71.7,213.4 L73.3,214.3 L74.9,215.8 L76.6,217.6 L78.2,219.6 L79.8,221.7 L81.5,223.6 L83.1,225.3 L84.7,226.5 L86.3,227.4 L88.0,227.8 L89.6,227.6 L91.2,227.0 L92.9,226.0 L94.5,224.7 L96.1,223.0 L97.7,221.3 L99.4,219.4 L101.0,217.6 L102.6,215.9 L104.3,214.4 L105.9,213.1 L107.5,212.2 L109.1,211.6 L110.8,211.3 L112.4,211.4 L114.0,211.9 L115.7,212.6 L117.3,213.6 L118.9,214.9 L120.6,216.3 L122.2,217.9 L123.8,219.5 L125.4,221.2 L127.1,222.8 L128.7,224.3 L130.3,225.7 L132.0,226.9 L133.6,228.0 L135.2,228.8 L136.8,229.3 L138.5,229.6 L140.1,229.7 L141.7,229.5 L143.4,229.1 L145.0,228.4 L146.6,227.5 L148.2,226.5 L149.9,225.3 L151.5,224.0 L153.1,222.6 L154.8,221.1 L156.4,219.7 L158.0,218.2 L159.6,216.8 L161.3,215.4 L162.9,214.1 L164.5,212.9 L166.2,211.9 L167.8,211.0 L169.4,210.3 L171.1,209.7 L172.7,209.4 L174.3,209.2 L175.9,209.2 L177.6,209.3 L179.2,209.7 L180.8,210.2 L182.5,210.9 L184.1,211.7 L185.7,212.6 L187.3,213.6 L189.0,214.8 L190.6,216.0 L192.2,217.2 L193.9,218.5 L195.5,219.9 L197.1,221.2 L198.7,222.5 L200.4,223.8 L202.0,225.0 L203.6,226.2 L205.3,227.3 L206.9,228.3 L208.5,229.2 L210.2,229.9 L211.8,230.6 L213.4,231.2 L215.0,231.6 L216.7,231.9 L218.3,232.1 L219.9,232.1 L221.6,232.0 L223.2,231.8 L224.8,231.5 L226.4,231.0 L228.1,230.5 L229.7,229.8 L231.3,229.0 L233.0,228.2 L234.6,227.2 L236.2,226.2 L237.8,225.2 L239.5,224.1 L241.1,222.9 L242.7,221.8 L244.4,220.6 L246.0,219.4 L247.6,218.2 L249.2,217.1 L250.9,215.9 L252.5,214.8 L254.1,213.7 L255.8,212.7 L257.4,211.8 L259.0,210.9 L260.7,210.0 L262.3,209.3 L263.9,208.6 L265.5,208.0 L267.2,207.5 L268.8,207.1 L270.4,206.8 L272.1,206.6 L273.7,206.5 L275.3,206.5 L276.9,206.5 L278.6,206.7 L280.2,206.9 L281.8,207.2 L283.5,207.6 L285.1,208.1 L286.7,208.7 L288.3,209.3 L290.0,210.0 L291.6,210.8 L293.2,211.6 L294.9,212.5 L296.5,213.4 L298.1,214.4 L299.7,215.4 L301.4,216.4 L303.0,217.4 L304.6,218.5 L306.3,219.5 L307.9,220.6 L309.5,221.6 L311.2,222.7 L312.8,223.7 L314.4,224.7 L316.0,225.7 L317.7,226.7 L319.3,227.6 L320.9,228.5 L322.6,229.4 L324.2,230.1 L325.8,230.9 L327.4,231.6 L329.1,232.2 L330.7,232.8 L332.3,233.3 L334.0,233.8 L335.6,234.2 L337.2,234.5 L338.8,234.8 L340.5,235.0 L342.1,235.1 L343.7,235.1 L345.4,235.1 L347.0,235.1 L348.6,234.9 L350.3,234.7 L351.9,234.4 L353.5,234.1 L355.1,233.7 L356.8,233.3 L358.4,232.8 L360.0,232.2 L361.7,231.6 L363.3,231.0 L364.9,230.3 L366.5,229.6 L368.2,228.8 L369.8,228.0 L371.4,227.2 L373.1,226.3 L374.7,225.4 L376.3,224.5 L377.9,223.6 L379.6,222.7 L381.2,221.8 L382.8,220.8 L384.5,219.9 L386.1,218.9 L387.7,218.0 L389.3,217.0 L391.0,216.1 L392.6,215.2 L394.2,214.3 L395.9,213.4 L397.5,212.5 L399.1,211.7 L400.8,210.9 L402.4,210.1 L404.0,209.4 L405.6,208.7 L407.3,208.0 L408.9,207.4 L410.5,206.8 L412.2,206.2 L413.8,205.7 L415.4,205.2 L417.0,204.8 L418.7,204.4 L420.3,204.1 L421.9,203.8 L423.6,203.6 L425.2,203.4 L426.8,203.2 L428.4,203.1 L430.1,203.1 L431.7,203.1 L433.3,203.1 L435.0,203.2 L436.6,203.4 L438.2,203.6 L439.8,203.8 L441.5,204.1 L443.1,204.4 L444.7,204.7 L446.4,205.1 L448.0,205.6 L449.6,206.1 L451.3,206.6 L452.9,207.1 L454.5,207.7 L456.1,208.3 L457.8,209.0 L459.4,209.6 L461.0,210.3 L462.7,211.0 L464.3,211.8 L465.9,212.5 L467.5,213.3 L469.2,214.1 L470.8,214.9 L472.4,215.7 L474.1,216.6 L475.7,217.4 L477.3,218.3 L478.9,219.1 L480.6,220.0 L482.2,220.8 L483.8,221.7 L485.5,222.5 L487.1,223.3 L488.7,224.2 L490.4,225.0 L492.0,225.8 L493.6,226.6 L495.2,227.4 L496.9,228.2 L498.5,228.9 L500.1,229.6 L501.8,230.4 L503.4,231.0 L505.0,231.7 L506.6,232.4 L508.3,233.0 L509.9,233.6 L511.5,234.1 L513.2,234.7 L514.8,235.2 L516.4,235.7 L518.0,236.1 L519.7,236.5 L521.3,236.9 L522.9,237.3 L524.6,237.6 L526.2,237.9 L527.8,238.1 L529.4,238.3 L531.1,238.5 L532.7,238.7 L534.3,238.8 L536.0,238.9 L537.6,238.9 L539.2,238.9 L540.9,238.9 L542.5,238.8 L544.1,238.7 L545.7,238.6 L547.4,238.5 L549.0,238.3 L550.6,238.0 L552.3,237.8 L553.9,237.5 L555.5,237.2 L557.1,236.9 L558.8,236.5 L560.4,236.1 L562.0,235.7 L563.7,235.2 L565.3,234.7 L566.9,234.2 L568.5,233.7 L570.2,233.2 L571.8,232.6 L573.4,232.0 L575.1,231.4 L576.7,230.8 L578.3,230.1 L579.9,229.5 L581.6,228.8 L583.2,228.1 L584.8,227.4 L586.5,226.7 L588.1,226.0 L589.7,225.3 L591.4,224.5 L593.0,223.8 L594.6,223.0 L596.2,222.3 L597.9,221.5 L599.5,220.8 L601.1,220.0 L602.8,219.2 L604.4,218.5 L606.0,217.7 L607.6,217.0 L609.3,216.2 L610.9,215.5 L612.5,214.7 L614.2,214.0 L615.8,213.3 L617.4,212.6 L619.0,211.9 L620.7,211.2 L622.3,210.5 L623.9,209.8 L625.6,209.2 L627.2,208.5 L628.8,207.9 L630.5,207.3 L632.1,206.7 L633.7,206.1 L635.3,205.6 L637.0,205.0 L638.6,204.5 L640.2,204.0 L641.9,203.6 L643.5,203.1 L645.1,202.7 L646.7,202.3 L648.4,201.9 L650.0,201.5 L651.6,201.2 L653.3,200.8 L654.9,200.5 L656.5,200.3 L658.1,200.0 L659.8,199.8 L661.4,199.6 L663.0,199.4 L664.7,199.3 L666.3,199.1 L667.9,199.0 L669.5,199.0 L671.2,198.9 L672.8,198.9 L674.4,198.9 L676.1,198.9 L677.7,198.9 L679.3,199.0 L681.0,199.1 L682.6,199.2 L684.2,199.4 L685.8,199.5 L687.5,199.7 L689.1,199.9 L690.7,200.2 L692.4,200.4 L694.0,200.7 L695.6,201.0 L697.2,201.3 L698.9,201.6 L700.5,202.0 L702.1,202.4 L703.8,202.8 L705.4,203.2 L707.0,203.6 L708.6,204.0 L710.3,204.5 L711.9,205.0 L713.5,205.5 L715.2,206.0 L716.8,206.5 L718.4,207.1 L720.1,207.6 L721.7,208.2 L723.3,208.8 L724.9,209.4 L726.6,210.0 L728.2,210.6 L729.8,211.2 L731.5,211.8 L733.1,212.4 L734.7,213.1 L736.3,213.7 L738.0,214.4 L739.6,215.1 L741.2,215.7 L742.9,216.4 L744.5,217.1 L746.1,217.7 L747.7,218.4 L749.4,219.1 L751.0,219.8 L752.6,220.5 L754.3,221.1 L755.9,221.8 L757.5,222.5 L759.1,223.2 L760.8,223.8 L762.4,224.5 L764.0,225.2 L765.7,225.8 L767.3,226.5 L768.9,227.1 L770.6,227.8 L772.2,228.4 L773.8,229.1 L775.4,229.7 L777.1,230.3 L778.7,230.9 L780.3,231.5 L782.0,232.1 L783.6,232.6 L785.2,233.2 L786.8,233.8 L788.5,234.3 L790.1,234.8 L791.7,235.3 L793.4,235.8 L795.0,236.3 L796.6,236.8 L798.2,237.3 L799.9,237.7 L801.5,238.1 L803.1,238.6 L804.8,239.0 L806.4,239.4 L808.0,239.7 L809.6,240.1 L811.3,240.4 L812.9,240.7 L814.5,241.0 L816.2,241.3 L817.8,241.6 L819.4,241.9 L821.1,242.1 L822.7,242.3 L824.3,242.5 L825.9,242.7 L827.6,242.9 L829.2,243.0 L830.8,243.2 L832.5,243.3 L834.1,243.4 L835.7,243.5 L837.3,243.5 L839.0,243.6 L840.6,243.6 L842.2,243.6 L843.9,243.6 L845.5,243.6 L847.1,243.5 L848.7,243.5 L850.4,243.4 L852.0,243.3 L853.6,243.2 L855.3,243.1 L856.9,242.9 L858.5,242.8 L860.2,242.6 L861.8,242.4 L863.4,242.2 L865.0,242.0 L866.7,241.7 L868.3,241.5 L869.9,241.2 L871.6,240.9 L873.2,240.6 L874.8,240.3 L876.4,240.0 L878.1,239.6 L879.7,239.3 L881.3,238.9 L883.0,238.5 L884.6,238.1 L886.2,237.7 L887.8,237.3 L889.5,236.9 L891.1,236.4 L892.7,236.0 L894.4,235.5 L896.0,235.1 L897.6,234.6 L899.2,234.1 L900.9,233.6 L902.5,233.1 L904.1,232.6 L905.8,232.0 L907.4,231.5 L909.0,231.0 L910.7,230.4 L912.3,229.9 L913.9,229.3 L915.5,228.7 L917.2,228.2 L918.8,227.6 L920.4,227.0 L922.1,226.4 L923.7,225.8 L925.3,225.2 L926.9,224.6 L928.6,224.0 L930.2,223.4 L931.8,222.8 L933.5,222.2 L935.1,221.6 L936.7,221.0 L938.3,220.4 L940.0,219.8 L941.6,219.2 L943.2,218.6 L944.9,218.0 L946.5,217.3 L948.1,216.7 L949.7,216.1 L951.4,215.5 L953.0,214.9 L954.6,214.3 L956.3,213.8 L957.9,213.2 L959.5,212.6 L961.2,212.0 L962.8,211.4 L964.4,210.9 L966.0,210.3 L967.7,209.7 L969.3,209.2 L970.9,208.6 L972.6,208.1 L974.2,207.5 L975.8,207.0 L977.4,206.5 L979.1,206.0 L980.7,205.5 L982.3,205.0 L984.0,204.5 L985.6,204.0 L987.2,203.5 L988.8,203.1 L990.5,202.6 L992.1,202.2 L993.7,201.7 L995.4,201.3 L997.0,200.9 L998.6,200.5 L1000.3,200.1 L1001.9,199.7 L1003.5,199.3 L1005.1,199.0 L1006.8,198.6 L1008.4,198.3 L1010.0,197.9 L1011.7,197.6 L1013.3,197.3 L1014.9,197.0 L1016.5,196.7 L1018.2,196.5 L1019.8,196.2 L1021.4,196.0 L1023.1,195.7 L1024.7,195.5 L1026.3,195.3 L1027.9,195.1 L1029.6,194.9 L1031.2,194.7 L1032.8,194.6 L1034.5,194.4 L1036.1,194.3 L1037.7,194.2 L1039.3,194.0 L1041.0,193.9 L1042.6,193.9 L1044.2,193.8 L1045.9,193.7 L1047.5,193.7 L1049.1,193.6 L1050.8,193.6 L1052.4,193.6 L1054.0,193.6 L1055.6,193.6 L1057.3,193.7 L1058.9,193.7 L1060.5,193.8 L1062.2,193.8 L1063.8,193.9 L1065.4,194.0 L1067.0,194.1 L1068.7,194.2 L1070.3,194.3 L1071.9,194.5 L1073.6,194.6 L1075.2,194.8 L1076.8,194.9 L1078.4,195.1 L1080.1,195.3 L1081.7,195.5 L1083.3,195.7 L1085.0,196.0 L1086.6,196.2 L1088.2,196.5 L1089.8,196.7 L1091.5,197.0 L1093.1,197.3 L1094.7,197.6 L1096.4,197.9 L1098.0,198.2 L1099.6,198.5 L1101.3,198.8 L1102.9,199.2 L1104.5,199.5 L1106.1,199.9 L1107.8,200.2 L1109.4,200.6 L1111.0,201.0 L1112.7,201.4 L1114.3,201.8 L1115.9,202.2 L1117.5,202.6 L1119.2,203.0 L1120.8,203.4 L1122.4,203.9 L1124.1,204.3 L1125.7,204.8 L1127.3,205.2 L1128.9,205.7 L1130.6,206.1 L1132.2,206.6 L1133.8,207.1 L1135.5,207.6 L1137.1,208.1 L1138.7,208.5 L1140.4,209.0 L1142.0,209.5 L1143.6,210.1 L1145.2,210.6 L1146.9,211.1 L1148.5,211.6 L1150.1,212.1 L1151.8,212.6 L1153.4,213.2 L1155.0,213.7 L1156.6,214.2 L1158.3,214.8 L1159.9,215.3 L1161.5,215.8 L1163.2,216.4 L1164.8,216.9 L1166.4,217.5 L1168.0,218.0 L1169.7,218.6 L1171.3,219.1 L1172.9,219.6 L1174.6,220.2 L1176.2,220.7 L1177.8,221.3 L1179.4,221.8 L1181.1,222.4 L1182.7,222.9 L1184.3,223.4 L1186.0,224.0 L1187.6,224.5 L1189.2,225.1 L1190.9,225.6 L1192.5,226.1 L1194.1,226.7 L1195.7,227.2 L1197.4,227.7 L1199.0,228.2 L1200.6,228.8 L1202.3,229.3 L1203.9,229.8 L1205.5,230.3 L1207.1,230.8 L1208.8,231.3 L1210.4,231.8 L1212.0,232.3 L1213.7,232.8 L1215.3,233.3 L1216.9,233.8 L1218.5,234.2 L1220.2,234.7 L1221.8,235.2 L1223.4,235.6 L1225.1,236.1 L1226.7,236.5 L1228.3,237.0 L1229.9,237.4 L1231.6,237.8 L1233.2,238.3 L1234.8,238.7 L1236.5,239.1 L1238.1,239.5 L1239.7,239.9 L1241.4,240.3 L1243.0,240.7 L1244.6,241.1 L1246.2,241.4 L1247.9,241.8 L1249.5,242.1 L1251.1,242.5 L1252.8,242.8 L1254.4,243.2 L1256.0,243.5 L1257.6,243.8 L1259.3,244.1 L1260.9,244.4 L1262.5,244.7 L1264.2,245.0 L1265.8,245.3 L1267.4,245.5 L1269.0,245.8 L1270.7,246.0 L1272.3,246.3 L1273.9,246.5 L1275.6,246.7 L1277.2,247.0 L1278.8,247.2 L1280.5,247.4 L1282.1,247.6 L1283.7,247.7 L1285.3,247.9 L1287.0,248.1 L1288.6,248.2 L1290.2,248.4 L1291.9,248.5 L1293.5,248.7 L1295.1,248.8 L1296.7,248.9 L1298.4,249.0 L1300.0,249.1" fill="none" stroke="var(--accent-3)" stroke-width="5" data-cue="grows" data-anim="draw"/>
@@ -720,10 +728,10 @@
 <section data-scene="04-stakes" data-mood="stakes">
   <div class="phase" id="p04a">
     <div class="stage" style="flex-direction: row; gap: 70px">
-      <figure class="ss-portrait ss-portrait-gray" data-commons="File:Hilbert.jpg" data-cue="+0.3" data-anim="pop"><figcaption>David Hilbert<small>photo before 1912</small></figcaption></figure>
+      <figure class="ss-portrait ss-portrait-gray" data-commons="File:Hilbert.jpg" data-cue="+0.3" data-anim="pop" style="--portrait-height: 560px"><figcaption>David Hilbert<small>photo before 1912</small></figcaption></figure>
       <div class="col" style="gap: 30px">
-        <div class="chip" data-cue="list" data-anim="left">1900 <small>Hilbert's list of great problems</small></div>
-        <div class="chip" data-cue="Clay" data-anim="grow">2000 <small>a Millennium Prize Problem</small></div>
+        <div class="chip" style="font-size: 52px" data-cue="list" data-anim="left">1900 <small>Hilbert's list of great problems</small></div>
+        <div class="chip" style="font-size: 52px" data-cue="Clay" data-anim="grow">2000 <small>a Millennium Prize Problem</small></div>
         <div style="position: relative; align-self: flex-start"><div class="counter" style="color: var(--accent)" data-cue="million" data-anim="count">$1,000,000</div><div id="strike04" style="position: absolute; left: -12px; right: -12px; top: 52%; height: 8px; border-radius: 4px; background: var(--bad); transform-origin: left center; transform: scaleX(0)"></div></div>
       </div>
     </div>
@@ -952,14 +960,14 @@
 
 <!-- 07b: the equation on the clock: a 7 × 7 grid of 49 candidates; the worked check for (3, 2); all eleven solutions. -->
 <section data-scene="07b-grid">
-  <div class="stage r7" style="flex-direction: row; gap: 36px; align-items: center">
-    <div class="col" style="align-items: center; gap: 12px; width: 330px" data-cue="+0.2" data-anim="fade">
-      <svg id="mini07b" width="330" height="270" viewBox="0 0 880 720"></svg>
+  <div class="stage r7" style="flex-direction: row; gap: 30px; align-items: center">
+    <div class="col" style="align-items: center; gap: 12px; width: 300px" data-cue="+0.2" data-anim="fade">
+      <svg id="mini07b" width="300" height="245" viewBox="0 0 880 720"></svg>
       <div class="src center">the real curve</div>
       <div class="chip violet" style="font-size: 32px; white-space: normal; text-align: center" data-cue="scatter" data-anim="up">on the clock: a scatter of dots</div>
     </div>
-    <svg id="grid07b" width="600" height="640" viewBox="0 0 600 640" data-cue="grid" data-anim="fade"></svg>
-    <div class="card" style="width: 570px; padding: 22px 30px" data-cue="Try" data-anim="up">
+    <svg id="grid07b" width="680" height="720" viewBox="0 0 680 720" data-cue="grid" data-anim="fade"></svg>
+    <div class="card" style="width: 580px; padding: 22px 30px" data-cue="Try" data-anim="up">
       <div class="tag">check one point by hand</div>
       <div class="ln" data-cue="Try" data-anim="up"><i>x</i> = 3, <i>y</i> = 2</div>
       <div class="ln" data-cue="left" data-anim="up">left: 2² = 4</div>
@@ -979,7 +987,7 @@
 <section data-scene="07c-count">
   <div class="phase" id="p07ca">
     <div class="stage r7" style="flex-direction: row; gap: 40px">
-      <svg id="grid07c" width="900" height="740" viewBox="0 0 900 740" data-cue="+0.2" data-anim="fade"></svg>
+      <svg id="grid07c" width="820" height="770" viewBox="0 0 820 770" data-cue="+0.2" data-anim="fade"></svg>
       <div class="col" style="width: 640px; gap: 22px">
         <div class="chip" style="font-size: 36px; white-space: normal" data-cue="right" data-anim="left">for each x: the right side, on the clock</div>
         <div class="chip violet" style="font-size: 36px; white-space: normal" data-cue="square" data-anim="left">squares on this clock: 0, 1, 2, 4 <small>half of 1 to 6 are squares</small></div>
@@ -1012,16 +1020,16 @@
     <div class="stage r7" style="gap: 30px">
       <div class="row" style="gap: 40px; align-items: flex-start">
         <div class="col" style="align-items: center; gap: 16px; width: 420px" data-cue="Helmut" data-anim="up">
-          <div class="namecard" style="min-height: 260px"><b>Helmut Hasse</b><small>1930s</small></div>
-          <div class="chip violet" style="font-size: 32px; white-space: normal; text-align: center">curves like this one:<br>|N − q| ≤ 2√q</div>
+          <div class="namecard" style="min-height: 380px"><b style="font-size: 52px">Helmut Hasse</b><small>1930s</small></div>
+          <div class="chip violet" style="font-size: 36px; white-space: normal; text-align: center">curves like this one:<br>|N − q| ≤ 2√q</div>
         </div>
         <div class="col" style="align-items: center; gap: 16px; width: 420px">
-          <figure class="ss-portrait ss-portrait-gray" data-commons="File:Weil.jpg" data-cue="André" data-anim="pop" style="--portrait-height: 260px; font-size: 30px"><figcaption>André Weil</figcaption></figure>
-          <div class="chip violet" style="font-size: 32px; white-space: normal; text-align: center" data-cue="André" data-anim="up">1940s: the matching bound for every curve</div>
+          <figure class="ss-portrait ss-portrait-gray" data-commons="File:Weil.jpg" data-cue="André" data-anim="pop" style="--portrait-height: 380px; font-size: 32px"><figcaption>André Weil</figcaption></figure>
+          <div class="chip violet" style="font-size: 36px; white-space: normal; text-align: center" data-cue="André" data-anim="up">1940s: the matching bound for every curve</div>
         </div>
         <div class="col" style="align-items: center; gap: 16px; width: 420px">
-          <figure class="ss-portrait ss-portrait-gray" data-commons="File:Deligne.jpg" data-cue="Pierre" data-anim="pop" style="--portrait-height: 260px; font-size: 30px"><figcaption>Pierre Deligne</figcaption></figure>
-          <div class="chip violet" style="font-size: 32px; white-space: normal; text-align: center" data-cue="Pierre" data-anim="up">1974: smooth projective varieties, any dimension</div>
+          <figure class="ss-portrait ss-portrait-gray" data-commons="File:Deligne.jpg" data-cue="Pierre" data-anim="pop" style="--portrait-height: 380px; font-size: 32px"><figcaption>Pierre Deligne</figcaption></figure>
+          <div class="chip violet" style="font-size: 36px; white-space: normal; text-align: center" data-cue="Pierre" data-anim="up">1974: smooth projective varieties, any dimension</div>
         </div>
       </div>
       <div class="chip good" style="font-size: 44px" data-cue="theorem" data-anim="grow">here, the hypothesis is a theorem</div>
@@ -1041,22 +1049,53 @@
 <section data-scene="07d-roots">
   <div class="phase" id="p07da">
     <div class="stage r7" style="gap: 30px">
-      <div class="namecard" style="width: auto; min-height: 0; padding: 20px 50px" data-cue="Sergei" data-anim="up"><b>Sergei Stepanov, 1969</b><small>the square root, from little more than polynomials</small></div>
+      <div class="namecard" style="width: auto; min-height: 0; padding: 20px 50px" data-cue="Sergei" data-anim="up"><b style="font-size: 72px">Sergei Stepanov, 1969</b><small style="font-size: 38px">the square root, from little more than polynomials</small></div>
       <div class="row" style="gap: 30px">
-        <div class="chip" style="font-size: 40px" data-cue="two#2" data-anim="up">two facts you already know</div>
+        <div class="chip" style="font-size: 52px" data-cue="two#2" data-anim="up">two facts you already know</div>
       </div>
     </div>
   </div>
   <div class="phase" id="p07db">
-    <div class="stage r7" style="gap: 24px">
-      <div class="row" style="gap: 30px; align-items: flex-start">
-        <div class="col" style="align-items: center; gap: 10px" data-cue="Fact#2" data-anim="fade"><svg id="rootA" width="480" height="320" viewBox="0 0 480 320"></svg><div class="chip" style="font-size: 34px" data-cue="cubic" data-anim="up">x³ − x: 3 crossings</div><div class="undr" data-cue="cubic" data-anim="fade">degree 3: at most 3 roots</div></div>
-        <div class="col" style="align-items: center; gap: 10px" data-cue="double" data-anim="fade"><svg id="rootB" width="480" height="320" viewBox="0 0 480 320"></svg><div class="chip" style="font-size: 34px">(x − 1)²(x − 3)</div><div class="undr" data-cue="uses" data-anim="fade">the root at 1 uses 2: 2 + 1 = 3</div></div>
-        <div class="col" style="align-items: center; gap: 10px" data-cue="triple" data-anim="fade"><svg id="rootC" width="480" height="320" viewBox="0 0 480 320"></svg><div class="chip" style="font-size: 34px">(x − 2)³</div><div class="undr">a triple root: uses 3</div></div>
+    <div class="stage r7" style="flex-direction: row; gap: 50px">
+      <svg id="bigA" width="1000" height="667" viewBox="0 0 480 320" data-cue="Fact#2" data-anim="fade"></svg>
+      <div class="col" style="gap: 24px; width: 560px">
+        <div class="chip" style="font-size: 46px" data-cue="cubic" data-anim="up">x³ − x: a cubic</div>
+        <div class="chip" style="font-size: 40px; white-space: normal" data-cue="cubic" data-anim="up">it crosses zero 3 times <small>degree 3: at most 3 roots</small></div>
       </div>
-      <div class="card" style="padding: 18px 30px" data-cue="order" data-anim="up"><div class="math" style="font-size: 42px">a root of order <i>m</i>: the value and the first <i>m</i> − 1 derivatives are 0</div><div class="undr" style="text-align: left">it uses up m of the degree</div></div>
     </div>
   </div>
+  <div class="phase" id="p07dbB">
+    <div class="stage r7" style="flex-direction: row; gap: 50px">
+      <svg id="bigB" width="1000" height="667" viewBox="0 0 480 320"></svg>
+      <div class="col" style="gap: 24px; width: 560px">
+        <div class="chip" style="font-size: 46px">(x − 1)²(x − 3)</div>
+        <div class="chip" style="font-size: 40px; white-space: normal" data-cue="touches" data-anim="up">at 1 it touches zero and turns back <small>a double root: two rings</small></div>
+        <div class="chip violet" style="font-size: 40px; white-space: normal" data-cue="uses" data-anim="up">the root at 1 uses 2 of the degree <small>2 + 1 = 3</small></div>
+      </div>
+    </div>
+  </div>
+  <div class="phase" id="p07dbC">
+    <div class="stage r7" style="flex-direction: row; gap: 50px">
+      <svg id="bigC" width="1000" height="667" viewBox="0 0 480 320"></svg>
+      <div class="col" style="gap: 24px; width: 560px">
+        <div class="chip" style="font-size: 46px">(x − 2)³</div>
+        <div class="chip violet" style="font-size: 40px; white-space: normal">a triple root: it flattens, and uses 3</div>
+      </div>
+    </div>
+  </div>
+  <div class="phase" id="p07dbD">
+    <div class="stage r7" style="gap: 24px">
+      <div class="row" style="gap: 30px; align-items: flex-start">
+        <div class="col" style="align-items: center; gap: 10px"><svg id="rootA" width="500" height="333" viewBox="0 0 480 320"></svg><div class="chip" style="font-size: 36px">x³ − x: 3 roots</div></div>
+        <div class="col" style="align-items: center; gap: 10px"><svg id="rootB" width="500" height="333" viewBox="0 0 480 320"></svg><div class="chip" style="font-size: 36px">(x − 1)²(x − 3): 2 + 1</div></div>
+        <div class="col" style="align-items: center; gap: 10px"><svg id="rootC" width="500" height="333" viewBox="0 0 480 320"></svg><div class="chip" style="font-size: 36px">(x − 2)³: 3</div></div>
+      </div>
+      <div class="card" style="padding: 18px 30px" data-cue="order" data-anim="up"><div class="math" style="font-size: 46px; white-space: normal; text-align: center">a root of order <i>m</i>: the value and the first <i>m</i> − 1 derivatives are 0</div><div class="undr">it uses up m of the degree</div></div>
+    </div>
+  </div>
+  <i class="mk" id="mk07ddouble" data-cue="double" data-anim="fade"></i>
+  <i class="mk" id="mk07dtriple" data-cue="triple" data-anim="fade"></i>
+  <i class="mk" id="mk07dorder" data-cue="order" data-anim="fade"></i>
   <div class="phase" id="p07dc">
     <div class="stage r7" style="gap: 30px">
       <div class="tag">a polynomial of degree 12, every root of order m (schematic)</div>
@@ -1075,12 +1114,12 @@
 <section data-scene="07e-fermat">
   <div class="phase" id="p07ea">
     <div class="stage r7" style="flex-direction: row; gap: 50px">
-      <svg id="clock7e" width="540" height="540" viewBox="0 0 620 620" data-cue="link" data-anim="fade"></svg>
+      <svg id="clock7e" width="560" height="560" viewBox="0 0 620 620" data-cue="link" data-anim="fade"></svg>
       <div style="position: relative; width: 960px; height: 700px">
         <div class="phase" id="p07ea1">
           <div class="col" style="gap: 18px; position: absolute; inset: 0; justify-content: center">
             <div class="card" style="padding: 16px 26px" data-cue="Fermat's" data-anim="up"><div class="tag">Fermat's little theorem, 1640</div><div class="math" style="font-size: 44px">on a clock of prime size <i>q</i>: <i>x</i><sup><i>q</i></sup> → <i>x</i></div></div>
-            <div class="tbl" style="grid-template-columns: 90px 260px 420px 130px" id="tbl07e">
+            <div class="tbl" style="grid-template-columns: 90px 270px 400px 130px" id="tbl07e">
               <div class="th">x</div><div class="th">x⁷</div><div class="th">sevens + rest</div><div class="th">→</div>
             </div>
           </div>
@@ -1097,7 +1136,7 @@
   </div>
   <div class="phase" id="p07eb">
     <div class="stage r7" style="flex-direction: row; gap: 50px">
-      <svg id="grid07e" width="600" height="640" viewBox="0 0 600 640"></svg>
+      <svg id="grid07e" width="680" height="720" viewBox="0 0 680 720"></svg>
       <div class="col" style="width: 760px; gap: 24px">
         <div class="namecard" style="width: auto; min-height: 0; padding: 14px 34px"><b>Stepanov's move</b></div>
         <div class="chip violet" style="font-size: 40px; white-space: normal" data-cue="vanishes" data-anim="left">one polynomial, zero at every solution</div>
@@ -1126,8 +1165,8 @@
   <div class="phase" id="p07fa">
     <div class="stage r7" style="gap: 26px">
       <div class="tag" data-cue="degree" data-anim="fade">the degree, cut into chunks of m: one chunk per solution (schematic, q = 7)</div>
-      <svg id="cnt07f" width="1500" height="220" viewBox="0 0 1500 220" data-cue="degree" data-anim="fade"></svg>
-      <div class="math" style="font-size: 56px" data-cue="most" data-anim="up">solutions ≤ <span class="frac"><span>degree</span><span><i>m</i></span></span> ≈ <i>q</i> + <span style="color: var(--accent)"><i>q</i>/<i>m</i></span></div>
+      <svg id="cnt07f" width="1500" height="300" viewBox="0 0 1500 300" data-cue="degree" data-anim="fade"></svg>
+      <div class="math" style="font-size: 66px" data-cue="most" data-anim="up">solutions ≤ <span class="frac"><span>degree</span><span><i>m</i></span></span> ≈ <i>q</i> + <span style="color: var(--accent)"><i>q</i>/<i>m</i></span></div>
       <div class="row" style="gap: 26px">
         <div class="chip gold" style="font-size: 40px" data-cue="overshoot" data-anim="grow">the overshoot: q/m</div>
         <div class="chip" style="font-size: 40px" data-cue="enormous" data-anim="grow">so why not m enormous?</div>
@@ -1135,9 +1174,9 @@
     </div>
   </div>
   <div class="phase" id="p07fb">
-    <div class="stage r7" style="gap: 20px">
+    <div class="stage r7" style="gap: 10px">
       <div class="tag">the price of depth (schematic)</div>
-      <svg id="cost07f" width="1300" height="460" viewBox="0 0 1300 460"></svg>
+      <svg id="cost07f" width="1500" height="531" viewBox="0 0 1300 460"></svg>
       <div class="row" style="gap: 26px">
         <div class="chip" style="font-size: 38px" data-cue="unknowns" data-anim="grow">linear algebra: more unknowns than equations</div>
         <div class="chip bad" style="font-size: 40px" data-cue="adds" data-anim="grow">the extra room: + m</div>
@@ -1164,7 +1203,7 @@
           <span data-cue="derivative" data-anim="fade"><i style="background: var(--accent)"></i>their sum</span>
         </div>
       </div>
-      <svg id="bal07g" width="1240" height="500" viewBox="0 0 1240 500">
+      <svg id="bal07g" width="1400" height="565" viewBox="0 0 1240 500">
         <line class="ax" x1="60" y1="440" x2="1200" y2="440"/><line class="ax" x1="60" y1="20" x2="60" y2="440"/>
         <text x="60" y="478" text-anchor="middle">0</text><text x="240" y="478" text-anchor="middle">5</text><text x="420" y="478" text-anchor="middle">10</text><text x="780" y="478" text-anchor="middle">20</text><text x="1140" y="478" text-anchor="middle">30</text>
         <text x="46" y="80" text-anchor="end">100</text><text x="46" y="260" text-anchor="end">50</text>
@@ -1209,12 +1248,12 @@
       <div data-cue="roots" data-anim="left">built from its roots</div><div data-cue="primes" data-anim="right">built from its primes</div>
       <div data-cue="double" data-anim="left">a double root <small>(x − 1)²(x − 3)</small></div><div data-cue="squared" data-anim="right">a prime squared <small>12 = 2²·3</small></div>
       <div data-cue="degree" data-anim="left">degree</div><div data-cue="size" data-anim="right">size</div>
-      <div data-cue="Translate" data-anim="left">roots ≤ degree</div><div data-cue="11" data-anim="right">11·13·17·19 divides N ⇒ N ≥ 46,189</div>
+      <div data-cue="Translate" data-anim="left">roots ≤ degree</div><div data-cue="11" data-anim="right" style="font-size: 40px">11·13·17·19 divides N ⇒ N ≥ 46,189</div>
       <div data-cue="missing" data-anim="left">a root of order m <small data-cue="derivatives" data-anim="fade">from derivatives</small></div><div class="miss" id="miss07h" data-cue="missing" data-anim="right">???</div>
     </div>
     <div class="row" style="gap: 30px; align-items: center" data-cue="line" data-anim="up">
-      <figure class="ss-portrait" data-commons="File:Levent Alpöge 2024 MFO.jpg" style="--portrait-height: 160px; font-size: 30px"><figcaption>Levent Alpöge</figcaption></figure>
-      <div class="card quote" style="font-size: 36px; max-width: 1200px">“multiplicity is hard to find over the integers, corresponding to something like differentiating whole numbers”<small>Alpöge, p. 1</small></div>
+      <figure class="ss-portrait" data-commons="File:Levent Alpöge 2024 MFO.jpg" style="--portrait-height: 140px; font-size: 30px"><figcaption>Levent Alpöge</figcaption></figure>
+      <div class="card quote" style="font-size: 36px; max-width: 1300px">“multiplicity is hard to find over the integers, corresponding to something like differentiating whole numbers”<small>Alpöge, p. 1</small></div>
     </div>
   </div>
   <i class="mk" id="mk07hfills" data-cue="fills" data-anim="fade"></i>
@@ -1226,7 +1265,7 @@
     <figure class="ss-portrait ss-portrait-gray" data-commons="File:Edmund Landau.jpg" data-cue="Edmund" data-anim="pop" style="--portrait-height: 340px"><figcaption>Edmund Landau<small>1905</small></figcaption></figure>
     <div class="col" style="gap: 16px; align-items: center">
       <div class="big center" style="font-size: 46px" data-cue="simplifications" data-anim="fade">two simplifications · the first:</div>
-      <svg id="landau07" width="1000" height="440" viewBox="0 0 1000 440" data-cue="wave" data-anim="fade">
+      <svg id="landau07" width="1100" height="484" viewBox="0 0 1000 440" data-cue="wave" data-anim="fade">
         <line class="ax" x1="0" y1="220" x2="1000" y2="220"/>
         <path id="lwave07" fill="none" stroke="var(--accent-3)" stroke-width="5"/>
         <path id="lceil07" fill="none" stroke="var(--ink)" stroke-width="6"/>
@@ -1293,7 +1332,7 @@
       <div class="pchips" id="in07k" style="width: 1600px" data-cue="inert" data-anim="fade">
         <span class="in">3</span><span class="in">5</span><span class="rm" style="opacity: 0.4">7</span><span class="sp">11</span><span class="in">13</span><span class="in">17</span><span class="in">19</span><span class="sp">23</span><span class="sp">29</span><span class="in">31</span><span class="sp">37</span>
       </div>
-      <div class="src" data-cue="inert" data-anim="fade">example, d = 7: the inert primes up to 37 are 3, 5, 13, 17, 19, 31 (computed)</div>
+      <div class="src" data-cue="inert" data-anim="fade">illustration: d = 7, inert primes up to 37: 3, 5, 13, 17, 19, 31 (computed); the proof's d is far larger</div>
       <div class="chip gold" style="font-size: 42px" data-cue="force" data-anim="grow">inert primes: where divisibility can be forced</div>
     </div>
   </div>
@@ -1326,9 +1365,9 @@
       <figure class="ss-portrait ss-portrait-gray" data-commons="File:Paul Erdős.jpg" data-cue="Paul" data-anim="pop" style="--portrait-height: 260px"><figcaption>Paul Erdős<small>Erdős's version</small></figcaption></figure>
       <div class="col" style="gap: 14px; align-items: center">
         <div class="math" style="font-size: 50px" data-cue="Count" data-anim="up">ways to choose 10 of 20: <span data-cue="factorial" data-anim="fade"><span class="frac"><span>20!</span><span>10! · 10!</span></span> =</span></div>
-        <div class="pchips" id="top07l" style="width: 1100px" data-cue="factorial" data-anim="fade"><span>20</span><span>19</span><span>18</span><span>17</span><span>16</span><span>15</span><span>14</span><span>13</span><span>12</span><span>11</span></div>
-        <div style="width: 1060px; height: 6px; border-radius: 3px; background: var(--ink)" data-cue="factorial" data-anim="grow"></div>
-        <div class="pchips" id="bot07l" style="width: 1100px" data-cue="factorial" data-anim="fade"><span>10</span><span>9</span><span>8</span><span>7</span><span>6</span><span>5</span><span>4</span><span>3</span><span>2</span><span>1</span></div>
+        <div class="pchips" id="top07l" style="width: 1200px" data-cue="factorial" data-anim="fade"><span>20</span><span>19</span><span>18</span><span>17</span><span>16</span><span>15</span><span>14</span><span>13</span><span>12</span><span>11</span></div>
+        <div style="width: 1160px; height: 6px; border-radius: 3px; background: var(--ink)" data-cue="factorial" data-anim="grow"></div>
+        <div class="pchips" id="bot07l" style="width: 1200px" data-cue="factorial" data-anim="fade"><span>10</span><span>9</span><span>8</span><span>7</span><span>6</span><span>5</span><span>4</span><span>3</span><span>2</span><span>1</span></div>
         <div class="math" style="font-size: 56px" data-cue="184,756" data-anim="up">= 184,756</div>
         <div class="row" style="gap: 20px">
           <div class="chip" style="font-size: 34px" data-cue="nothing" data-anim="up">nothing below cancels 11, 13, 17 or 19</div>
@@ -1387,7 +1426,7 @@
   </div>
   <div class="phase" id="p07ma2">
     <div class="stage r7" style="gap: 24px">
-      <svg id="leg07" width="1500" height="370" viewBox="0 0 1500 370">
+      <svg id="leg07" width="1600" height="395" viewBox="0 0 1500 370">
         <text x="0" y="56" style="fill: var(--ink)">100/3 = 33.33</text><rect x="310" y="22" width="990" height="48" rx="6" fill="var(--ink)" fill-opacity="0.75"/><rect class="slv" x="1300" y="22" width="10" height="48" fill="var(--bad)"/><text x="1330" y="56" style="fill: var(--ink)">→ 33</text>
         <text x="0" y="146" style="fill: var(--ink)">100/9 = 11.11</text><rect x="310" y="112" width="330" height="48" rx="6" fill="var(--ink)" fill-opacity="0.75"/><rect class="slv" x="640" y="112" width="3.3" height="48" fill="var(--bad)"/><text x="670" y="146" style="fill: var(--ink)">→ 11</text>
         <text x="0" y="236" style="fill: var(--ink)">100/27 = 3.70</text><rect x="310" y="202" width="90" height="48" rx="6" fill="var(--ink)" fill-opacity="0.75"/><rect class="slv" x="400" y="202" width="21.1" height="48" fill="var(--bad)"/><text x="450" y="236" style="fill: var(--ink)">→ 3</text>
@@ -1496,9 +1535,9 @@
       <div class="card" style="padding: 18px 30px" data-cue="theorem" data-anim="up"><div class="tag">a theorem's guarantee, for each inert prime p = 4k + 3</div><div class="math" style="font-size: 48px; margin-top: 8px"><i>p</i> divides the <i>a</i>-th derivative at least ⌊<i>a</i>·<i>p</i> / (<i>p</i>² − 1)⌋ times</div></div>
       <div class="tag" data-cue="seventeenth" data-anim="fade">the 17th derivative:</div>
       <div class="preds" style="gap: 30px">
-        <div class="chip gold" style="font-size: 44px" data-cue="six" data-anim="up">3: at least 6<small>⌊17·3/8⌋ = ⌊6.375⌋</small></div>
-        <div class="chip gold" style="font-size: 44px" data-cue="twice" data-anim="up">7: at least 2<small>⌊17·7/48⌋ = ⌊2.48⌋</small></div>
-        <div class="chip gold" style="font-size: 44px" data-cue="once" data-anim="up">11: at least 1<small>⌊17·11/120⌋ = ⌊1.56⌋</small></div>
+        <div class="chip gold" style="font-size: 54px" data-cue="six" data-anim="up">3: at least 6<small>⌊17·3/8⌋ = ⌊6.375⌋</small></div>
+        <div class="chip gold" style="font-size: 54px" data-cue="twice" data-anim="up">7: at least 2<small>⌊17·7/48⌋ = ⌊2.48⌋</small></div>
+        <div class="chip gold" style="font-size: 54px" data-cue="once" data-anim="up">11: at least 1<small>⌊17·11/120⌋ = ⌊1.56⌋</small></div>
       </div>
     </div>
   </div>
@@ -1629,7 +1668,7 @@
 <section data-scene="07r-chain" data-mood="turn">
   <div class="phase" id="p07ra">
     <div class="stage r7" style="gap: 22px">
-      <svg id="chain07" width="1500" height="250" viewBox="0 0 1500 250" data-cue="chain" data-anim="fade">
+      <svg id="chain07" width="1600" height="267" viewBox="0 0 1500 250" data-cue="chain" data-anim="fade">
         <g fill="none" stroke="var(--ff)" stroke-width="4"><rect x="160" y="75" width="120" height="90" rx="12"/><rect x="340" y="75" width="120" height="90" rx="12"/><rect x="520" y="75" width="120" height="90" rx="12"/><rect x="700" y="75" width="120" height="90" rx="12"/><rect x="880" y="75" width="120" height="90" rx="12"/><rect x="1160" y="75" width="120" height="90" rx="12"/></g>
         <g class="lbl" text-anchor="middle" style="fill: var(--ff)"><text x="220" y="133">θ₁</text><text x="400" y="133">θ₂</text><text x="580" y="133">θ₃</text><text x="760" y="133">θ₄</text><text x="940" y="133">θ₅</text><text x="1080" y="133">…</text><text x="1220" y="133">θₘ</text></g>
         <text x="720" y="40" text-anchor="middle" data-cue="theta" data-anim="fade">m theta lifts</text>
@@ -1690,7 +1729,7 @@
 <section data-scene="07s-half">
   <div class="phase" id="p07sa">
     <div class="stage r7" style="gap: 14px">
-      <svg id="cost07s" width="1150" height="520" viewBox="0 0 1150 520">
+      <svg id="cost07s" width="1400" height="633" viewBox="0 0 1150 520">
         <line class="ax" x1="60" y1="460" x2="1110" y2="460"/><line class="ax" x1="60" y1="30" x2="60" y2="460"/>
         <text x="1110" y="500" text-anchor="end">lifts in the chain, m →</text>
         <path id="cost07sp" fill="none" stroke="var(--bad)" stroke-width="6"/>
@@ -2238,7 +2277,7 @@
   // 07b: the real curve small at the left; the 7 × 7 grid; (3, 2) lit by the check; then all eleven.
   realPlot(document.getElementById("mini07b"), false);
   (() => {
-    const G = grid7(document.getElementById("grid07b"), 80, 560, 76);
+    const G = grid7(document.getElementById("grid07b"), 90, 600, 84);
     tl.set(G.all, { opacity: 0 }, 0);
     tl.to(G.all, { opacity: 1, duration: 0.2, stagger: 0.025 }, T("mk07bforty"));
     tl.to(G.dot(3, 2), { attr: { fill: VIOLET, stroke: VIOLET, r: 16 }, duration: 0.3 }, T("mk07bsol"));
@@ -2247,11 +2286,11 @@
 
   // 07c: under each column, the right side on the clock, whether it is a square, and how many y work; the counts chart.
   (() => {
-    const svg = document.getElementById("grid07c"), G = grid7(svg, 480, 470, 64);
+    const svg = document.getElementById("grid07c"), G = grid7(svg, 270, 520, 76);
     SOL7.forEach(([x, y]) => { G.dot(x, y).setAttribute("fill", VIOLET); G.dot(x, y).setAttribute("stroke", VIOLET); });
-    const rows = [[615, "right side on the clock", (x) => String(mod(f7(x), 7))], [668, "a square?", (x) => ([0, 1, 2, 4].includes(mod(f7(x), 7)) ? "✓" : "✗")], [721, "how many y", (x) => String(SOL7.filter(([a]) => a === x).length)]];
-    const cells = rows.map(([y, label, f]) => { txt({ x: 0, y, style: "fill: " + MUTED }, label, svg); return Array.from({ length: 7 }, (_, x) => txt({ x: G.X(x), y, "text-anchor": "middle", style: "font-size: 36px; fill: " + (f(x) === "✗" ? CORAL : INK) }, f(x), svg)); });
-    const band = mk("rect", { x: G.X(4) - 30, y: 60, width: 60, height: 680, rx: 10, fill: "none", stroke: CORAL, "stroke-width": 4, style: "opacity: 0" }, svg);
+    const rows = [[650, "right side", (x) => String(mod(f7(x), 7))], [703, "a square?", (x) => ([0, 1, 2, 4].includes(mod(f7(x), 7)) ? "✓" : "✗")], [756, "values of y", (x) => String(SOL7.filter(([a]) => a === x).length)]];
+    const cells = rows.map(([y, label, f]) => { txt({ x: 0, y, style: "font-size: 34px; fill: " + INK }, label, svg); return Array.from({ length: 7 }, (_, x) => txt({ x: G.X(x), y, "text-anchor": "middle", style: "font-size: 42px; fill: " + (f(x) === "✗" ? CORAL : INK) }, f(x), svg)); });
+    const band = mk("rect", { x: G.X(4) - 34, y: 18, width: 68, height: 752, rx: 10, fill: "none", stroke: CORAL, "stroke-width": 4, style: "opacity: 0" }, svg);
     tl.set(cells.flat(), { opacity: 0 }, 0);
     tl.to(cells[0], { opacity: 1, duration: 0.25, stagger: 0.12 }, T("mk07cright"));
     tl.to(cells[1], { opacity: 1, duration: 0.25, stagger: 0.12 }, T("mk07csq"));
@@ -2277,11 +2316,14 @@
   swap("#p07cb", "#p07cc", T("mk07chelmut"));
 
   // 07d: three polynomials, their roots ringed by order; then the degree bar cut into chunks of m.
-  plotFn("rootA", (x) => x * x * x - x, -1.5, 1.5, 1.9, [[-1, 1], [0, 1], [1, 1]]);
-  plotFn("rootB", (x) => (x - 1) * (x - 1) * (x - 3), -0.3, 3.6, 6, [[1, 2], [3, 1]]);
-  plotFn("rootC", (x) => Math.pow(x - 2, 3), 0.4, 3.6, 4.3, [[2, 3]]);
+  ["rootA", "bigA"].forEach((id) => plotFn(id, (x) => x * x * x - x, -1.5, 1.5, 1.9, [[-1, 1], [0, 1], [1, 1]]));
+  ["rootB", "bigB"].forEach((id) => plotFn(id, (x) => (x - 1) * (x - 1) * (x - 3), -0.3, 3.6, 6, [[1, 2], [3, 1]]));
+  ["rootC", "bigC"].forEach((id) => plotFn(id, (x) => Math.pow(x - 2, 3), 0.4, 3.6, 4.3, [[2, 3]]));
   swap("#p07da", "#p07db", T("mk07dfact"));
-  swap("#p07db", "#p07dc", T("mk07dput"));
+  swap("#p07db", "#p07dbB", T("mk07ddouble"));
+  swap("#p07dbB", "#p07dbC", T("mk07dtriple"));
+  swap("#p07dbC", "#p07dbD", T("mk07dorder"));
+  swap("#p07dbD", "#p07dc", T("mk07dput"));
   (() => {
     const svg = document.getElementById("degbar07d"), cells = [], marks = [];
     for (let k = 0; k < 12; k++) cells.push(mk("rect", { x: 40 + k * 118, y: 70, width: 110, height: 70, rx: 8, stroke: MUTED, "stroke-width": 2 }, svg));
@@ -2313,11 +2355,11 @@
     tl.to(ticks[3], { opacity: 1, duration: 0.3 }, T("mk07e312") + 0.8);
     [0, 1, 4, 5, 6].forEach((r, i) => { tl.to(cells[r], { opacity: 1, duration: 0.25, stagger: 0.05 }, T("mk07eall") + i * 0.3); tl.to(ticks[r], { opacity: 1, duration: 0.3 }, T("mk07eall") + i * 0.3 + 0.2); });
     tl.to(ticks, { attr: { r: 26 }, duration: 0.3, stagger: 0.1 }, T("mk07eevery"));
-    const G = grid7(document.getElementById("grid07e"), 80, 560, 76);
+    const G = grid7(document.getElementById("grid07e"), 90, 600, 84);
     SOL7.forEach(([x, y]) => { G.dot(x, y).setAttribute("fill", VIOLET); G.dot(x, y).setAttribute("stroke", VIOLET); });
     tl.to(SOL7.map(([x, y]) => G.dot(x, y)), { attr: { r: 18 }, duration: 0.25, stagger: 0.06, yoyo: true, repeat: 1 }, T("mk07evan"));
     const rings = [];
-    SOL7.forEach(([x, y]) => [1, 2].forEach((k) => rings.push(mk("circle", { cx: G.X(x), cy: G.Y(y), r: 13 + k * 9, fill: "none", stroke: VIOLET, "stroke-width": 3, style: "opacity: 0" }, document.getElementById("grid07e")))));
+    SOL7.forEach(([x, y]) => [1, 2].forEach((k) => rings.push(mk("circle", { cx: G.X(x), cy: G.Y(y), r: 16 + k * 10, fill: "none", stroke: VIOLET, "stroke-width": 4, style: "opacity: 0" }, document.getElementById("grid07e")))));
     tl.to(rings, { opacity: 1, duration: 0.25, stagger: 0.05 }, T("mk07edeep"));
   })();
   swap("#p07ea1", "#p07ea2", T("mk07epoly"));
@@ -2326,10 +2368,10 @@
   // 07f: q = 7 chunks of m and the overshoot q/m, which shrinks as m grows; then the m² price against the coefficients.
   (() => {
     const svg = document.getElementById("cnt07f");
-    for (let k = 0; k < 7; k++) mk("rect", { x: 40 + k * 100, y: 70, width: 92, height: 80, rx: 8, fill: "rgba(242, 240, 230, 0.55)" }, svg);
-    txt({ x: 40, y: 190 }, "q = 7 solutions: m of the degree each", svg);
-    const ov = mk("rect", { x: 740, y: 70, height: 80, rx: 8, fill: GOLD, "fill-opacity": 0.85 }, svg);
-    const rd = txt({ x: 760, y: 50, style: "fill: " + GOLD }, "", svg);
+    for (let k = 0; k < 7; k++) mk("rect", { x: 200 + k * 100, y: 90, width: 92, height: 130, rx: 8, fill: "rgba(242, 240, 230, 0.55)" }, svg);
+    txt({ x: 200, y: 270, style: "font-size: 36px" }, "q = 7 solutions: m of the degree each", svg);
+    const ov = mk("rect", { x: 900, y: 90, height: 130, rx: 8, fill: GOLD, "fill-opacity": 0.85 }, svg);
+    const rd = txt({ x: 900, y: 60, style: "font-size: 36px; fill: " + GOLD }, "", svg);
     const tS = T("mk07fshr"), m = track(2, [[tS, 3.5, 7]]);
     let last = 0;
     live((t) => {
@@ -2436,7 +2478,7 @@
     const ng = document.getElementById("ng07m"), lv = [[], [], [], []];
     for (let n = 1; n <= 100; n++) {
       const c = document.createElement("div"); c.textContent = n; ng.appendChild(c);
-      let k = 0, m = n; while (m % 3 === 0) { m /= 3; const d = document.createElement("i"); d.style.left = (6 + k * 12) + "px"; c.appendChild(d); lv[k].push(d); k++; }
+      let k = 0, m = n; while (m % 3 === 0) { m /= 3; const d = document.createElement("i"); d.style.left = (6 + k * 16) + "px"; c.appendChild(d); lv[k].push(d); k++; }
       if (n % 3 === 0) lv[0][lv[0].length - 1].parentNode.dataset.three = "1";
     }
     const cells3 = [...ng.children].filter((c) => c.dataset.three);

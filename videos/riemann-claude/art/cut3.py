@@ -127,6 +127,8 @@ out["discriminant"] = -4 * (-1) ** 3 - 27 * 1 ** 2
 
 # 07e: Fermat's little theorem on the clock of 7, every row of the table.
 out["fermat7"] = [[x, x ** 7, divmod(x ** 7, 7)] for x in range(7)]
+# 07a: division on the clock of 7: the x with x * 5 = 3 (mod 7).
+out["div_3_by_5_mod7"] = [x for x in range(7) if x * 5 % 7 == 3]
 
 # 07j, 07k: sums of two squares; which primes are inert in Q(sqrt(-7)) (p inert iff -7 is not a square mod p).
 out["two_squares"] = {p: [(a, b) for a in range(1, 7) for b in range(a, 7) if a * a + b * b == p] for p in range(3, 40) if is_prime(p)}
