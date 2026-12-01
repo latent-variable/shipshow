@@ -1,0 +1,7 @@
+[clear, putting the two together] We know what both sides cost. A label with r values, shared among the three corners, costs the price of one shared bit, times the number of bits in r. The triangle of wires costs its perimeter, times the number of bits in n.
+
+[clear, the inequality in words] The algorithm produces matrix multiplication using local work, and rule one says local work can't raise a price. The label has to cost at least as much as the triangle.
+
+[patient, the consequence] Rearrange that, and the power of n can't be smaller than one ratio: the perimeter, divided by the cost of sharing one bit among the three corners.
+
+[dry, the anticlimax] In flat space, we know that cost. Half the perimeter. The ratio is two. After 86 pages, all that Euclidean geometry gives you is that omega is at least two, which everyone already knew.

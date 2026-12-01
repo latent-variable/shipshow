@@ -1,5 +1,0 @@
-[curious, the twist] To get more, you need a space that isn't flat. The matrix multiplication paper points at one shape: a tripod. Three arms of length one, meeting at a hub, like the letter Y. Remember thin triangles? This is the thinnest there is.
-
-[patient, the numbers] From tip to tip, you walk down one arm and up another: a distance of two. Three tips, so the perimeter is six. The paper says the critical cost of sharing a bit among the three tips is eight thirds. Six divided by eight thirds is nine fourths.
-
-[careful, honest about the gap] That's where the number comes from. It is not the proof. The proof is 111 pages, and it runs by contradiction: a faster algorithm would rule that tripod out, and the paper turns that into a way of compressing tensor networks so far that they'd break a separate lower bound. I haven't checked those pages, and as far as I can find, no specialist has publicly signed off on them either.

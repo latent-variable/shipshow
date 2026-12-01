@@ -1,5 +1,7 @@
 [curious, making it plausible] Why would that even be plausible? One cut gave us two islands. So use many cuts. Throw straight lines across the plane at random. Each line is a cut.
 
-[clear, explaining as it happens] A line splits a wire only if it passes between the two ends. A long wire gets hit more often than a short one. In fact the chance is proportional to the length: twice as long, hit twice as often. It's a classic of geometric probability, a relative of Buffon's needle.
+[clear, explaining as it happens] A line splits a wire only if it passes between the two ends. A long wire gets hit more often than a short one. Keep throwing, and the counts settle: twice as long, hit twice as often.
 
-[clear, landing it] So average the price over all those random cuts, and with the right scale, a wire's price is its length.
+[light, a small aside] It's a classic of geometric probability, a relative of Buffon's needle. Count Buffon dropped needles on floorboards. We're dropping floorboards on needles.
+
+[clear, landing it] Average the price over all those random cuts, and with the right scale, a wire's price is its length.

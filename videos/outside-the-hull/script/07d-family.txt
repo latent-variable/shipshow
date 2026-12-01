@@ -1,5 +1,0 @@
-[brisk but clear, widening out] And matrix multiplication is one paper of six. The same prices are used to claim that the fast Fourier transform is not optimal. Its cost per sample grows like the logarithm of the size. The paper says the true rate is the square root of that logarithm, and that nothing can beat it.
-
-[clear, listing] There's a similar claim for multiplying huge whole numbers. A claimed proof of a conjecture from 1979, that a formula called the permanent is far harder to compute than its near twin, the determinant. That's the algebra version of P versus NP. And a claimed proof of the sunflower conjecture, a question about families of sets that Erdős and Rado asked in 1960.
-
-[plain, the caveat that matters] None of that makes your code faster. These are statements about growth rates at sizes no machine will ever reach. But this is what theory building looks like from the outside: one new idea, and six papers standing on it.

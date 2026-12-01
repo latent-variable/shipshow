@@ -1,3 +1,5 @@
-[warm, quietly closing the loop] One last thing, from the paper itself. Its theorem says a point inside the hull costs nothing. The band doesn't move. Only a point outside stretches it.
+[warm, quietly closing the loop] One last thing, from the paper itself. A point inside the hull costs nothing. The band doesn't move. Only a point outside stretches it.
 
-[sincere, unhurried] Whether this paper is such a point is being worked out right now, by people reading 86 pages line by line. If they find it holds, the band moved. And the first thing it did was measure the band.
+[plain, the honest status] Is this paper such a point? As of December first, the community page still says: no notes yet. Somebody has to read 86 pages.
+
+[sincere, unhurried] If the proof holds, and if the question was the model's own, then the band moved.

@@ -1,5 +1,5 @@
-[warm, giving the example] So what would outside look like? Guillen's example is Euler, three centuries ago, bringing calculus to the prime numbers. Euler, he writes, was not simply answering a well-known question. He was saying, here is a whole new question that we did not know we could ask.
+[warm, giving the example] What would outside look like? Guillen's example is Euler, nearly three centuries ago, bringing calculus to the prime numbers. Euler, he writes, was not simply answering a well-known question. He was saying: here is a whole new question that we did not know we could ask.
 
-[clear, drawing the distinction] That's the line people mean when they separate problem solving from theory building. Solving a problem answers a question somebody already wrote down. Building a theory makes a new language, in which new questions can be asked, and a whole family of answers falls out.
+[clear, drawing the distinction] People call that difference problem solving against theory building. Solving a problem answers a question somebody already wrote down. Building a theory makes a new language, where new questions can be asked, and a whole family of answers falls out.
 
-[measured, setting up the turn] In October, another guest post on the same blog pushed the picture further. Álvaro Lozano-Robledo drew mathematics as a spiky shape, a polytope of ideas, and predicted that models would fill in the gaps between its spikes, and then slow down. A new spike, he wrote, would need a human.
+[measured, setting up the turn] In October, a second guest post on the same blog, by Álvaro Lozano-Robledo, made a prediction. If the picture holds, models will fill in the gaps between the ideas we have, and then slow down. A new direction would need a human.

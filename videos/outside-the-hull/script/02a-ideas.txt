@@ -1,3 +1,5 @@
-[storyteller, measured] Now let each nail be an idea that's already in the mathematical literature. On September 13th, on Terence Tao's blog, a guest post by the mathematician Nestor Guillen suggested what he called a toy model. A result found by a language model, he wrote, might belong to some sort of closure, or convex hull, of the available literature.
+[storyteller, measured] Let each nail be an idea that's already in the mathematical literature. On September 13th, on Terence Tao's blog, a guest post by the mathematician Nestor Guillen suggested what he called a toy model. A result found by a language model, he wrote, might belong to some sort of closure, or convex hull, of the available literature.
 
-[fair, careful] He didn't mean that as an insult. He says outright that he doesn't use the phrase to mean derivative, and that high dimensional convex sets are deeply complex objects. Blending two far apart ideas can be brilliant. He also admits he can't define the hull precisely. Hold on to that. It comes back.
+[fair, careful] He didn't mean it as an insult. He says outright that he doesn't use the phrase to mean derivative, or easy to find, and that high dimensional convex sets are deeply complex objects.
+
+[plain, planting it] He also admits he can't define the hull precisely. Hold on to that. It comes back.

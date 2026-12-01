@@ -1,7 +1,13 @@
 [serious, the catch] So far that's a nice picture and nothing more, because averaging over cuts breaks rule three. The paper gives a small example, and you can check it by hand.
 
-[patient, working it step by step] Put four sites at the corners of a square. One wire runs along the top. Another runs down the side. Use two cuts: one vertical, one horizontal. The top wire has ranks two and one across them. The side wire has one and two.
+[patient, setting it up] Put four sites at the corners of a square. One wire runs along the top. Another runs down the side. Use two cuts: one vertical, one horizontal.
 
-[clear, the arithmetic] Averaging logarithms is the same as taking a geometric mean. For each wire, that's the square root of two. Now stack the two wires as blocks. Rule three says the numbers must add: about 2.83. But the ranks of the stack are three and three, so the average gives three. Not 2.83.
+[patient, the top wire] The top wire has ranks two and one across them. As prices, that's one bit and zero bits. The average is half a bit. Back to a number: two to the power one half. The square root of two, about 1.41.
 
-[plain, what that means] The average of the cuts is not a legal price. The theorem is that a legal one exists anyway, and matches the picture exactly. That is what takes 86 pages.
+[patient, the side wire] The side wire has ranks one and two. The same average, the same 1.41.
+
+[clear, the arithmetic] Stack the two wires as blocks. Rule three is about the numbers, and it says they must add: about 2.83. But the stack has rank two plus one, three, across each cut. The average of three and three is three. Not 2.83.
+
+[deadpan, a small aside] Off by seventeen hundredths. In mathematics, that's the same as off by a mile.
+
+[plain, what that means] The average of the cuts is not a legal number. The paper's theorem is that a legal one exists anyway, and that it gives the picture's answers for wires and for shared bits. That is what takes 86 pages.

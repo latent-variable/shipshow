@@ -1,3 +1,5 @@
-[clear, adding the new ingredient] Now the paper adds one thing to this picture, and everything else follows from it. It asks where each leg is.
+[clear, adding the new ingredient] The paper adds one thing to this picture, and everything else follows from it. It asks where each leg is.
 
-[explaining, concrete] Imagine each leg is held by a different machine, at a different site. Each machine can do anything it likes to its own leg: any linear map, for free. What no machine can do alone is create a link between two sites. So the interesting question about a tensor becomes: how much is shared between the places that hold it?
+[explaining, concrete] Imagine each leg is held by a different machine, at a different site. A machine can do what it likes with the legs it holds. It can join any matrix onto its own leg. If it holds two legs, it can join them to each other. All of that is local work, and local work is free.
+
+[clear, the limit] What no machine can do alone is create a link between two sites. So the interesting thing about a tensor is how much is shared between the places that hold it.

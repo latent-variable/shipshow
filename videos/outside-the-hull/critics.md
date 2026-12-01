@@ -51,3 +51,8 @@ numerical code should be enough (`local/preferences.md`, *The channel's viewer i
   either way is a finding.
 - **One colour contract**, declared once in `scenes.html`: one colour for wires and shared bits, one for the hull or band, one for
   cuts, one for cautions. A colour never changes meaning.
+- **Engagement** (restated in round 1, after engagement-1): no meme or GIF on a schedule. The owner dropped them from the last
+  explainer; one is used only where it carries the point. What holds this viewer is the idea landing: a picture that does the
+  thing (lines falling on wires, the band not moving, 2.83 against 3, the tripod), a dry line at a turn, a computed check.
+- **Structure is felt, never numbered** (restated in round 1, after novelty-1 and consistency-1): no roadmap, no "part" cards,
+  no numbered cautions. Acts change by look, music and their first picture.
