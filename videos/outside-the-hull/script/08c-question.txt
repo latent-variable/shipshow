@@ -1,6 +1,6 @@
 [measured, the best argument for] Here's what I'd weigh most. In Guillen's Euler example, what stood outside was not a harder problem. It was a new method, and with it, he wrote, a whole new question. This paper opens with a question of its own: can a wire be made to cost exactly its length?
 
-[fair, qualifying it] The paper doesn't present that as a known open problem. It poses it, though its own related work section cites close neighbors: earlier papers on choosing what such numbers assign to particular tensors. The answer was a framework, and six papers used it.
+[fair, qualifying it] The paper doesn't present that as a known open problem. It poses it. Its own related work section does cite close neighbors: earlier papers asking which values a legal number can give to particular tensors. The answer was a framework, and six papers used it.
 
 [careful, the gap in that argument] But there's a gap, and it matters. We don't know who asked. OpenAI says it tests its models on open research problems, about four thousand of them, and that some outputs build on earlier outputs. It doesn't say whether this question came from a person or from the model.
 

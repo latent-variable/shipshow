@@ -1,5 +1,5 @@
 [careful, honest about the gap] So nine fourths comes out, if some legal number really does put the three sites on a tripod. Whether one does is what the proof is about.
 
-[clear, the outline] It is 111 pages, and it runs by contradiction. A faster algorithm would rule that tripod out. And the paper argues that this would let some computations run cheaper than a known limit allows.
+[clear, the outline] It is 111 pages, and it runs by contradiction, the same move as with the flat patches. A faster algorithm would rule that tripod out, since the tripod's ratio, nine fourths, would then sit above omega. And the paper argues that this would let some computations run cheaper than a lower bound the same paper argues for separately.
 
-[plain, the status] I haven't checked those pages. OpenAI says a version of the result, without division, is formalized in Lean. As of the end of November, nobody had reported running that check independently, and I can't find a specialist who has publicly signed off on the rest.
+[plain, the status] I haven't checked those pages. OpenAI says a narrower version is checked by machine, in the proof assistant Lean: one that only counts algorithms that add, subtract and multiply. As of the end of November, nobody had reported running that check independently, and I can't find a specialist who has publicly signed off on the rest.

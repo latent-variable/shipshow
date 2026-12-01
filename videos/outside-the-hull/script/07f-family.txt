@@ -2,6 +2,6 @@
 
 [clear, the last one] The sixth claims the sunflower conjecture, which Erdős and Rado asked in 1960. Collect enough sets of the same small size, and some of them must overlap like a sunflower: one shared core, separate petals. The question was how many sets it takes.
 
-[plain, the caveats that matter] Two cautions. These papers count idealized operations, and say how the counts grow. They are not running times on real hardware. And I've only shown you how one of the six uses the prices. For the other five, I'm taking the papers' word.
+[plain, the caveats that matter] Two cautions. Five of these papers count idealized operations, and say how the counts grow. They are not running times on real hardware. And I've only shown you how one of the six uses the prices. For the other five, I'm taking the papers' word.
 
 [measured, landing the point] Still, this is the shape people mean by theory building. One new idea, and six papers standing on it.

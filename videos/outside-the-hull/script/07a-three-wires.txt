@@ -1,4 +1,4 @@
-[clear, connecting it back] Here is how the geometry gets a grip on that. Look at what matrix multiplication shares. Put the first matrix at one site, the second at another, and the answer at a third.
+[clear, connecting it back] Look at what matrix multiplication shares. Put the first matrix at one site, the second at another, and the answer at a third.
 
 [clear, finding the first wire] The first matrix has a row index and a column index. Its column index is the second matrix's row index. One label, known at two sites. A wire.
 
