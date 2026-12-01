@@ -41,7 +41,7 @@ bar still hold where they fit.
   floor and the main term cancelling; the chain with its counter, the cost rising like m², x/m + m meeting at √x beside Stepanov's;
   "bound first, d chosen after" in 07g. An idea that is only said is a finding.
 - **One idea per beat**, arriving as the voice names it.
-- **Engagement**: memes sparingly, about one per act (nine in about twenty minutes), at least one that moves; between them, a new
+- **Engagement**: memes sparingly, about one per act (eight in about twenty minutes), at least one that moves; between them, a new
   picture, a turn or a computed check landing (the factor bar, the curve meeting its minimum) is what holds this viewer. A stretch
   over about forty seconds with nothing new on screen is a finding.
 - **Each act has its own feel**: a card or a slam, its own colours and calm bed (`duck: 1`, low volume).

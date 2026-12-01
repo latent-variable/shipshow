@@ -346,7 +346,6 @@ Templates from memegen (github.com/jacebrowning/memegen, MIT), fetched at build,
 | 03d | `dwight` | "ten trillion zeros checked. so it's proved." / "false. infinity is bigger." | V5, V7 |
 | 05a | `happening` (moving) | "a proof of the Riemann hypothesis?" / "it's happening" | 1.2: a claim, so the question mark |
 | 05b | `seagull` | "250,000" / "pages!" | 1.9 |
-| 07c | `jd` | "a trick from 1850" / "still squeezing primes" | K1 |
 | 07e | `box` | "the enormous quantity, never computed" / "what's in the box?!" | G4 |
 | 07f | `interesting` | "I don't always pick a chain length" / "but when I do, it's √x" | F6 |
 | 08b | `keanu` | "what if the narrator" / "is a Claude too" | D1 |
