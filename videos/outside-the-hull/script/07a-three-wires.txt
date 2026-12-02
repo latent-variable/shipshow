@@ -1,0 +1,5 @@
+[clear, connecting it back] Look at what matrix multiplication shares. Put the first matrix at one site, the second at another, and the answer at a third.
+
+[clear, finding the first wire] The first matrix has a row index and a column index. Its column index is the second matrix's row index. One label, known at two sites. A wire.
+
+[clear, completing the picture] Go around, and you find three wires, one along each side of a triangle. Matrix multiplication is a triangle of wires. Its price is the perimeter of the triangle, times the number of bits in each index.

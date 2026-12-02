@@ -1,0 +1,5 @@
+[quietly intrigued and unhurried, leaving room between thoughts] In September, a mathematician offered a comforting picture of what AI does in mathematics. Take everything humans have already figured out, and stretch a rubber band around it. Whatever an AI finds lands somewhere inside the band. It doesn't get outside. He called the band the convex hull.
+
+[curious, leaning in] Ten weeks later, OpenAI posted an 86 page paper about tensors, written by one of its models. Another mathematician wrote that this may be the first time an AI built a theory outside the hull.
+
+[amused, then steady] So I opened it. The main theorem of that paper is about a convex hull. A real one, with a real band around it.

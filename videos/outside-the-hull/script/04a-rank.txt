@@ -1,0 +1,7 @@
+[clear, giving the example to check] One number that obeys all three is one you know. Draw a cut that splits the sites into two groups. Turn the tensor into a matrix: the legs on one side of the cut label the rows, the legs on the other side label the columns. Then take the rank.
+
+[patient, working it] Try a wire whose ends are on opposite sides. One leg labels the rows, one the columns, and the matrix is the two by two identity. Rank two.
+
+[patient, the second case] Two wires across the cut, side by side: a four by four identity. Rank four. Two times two, as rule two demands.
+
+[patient, the third case] And stack a wire that crosses the cut with a wire that doesn't. As blocks, that's rank two plus rank one. Three. Rule three.

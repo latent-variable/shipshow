@@ -1,0 +1,5 @@
+[clear, explaining to a curious friend] Hammer some nails into a board, and snap a rubber band around all of them. The shape the band makes is the convex hull of the nails.
+
+[clear, one small step] There's a second way to get the same shape. Pick two nails, and mark every point on the straight line between them. Call those the blends of the two.
+
+[clear, finishing the thought] Then blend the blends, again and again. You fill in exactly the inside of the band, and you never get past it.

@@ -1,0 +1,5 @@
+[inviting, setting the goal] To see how a paper about tensors ends up at a rubber band, we need one drawing: a dot with legs.
+
+[clear, starting from the familiar] If you've written any numerical code, you already know what a tensor is. A list of numbers has one index. A matrix has two: a row and a column. A tensor is the same thing with three indices, or more. It's an array.
+
+[clear, introducing the drawing] There's a handy way to draw one. A dot for the array, and one leg sticking out for each index. A vector is a dot with one leg. A matrix has two legs. A three-index tensor has three.

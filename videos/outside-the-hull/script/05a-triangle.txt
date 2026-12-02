@@ -1,0 +1,5 @@
+[building, the next case] Share one bit among three sites instead of two. That's a tensor with three legs, and just two nonzero entries: all zeros, and all ones. Every site reads the same bit.
+
+[patient, checking the cost of one cut] Cut one site off from the other two, and write the matrix. Two rows, for the lone site's bit. Four columns, for the other two. Only two entries are filled. Rank two. One bit, exactly like a wire.
+
+[patient, working it] So a random line costs one bit whenever it separates one site from the others. In other words, whenever the line crosses the triangle. A line that crosses the triangle cuts exactly two of its sides. So the triangle gets hit in proportion to its three sides added up: its perimeter.

@@ -1,0 +1,7 @@
+[building, the first surprise] This is where geometry sneaks in. Use any legal number you like, and define the distance between two sites as the price of one wire between them.
+
+[clear, the argument] Take a wire from x to y, and another from y to z. At y, one machine holds an end of each. Join them. That's the identity times the identity, which is the identity again: a single wire, from x to z.
+
+[clear, the consequence] The joining was local work at y, so it was free. The direct wire can never cost more than the two wires together.
+
+[warm, landing it] Engineers call that the triangle inequality: a detour is never shorter than the direct route. Every legal number turns the sites into a kind of space, with distances. With the rank across one cut, it's a crude space. Two islands, one bit apart.

@@ -1,0 +1,3 @@
+[brisk but clear, widening out] Matrix multiplication is one companion paper of six. Another takes on the fast Fourier transform. Count its simple operations, each one combining two values. Per sample, that count grows like the logarithm of the size. The paper claims the true growth is about the square root of that logarithm: a circuit that gets within a hair of it, and a proof that no circuit gets below it.
+
+[clear, the next one] A third does the same for multiplying huge whole numbers, counted in steps of an idealized tape machine, though there the proof that nothing does better leans on an unproved assumption.

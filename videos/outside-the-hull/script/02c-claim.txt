@@ -1,0 +1,5 @@
+[matter-of-fact, then curious] Then came November 24th. OpenAI posted a family of seven papers to a public repository, each listing one author: OpenAI. The first is called Euclidean geometry in the asymptotic spectrum of tensors. The other six all use it.
+
+[measured, quoting] The number theorist Jared Lichtman put the reaction like this. A consensus is emerging that the OpenAI paper on tensors may be the first instance of AI theory-building outside math's convex hull.
+
+[plain, turning to the work] You can't weigh a claim like that from the outside. You have to know what's in the paper. It starts from things you already use.

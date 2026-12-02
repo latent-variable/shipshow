@@ -1,0 +1,5 @@
+[curious, the harder half] Then the harder part: showing that flat patches exist at all, in every dimension. The paper argues by contradiction, over more than fifty pages, and I'm skipping nearly all of it.
+
+[storyteller, the outline] The shape of it is this. Suppose flat patches ran out at some largest dimension. That shortage, the paper argues, would let you shrink certain computations below what the same prices say they must cost. Cheaper than possible. Contradiction.
+
+[appreciative, placing it] The last step has a computation simulate a cheaper copy of itself. The paper says that has a precedent in work by Ryan Williams, who turned faster algorithms into proofs that some problems are hard. So, the paper concludes, flat space is there in every dimension. That is the yes from before: a legal number that prices every wire at its length.

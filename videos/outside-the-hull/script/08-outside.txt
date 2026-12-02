@@ -1,0 +1,3 @@
+[measured, returning to the question] Back to the claim: outside the hull. The case for, first. The computer scientist Scott Aaronson wrote, the day after the release, that recent developments, this one included, seem to have decisively refuted the idea that AI just cobbles together solutions to particular problems, and creates no new frameworks.
+
+[dry, quoting the other half] In that same comment, about this paper, he also wrote: I don't understand it yet. But I certainly want to.

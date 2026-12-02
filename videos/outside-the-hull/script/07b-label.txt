@@ -1,0 +1,5 @@
+[patient, the other side of the scale] On the other side, look at an algorithm. Go back to the eight multiplications for two by two matrices, and number them one to eight.
+
+[patient, walking through it] Tell all three sites the same number. The first site uses it to pick the entry it contributes. The second site picks its entry. The third knows which answer the product gets added to. The picking is local work. The only thing the three sites must share is the number.
+
+[clear, landing it] So an algorithm is a shared label: one label, known at three sites, with eight values. Strassen's trick is a smaller label, with seven values. A method that uses r multiplications is a label with r values.

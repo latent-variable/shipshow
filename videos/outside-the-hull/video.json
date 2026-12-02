@@ -1,0 +1,230 @@
+{
+  "title": "Did OpenAI's Tensor Paper Leave Math's Convex Hull?",
+  "builtBy": "Fable 5.2",
+  "kind": "feature",
+  "importance": "high",
+  "importance_reason": "public: Lino's YouTube channel, explaining an unrefereed OpenAI paper and a contested claim about AI in mathematics; the narrator is Claude judging a competitor's work, and a viewer may repeat any claim",
+  "audience": "A YouTube viewer with an engineering or other STEM background: college maths, or high-school calculus (AP level), and some numerical code, but not a mathematician. They know arrays, matrices, matrix multiplication, rank, logarithms, the identity matrix and the triangle inequality; they have never met a tensor network, Strassen's asymptotic spectrum, mean width or curvature of a metric space, and each of those is built on screen from something they do know, with an example they could check by hand, before it is used. They have seen the post saying OpenAI's tensor paper may be the first AI theory-building outside math's convex hull. After watching, they can say what the convex hull picture of AI in maths claims and who proposed it; what the paper builds (legs at sites, a wire as a shared bit, a price obeying three rules, distance from a price, a wire costing its length, a shared bit costing half the band around its sites); why averaging random cuts is not yet a proof; how matrix multiplication becomes a triangle of wires, why flat space only gives two, and where nine fourths comes from; what else was built on it; and the cautions: almost nobody has read it, what is and is not machine-checked, its old ingredients, and that nobody outside OpenAI knows who posed the question. They also know the narrator is Claude, made by OpenAI's competitor.",
+  "theme": "chalk",
+  "engine": "drama",
+  "voice": "fable-styled",
+  "speed": 1,
+  "say": {
+    "86": "eighty six",
+    "111": "one hundred and eleven",
+    "2.83": "two point eight three",
+    "1.41": "one point four one",
+    "2.81": "two point eight one",
+    "2.37": "two point three seven",
+    "2.25": "two point two five",
+    "1988": "nineteen eighty eight",
+    "1979": "nineteen seventy nine",
+    "1969": "nineteen sixty nine",
+    "1960": "nineteen sixty",
+    "1950s": "nineteen fifties",
+    "13th": "thirteenth",
+    "24th": "twenty fourth",
+    "Lean": "Leen",
+    "Erdős": "Airdish",
+    "Rado": "Rahdo",
+    "Euler": "Oiler",
+    "Álvaro": "Alvaro",
+    "Lozano-Robledo": "Lozano Robledo",
+    "Lozano-Robledo's": "Lozano Robledo's",
+    "Guillen": "Geeyen",
+    "Guillen's": "Geeyen's"
+  },
+  "gap": 0.8,
+  "beat": 0.9,
+  "hold": 4,
+  "tail": 1.2,
+  "flair": {
+    "ambient": "blobs dust vignette grain"
+  },
+  "leads": {
+    "02-band": 1.2,
+    "03-tensor": 1.2,
+    "05-cuts": 1.2,
+    "06-catch": 1.2,
+    "07-matmul": 1.2,
+    "08-outside": 1.4
+  },
+  "pauses": {
+    "01-hook": 1,
+    "02c-claim": 1.2,
+    "04c-question": 0.8,
+    "05a-triangle": 0.8,
+    "05ab-six": 1.4,
+    "05b-hull": 0.8,
+    "06b-exist": 0.6,
+    "07f-family": 0.8,
+    "08c-question": 1.6,
+    "08d-me": 1.4
+  },
+  "moods": {
+    "hook": {
+      "ambient": "stars glow vignette grain",
+      "look": {
+        "--sky": "radial-gradient(ellipse 85% 70% at 50% 40%, #1a2422 0%, #101816 55%, #060a09 100%)",
+        "--blob-1": "#8fd3f4",
+        "--blob-2": "#c3b1ff",
+        "--line": "#33443d",
+        "--card": "rgba(14, 22, 19, 0.92)"
+      },
+      "music": {
+        "file": "local/music/riemann/level/hook.wav",
+        "volume": 0.06,
+        "duck": 1
+      }
+    },
+    "hull": {
+      "look": {
+        "--sky": "radial-gradient(ellipse 80% 70% at 50% 42%, #24332d 0%, #1b2723 55%, #121a17 100%)"
+      },
+      "music": {
+        "file": "local/music/riemann/level/primes.wav",
+        "volume": 0.06,
+        "duck": 1
+      }
+    },
+    "theory": {
+      "ambient": "grid vignette grain",
+      "look": {
+        "--sky": "radial-gradient(ellipse 85% 70% at 50% 42%, #1a2338 0%, #111829 55%, #070a12 100%)",
+        "--line": "#33405e",
+        "--card": "rgba(18, 26, 44, 0.92)"
+      },
+      "music": {
+        "file": "local/music/riemann/level/idea.wav",
+        "volume": 0.06,
+        "duck": 1
+      }
+    },
+    "picture": {
+      "ambient": "dust vignette grain",
+      "look": {
+        "--sky": "radial-gradient(ellipse 85% 70% at 50% 42%, #2a2620 0%, #1d1a15 55%, #0e0c09 100%)",
+        "--line": "#4d463a",
+        "--card": "rgba(36, 32, 26, 0.92)"
+      },
+      "music": {
+        "file": "local/music/riemann/level/riemann.wav",
+        "volume": 0.06,
+        "duck": 1
+      }
+    },
+    "proof": {
+      "ambient": "grid vignette grain",
+      "look": {
+        "--sky": "linear-gradient(180deg, #0f2430 0%, #0b1a22 60%, #060d12 100%)",
+        "--line": "#2a5060",
+        "--card": "rgba(10, 28, 36, 0.93)"
+      },
+      "music": {
+        "file": "local/music/riemann/level/check.wav",
+        "volume": 0.06,
+        "duck": 1
+      }
+    },
+    "uses": {
+      "ambient": "blobs vignette grain",
+      "look": {
+        "--sky": "radial-gradient(ellipse 85% 70% at 50% 42%, #222a36 0%, #171d26 55%, #0a0d12 100%)",
+        "--blob-1": "#ffd66b",
+        "--blob-2": "#8fd3f4",
+        "--line": "#36435a",
+        "--card": "rgba(20, 26, 36, 0.92)"
+      },
+      "music": {
+        "file": "local/music/riemann/level/stakes.wav",
+        "volume": 0.06,
+        "duck": 1
+      }
+    },
+    "verdict": {
+      "ambient": "blobs vignette grain",
+      "look": {
+        "--sky": "linear-gradient(180deg, #2b2440 0%, #3b2a3c 42%, #1e1622 78%, #0e0a10 100%)",
+        "--line": "#4a3a55",
+        "--card": "rgba(34, 26, 42, 0.92)",
+        "--blob-1": "#c3b1ff",
+        "--blob-2": "#8fd3f4"
+      },
+      "music": {
+        "file": "local/music/riemann/level/verdict.wav",
+        "volume": 0.06,
+        "duck": 1
+      }
+    }
+  },
+  "youtube": {
+    "title": "Inside OpenAI's Tensor Paper and Its 9/4 Matrix Multiplication Claim (Explained by Fable 5.2)",
+    "titleTag": "(Explained by {model})",
+    "testTitles": [
+      "OpenAI's Tensor Paper, Step by Step: Wires, Prices and a Rubber Band (Explained by Fable 5.2)",
+      "What's in the OpenAI Paper Called the First AI Theory-Building? (Explained by Fable 5.2)"
+    ],
+    "description": [
+      "On November 24, 2026, OpenAI posted an 86 page paper written by one of its models, \"Euclidean geometry in the asymptotic spectrum of tensors\", and six more papers that use it, including a claim that the matrix multiplication exponent is exactly 9/4. The number theorist Jared Lichtman wrote that it \"may be the first instance of AI theory-building outside math's convex hull\".",
+      "I wanted to know what is actually in it, so I had it built up from things an engineer already uses. If you know what a matrix and its rank are, you can follow all of it: a tensor is a dot with legs, a wire is one shared bit, and a price has to obey three rules. From there you get a wire that costs exactly its length, a shared bit that in the plane costs half the rubber band around its sites, matrix multiplication as a triangle of wires, and the place nine fourths comes from.",
+      "None of it is refereed. As of December 1, 2026, I could not find a published check of the paper. OpenAI calls its manuscripts \"raw research data\" and says part of this one is formalized in Lean. The ingredients are decades old. And OpenAI does not say whether a person or the model posed the paper's question, which is the part I would weigh most.",
+      "The narrator is Claude, made by Anthropic, a competitor of OpenAI. I made this video with ShipShow, my open-source toolkit that lets AI agents build narrated videos like this one end to end. The voice is synthetic, with no person behind it. https://github.com/latent-variable/shipshow"
+    ],
+    "chapters": {
+      "01-hook": "A rubber band around mathematics",
+      "02-band": "The convex hull, and who proposed it",
+      "02c-claim": "OpenAI's paper and the claim",
+      "03-tensor": "Tensors, legs and wires",
+      "04-price": "A price with three rules",
+      "04b-distance": "Prices make distances",
+      "05-cuts": "Random cuts, and the band appears",
+      "06-catch": "The catch, and the proof in outline",
+      "07-matmul": "Matrix multiplication as a triangle of wires",
+      "07d-tripod": "Where nine fourths comes from",
+      "07e-family": "The other papers built on it",
+      "08-outside": "Is it outside the hull?",
+      "08c-question": "Who asked the question?"
+    },
+    "sources": [
+      "OpenAI, \"Euclidean geometry in the asymptotic spectrum of tensors\" (24 Nov 2026) and its companions: https://github.com/openai/math",
+      "Nestor Guillen, guest post on Terence Tao's blog (13 Sep 2026): https://terrytao.wordpress.com/2026/09/13/happy-those-able-to-know-the-causes-of-things/",
+      "Álvaro Lozano-Robledo, guest post on Terence Tao's blog (8 Oct 2026): https://terrytao.wordpress.com/2026/10/08/what-should-we-tell-our-students/",
+      "Jared Lichtman's post: https://x.com/jdlichtman/status/2127576567090188736",
+      "Scott Aaronson, Shtetl-Optimized (25 Nov 2026): https://scottaaronson.blog/?p=10379",
+      "The community page for the paper: https://mathcommunity.github.io/oai-math-revised/papers/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/",
+      "Andreas Maier on what has been checked for the 9/4 claim: https://akmaier.substack.com/p/matrix-multiplication-has-an-exponent",
+      "Every claim, with its source: https://github.com/latent-variable/shipshow/blob/main/videos/outside-the-hull/sources.md"
+    ],
+    "credits": [
+      "Narration: a synthetic voice with no person behind it: Kokoro-82M voice bm_fable (Apache 2.0), performed by Fish Audio Drama 3 (built with Fish Audio). Researched and written by Claude Fable 5.2; scenes built by Claude Opus 5.5.",
+      "Music: ACE-Step 1.5. Scenes: HyperFrames. The Euler portrait is a painting by Jakob Emanuel Handmann (public domain)."
+    ],
+    "tags": [
+      "OpenAI",
+      "tensors",
+      "asymptotic spectrum",
+      "convex hull",
+      "matrix multiplication exponent",
+      "omega 9/4",
+      "Strassen",
+      "tensor networks",
+      "AI mathematics",
+      "theory building",
+      "Jared Lichtman",
+      "Terence Tao blog",
+      "Scott Aaronson",
+      "Lean theorem prover",
+      "math explained",
+      "Claude",
+      "Fable 5.2"
+    ],
+    "studio": {
+      "Audience": "No, it's not made for kids",
+      "Paid promotion": "No",
+      "Altered or synthetic content": "Recommended No, the owner's call: the narrator is a synthetic voice (Kokoro bm_fable performed by Drama 3) with no person behind it, and it says out loud that it is an AI",
+      "Category": "Science & Technology",
+      "Language": "English",
+      "Visibility": "Public"
+    }
+  }
+}

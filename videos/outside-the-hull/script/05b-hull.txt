@@ -1,0 +1,7 @@
+[warm, generalising] For more sites, it's the same rule. Stretch a rubber band around them. In the plane, a bit shared by all of them costs half the length of the band.
+
+[clear, the general word] In higher dimensions the paper's word is mean width: the length of the shape's shadow, averaged over every direction, and scaled so that a single wire comes out at its own length.
+
+[quietly delighted, the hook paying off] And there's the band. The cost of sharing a bit is measured by the convex hull of the sites.
+
+[pleased, the consequence] Look what that implies. Add another site anywhere inside the band, and the band doesn't move. The paper says exactly that: a copy of the bit placed inside the hull costs nothing extra. Only a site outside makes the band longer.

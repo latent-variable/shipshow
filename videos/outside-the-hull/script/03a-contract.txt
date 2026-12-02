@@ -1,0 +1,5 @@
+[patient, working the example] The one operation we need is joining two legs. Take a matrix A with legs i and j, and a matrix B with legs j and k. Join the two j legs. That means: multiply the matching entries, and sum over every value of j.
+
+[pleased, the familiar thing appearing] You've done this a thousand times. It's matrix multiplication. Two dots, joined by one leg, with two legs left over: a row and a column.
+
+[light, in passing] A whole diagram of dots joined this way is called a tensor network. Physicists have drawn them for decades.
