@@ -739,3 +739,5 @@ nothing describes the 20-minute cut. Fixed: the first paragraph now says Alpöge
 and tags name Fable 5.2 as the writer (Opus 5.5 built the scenes). Left for the owner: thumbnail C sets "$1,000,000" beside
 "solved with Claude?!" (major by the critic: the prize is not paid and the problem is still listed as active; the "?!" was the
 earlier reason it stands), and thumbnail A says "cracked with Claude?!" (minor).
+
+**Published 2026-12-01:** https://youtu.be/DxsnkoWW3Gk (uploaded by the owner; the folder moved to `youtube/uploaded/2026-12-01 riemann-claude/`).
