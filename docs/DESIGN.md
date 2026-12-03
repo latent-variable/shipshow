@@ -523,7 +523,7 @@ SHA-256, and installs `ffmpeg` and `ffprobe` into `/usr/local/bin`; the step has
 security-gate branch (2026-10-26), and stalled again on #55, while the same step usually takes under a minute. **Costs.** The
 version is pinned and moves only by hand; the host is one person's site, so a dead URL fails the step loudly in seconds.
 
-### D41. Project hooks enforce the rules that were only prose (2026-10-17; plan steps 2.0 to 2.3, 2.7 of `docs/PLAN.md`)
+### D41. Project hooks enforce the rules that were only prose (2026-10-17; plan steps 2.0 to 2.3, 2.7 of the plan in D39, removed 2026-11-22 and kept at `58f48ea`)
 **Decision.** `.claude/settings.json` and `.claude/hooks/` are tracked (`.gitignore` ignores only `.claude/skills/`, the links
 `npm install` makes, and `.claude/settings.local.json`). Three hooks: **`guard-bash`** (PreToolUse on Bash) refuses `rm`,
 `unlink`, `shred`, `find -delete`, and the git commands that discard or rewrite work (`restore`, `clean`, `reset --hard`,
