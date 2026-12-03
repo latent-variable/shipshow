@@ -168,7 +168,6 @@ async function voiceAllDrama() {
   } catch (e) {
     die(`Drama 3 failed\n${e.message}\nnpm run doctor -- --drama says what is missing.`);
   }
-  for (const j of jobs) writeFileSync(j.keyFile, j.key);
   console.log(`voiced ${jobs.length}/${jobs.length}`);
 }
 
