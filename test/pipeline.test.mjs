@@ -423,11 +423,15 @@ const fakeLocal = () => {
 const fakeWorker = () => {
   const path = join(mkdtempSync(join(tmpdir(), "kx-py-")), "python");
   writeFileSync(path, `#!${process.execPath}
-import { appendFileSync, readFileSync } from "node:fs";
+import { appendFileSync, readFileSync, writeFileSync } from "node:fs";
 import { writeWav } from ${JSON.stringify(join(REPO, "bin", "lib.mjs"))};
 const spec = JSON.parse(readFileSync(process.argv[3], "utf8"));
 appendFileSync(process.argv[3] + ".log", JSON.stringify(spec) + "\\n");
-for (const j of spec.jobs) writeWav(j.wav, { rate: 24000, channels: 1, samples: new Int16Array(24000) });
+// Like drama.py: each take's key is written as soon as the take is kept.
+for (const j of spec.jobs) {
+  writeWav(j.wav, { rate: 24000, channels: 1, samples: new Int16Array(24000) });
+  if (j.keyFile) writeFileSync(j.keyFile, j.key);
+}
 `, { mode: 0o755 });
   return path;
 };
