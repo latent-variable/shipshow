@@ -352,7 +352,7 @@ function clipLines(inner, where) {
 
 /** A scene's HTML with each meme figure expanded: `data-meme` (a memegen template, still or animated) and
  *  `data-clip` (a GIF, MP4 or WebM). Copies a still template's image into <video>/assets/memes/, writes an
- *  animated one's video to assets/memes/clips/, and the fonts to assets/memes/fonts/. `ctx` gives the scene's
+ *  animated one's video to assets/memes/clips/. `ctx` gives the scene's
  *  `start` and `end` and `at(cue)`, so a video starts at its figure's cue and runs to the end of the scene.
  *  Stops with the scene's name on an unknown template, a fetch failure, a bad crop or too many spans. */
 /** A moving meme plays once and holds its last frame (the owner, 2026-11-03: a celebration that loops back to worried
@@ -420,7 +420,6 @@ export async function memeScene(html, dir, sceneId, ctx = { start: 0, end: 10, a
     cpSync(tpl.image, join(dir, "assets", "memes", `${id}.${tpl.ext}`));
     out = out.replace(whole, () => figureHtml(attrs, tpl, size, lines, where));
   }
-  cpSync(join(REPO, "kit", "fonts"), join(dir, "assets", "memes", "fonts"), { recursive: true });
   return out;
 }
 
