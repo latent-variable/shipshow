@@ -3,14 +3,14 @@
 // a render repeats. No Kokoro and no browser: each test writes its own timing.json and a stand-in
 // narration, as bin/voice.mjs would.
 import assert from "node:assert/strict";
-import { execFileSync, spawnSync } from "node:child_process";
+import { spawnSync } from "node:child_process";
 import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
 import { REPO, readWav, writeWav } from "../bin/lib.mjs";
 import { CLEAR_AFTER, detectKey, enforce, findRuns, integrated, markupEvents, mix, momentaryMax, monoAt48k, profile, renderAll, scriptEvents, sfxSettings } from "../bin/sfx.mjs";
-import { RATE, VOICES, pitch, render } from "../bin/sounds.mjs";
+import { RATE, pitch, render } from "../bin/sounds.mjs";
 
 const KIT = JSON.parse(readFileSync(join(REPO, "kit", "sfx.json"), "utf8"));
 

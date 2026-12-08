@@ -8,7 +8,7 @@
 import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, writeFileSync } from "node:fs";
 import { basename, join } from "node:path";
 import { createHash } from "node:crypto";
-import { BASE_SPM, BASE_WPM, HF, REPO, config, die, localDir, reviewPlan, round, run, syllables, videoDir, recordStep } from "./lib.mjs";
+import { BASE_SPM, BASE_WPM, HF, config, die, localDir, reviewPlan, round, run, syllables, videoDir, recordStep } from "./lib.mjs";
 import { memesIn, memesUsed } from "./meme.mjs";
 import { creditLines, portraitsIn } from "./portrait.mjs";
 import { footageIn } from "./footage.mjs";
