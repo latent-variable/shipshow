@@ -91,7 +91,10 @@ const wantDrama = process.argv.includes("--drama");
     const page = +(vm.match(/page size of (\d+)/)?.[1] || 0);
     const pages = [...vm.matchAll(/Pages (free|inactive|speculative):\s+(\d+)/g)].reduce((n, m) => n + +m[2], 0);
     const gb = Math.round((page * pages) / 1e9);
-    optional(`Memory for Drama 3: about 40 GB free (have ${gb})`, gb >= 40, "close what holds memory (mlx-stop unloads mlx-serve), or set SHIPSHOW_DRAMA_FORCE=1", true);
+    // The same escape hatch bin/drama.py honours: a forced run is not a failure here either.
+    const forced = process.env.SHIPSHOW_DRAMA_FORCE === "1";
+    optional(`Memory for Drama 3: about 40 GB free (have ${gb})${forced && gb < 40 ? ", forced by SHIPSHOW_DRAMA_FORCE=1" : ""}`,
+      gb >= 40 || forced, "close what holds memory (mlx-stop unloads mlx-serve), or set SHIPSHOW_DRAMA_FORCE=1", true);
     const dir = mkdtempSync(join(tmpdir(), "dr-"));
     const spec = join(dir, "jobs.json"), wav = join(dir, "doctor.wav");
     writeFileSync(spec, JSON.stringify({ speed: 1, voice: { name: "caro_davy" }, model: model ? { path: model } : DRAMA, hearback: true, jobs: [{ text: "[cheerful] Ready.", plain: "Ready.", wav, seed: 1 }] }));
