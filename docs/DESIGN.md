@@ -1562,11 +1562,12 @@ re-voices only the new one (it re-voiced every later one in the scene before). D
 each take. Neighbor take identities are deliberately not key inputs (D83): editing a line does not re-voice later lines.
 **Costs.** Entries are never pruned (a take is some hundreds of kilobytes; the folder is the person's to trash). A Kokoro
 take stored before it is levelled carries an empty `.lvl` and is levelled on its next restore. Generated pictures have their own
-cache (D112). **Tested.** `test/pipeline.test.mjs`: with fake workers that write a different take each time, a
+cache (D112). **Tested.** `test/pipeline.test.mjs` checks shared cache restores, edits and Drama's D83 context; `test/drama-cache.test.mjs`
+checks that an override misses default-model takes while the default key bytes stay unchanged. The pipeline test uses fake workers that write a different take each time, a
 fresh checkout (no `assets/`) voices nothing and has every take byte for byte; an edited sentence voices only itself; an inserted one
 likewise; another speed misses; `off` voices all; a Drama line voiced again after a restore is told the same `after` and `anchor`
-turns as in the old checkout. The first and third fail with the lookup removed. The three test files that run `voice.mjs` set the
-cache to `off`. Run by hand on a real Kokoro video: a copy of the template voiced from the cache had identical takes and narration,
+turns as in the old checkout. The first and third fail with the lookup removed. Voice tests use `SHIPSHOW_TAKES_CACHE=off` or a
+private temporary cache (`test/drama-cache.test.mjs`). Run by hand on a real Kokoro video: a copy of the template voiced from the cache had identical takes and narration,
 and an edited sentence voiced one take.
 
 
