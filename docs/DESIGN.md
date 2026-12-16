@@ -1552,18 +1552,22 @@ is moved, and nothing deleted (an entry is overwritten when its bytes differ). *
 in the worktree, which `worktree.sh --remove` trashes after a merge: the next edit to kakeya-every-dimension re-voiced 50 Drama 3
 runs (about 40 minutes) and the new takes sounded unlike the approved cut (#131); weight-space paid about 17 minutes twice (#157).
 The key already holds what identifies a take per engine (`bin/voice.mjs`: text, voice bytes or built-in `voicesRevision`,
-speed, and for Drama and OmniVoice `CHECK_VERSION`; only the Drama key includes its model revision `DRAMA.revision` and
-`DRAMA_RULES`, while the OmniVoice key omits the model `revision` configured in `bin/omnivoice-voices.json` and the Kokoro
+speed, and for Drama and OmniVoice `CHECK_VERSION`; the Drama key includes its model revision `DRAMA.revision` and
+`DRAMA_RULES`, adding the configured `dramaModel` path only when an override is selected so default-model keys keep their
+existing bytes. The path is the override's identity: use a new folder for new weights and do not replace an override in place,
+because its weights are not hashed. The OmniVoice key omits the model `revision` configured in `bin/omnivoice-voices.json` and the Kokoro
 key holds only `say`, `voice` and `speed`), so it is the address. **Consequences.** A take is found by its key, never its file name, so inserting a sentence
 re-voices only the new one (it re-voiced every later one in the scene before). Drama 3's D83 continuity is unchanged: a line's
 `after` and `anchor` come from the video's order, never from what was restored, and the `.turns.npz` they are read from comes with
-each take. **Costs.** Entries are never pruned (a take is some hundreds of kilobytes; the folder is the person's to trash). A Kokoro
+each take. Neighbor take identities are deliberately not key inputs (D83): editing a line does not re-voice later lines.
+**Costs.** Entries are never pruned (a take is some hundreds of kilobytes; the folder is the person's to trash). A Kokoro
 take stored before it is levelled carries an empty `.lvl` and is levelled on its next restore. Generated pictures have their own
-cache (D112). **Tested.** `test/pipeline.test.mjs`: with fake workers that write a different take each time, a
+cache (D112). **Tested.** `test/pipeline.test.mjs` checks shared cache restores, edits and Drama's D83 context; `test/drama-cache.test.mjs`
+checks that an override misses default-model takes while the default key bytes stay unchanged. The pipeline test uses fake workers that write a different take each time, a
 fresh checkout (no `assets/`) voices nothing and has every take byte for byte; an edited sentence voices only itself; an inserted one
 likewise; another speed misses; `off` voices all; a Drama line voiced again after a restore is told the same `after` and `anchor`
-turns as in the old checkout. The first and third fail with the lookup removed. The three test files that run `voice.mjs` set the
-cache to `off`. Run by hand on a real Kokoro video: a copy of the template voiced from the cache had identical takes and narration,
+turns as in the old checkout. The first and third fail with the lookup removed. Voice tests use `SHIPSHOW_TAKES_CACHE=off` or a
+private temporary cache (`test/drama-cache.test.mjs`). Run by hand on a real Kokoro video: a copy of the template voiced from the cache had identical takes and narration,
 and an edited sentence voiced one take.
 
 
