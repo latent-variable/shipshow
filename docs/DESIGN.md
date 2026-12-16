@@ -1552,17 +1552,19 @@ is moved, and nothing deleted (an entry is overwritten when its bytes differ). *
 in the worktree, which `worktree.sh --remove` trashes after a merge: the next edit to kakeya-every-dimension re-voiced 50 Drama 3
 runs (about 40 minutes) and the new takes sounded unlike the approved cut (#131); weight-space paid about 17 minutes twice (#157).
 The key already holds what identifies a take per engine (`bin/voice.mjs`: text, voice bytes or built-in `voicesRevision`,
-speed, and for Drama and OmniVoice `CHECK_VERSION`; only the Drama key includes its model revision `DRAMA.revision` and
-`DRAMA_RULES`, while the OmniVoice key omits the model `revision` configured in `bin/omnivoice-voices.json` and the Kokoro
-key holds only `say`, `voice` and `speed`), so it is the address. **Consequences.** A take is found by its key, never its file name, so inserting a sentence
-re-voices only the new one (it re-voiced every later one in the scene before). Drama 3's D83 continuity is unchanged: a line's
-`after` and `anchor` come from the video's order, never from what was restored, and the `.turns.npz` they are read from comes with
-each take. **Costs.** Entries are never pruned (a take is some hundreds of kilobytes; the folder is the person's to trash). A Kokoro
+speed, and for Drama and OmniVoice `CHECK_VERSION`; Drama includes the selected model identity and `DRAMA_RULES`, while the
+OmniVoice key omits the model `revision` configured in `bin/omnivoice-voices.json` and the Kokoro key holds only `say`, `voice`
+and `speed`), so it is the address. For Drama, the key also carries hashes of the video's first take and the preceding take,
+matching the `anchor` and `after` turns that `drama.py` loads. **Consequences.** A take is found by its key, never its file name.
+Inserting a sentence re-voices that take and every later Drama take whose predecessor identity changes; editing an earlier take
+also invalidates later takes that hear it. Drama's `after` and `anchor` still come from the video's order, and the `.turns.npz`
+they name comes with each restored take. **Costs.** Entries are never pruned (a take is some hundreds of kilobytes; the folder is the person's to trash). A Kokoro
 take stored before it is levelled carries an empty `.lvl` and is levelled on its next restore. Generated pictures have their own
 cache (D112). **Tested.** `test/pipeline.test.mjs`: with fake workers that write a different take each time, a
 fresh checkout (no `assets/`) voices nothing and has every take byte for byte; an edited sentence voices only itself; an inserted one
 likewise; another speed misses; `off` voices all; a Drama line voiced again after a restore is told the same `after` and `anchor`
-turns as in the old checkout. The first and third fail with the lookup removed. The three test files that run `voice.mjs` set the
+turns as in the old checkout; changing the selected Drama model voices every take again, and inserting a line voices the following
+lines whose predecessor changed. The first and third fail with the lookup removed. The three test files that run `voice.mjs` set the
 cache to `off`. Run by hand on a real Kokoro video: a copy of the template voiced from the cache had identical takes and narration,
 and an edited sentence voiced one take.
 

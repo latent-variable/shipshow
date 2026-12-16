@@ -61,6 +61,7 @@ const WINDOW_MAX = 1.2;
 // so takes cloned from the old preparation are voiced again.
 const REF_PREP = 2;
 const PACE = cfg.speed <= WINDOW_MAX + 1e-9 ? "window" : "stretch";
+const dramaModel = cfg.dramaModel ? { path: cfg.dramaModel } : DRAMA;
 
 // Every take (a sentence, or a run of sentences) and whether it is current.
 const jobs = [];
@@ -84,26 +85,44 @@ const plan = scenes(dir).map((s) => {
       const wav = join(vdir, RUNS ? `${s.id}-r${String(n + 1).padStart(2, "0")}.wav` : `${s.id}-${String(idx[0] + 1).padStart(2, "0")}.wav`);
       // A Kokoro take's key is unchanged from before omnivoice existed, so its takes stay valid.
       const key = JSON.stringify(drama
-        // the model's revision, the clip and its words, and the line as told (directions in): a changed direction voices the line again
-        ? { engine: "drama", text, say: told, voice: cfg.omni.identity, speed: cfg.speed, model: DRAMA.revision, take: "line+stretch", rules: DRAMA_RULES, check: CHECK_VERSION, ref: cfg.omni.text ? "given" : "heard" }
+        // the selected model, the clip and its words, and the line as told (directions in): a changed input voices the line again
+        ? { engine: "drama", text, say: told, voice: cfg.omni.identity, speed: cfg.speed, model: dramaModel, take: "line+stretch", rules: DRAMA_RULES, check: CHECK_VERSION, ref: cfg.omni.text ? "given" : "heard" }
         : omni
         // check: the rules a take is cut, retaken and levelled by (voicecheck.py VERSION); ref: whether
         // the voice's reference has a transcript, given or heard back, which clones it better; a run's
         // key also carries its written text, since its word times depend on it
         ? { engine: "omnivoice", ...(RUNS ? { text } : {}), say, voice: cfg.omni.identity, speed: cfg.speed, take: RUNS ? `run+${PACE}` : "natural+trim+stretch", check: CHECK_VERSION, refPrep: REF_PREP, ref: cfg.omni.text ? "given" : hear ? "heard" : "none" }
         : { say, voice: cfg.voice, speed: cfg.kokoroSpeed });
-      const keyFile = wav.replace(/\.wav$/, ".key");
-      // A Kokoro take levelled by older rules (voicecheck.py VERSION) was squashed by them: voice it again.
-      const lvl = wav.replace(/\.wav$/, ".lvl");
-      const older = () => !omni && existsSync(lvl) && /^v\d+:/.test(readFileSync(lvl, "utf8")) && !readFileSync(lvl, "utf8").startsWith(`v${CHECK_VERSION}:`);
-      const isFresh = () => existsSync(wav) && existsSync(keyFile) && readFileSync(keyFile, "utf8") === key && !older();
-      let fresh = isFresh();
-      if (!fresh && cache && restoreTake(cache, key, wav) && (fresh = isFresh())) restored++;
-      if (!fresh) jobs.push({ text, say, told, wav, key, keyFile, parts: RUNS ? idx.map((i) => spokenWords(texts[i], cfg.say)) : undefined });
-      return { idx, texts: idx.map((i) => texts[i]), text, say, wav, key };
+      return { idx, texts: idx.map((i) => texts[i]), text, say, told, wav, key, parts: RUNS ? idx.map((i) => spokenWords(texts[i], cfg.say)) : undefined };
     }),
   };
 });
+
+// Drama hears the video's first take and the one just before each line (D83). Key those identities so changing
+// either context take, or inserting a line before it, makes this take stale too. Hashes keep the chain compact.
+if (drama) {
+  const order = plan.flatMap((s) => s.units);
+  for (let at = 0; at < order.length; at++) {
+    const unit = order[at];
+    unit.key = JSON.stringify({ ...JSON.parse(unit.key), context: {
+      anchor: at > 0 ? order[0].identity : null,
+      after: at > 0 ? order[at - 1].identity : null,
+    } });
+    unit.identity = createHash("sha256").update(unit.key).digest("hex");
+  }
+}
+
+for (const s of plan) for (const unit of s.units) {
+  const { wav, key } = unit;
+  const keyFile = wav.replace(/\.wav$/, ".key");
+  // A Kokoro take levelled by older rules (voicecheck.py VERSION) was squashed by them: voice it again.
+  const lvl = wav.replace(/\.wav$/, ".lvl");
+  const older = () => !omni && existsSync(lvl) && /^v\d+:/.test(readFileSync(lvl, "utf8")) && !readFileSync(lvl, "utf8").startsWith(`v${CHECK_VERSION}:`);
+  const isFresh = () => existsSync(wav) && existsSync(keyFile) && readFileSync(keyFile, "utf8") === key && !older();
+  let fresh = isFresh();
+  if (!fresh && cache && restoreTake(cache, key, wav) && (fresh = isFresh())) restored++;
+  if (!fresh) jobs.push({ text: unit.text, say: unit.say, told: unit.told, wav, key, keyFile, parts: unit.parts });
+}
 
 if (!plan.some((s) => s.units.length)) die("the script has no sentences to voice");
 if (restored) console.log(`restored ${restored} take(s) from the shared take cache (${cache})`);
@@ -151,7 +170,7 @@ async function voiceAllDrama() {
   writeFileSync(spec, JSON.stringify({
     speed: cfg.speed,
     voice: { name: cfg.omni.name, wav: cfg.omni.wav, text: cfg.omni.text },
-    model: cfg.dramaModel ? { path: cfg.dramaModel } : DRAMA,
+    model: dramaModel,
     hearback: hear,
     min: HEARBACK_MIN,
     // keyFile: the worker writes each take's key as soon as the take is kept, so a long run stopped halfway keeps what it made.

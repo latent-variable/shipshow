@@ -541,12 +541,12 @@ test("drama is told the stage directions, a line at a time, and the captions and
   assert.deepEqual(shown, ["Programmers said the same about compilers.", "Like animals.", "It was fine.", "One more.", "Really."]);
   assert.ok(shown.every((t) => !t.includes("[")), "no direction reaches a caption");
 
-  // A direction is part of the line as told: changing one voices that line again, and only it.
+  // A direction is part of the line as told: changing it voices that line and the following line that hears it again.
   writeFileSync(join(dir, "script", "01-intro.txt"), "[dry, matter-of-fact] Programmers said the same about compilers. Like animals.\n[deadpan] It was fine. [laughs]\n");
   r = dramaRun(dir, local, py, "--voice", "mine");
   assert.equal(r.status, 0, r.stderr);
-  assert.deepEqual(jobsOf()[1].jobs.map((j) => j.text), ["[deadpan] It was fine. [laughs]"]);
-  assert.deepEqual(jobsOf()[1].jobs.map((j) => [j.after, j.anchor]), [[wavs[0], wavs[0]]], "a line voiced again alone still names the takes it hears");
+  assert.deepEqual(jobsOf()[1].jobs.map((j) => j.text), ["[deadpan] It was fine. [laughs]", "One more. [sigh. then, quietly] Really."]);
+  assert.deepEqual(jobsOf()[1].jobs.map((j) => [j.after, j.anchor]), [[wavs[0], wavs[0]], [wavs[1], wavs[0]]], "the changed line and its following line still name the takes they hear");
 
   // OmniVoice, given the same script, is told the words only.
   r = voiceRun(dir, local, py, "--engine", "omnivoice");
@@ -568,6 +568,35 @@ test("drama takes a speed it was tested at and says how to set it up", () => {
   });
   assert.equal(r.status, 0, r.stderr);
   assert.deepEqual(JSON.parse(readFileSync(join(dir, "assets", "drama-jobs.json.log"), "utf8").trim().split("\n").at(-1)).model, { path: "/models/drama3" });
+});
+
+test("drama cache keys follow the selected model and the takes each line hears", () => {
+  const dir = newVideo(), local = fakeLocal(), py = fakeWorker();
+  const script = join(dir, "script", "01-intro.txt");
+  writeFileSync(script, "Alpha line.\nBeta line.\nGamma line.\n");
+  writeFileSync(join(dir, "script", "02-idea.txt"), "");
+  const runModel = (model) => spawnSync(process.execPath, [join(REPO, "bin", "voice.mjs"), dir, "--engine", "drama"], {
+    encoding: "utf8", env: { ...process.env, SHIPSHOW_LOCAL: local, SHIPSHOW_DRAMA_PYTHON: py, SHIPSHOW_DRAMA_MODEL: model, SHIPSHOW_TAKES_CACHE: "off" },
+  });
+  const jobsOf = () => readFileSync(join(dir, "assets", "drama-jobs.json.log"), "utf8").trim().split("\n").map((line) => JSON.parse(line));
+
+  let r = runModel("/models/drama-a");
+  assert.equal(r.status, 0, r.stderr);
+  const first = jobsOf()[0];
+  assert.equal(first.jobs.length, 3);
+
+  r = runModel("/models/drama-b");
+  assert.equal(r.status, 0, r.stderr);
+  const switched = jobsOf()[1];
+  const modelChangeJobs = switched.jobs.length;
+  assert.deepEqual(switched.model, { path: "/models/drama-b" });
+
+  writeFileSync(script, "Alpha line.\nInserted line.\nBeta line.\nGamma line.\n");
+  r = runModel("/models/drama-b");
+  assert.equal(r.status, 0, r.stderr);
+  const inserted = jobsOf()[2];
+  assert.deepEqual(inserted.jobs.map((job) => job.plain), ["Inserted line.", "Beta line.", "Gamma line."], "every line whose predecessor changed is voiced again");
+  assert.equal(modelChangeJobs, 3, "changing the selected model makes every old take stale");
 });
 
 test("stage directions are cut from what is shown and kept with the sentence they stand in", async () => {
@@ -1789,15 +1818,17 @@ test("a drama line voiced again in a fresh checkout hears the same neighbours it
   assert.equal(seenBy(b).length, 0, "no line is voiced again in B");
   assert.equal(existsSync(join(b, "assets", "voice", "02-idea-r01.turns.npz")), true, "the turns each line hears come back with its take");
 
-  // The third line is edited: it hears the take before it (A's second line) and the first take, as the cached takes made them.
+  // The third line is edited: it hears the take before it and the first take; the fourth line hears the new third take.
   writeFileSync(join(b, "script", "02-idea.txt"), "A third line, changed.\nA fourth line.\n");
   r = run(b);
   assert.equal(r.status, 0, r.stderr);
-  const [seen] = seenBy(b);
-  assert.equal(seenBy(b).length, 1);
-  assert.equal(seen.text, "A third line, changed.");
-  assert.equal(seen.after, turnsA("01-intro-r02.turns.npz"), "it heard the take before it, A's own");
-  assert.equal(seen.anchor, turnsA("01-intro-r01.turns.npz"), "and the video's first take");
+  const seen = seenBy(b);
+  assert.equal(seen.length, 2);
+  assert.deepEqual(seen.map((line) => line.text), ["A third line, changed.", "A fourth line."]);
+  assert.equal(seen[0].after, turnsA("01-intro-r02.turns.npz"), "the edited third line heard the take before it, A's own");
+  assert.equal(seen[0].anchor, turnsA("01-intro-r01.turns.npz"), "and the video's first take");
+  assert.equal(seen[1].after, readFileSync(join(b, "assets", "voice", "02-idea-r01.turns.npz"), "utf8"), "the fourth line heard the new third take");
+  assert.equal(seen[1].anchor, turnsA("01-intro-r01.turns.npz"), "it kept hearing the video's first take");
 });
 
 test("render: HyperFrames streams multi-worker capture by default, and a user-set value wins", async () => {
