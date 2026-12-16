@@ -587,16 +587,21 @@ test("drama cache keys follow the selected model and the takes each line hears",
 
   r = runModel("/models/drama-b");
   assert.equal(r.status, 0, r.stderr);
-  const switched = jobsOf()[1];
-  const modelChangeJobs = switched.jobs.length;
-  assert.deepEqual(switched.model, { path: "/models/drama-b" });
+  const afterSwitch = jobsOf();
+  const switched = afterSwitch.length > 1 ? afterSwitch.at(-1) : null;
+  const modelChangeJobs = switched?.jobs.length ?? 0;
+  const modelSelection = switched?.model ?? null;
 
   writeFileSync(script, "Alpha line.\nInserted line.\nBeta line.\nGamma line.\n");
   r = runModel("/models/drama-b");
   assert.equal(r.status, 0, r.stderr);
-  const inserted = jobsOf()[2];
-  assert.deepEqual(inserted.jobs.map((job) => job.plain), ["Inserted line.", "Beta line.", "Gamma line."], "every line whose predecessor changed is voiced again");
-  assert.equal(modelChangeJobs, 3, "changing the selected model makes every old take stale");
+  const afterInsert = jobsOf();
+  const inserted = afterInsert.length > afterSwitch.length ? afterInsert.at(-1) : null;
+  assert.deepEqual({ modelChangeJobs, modelSelection, inserted: inserted?.jobs.map((job) => job.plain) ?? [] }, {
+    modelChangeJobs: 3,
+    modelSelection: { path: "/models/drama-b" },
+    inserted: ["Inserted line.", "Beta line.", "Gamma line."],
+  }, "a model change stales every take, and an inserted line stales every following take that hears a changed predecessor");
 });
 
 test("stage directions are cut from what is shown and kept with the sentence they stand in", async () => {

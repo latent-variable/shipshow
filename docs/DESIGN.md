@@ -1556,9 +1556,13 @@ speed, and for Drama and OmniVoice `CHECK_VERSION`; Drama includes the selected 
 OmniVoice key omits the model `revision` configured in `bin/omnivoice-voices.json` and the Kokoro key holds only `say`, `voice`
 and `speed`), so it is the address. For Drama, the key also carries hashes of the video's first take and the preceding take,
 matching the `anchor` and `after` turns that `drama.py` loads. **Consequences.** A take is found by its key, never its file name.
-Inserting a sentence re-voices that take and every later Drama take whose predecessor identity changes; editing an earlier take
-also invalidates later takes that hear it. Drama's `after` and `anchor` still come from the video's order, and the `.turns.npz`
-they name comes with each restored take. **Costs.** Entries are never pruned (a take is some hundreds of kilobytes; the folder is the person's to trash). A Kokoro
+The identity chain is transitive: inserting or editing a line re-voices every later Drama take, because each line hears the
+previous take and the video's first take. This preserves D83 context. At about 48 seconds per take, an insertion near the start
+of a 50-line video can cost about 40 minutes of re-voicing. The new key format also makes every existing Drama take stale once:
+old keys lack the selected model and context, so the shared cache cannot restore them, and new seeds can produce different audio.
+The first voice run after this change re-voices an existing 50-line Drama video in about 40 minutes; listen to and re-approve
+the changed audio. Later runs restore matching new keys. Drama's `after` and `anchor` still come from the video's order, and the
+`.turns.npz` they name comes with each restored take. **Costs.** Entries are never pruned (a take is some hundreds of kilobytes; the folder is the person's to trash). A Kokoro
 take stored before it is levelled carries an empty `.lvl` and is levelled on its next restore. Generated pictures have their own
 cache (D112). **Tested.** `test/pipeline.test.mjs`: with fake workers that write a different take each time, a
 fresh checkout (no `assets/`) voices nothing and has every take byte for byte; an edited sentence voices only itself; an inserted one
