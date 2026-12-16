@@ -1552,8 +1552,9 @@ is moved, and nothing deleted (an entry is overwritten when its bytes differ). *
 in the worktree, which `worktree.sh --remove` trashes after a merge: the next edit to kakeya-every-dimension re-voiced 50 Drama 3
 runs (about 40 minutes) and the new takes sounded unlike the approved cut (#131); weight-space paid about 17 minutes twice (#157).
 The key already holds what identifies a take per engine (`bin/voice.mjs`: text, voice bytes or built-in `voicesRevision`,
-speed, and for Drama and OmniVoice `CHECK_VERSION`; only the Drama key includes its model revision `DRAMA.revision` and
-`DRAMA_RULES`, while the OmniVoice key omits the model `revision` configured in `bin/omnivoice-voices.json` and the Kokoro
+speed, and for Drama and OmniVoice `CHECK_VERSION`; the Drama key includes its model revision `DRAMA.revision` and
+`DRAMA_RULES`, adding the configured `dramaModel` path only when an override is selected so default-model keys keep their
+existing bytes, while the OmniVoice key omits the model `revision` configured in `bin/omnivoice-voices.json` and the Kokoro
 key holds only `say`, `voice` and `speed`), so it is the address. **Consequences.** A take is found by its key, never its file name, so inserting a sentence
 re-voices only the new one (it re-voiced every later one in the scene before). Drama 3's D83 continuity is unchanged: a line's
 `after` and `anchor` come from the video's order, never from what was restored, and the `.turns.npz` they are read from comes with

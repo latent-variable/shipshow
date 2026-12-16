@@ -8,7 +8,8 @@ import { cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, 
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { test } from "node:test";
-import { REPO, outName, readWav, sentences, spoken, writeWav } from "../bin/lib.mjs";
+import { DRAMA, REPO, outName, readWav, sentences, spoken, writeWav } from "../bin/lib.mjs";
+import { CHECK_VERSION } from "../bin/hearback.mjs";
 process.env.SHIPSHOW_TAKES_CACHE = "off";   // the voice runs here use fake workers: never read or write the real take cache (D106)
 
 test("sentences end at . ! or ? and a space, not inside a number or a file name", () => {
@@ -1798,6 +1799,30 @@ test("a drama line voiced again in a fresh checkout hears the same neighbours it
   assert.equal(seen.text, "A third line, changed.");
   assert.equal(seen.after, turnsA("01-intro-r02.turns.npz"), "it heard the take before it, A's own");
   assert.equal(seen.anchor, turnsA("01-intro-r01.turns.npz"), "and the video's first take");
+});
+
+test("a Drama model override gets a distinct cache key while the default key stays unchanged", () => {
+  const a = newVideo(), local = fakeLocal(), py = randomWorker(), cache = mkdtempSync(join(tmpdir(), "kx-takes-"));
+  writeFileSync(join(a, "script", "01-intro.txt"), "One line.\nAnother line.\n");
+  writeFileSync(join(a, "script", "02-idea.txt"), "A third line.\nA fourth line.\n");
+  const run = (dir, model) => {
+    const env = { ...process.env, SHIPSHOW_LOCAL: local, SHIPSHOW_DRAMA_PYTHON: py, HYPERFRAMES_PYTHON: "/nonexistent", ...cached(cache) };
+    delete env.SHIPSHOW_DRAMA_MODEL;
+    if (model) env.SHIPSHOW_DRAMA_MODEL = model;
+    return spawnSync(process.execPath, [join(REPO, "bin", "voice.mjs"), dir, "--engine", "drama", "--voice", "mine"], { encoding: "utf8", env });
+  };
+
+  assert.equal(run(a).status, 0);
+  const defaultKey = readFileSync(join(a, "assets", "voice", "01-intro-r01.key"), "utf8");
+  const voice = `mine@${createHash("sha256").update(readFileSync(join(local, "voices", "mine.wav"))).update("The words in the clip.").digest("hex").slice(0, 16)}`;
+  assert.equal(defaultKey, JSON.stringify({ engine: "drama", text: "One line.", say: "One line.", voice, speed: 1.25, model: DRAMA.revision, take: "line+stretch", rules: 6, check: CHECK_VERSION, ref: "given" }), "the default key retains its previous bytes");
+
+  const b = checkout(a);
+  const custom = run(b, "/models/custom-drama");
+  assert.equal(custom.status, 0, custom.stderr);
+  assert.equal(seenBy(b).length, 4, "the override cannot restore takes generated with the default model");
+  const customKey = readFileSync(join(b, "assets", "voice", "01-intro-r01.key"), "utf8");
+  assert.notEqual(customKey, defaultKey, "the selected model override is part of the key");
 });
 
 test("render: HyperFrames streams multi-worker capture by default, and a user-set value wins", async () => {
