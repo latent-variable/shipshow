@@ -1554,11 +1554,13 @@ runs (about 40 minutes) and the new takes sounded unlike the approved cut (#131)
 The key already holds what identifies a take per engine (`bin/voice.mjs`: text, voice bytes or built-in `voicesRevision`,
 speed, and for Drama and OmniVoice `CHECK_VERSION`; the Drama key includes its model revision `DRAMA.revision` and
 `DRAMA_RULES`, adding the configured `dramaModel` path only when an override is selected so default-model keys keep their
-existing bytes, while the OmniVoice key omits the model `revision` configured in `bin/omnivoice-voices.json` and the Kokoro
+existing bytes. The path is the override's identity: use a new folder for new weights and do not replace an override in place,
+because its weights are not hashed. The OmniVoice key omits the model `revision` configured in `bin/omnivoice-voices.json` and the Kokoro
 key holds only `say`, `voice` and `speed`), so it is the address. **Consequences.** A take is found by its key, never its file name, so inserting a sentence
 re-voices only the new one (it re-voiced every later one in the scene before). Drama 3's D83 continuity is unchanged: a line's
 `after` and `anchor` come from the video's order, never from what was restored, and the `.turns.npz` they are read from comes with
-each take. **Costs.** Entries are never pruned (a take is some hundreds of kilobytes; the folder is the person's to trash). A Kokoro
+each take. Neighbor take identities are deliberately not key inputs (D83): editing a line does not re-voice later lines.
+**Costs.** Entries are never pruned (a take is some hundreds of kilobytes; the folder is the person's to trash). A Kokoro
 take stored before it is levelled carries an empty `.lvl` and is levelled on its next restore. Generated pictures have their own
 cache (D112). **Tested.** `test/pipeline.test.mjs`: with fake workers that write a different take each time, a
 fresh checkout (no `assets/`) voices nothing and has every take byte for byte; an edited sentence voices only itself; an inserted one
