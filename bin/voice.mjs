@@ -50,7 +50,7 @@ const noHear = process.argv.includes("--no-hearback");
 const hear = !noHear && hearbackAvailable(py);
 const RUNS = (omni && hear) || drama;   // OmniVoice voices runs of sentences when it can hear them back (D47); Drama 3 always does (D55)
 // The rules bin/drama.py makes, retakes and finishes a take by. Bump it when they change, so takes are voiced again.
-const DRAMA_RULES = 6;   // bin/drama.py's rules: 2 reads a stall against the voice (GAP_BELOW_VOICE), 3 trims edges by it, 4 retakes a take missing a whole sentence, 5 one that spells out letters (2026-10-27), 6 each line hears the first take and the take before it (D83, 2026-10-29)
+const DRAMA_RULES = 7;   // bin/drama.py's rules: 2 reads a stall against the voice (GAP_BELOW_VOICE), 3 trims edges by it, 4 retakes a take missing a whole sentence, 5 one that spells out letters (2026-10-27), 6 each line hears the first take and the take before it (D83, 2026-10-29), 7 a line's takes are ranked by hearback.take_rank, so a take that repeats another line never wins (D105, 2026-11-09; the ranking was added without a bump, so takes cached before it kept their repeats, #251)
 // A run takes its speed from a shorter window, as DAIS product-videos does, not from atempo: measured 2026-10-26
 // at speed 1.2 on 5 runs three times each, both heard back at 0.998 and none under 0.988 (DESIGN D47).
 // Measured only up to 1.2; above it (the 1.25 default, up to 1.3) a run is generated at its natural length and

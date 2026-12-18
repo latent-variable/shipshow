@@ -58,7 +58,7 @@ test("a Drama model override gets a distinct cache key while the default key sta
   assert.equal(run(a).status, 0);
   const defaultKey = readFileSync(join(a, "assets", "voice", "01-intro-r01.key"), "utf8");
   const voice = `mine@${createHash("sha256").update(readFileSync(join(local, "voices", "mine.wav"))).update("The words in the clip.").digest("hex").slice(0, 16)}`;
-  assert.equal(defaultKey, JSON.stringify({ engine: "drama", text: "One line.", say: "One line.", voice, speed: 1.25, model: DRAMA.revision, take: "line+stretch", rules: 6, check: CHECK_VERSION, ref: "given" }), "the default key retains its previous bytes");
+  assert.equal(defaultKey, JSON.stringify({ engine: "drama", text: "One line.", say: "One line.", voice, speed: 1.25, model: DRAMA.revision, take: "line+stretch", rules: 7, check: CHECK_VERSION, ref: "given" }), "the default key carries the take-ranking rules' version (rules: 7), so a take cached before the ranking fix is voiced again");
 
   const b = checkout(a);
   const custom = run(b, "/models/custom-drama");
