@@ -1618,7 +1618,7 @@ a stale one; caching by file name alone would bring back a picture made from an 
 person's machine, never the repo, since shipshow is for anyone making their own videos; pointing the variable at a synced folder
 shares it across one person's machines. **Costs.** A picture made before its tool wrote keys, a `gpubox fetch` re-attach, or one
 made by hand has no key and is not kept: make it again once and it is. A new seed with the same prompt is the same recipe, so the
-cache keeps whichever was in the checkout at the last build. Entries are never pruned. **Tested.** `test/pictures.test.mjs`: a
+cache keeps whichever was in the checkout at the last build. A prompt passed inline (`-p`) is not an input, so its picture is restored whatever that prompt now says; only an `@file` prompt is protected from a re-prompt. Entries are never pruned. **Tested.** `test/pictures.test.mjs`: a
 fresh checkout gets back a prompt-made picture and an edit of it byte for byte, with their keys; a re-prompted picture and its
 edit are not restored and the reason names the prompt file; a take's plain-text `.key` is never kept; a real `build` of a video
 whose `assets/gen` was retired restores its picture and succeeds, and refuses with the reason once the prompt changes. The build

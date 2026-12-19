@@ -2,8 +2,8 @@
 // worktree takes with it, but their recipes are committed (a prompt file, a seed in the video's notes). The picture tools
 // (~/.agents/bin/gpubox and localimg) write <picture>.key beside each picture: the request, and every input file by its
 // path in its checkout and its sha256. build keeps each keyed picture outside the worktree and, in a checkout that lacks
-// one, copies it back only when every input it names still hashes the same here, so a re-prompted picture is never
-// restored. A copy both ways, never a move, and nothing here deletes.
+// one, copies it back only when every input it names still hashes the same here, so a re-prompted @file picture is
+// never restored. An inline prompt names no input, so its picture is restored whatever it says. A copy both ways, never a move, and nothing here deletes.
 import { createHash } from "node:crypto";
 import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, renameSync, statSync } from "node:fs";
 import { homedir } from "node:os";
