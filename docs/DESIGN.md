@@ -1609,7 +1609,8 @@ sha256. `bin/build.mjs` starts by copying every keyed picture in the video's `as
 back each kept picture the checkout lacks whose inputs all still hash the same here (`bin/pictures.mjs`). An input that is a
 picture of the same video waits for that picture's own restore, so an edit comes back after its source. A changed or missing
 committed input means the picture was re-prompted or dropped: it stays in the cache and is not restored, and the "not here"
-refusal names why. A file outside any checkout (a downloaded reference) cannot be compared, so it does not block. Copies only,
+refusal names why. A repo path under `local/` is also looked up in the shared layer (`localDir()`, D114), since the checkout that
+made the key may keep its prompt there. A file outside any checkout (a downloaded reference) cannot be compared, so it does not block. Copies only,
 the key last; nothing deleted. **Why.** Each edit to a merged video starts in a fresh worktree with an empty `assets/`:
 weight-space regenerated six GPU-box pictures twice for a few changed lines (#157). The recipe is already committed (each
 video's `generated/*.txt` prompts), so the picture's inputs are the address, and a hash of them is what tells a kept picture from
@@ -1621,7 +1622,8 @@ cache keeps whichever was in the checkout at the last build. Entries are never p
 fresh checkout gets back a prompt-made picture and an edit of it byte for byte, with their keys; a re-prompted picture and its
 edit are not restored and the reason names the prompt file; a take's plain-text `.key` is never kept; a real `build` of a video
 whose `assets/gen` was retired restores its picture and succeeds, and refuses with the reason once the prompt changes. The build
-case fails with the build hook removed.
+case fails with the build hook removed. A picture whose prompt lives in the shared `local/` layer is restored into a worktree
+whose own checkout has no such file (the layer is `SHIPSHOW_LOCAL` in that test).
 
 ### D113. Only a voice's recording is private; its words, style and VOICES.md are ordinary text (2026-11-30)
 **Decision.** `.claude/settings.json` denies the Read tool the recordings in `local/voices/` (`*.wav`, `*.mp3`, `*.m4a`,
