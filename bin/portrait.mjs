@@ -178,13 +178,20 @@ export function portraitsIn(html) {
   }));
 }
 
+/** A screenshot's address for the credit. A bare host or path (x.com/karpathy/status/1) gets its https://; a labelled
+ *  source ("trmlabs.com · TRM Labs, Oct 29", the bar's own text) is credited as written, never given a scheme. */
+function shotAddress(x) {
+  if (!x.source) return x.url;
+  return /\s/.test(x.source) ? x.source : `https://${x.source.replace(/^https?:\/\//, "")}`;
+}
+
 /** The video's credits, one line each, for its description: each portrait (CC BY and CC BY-SA ask for credit in a
  *  manner reasonable to the medium, and a video's credits go in its description, D57) and each screenshot's page. */
 export function creditLines(portraits, shots = []) {
   return [...new Set([
     // named as the caption names the person ("John Backus: photo by ..."); a Commons file name reads badly to a viewer
     ...portraits.map((x) => x.name ? `${x.name}: photo by ${x.author}, ${x.licence}, ${x.page}` : `Photo of ${x.file.replace(/^File:/, "").replace(/\.\w+$/, "")}: ${x.author} · ${x.licence}, ${x.page}`),
-    ...shots.map((x) => `Screenshot: ${x.source ? `https://${x.source.replace(/^https?:\/\//, "")}` : x.url} (captured ${x.taken})`),
+    ...shots.map((x) => `Screenshot: ${shotAddress(x)} (captured ${x.taken})`),
   ])];   // one line per page: two captures of one page are one credit
 }
 
