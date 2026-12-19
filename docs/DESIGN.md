@@ -1094,7 +1094,7 @@ landed really well" (2026-10-28), and it was published.
 
 ### D74. A clone or invented voice is credited by name, or the video is not packaged (2026-10-28)
 **Decision.** `npm run package` stops when `video.json` uses a voice that is neither Kokoro's nor one of OmniVoice's built-in
-voices, and `sources.md` never names it as a whole name (`voiceCreditProblem` in `bin/package.mjs`). **Why.** Packaging eth-is-false,
+voices, and `sources.md` never names it as a whole name (`voiceCreditProblem` in `bin/package.mjs`). A local recording that shares a built-in's name (`local/voices/eve.wav`) is a clone, so it is named too (2026-12-19). **Why.** Packaging eth-is-false,
 its `sources.md` still described the first narrator, an energetic American voice, three cuts after the owner replaced it with
 `narrator-uk`. Nothing had read that section since. The description's credits are written from it, so a stale voice note becomes a
 public credit for a voice the video does not use. **Costs.** A video that names its clone only in `youtube.credits` must also name it
