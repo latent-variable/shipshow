@@ -2,13 +2,13 @@
 // worktree takes with it, but their recipes are committed (a prompt file, a seed in the video's notes). The picture tools
 // (~/.agents/bin/gpubox and localimg) write <picture>.key beside each picture: the request, and every input file by its
 // path in its checkout and its sha256. build keeps each keyed picture outside the worktree and, in a checkout that lacks
-// one, copies it back only when every input it names still hashes the same here, so a re-prompted picture is never
-// restored. A copy both ways, never a move, and nothing here deletes.
+// one, copies it back only when every input it names still hashes the same here, so a re-prompted @file picture is
+// never restored. An inline prompt names no input, so its picture is restored whatever it says. A copy both ways, never a move, and nothing here deletes.
 import { createHash } from "node:crypto";
 import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, renameSync, statSync } from "node:fs";
 import { homedir } from "node:os";
 import { dirname, isAbsolute, join, relative, resolve, sep } from "node:path";
-import { REPO } from "./lib.mjs";
+import { localDir, REPO } from "./lib.mjs";
 
 /** Where pictures are kept: SHIPSHOW_PICTURES_CACHE, else ~/.cache/shipshow/pictures; "off" turns it off (null). */
 export const picturesCache = () => process.env.SHIPSHOW_PICTURES_CACHE === "off" ? null : process.env.SHIPSHOW_PICTURES_CACHE || join(homedir(), ".cache", "shipshow", "pictures");
@@ -66,15 +66,28 @@ export function storePictures(cache, dir, repo = REPO) {
   return pics.length;
 }
 
+const isFile = (f) => existsSync(f) && statSync(f).isFile();
+
+/** Where a keyed input may be here. A repo path is relative to the checkout that made the key, so it is tried in this
+ *  checkout and, for a file in that checkout's shared local layer (`local/...`, DESIGN D114), in this run's layer too. */
+function inputPaths(input, repo) {
+  if (!input.repo_path) return [input.path];
+  const paths = [join(repo, input.repo_path)];
+  if (input.repo_path.startsWith("local/")) paths.push(join(localDir(), input.repo_path.slice("local/".length)));
+  return paths;
+}
+
 /** Why a kept picture may not be restored here, or "wait" when an input is a picture of this video not restored yet, or null. */
 function staleness(key, assets, repo) {
   for (const input of key.inputs) {
     const named = input.repo_path ?? input.path;
-    const f = input.repo_path ? join(repo, input.repo_path) : input.path;
     if (typeof named !== "string" || typeof input.sha256 !== "string") return "its key names an input it cannot check";
-    if (!existsSync(f) || !statSync(f).isFile()) {
+    const paths = inputPaths(input, repo);
+    const found = paths.filter(isFile);
+    const f = found.find((p) => sha256(p) === input.sha256) ?? found[0];   // the copy the key was made from, else any copy
+    if (!f) {
       if (!input.repo_path) continue;   // a file outside any checkout (a download): nothing here to compare it with
-      if (resolve(f).startsWith(resolve(assets) + sep)) return "wait";
+      if (paths.some((p) => resolve(p).startsWith(resolve(assets) + sep))) return "wait";
       return `its input ${named} is not in this checkout`;
     }
     if (sha256(f) !== input.sha256) return `its input ${named} has changed since it was made`;

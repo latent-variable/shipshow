@@ -1546,6 +1546,10 @@ test("package: a clone or invented voice must be named in sources.md, so credits
   assert.equal(voiceCreditProblem({ engine: "drama", voice: "narrator-uk" }, "`local/voices/narrator-uk.wav`, an invented voice", builtIn), null);
   assert.match(voiceCreditProblem({ engine: "drama", voice: "lino" }, "lino-long is his clone", builtIn), /"lino"/, "a longer name is not a mention");
   assert.equal(voiceCreditProblem({ engine: "omnivoice", voice: "eve" }, "", builtIn), null, "a built-in voice");
+  // A local/voices/eve.wav shadows the built-in eve (config() resolves it first): it is a clone and must be named (#253).
+  const eveClone = { engine: "omnivoice", voice: "eve", omni: { name: "eve", wav: "/x/local/voices/eve.wav" } };
+  assert.match(voiceCreditProblem(eveClone, "", builtIn), /never names the voice "eve"/, "a clone named like a built-in is not exempt");
+  assert.equal(voiceCreditProblem(eveClone, "`local/voices/eve.wav`, a clone of the owner", builtIn), null, "named in sources.md");
   assert.equal(voiceCreditProblem({ voice: "af_heart" }, "", builtIn), null, "Kokoro");
 });
 

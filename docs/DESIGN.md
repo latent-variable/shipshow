@@ -1094,7 +1094,7 @@ landed really well" (2026-10-28), and it was published.
 
 ### D74. A clone or invented voice is credited by name, or the video is not packaged (2026-10-28)
 **Decision.** `npm run package` stops when `video.json` uses a voice that is neither Kokoro's nor one of OmniVoice's built-in
-voices, and `sources.md` never names it as a whole name (`voiceCreditProblem` in `bin/package.mjs`). **Why.** Packaging eth-is-false,
+voices, and `sources.md` never names it as a whole name (`voiceCreditProblem` in `bin/package.mjs`). A local recording that shares a built-in's name (`local/voices/eve.wav`) is a clone, so it is named too (2026-12-19). **Why.** Packaging eth-is-false,
 its `sources.md` still described the first narrator, an energetic American voice, three cuts after the owner replaced it with
 `narrator-uk`. Nothing had read that section since. The description's credits are written from it, so a stale voice note becomes a
 public credit for a voice the video does not use. **Costs.** A video that names its clone only in `youtube.credits` must also name it
@@ -1609,7 +1609,8 @@ sha256. `bin/build.mjs` starts by copying every keyed picture in the video's `as
 back each kept picture the checkout lacks whose inputs all still hash the same here (`bin/pictures.mjs`). An input that is a
 picture of the same video waits for that picture's own restore, so an edit comes back after its source. A changed or missing
 committed input means the picture was re-prompted or dropped: it stays in the cache and is not restored, and the "not here"
-refusal names why. A file outside any checkout (a downloaded reference) cannot be compared, so it does not block. Copies only,
+refusal names why. A repo path under `local/` is also looked up in the shared layer (`localDir()`, D114), since the checkout that
+made the key may keep its prompt there. A file outside any checkout (a downloaded reference) cannot be compared, so it does not block. Copies only,
 the key last; nothing deleted. **Why.** Each edit to a merged video starts in a fresh worktree with an empty `assets/`:
 weight-space regenerated six GPU-box pictures twice for a few changed lines (#157). The recipe is already committed (each
 video's `generated/*.txt` prompts), so the picture's inputs are the address, and a hash of them is what tells a kept picture from
@@ -1617,11 +1618,12 @@ a stale one; caching by file name alone would bring back a picture made from an 
 person's machine, never the repo, since shipshow is for anyone making their own videos; pointing the variable at a synced folder
 shares it across one person's machines. **Costs.** A picture made before its tool wrote keys, a `gpubox fetch` re-attach, or one
 made by hand has no key and is not kept: make it again once and it is. A new seed with the same prompt is the same recipe, so the
-cache keeps whichever was in the checkout at the last build. Entries are never pruned. **Tested.** `test/pictures.test.mjs`: a
+cache keeps whichever was in the checkout at the last build. A prompt passed inline (`-p`) is not an input, so its picture is restored whatever that prompt now says; only an `@file` prompt is protected from a re-prompt. Entries are never pruned. **Tested.** `test/pictures.test.mjs`: a
 fresh checkout gets back a prompt-made picture and an edit of it byte for byte, with their keys; a re-prompted picture and its
 edit are not restored and the reason names the prompt file; a take's plain-text `.key` is never kept; a real `build` of a video
 whose `assets/gen` was retired restores its picture and succeeds, and refuses with the reason once the prompt changes. The build
-case fails with the build hook removed.
+case fails with the build hook removed. A picture whose prompt lives in the shared `local/` layer is restored into a worktree
+whose own checkout has no such file (the layer is `SHIPSHOW_LOCAL` in that test).
 
 ### D113. Only a voice's recording is private; its words, style and VOICES.md are ordinary text (2026-11-30)
 **Decision.** `.claude/settings.json` denies the Read tool the recordings in `local/voices/` (`*.wav`, `*.mp3`, `*.m4a`,

@@ -144,10 +144,13 @@ export function ghVisibility(repo) {
 /** The description as pasted into Studio: the text, the chapters, sources, then credits. */
 /** A clone or an invented voice is credited by name: `sources.md` must name the voice `video.json` uses, so credits written
  *  for an earlier voice are caught (eth-is-false's still named its first narrator after the third cut replaced it,
- *  2026-10-28). Kokoro's voices and OmniVoice's built-in ones are exempt. Returns the problem, or null. */
+ *  2026-10-28). Kokoro's voices and OmniVoice's built-in ones are exempt, but a local recording (`cfg.omni.wav`, which
+ *  config() resolves before the built-in registry) is a clone even when it shares a built-in's name (2026-12-19).
+ *  Returns the problem, or null. */
 export function voiceCreditProblem(cfg, sourcesText, builtIn) {
   const engine = cfg.engine || "kokoro";
-  if (engine === "kokoro" || !cfg.voice || cfg.voice in builtIn) return null;
+  const isClone = Boolean(cfg.omni?.wav);
+  if (engine === "kokoro" || !cfg.voice || (!isClone && cfg.voice in builtIn)) return null;
   // A name is a whole name: "lino" is not mentioned by "lino-long".
   if (new RegExp(`(?<![\\w-])${cfg.voice.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![\\w-])`).test(sourcesText)) return null;
   return `sources.md never names the voice "${cfg.voice}" that video.json uses: say what it is (a clone, or an invented voice and how it was made), so the credits match the narration`;

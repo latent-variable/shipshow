@@ -112,3 +112,25 @@ test("build brings a kept picture back instead of refusing a scene that draws it
   assert.notEqual(r2.status, 0);
   assert.match(r2.stderr, /assets\/gen\/car\.png \(kept, but not restored: its input .*car\.txt has changed/);
 });
+
+test("a prompt kept in the shared local layer restores its picture in a worktree that lacks the prompt", () => {
+  const cache = mkdtempSync(join(tmpdir(), "kx-pic-cache-"));
+  const main = mkdtempSync(join(tmpdir(), "kx-pic-main-"));   // the checkout whose local/ holds the video and its prompt
+  const layer = join(main, "local"), video = join(layer, "videos/v");
+  put(join(video, "generated/car.txt"), "a toy buggy on a ramp");
+  put(join(video, "assets/gen/car.png"), "CAR");
+  put(join(video, "assets/gen/car.png.key"), key([{ repo_path: "local/videos/v/generated/car.txt", sha256: sha("a toy buggy on a ramp") }]));
+  const before = process.env.SHIPSHOW_LOCAL;
+  process.env.SHIPSHOW_LOCAL = layer;
+  try {
+    storePictures(cache, video, mkdtempSync(join(tmpdir(), "kx-pic-wt-")));   // made from a worktree: no prompt in it
+    renameSync(join(video, "assets"), join(main, "assets-aside"));           // a fresh worktree builds with no assets
+    const wt = mkdtempSync(join(tmpdir(), "kx-pic-wt-"));
+    const { restored, stale } = restorePictures(cache, video, wt);
+    assert.deepEqual(stale, []);
+    assert.deepEqual(restored, ["gen/car.png"]);
+    assert.equal(readFileSync(join(video, "assets/gen/car.png"), "utf8"), "CAR");
+  } finally {
+    if (before === undefined) delete process.env.SHIPSHOW_LOCAL; else process.env.SHIPSHOW_LOCAL = before;
+  }
+});
