@@ -846,7 +846,7 @@ like a whole post in one `<pre>`, is cut to the paragraph between blank lines). 
 and N more, cut on line boundaries, because a critic found a whole METR paragraph unreadable at 14 px for a ten-word point. It
 records one box per line the words run over, so the kit draws a marker on exactly those words; `data-mark-cue` sweeps it in on
 a later word. The figure shows a bar naming the page (`data-source` names the address to cite when the page captured is an
-embed: an X post is captured through `platform.twitter.com/embed/Tweet.html?id=<id>&theme=dark`, which needs no sign-in). The
+embed: an X post is captured through `platform.twitter.com/embed/Tweet.html?id=<id>&theme=dark`, which needs no sign-in). A bare host or path in `data-source` is credited with `https://` added; a labelled one (`trmlabs.com · TRM Labs, Oct 29`, the bar's own text) is credited exactly as written, so the description never carries a fabricated scheme. The
 capture is kept in `~/.cache/shipshow/shots/<key>/` (`SHIPSHOW_SHOTS_CACHE`), keyed by every input that changes the picture and
 `VERSION`; a page that cannot be loaded, an element or words not on it, stops the build naming the scene and the page; nothing is
 cached for a failed capture. `review` lists each under *Screenshots* with the date it was captured. **Why.** The owner, on the
