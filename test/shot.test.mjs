@@ -112,6 +112,16 @@ test("the credits for a description: a line per portrait and per screenshot, the
   ]);
 });
 
+test("a labelled data-source is credited as written, not given an https:// it never had", () => {
+  assert.deepEqual(creditLines([], [
+    { url: "https://platform.twitter.com/embed/Tweet.html?id=2", taken: "2026-11-02", source: "trmlabs.com · TRM Labs, Oct 29" },
+    { url: URL1, taken: "2026-11-02", source: "" },
+  ]), [
+    "Screenshot: trmlabs.com · TRM Labs, Oct 29 (captured 2026-11-02)",
+    `Screenshot: ${URL1} (captured 2026-11-02)`,
+  ]);
+});
+
 test("the portrait credit is off the photo unless a theme or figure asks for it", () => {
   const css = readFileSync(join(REPO, "kit", "base.css"), "utf8");
   assert.match(css, /\.ss-portrait-credit \{\s*display: var\(--portrait-credit, none\);/);
