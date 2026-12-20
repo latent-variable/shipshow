@@ -185,7 +185,7 @@ if (isEntry(import.meta.url)) {
   const name = outName(dir);
   const render = join(outDir(), `${name}.mp4`);
   if (!existsSync(render)) die(`no render at ${render}: npm run render -- ${process.argv[2]}`);
-  const stalePage = pageProblem(dir);
+  const stalePage = pageProblem(dir, { settings: false });
   if (stalePage) die(`not packaged: ${stalePage}`);
   if (statSync(render).mtimeMs < statSync(join(dir, "index.html")).mtimeMs) die(`the render is older than the page it shows (index.html): render again before packaging`);
   const timingFile = join(dir, "timing.json");

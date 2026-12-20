@@ -67,8 +67,8 @@ export function videoDir(arg) {
   return dir;
 }
 
-/** Why the built page (index.html) is not the one the scene inputs describe, or null. A build that refuses (a cue, a scene) leaves the last good page on disk, so render and package must not take that page for this video's (#259). */
-export function pageProblem(dir) {
+/** Why the built page (index.html) is not the one the scene inputs describe, or null. A build that refuses (a cue, a scene) leaves the last good page on disk, so render and package must not take that page for this video's (#259). `settings: false` leaves out video.json and local/config.json: package reads the title, tags and description from them itself, and those are edited after the render. */
+export function pageProblem(dir, { settings = true } = {}) {
   const page = join(dir, "index.html");
   if (!existsSync(page)) return "no index.html yet: node bin/build.mjs first";
   const built = statSync(page).mtimeMs;
@@ -76,7 +76,7 @@ export function pageProblem(dir) {
   const scripts = existsSync(scriptDir) ? readdirSync(scriptDir).filter((f) => f.endsWith(".txt")).map((f) => join(scriptDir, f)) : [];
   // what build.mjs reads into the page: the scenes, the timing, the video's config, this person's config and the theme's CSS
   const theme = join(themeDir(config(dir).theme), "theme.css");
-  const inputs = [join(dir, "video.json"), join(dir, "scenes.html"), join(dir, "timing.json"), join(localDir(), "config.json"), ...scripts, theme];
+  const inputs = [...(settings ? [join(dir, "video.json"), join(localDir(), "config.json")] : []), join(dir, "scenes.html"), join(dir, "timing.json"), ...scripts, theme];
   const newer = inputs.find((f) => existsSync(f) && statSync(f).mtimeMs > built);
   return newer ? `${relative(dir, newer)} changed after index.html was built, so the page is out of date: node bin/build.mjs first` : null;
 }

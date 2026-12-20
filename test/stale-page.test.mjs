@@ -50,3 +50,13 @@ test("package refuses a render when the theme's CSS changed after the page was b
   assert.equal(r.status, 1, r.stdout + r.stderr);
   assert.match(r.stderr, /themes\/.*\/theme\.css changed after index\.html was built/);
 });
+
+test("a YouTube title edited after the render is packaged without a new build or render", () => {
+  const now = Date.now() / 1000; // later than the checkout wrote the theme
+  const { dir, out } = video({ "index.html": now + 10, "video.json": now + 30 });
+  utimesSync(join(out, "stale-video.mp4"), now + 20, now + 20); // page, then render, then the title
+  const r = pack(dir, out);
+  assert.doesNotMatch(r.stderr, /out of date|render again/, "the title is read by package itself, so the page is not stale");
+  // it got past the freshness checks to the next thing this bare fixture lacks
+  assert.match(r.stderr, /no thumbnail\.html/);
+});
