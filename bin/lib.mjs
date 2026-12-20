@@ -1,7 +1,7 @@
 // Shared plumbing for the bin/ scripts: paths, the video's config, sentence splitting, WAV I/O.
 import { spawn, spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { appendFileSync, copyFileSync, cpSync, existsSync, mkdirSync, readFileSync, readdirSync, renameSync, writeFileSync } from "node:fs";
+import { appendFileSync, copyFileSync, cpSync, existsSync, mkdirSync, readFileSync, readdirSync, renameSync, statSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { basename, delimiter, dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -65,6 +65,20 @@ export function videoDir(arg) {
   const dir = resolve(arg);
   if (!existsSync(join(dir, "video.json"))) die(`${arg} has no video.json`);
   return dir;
+}
+
+/** Why the built page (index.html) is not the one the scene inputs describe, or null. A build that refuses (a cue, a scene) leaves the last good page on disk, so render and package must not take that page for this video's (#259). `settings: false` leaves out video.json and local/config.json: package reads the title, tags and description from them itself, and those are edited after the render. */
+export function pageProblem(dir, { settings = true } = {}) {
+  const page = join(dir, "index.html");
+  if (!existsSync(page)) return "no index.html yet: node bin/build.mjs first";
+  const built = statSync(page).mtimeMs;
+  const scriptDir = join(dir, "script");
+  const scripts = existsSync(scriptDir) ? readdirSync(scriptDir).filter((f) => f.endsWith(".txt")).map((f) => join(scriptDir, f)) : [];
+  // what build.mjs reads into the page: the scenes, the timing, the video's config, this person's config and the theme's CSS
+  const theme = join(themeDir(config(dir).theme), "theme.css");
+  const inputs = [...(settings ? [join(dir, "video.json"), join(localDir(), "config.json")] : []), join(dir, "scenes.html"), join(dir, "timing.json"), ...scripts, theme];
+  const newer = inputs.find((f) => existsSync(f) && statSync(f).mtimeMs > built);
+  return newer ? `${relative(dir, newer)} changed after index.html was built, so the page is out of date: node bin/build.mjs first` : null;
 }
 
 // Speed is a multiplier on ShipShow's base pace, not Kokoro's own: at speed 1 Kokoro runs at

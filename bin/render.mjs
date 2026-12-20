@@ -1,12 +1,13 @@
 // Render a built video to out/<name>.mp4 (SHIPSHOW_OUT moves out/), the name taken from its path (lib.mjs outName).
 //   node bin/render.mjs videos/<name> [--draft]
 // and masters its audio to video.json "loudness" (LUFS; -14 by default, YouTube's; false for none).
-import { existsSync, mkdirSync, readFileSync } from "node:fs";
+import { mkdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { HF, die, loudnessTarget, masterLoudness, outDir, outName, renderEnv, run, videoDir, recordStep } from "./lib.mjs";
+import { HF, die, loudnessTarget, masterLoudness, outDir, outName, pageProblem, renderEnv, run, videoDir, recordStep } from "./lib.mjs";
 
 const dir = videoDir(process.argv[2]);
-if (!existsSync(join(dir, "index.html"))) die("no index.html yet: node bin/build.mjs first");
+const stale = pageProblem(dir);
+if (stale) die(stale);
 const draft = process.argv.includes("--draft");
 mkdirSync(outDir(), { recursive: true });
 const out = join(outDir(), `${outName(dir)}${draft ? "-draft" : ""}.mp4`);

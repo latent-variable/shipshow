@@ -18,7 +18,7 @@ import { basename, join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { execFileSync } from "node:child_process";
 import { isEntry } from "./entry.mjs";
-import { REPO, config, die, flag, localConfig, outDir, outName, videoDir, recordStep, missingLocalFiles } from "./lib.mjs";
+import { REPO, config, die, flag, localConfig, outDir, outName, pageProblem, videoDir, recordStep, missingLocalFiles } from "./lib.mjs";
 
 /** YouTube's Test & Compare tries at most this many thumbnails on one video. */
 export const MAX_THUMBNAILS = 3;
@@ -185,6 +185,9 @@ if (isEntry(import.meta.url)) {
   const name = outName(dir);
   const render = join(outDir(), `${name}.mp4`);
   if (!existsSync(render)) die(`no render at ${render}: npm run render -- ${process.argv[2]}`);
+  const stalePage = pageProblem(dir, { settings: false });
+  if (stalePage) die(`not packaged: ${stalePage}`);
+  if (statSync(render).mtimeMs < statSync(join(dir, "index.html")).mtimeMs) die(`the render is older than the page it shows (index.html): render again before packaging`);
   const timingFile = join(dir, "timing.json");
   if (!existsSync(timingFile)) die(`no timing.json in ${dir}: npm run voice -- ${process.argv[2]}`);
   const timing = JSON.parse(readFileSync(timingFile, "utf8"));

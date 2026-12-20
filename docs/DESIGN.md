@@ -1673,6 +1673,9 @@ named ("studied maths at college"), so a wrong audience line passed. **Rejected.
 builder's mistake. **Costs.** One more critic per round, about one ninth more tokens. **Tested.** The roster and estimate tests in `test/pipeline.test.mjs` and
 `test/critics-run.test.mjs`; the docs rule counts the skill and draws the card.
 
+### D117. A render and its package are only as new as the page they show (2026-12-20)
+**Decision.** A failed build leaves the last good `index.html` on disk, so `render` and `package` check the page before they use it. `pageProblem` in `bin/lib.mjs` refuses a page that is missing, or older than any input `build` reads: `video.json`, `scenes.html`, `timing.json`, `script/*.txt`, `local/config.json` and the theme's `theme.css`. `package` leaves `video.json` and `local/config.json` out of that check, because the upload's title, tags and description live there and are edited after the render; it also refuses a render older than `index.html`. **Why.** Issue #259: a build refused a new ding, the chain hid the failure, and render produced an MP4 of the old scenes; package checked only that the MP4 was newer than `timing.json`, so an unchanged timing let it through. **Rejected.** Deleting `index.html` at the start of every build: the scripts never delete files (AGENTS.md). **Costs.** Render refuses until `build` runs again after any input changes, which is the point. **Tested.** `test/stale-page.test.mjs` runs `bin/package.mjs` against a fake render: a scene edited after the build, and a theme edited after the build, are both refused, and a YouTube title edited after the render is not.
+
 ## Behaviour
 
 What an agent or person observes. Each line is checkable against the cited file.
