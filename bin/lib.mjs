@@ -74,7 +74,10 @@ export function pageProblem(dir) {
   const built = statSync(page).mtimeMs;
   const scriptDir = join(dir, "script");
   const scripts = existsSync(scriptDir) ? readdirSync(scriptDir).filter((f) => f.endsWith(".txt")).map((f) => join(scriptDir, f)) : [];
-  const newer = [join(dir, "video.json"), join(dir, "scenes.html"), join(dir, "timing.json"), ...scripts].find((f) => existsSync(f) && statSync(f).mtimeMs > built);
+  // what build.mjs reads into the page: the scenes, the timing, the video's config, this person's config and the theme's CSS
+  const theme = join(themeDir(config(dir).theme), "theme.css");
+  const inputs = [join(dir, "video.json"), join(dir, "scenes.html"), join(dir, "timing.json"), join(localDir(), "config.json"), ...scripts, theme];
+  const newer = inputs.find((f) => existsSync(f) && statSync(f).mtimeMs > built);
   return newer ? `${relative(dir, newer)} changed after index.html was built, so the page is out of date: node bin/build.mjs first` : null;
 }
 
