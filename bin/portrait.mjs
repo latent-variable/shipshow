@@ -17,6 +17,7 @@ import { homedir } from "node:os";
 import { extname, join, resolve } from "node:path";
 import { die } from "./lib.mjs";
 import { escapeHtml as esc } from "./html.mjs";
+import { sourceLabel } from "./shot.mjs";
 
 export const WIDTH = 900;   // thumbnail width asked of Commons: sharp at the default 640 px card, small on disk
 const UA = "ShipShow/1 (https://github.com/latent-variable/shipshow; portraits)";
@@ -179,9 +180,10 @@ export function portraitsIn(html) {
 }
 
 /** A screenshot's address for the credit. A bare host or path (x.com/karpathy/status/1) gets its https://; a labelled
- *  source ("trmlabs.com · TRM Labs, Oct 29", the bar's own text) is credited as written, never given a scheme. */
+ *  source ("trmlabs.com · TRM Labs, Oct 29", the bar's own text) is credited as written, never given a scheme. A file in
+ *  the video's folder has no address a viewer can open, so it is credited by the file name the bar shows, never its path. */
 function shotAddress(x) {
-  if (!x.source) return x.url;
+  if (!x.source) return /^file:/i.test(x.url) ? sourceLabel(x.url) : x.url;
   return /\s/.test(x.source) ? x.source : `https://${x.source.replace(/^https?:\/\//, "")}`;
 }
 

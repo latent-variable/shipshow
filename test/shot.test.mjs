@@ -122,6 +122,12 @@ test("a labelled data-source is credited as written, not given an https:// it ne
   ]);
 });
 
+test("a local-file screenshot is credited by its file name, never its absolute path", () => {
+  const lines = creditLines([], [{ url: "file:///Users/someone/Documents/v/demo/captures/page.html", taken: "2026-12-01", source: "" }]);
+  assert.deepEqual(lines, ["Screenshot: page.html (captured 2026-12-01)"]);
+  assert.ok(!/file:|\/Users\//.test(lines.join("\n")), "no file:// or home-directory path in the credit");
+});
+
 test("the portrait credit is off the photo unless a theme or figure asks for it", () => {
   const css = readFileSync(join(REPO, "kit", "base.css"), "utf8");
   assert.match(css, /\.ss-portrait-credit \{\s*display: var\(--portrait-credit, none\);/);
