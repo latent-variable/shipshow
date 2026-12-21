@@ -78,7 +78,13 @@ export function pageProblem(dir, { settings = true } = {}) {
   const theme = join(themeDir(config(dir).theme), "theme.css");
   const inputs = [...(settings ? [join(dir, "video.json"), join(localDir(), "config.json")] : []), join(dir, "scenes.html"), join(dir, "timing.json"), ...scripts, theme];
   const newer = inputs.find((f) => existsSync(f) && statSync(f).mtimeMs > built);
-  return newer ? `${relative(dir, newer)} changed after index.html was built, so the page is out of date: node bin/build.mjs first` : null;
+  if (newer) return `${relative(dir, newer)} changed after index.html was built, so the page is out of date: node bin/build.mjs first`;
+  // an existing theme can predate the page, so its mtime says nothing: compare the theme the page was built with (build.mjs meta.json).
+  // A page with no recorded theme (built before this check) is unknown, so it is refused too (#263).
+  const meta = join(dir, "meta.json");
+  const builtWith = existsSync(meta) ? JSON.parse(readFileSync(meta, "utf8")).theme : undefined;
+  const wanted = config(dir).theme;
+  return builtWith === wanted ? null : `the page was built with theme ${builtWith ?? "(not recorded)"} but video.json asks for ${wanted}, so the page is out of date: node bin/build.mjs first`;
 }
 
 // Speed is a multiplier on ShipShow's base pace, not Kokoro's own: at speed 1 Kokoro runs at

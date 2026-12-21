@@ -32,12 +32,13 @@
 // a listener hears) is set `under` dB below the voice's integrated loudness, plus the kit's and the
 // call's own gain. Sound effects are felt, not heard: just there under the words.
 //
-// PITCH: a pitched sound plays the major pentatonic of the music bed's key, measured from the bed
-// (Krumhansl-Kessler profiles over its chroma), or `sfx.tonic`, or the kit's, or C.
+// PITCH: a pitched sound plays the major pentatonic of the key of the music bed under it, measured from that
+// bed's own file (Krumhansl-Kessler profiles over its chroma), or `sfx.tonic`, or the kit's, or C.
+import { spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import vm from "node:vm";
-import { REPO, localDir, readWav, round, themeDir, writeWav } from "./lib.mjs";
+import { REPO, localDir, musicFile, readWav, round, themeDir, writeWav } from "./lib.mjs";
 import { NOTE_NAMES, RATE, fft, render } from "./sounds.mjs";
 
 export const UNDER = 14;                       // dB below the voice that a sound at gain 0 lands at
@@ -326,8 +327,8 @@ export function profile(x) {
   return { peakAt: at, first: Math.max(0, first), last };
 }
 
-/** A rendered sound's key: its name, and the scale step when it is not the first. */
-export const keyOf = (e) => (e.step ? `${e.name}@${e.step}` : e.name);
+/** A rendered sound's key: its name, its scale step, and the tonic it is pitched on (each act's bed may differ). */
+export const keyOf = (e) => `${e.name}@${e.step ?? 0}@${e.tonic ?? ""}`;
 
 /** Where a call's sound begins, as a sample offset before its time: the kit's anchor. */
 const anchorIndex = (spec, p) => (spec.anchor === "start" ? p.first : p.peakAt);
@@ -401,15 +402,39 @@ export function renderAll(events, kit, tonic) {
   for (const e of events) {
     const spec = kit.sounds[e.name];
     if (!spec) throw new Error(`the video plays a sound named "${e.name}" (${e.label}) and the kit has none: it has ${Object.keys(kit.sounds).join(", ")}`);
-    rendered[keyOf(e)] ??= { spec, x: render(spec, tonic, e.step, (f) => kit.find(f)) };
+    rendered[keyOf(e)] ??= { spec, x: render(spec, e.tonic ?? tonic, e.step, (f) => kit.find(f)) };
   }
   return rendered;
+}
+
+/** The first 90 s of a music file as mono 48 kHz floats, decoded into memory by ffmpeg (no scratch file to share). */
+function decodeMono(file) {
+  const r = spawnSync("ffmpeg", ["-v", "error", "-t", "90", "-i", file, "-ac", "1", "-ar", String(RATE), "-f", "f32le", "pipe:1"], { maxBuffer: 64 << 20 });
+  if (r.error) throw r.error;
+  if (r.status !== 0) throw new Error(`ffmpeg could not read ${file}: ${r.stderr}`);
+  return new Float32Array(new Uint8Array(r.stdout).buffer);
+}
+
+/** The key of each music track in playing order, as [{start, tonic, heard, fit}]: the base bed from 0 and each mood's own
+ *  track from its start, the way musicBed plays them. Each track is measured from its own file, so an act's sounds take
+ *  its bed's key. A track not on this machine is skipped, as musicBed skips it: the act before keeps its key. */
+export function bedKeys(dir, music, moods = []) {
+  const keys = new Map(), beds = [];
+  for (const mood of moods.length > 1 ? moods : [{ name: null, start: 0 }]) {
+    const spec = mood.name === null ? music : mood.music;
+    if (!spec) continue;
+    const file = musicFile(dir, typeof spec === "string" ? spec : spec.file);
+    if (!file) continue;
+    if (!keys.has(file)) keys.set(file, detectKey(decodeMono(file)));
+    beds.push({ start: mood.start, ...keys.get(file) });
+  }
+  return beds;
 }
 
 /** Gather the video's sounds, enforce the rules, and write assets/sfx.wav and assets/sfx.json.
  *  `html` is the processed scene markup (with data-at), `script` the scenes.html script text.
  *  Returns the events placed ([] when sound is off or none are asked for, and no track is written). */
-export function sfxTrack({ dir, cfg, timing, sections, script }) {
+export function sfxTrack({ dir, cfg, timing, sections, script, moods = [] }) {
   const settings = sfxSettings(cfg.sfx), record = join(dir, "assets", "sfx.json");
   const none = () => { mkdirSync(join(dir, "assets"), { recursive: true }); writeFileSync(record, JSON.stringify({ events: [] }) + "\n"); return null; };
   const ids = {}, starts = {}, ends = {};
@@ -422,10 +447,10 @@ export function sfxTrack({ dir, cfg, timing, sections, script }) {
   events.sort((a, b) => a.t - b.t);
 
   const kit = loadKit(settings, dir, cfg.theme);
-  let tonic = settings.tonic, heard = null;
-  const bed = join(dir, "assets", "music-source.wav");
-  if (!tonic && cfg.music && existsSync(bed)) { heard = detectKey(monoAt48k(bed)); tonic = heard.tonic; }
-  tonic ??= kit.tonic;
+  // A pitched sound plays the key of the bed playing under it: the act's own bed in a mood video. sfx.tonic overrides all.
+  const beds = settings.tonic ? [] : bedKeys(dir, cfg.music, moods);
+  for (const e of events) e.tonic = settings.tonic ?? beds.filter((b) => b.start <= e.t).at(-1)?.tonic ?? kit.tonic;
+  const tonic = settings.tonic ?? beds[0]?.tonic ?? kit.tonic;
   const rendered = renderAll(events, kit, tonic);
   enforce(events, rendered, timing);
 
@@ -439,6 +464,6 @@ export function sfxTrack({ dir, cfg, timing, sections, script }) {
     e.audible = [round(from), round(to)];          // seconds, while within AUDIBLE_DB of its peak
   }
   writeWav(join(dir, "assets", "sfx.wav"), { rate: RATE, channels: 2, samples });
-  writeFileSync(record, JSON.stringify({ reference, under: settings.under, tonic, key: heard, levels, events }, null, 2) + "\n");
+  writeFileSync(record, JSON.stringify({ reference, under: settings.under, tonic, key: beds[0] ?? null, beds, levels, events }, null, 2) + "\n");
   return { events, levels, reference, tonic };
 }

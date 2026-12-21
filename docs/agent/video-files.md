@@ -216,7 +216,7 @@ script's TEXT (not run), so the time is a number or those helpers plus or minus 
 2026-10-24) and any sound audible from 0.05 s before to 0.45 s after a sentence's first word (a glitch in the
 voice: Lino, 2026-10-26); the message says how far to move it. Level is measured: each sound's loudest 400 ms
 (EBU R128 momentary) lands `under` dB (default 14) below the voice's integrated loudness, plus the kit's gain.
-Pitched sounds play the bed's key, measured from the music (or `sfx.tonic`, else the kit's, else C). Sounds are
+Pitched sounds play the key of the bed under them, measured from that track (in a mood video, each act's own bed; `sfx.tonic` overrides, else the kit's, else C). Sounds are
 synthesized by `bin/sounds.mjs` (ours, no licence; `node bin/sounds.mjs preview kit/sfx.json out.wav` plays the
 kit). The default kit `kit/sfx.json`: `swish`, `whoosh`, `thump`, `up`, `sting`, and for a punchline `boom`,
 `scratch`, `sad_trombone`, `ding`; each says what it is. A theme's `sfx.json`, a kit in `local/sfx/<name>.json`

@@ -9,7 +9,7 @@ import { REPO } from "../bin/lib.mjs";
 // A finished video whose last build wrote index.html at t=1000 s, with its render made after that. Each input is then
 // dated by hand, so the test does not depend on how fast the checkout wrote the files. package.mjs is run as a script,
 // the way a person runs it, against a fake render in SHIPSHOW_OUT (no HyperFrames, no network).
-function video(times, theme = readdirSync(join(REPO, "themes"))[0]) {
+function video(times, theme = readdirSync(join(REPO, "themes"))[0], builtWith = theme) {
   const root = mkdtempSync(join(tmpdir(), "shipshow-stale-"));
   const dir = join(root, "stale-video");
   mkdirSync(join(dir, "script"), { recursive: true });
@@ -21,6 +21,7 @@ function video(times, theme = readdirSync(join(REPO, "themes"))[0]) {
     "timing.json": JSON.stringify({ total: 5, scenes: [] }),
     "script/01-intro.txt": "Hello.",
     "index.html": "<html></html>",
+    "meta.json": JSON.stringify({ id: "stale-video", name: "Stale", theme: builtWith }),
   };
   for (const [f, body] of Object.entries(files)) writeFileSync(join(dir, f), body);
   writeFileSync(join(out, "stale-video.mp4"), "mp4");
@@ -49,6 +50,16 @@ test("package refuses a render when the theme's CSS changed after the page was b
   const r = pack(dir, out);
   assert.equal(r.status, 1, r.stdout + r.stderr);
   assert.match(r.stderr, /themes\/.*\/theme\.css changed after index\.html was built/);
+});
+
+test("package refuses a render built with another theme, even when the new theme's CSS predates the page (#263)", () => {
+  // video.json now asks for paper; the page was built with shipshow. Paper's CSS is older than the page, so only the recorded theme shows the change
+  const now = Date.now() / 1000;
+  const { dir, out } = video({ "index.html": now + 10, "video.json": now + 5, "meta.json": now + 5 }, "paper", "shipshow");
+  utimesSync(join(out, "stale-video.mp4"), now + 20, now + 20); // rendered after the page
+  const r = pack(dir, out);
+  assert.equal(r.status, 1, r.stdout + r.stderr);
+  assert.match(r.stderr, /built with theme shipshow but video\.json asks for paper, so the page is out of date/);
 });
 
 test("a YouTube title edited after the render is packaged without a new build or render", () => {

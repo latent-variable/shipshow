@@ -265,6 +265,33 @@ test("the track keeps the music bed's key for pitched sounds, and a file in loca
   assert.ok(events(bed).key.fit > 0.5);
 });
 
+test("a pitched sound takes the key of the act's own music bed, not the last act's (#264)", () => {
+  // Two acts, two beds in different keys: the base bed in C (steps 0 to 11 of C major) and the night act's in D (the
+  // same steps, two semitones up). Each act's ding must be tuned to the bed under it.
+  const v = video({
+    body: `<div data-cue="+3" data-sfx="ding">a</div>`,
+    config: { music: { file: "bed-c.wav" }, moods: { night: { music: { file: "bed-d.wav" } } } },
+  });
+  writeFileSync(join(v.dir, "scenes.html"), `<section data-scene="01-intro">\n<div data-cue="+3" data-sfx="ding">a</div>\n</section>\n<section data-scene="02-idea" data-mood="night">\n<div data-cue="+3" data-sfx="ding">b</div>\n</section>`);
+  const sr = 48000, steps = [0, 2, 4, 5, 7, 9, 11, 7];
+  for (const [file, shift] of [["bed-c.wav", 0], ["bed-d.wav", 2]]) {
+    const b = new Int16Array(sr * 16 * 2);
+    for (let i = 0; i < sr * 16; i++) {
+      const note = steps[Math.floor(i / sr) % steps.length] + shift;
+      b[2 * i] = b[2 * i + 1] = Math.round(7000 * (Math.sin(2 * Math.PI * 261.63 * 2 ** (note / 12) * i / sr) + 0.6 * Math.sin(2 * Math.PI * 130.81 * 2 ** (shift / 12) * i / sr) + 0.4 * Math.sin(2 * Math.PI * 392 * 2 ** (shift / 12) * i / sr)));
+    }
+    writeWav(join(v.dir, file), { rate: sr, channels: 2, samples: b });
+  }
+  const r = build(v);
+  assert.equal(r.status, 0, r.stderr);
+  const [first, second] = events(v).events;
+  assert.equal(first.scene, "01-intro");
+  assert.equal(first.tonic, "C", "the opening act is tuned to the base bed");
+  assert.equal(second.scene, "02-idea");
+  assert.equal(second.tonic, "D", "the night act is tuned to its own bed, not the scratch file's last track");
+  assert.deepEqual(events(v).beds.map((b) => [b.start, b.tonic]), [[0, "C"], [12, "D"]]);
+});
+
 test("sound can be turned off, in video.json or for a person; no sound asked for means no track", () => {
   const body = `<div data-cue="+3" data-sfx="thump">x</div>`;
   const off = video({ body, config: { sfx: false } });
