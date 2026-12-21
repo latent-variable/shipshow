@@ -192,7 +192,7 @@ if (missing.length) die(`scenes.html has no <section data-scene> for: ${missing.
 cpSync(join(REPO, "kit", "fonts"), join(dir, "assets", "memes", "fonts"), { recursive: true });
 const music = musicBed(dir, cfg.music, timing, moods, dropsIn(bodies));
 let sfx = null;
-try { sfx = sfxTrack({ dir, cfg, timing, sections: bodies, script }); } catch (e) { die(`sound effects: ${e.message}`); }
+try { sfx = sfxTrack({ dir, cfg, timing, sections: bodies, script, moods }); } catch (e) { die(`sound effects: ${e.message}`); }
 const html = readFileSync(join(REPO, "kit", "shell.html"), "utf8")
   .replace("{{music}}", music ? `<audio id="music" src="assets/music.wav" data-start="0" data-duration="${timing.total}" data-track-index="31" data-volume="1"></audio>` : "")
   .replace("{{sfx}}", sfx ? `<audio id="sfx" src="assets/sfx.wav" data-start="0" data-duration="${timing.total}" data-track-index="32" data-volume="1"></audio>` : "")

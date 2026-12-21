@@ -201,7 +201,9 @@ const sfxRecord = existsSync(join(dir, "assets", "sfx.json")) ? JSON.parse(readF
 out.push("## Sound effects", "");
 if (sfxRecord.events.length) {
   const perMin = round(sfxRecord.events.length / (timing.total / 60));
-  out.push(`${sfxRecord.events.length} sounds in ${timing.total} s (${perMin} a minute), set ${sfxRecord.under} dB under the voice (${sfxRecord.reference} LUFS), pitched sounds in ${sfxRecord.tonic}${sfxRecord.key ? `, the bed's key (${sfxRecord.key.heard})` : ""}. \`at\` is where the sound lands; "audible" is the span in which it is within 20 dB of its own peak. The build refuses a run of one sound and any sound audible over a sentence's first word, so those cannot appear here; what is left to judge is whether each sound marks a thing moving, landing or arriving, whether it is felt rather than heard, and whether it lands with the picture.`, "");
+  const beds = sfxRecord.beds ?? [];
+  const pitch = beds.length > 1 ? `pitched sounds in the key of the bed under each one (${beds.map((b) => `${b.heard} from ${round(b.start)} s`).join(", ")})` : `pitched sounds in ${sfxRecord.tonic}${sfxRecord.key ? `, the bed's key (${sfxRecord.key.heard})` : ""}`;
+  out.push(`${sfxRecord.events.length} sounds in ${timing.total} s (${perMin} a minute), set ${sfxRecord.under} dB under the voice (${sfxRecord.reference} LUFS), ${pitch}.\`at\` is where the sound lands; "audible" is the span in which it is within 20 dB of its own peak. The build refuses a run of one sound and any sound audible over a sentence's first word, so those cannot appear here; what is left to judge is whether each sound marks a thing moving, landing or arriving, whether it is felt rather than heard, and whether it lands with the picture.`, "");
   out.push(md(soundRows(sfxRecord, timing), ["at (s)", "scene", "sound", "on", "being said", "level", "audible", "flag"]), "");
 } else {
   out.push("This video has no sound effects.", "");

@@ -408,8 +408,8 @@ no Python. **Two refusals**, both Lino's: a run (3 of one sound within 1.25 s: a
 2026-10-24) and any sound audible (within 20 dB of its own peak) from 0.05 s before to 0.45 s after a sentence's first word
 (read as a glitch in the voice, 2026-10-26). A refusal names how far to move the sound. **Level** is relative and measured
 (K-weighted 400 ms momentary loudness, checked against ffmpeg's ebur128 in a test): `under` dB, 14 by default, below the voice's
-integrated loudness, plus the kit's and the call's gain. Pitched sounds take the key of the bed (Krumhansl-Kessler over its
-chroma) or `sfx.tonic`. A sound's `anchor` is `peak` (a swish swells to its cue) or `start` (a trombone begins at it).
+integrated loudness, plus the kit's and the call's gain. Pitched sounds take the key of the bed playing under them (Krumhansl-Kessler
+over its chroma): in a mood video each act's own bed, measured from that track's file, never the last act's (#264), or `sfx.tonic`. A sound's `anchor` is `peak` (a swish swells to its cue) or `start` (a trombone begins at it).
 **Why not.** A browser to read `sfx()` times (heavy, absent in CI, a second copy of the timing); sound files only (licences,
 cannot be tuned); a limit of N sounds a minute (a count cannot tell a landing from a list). **Alternatives kept open.** Sounds on
 the first word are allowed by nothing; a person who disagrees turns sound off or edits the kit.
