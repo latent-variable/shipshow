@@ -210,7 +210,8 @@ const html = readFileSync(join(REPO, "kit", "shell.html"), "utf8")
   .replace("{{kit}}", () => readFileSync(join(REPO, "kit", "kit.js"), "utf8").trimEnd())
   .replace("{{script}}", () => script);
 writeFileSync(join(dir, "index.html"), html);
-writeFileSync(join(dir, "meta.json"), JSON.stringify({ id: basename(dir), name: cfg.title }, null, 2) + "\n");
+// the theme is recorded so a later change of video.json "theme" is seen as a stale page (pageProblem, #263)
+writeFileSync(join(dir, "meta.json"), JSON.stringify({ id: basename(dir), name: cfg.title, theme: cfg.theme }, null, 2) + "\n");
 
 // GSAP from this repo's own install, so a render needs no network.
 const gsap = join(REPO, "node_modules", "gsap", "dist", "gsap.min.js");

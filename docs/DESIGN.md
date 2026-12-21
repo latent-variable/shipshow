@@ -1016,7 +1016,7 @@ from `review/credits.txt`, and `thumbnail.html` rendered at 1280 by 720 in the s
 `chromePath`). It stops before writing on what YouTube refuses (a title over 100 characters, a description over 5000, `<` or `>`)
 or silently ignores (a configured chapter list must start at 0:00, number at least three, and each last at least ten seconds; no
 configured chapters is valid and adds no chapter markers), and on a render older than
-the timing. It copies; it never moves or deletes. **Why.** The owner, ready to publish never-about-the-code on his channel: "the
+the timing, and on a page built with another theme than `video.json` asks for now (`build` records the theme in `meta.json`; a page with none recorded is refused, #263): a theme's CSS can be older than the page, so its mtime alone cannot see the change. It copies; it never moves or deletes. **Why.** The owner, ready to publish never-about-the-code on his channel: "the
 same thing that we do for the product videos: a dedicated thumbnail and a dedicated title, descriptions, all the other stuff",
 and that every lesson feed back into ShipShow so the next video starts from it. **Costs.** The description is written by the
 builder in the owner's voice and judged by a fresh critic, not generated; a thumbnail is a page the builder designs per video.
