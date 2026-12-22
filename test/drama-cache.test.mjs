@@ -61,7 +61,7 @@ test("a Drama model override gets a distinct cache key while the default key sta
   assert.equal(run(a).status, 0);
   const defaultKey = readFileSync(join(a, "assets", "voice", "01-intro-r01.key"), "utf8");
   const voice = `mine@${createHash("sha256").update(readFileSync(join(local, "voices", "mine.wav"))).update("The words in the clip.").digest("hex").slice(0, 16)}`;
-  assert.equal(defaultKey, JSON.stringify({ engine: "drama", text: "One line.", say: "One line.", voice, speed: 1.25, model: DRAMA.revision, take: "line+stretch", rules: 7, check: CHECK_VERSION, hearback: false, ref: "given" }), "the default key carries the take-ranking rules' version (rules: 7) and its hear-back mode");
+  assert.equal(defaultKey, JSON.stringify({ engine: "drama", text: "One line.", say: "One line.", voice, speed: 1.25, model: DRAMA.revision, take: "line+stretch", rules: 7, check: CHECK_VERSION, ref: "given", hearback: false }), "the default key carries the take-ranking rules' version (rules: 7) and its hear-back mode");
 
   const b = checkout(a);
   const custom = run(b, "/models/custom-drama");
@@ -84,6 +84,8 @@ test("Drama re-voices cached no-hear-back takes when hear-back is enabled", () =
   assert.equal(heard.status, 0, heard.stderr);
   const secondKey = readFileSync(join(dir, "assets", "voice", "01-intro-r01.key"), "utf8");
   const calls = readFileSync(join(dir, "assets", "calls.log"), "utf8").trim().split("\n").map((line) => JSON.parse(line));
-  assert.notEqual(secondKey, firstKey, "hear-back selection is part of the Drama take identity");
+  assert.equal(JSON.parse(firstKey).hearback, false, "a take made without hear-back says so");
+  const { hearback, ...asBefore } = JSON.parse(firstKey);
+  assert.equal(secondKey, JSON.stringify(asBefore), "a heard take keeps the key it always had, so approved takes are not voiced again");
   assert.deepEqual(calls.map((call) => call.hearback), [false, true], "enabling hear-back runs Drama again so its retries and word times are produced");
 });

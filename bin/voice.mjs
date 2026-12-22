@@ -84,8 +84,9 @@ const plan = scenes(dir).map((s) => {
       const wav = join(vdir, RUNS ? `${s.id}-r${String(n + 1).padStart(2, "0")}.wav` : `${s.id}-${String(idx[0] + 1).padStart(2, "0")}.wav`);
       // A Kokoro take's key is unchanged from before omnivoice existed, so its takes stay valid.
       const key = JSON.stringify(drama
-        // the model's revision, the clip and its words, and the line as told (directions in): a changed direction voices the line again
-        ? { engine: "drama", text, say: told, voice: cfg.omni.identity, speed: cfg.speed, model: DRAMA.revision, take: "line+stretch", rules: DRAMA_RULES, check: CHECK_VERSION, hearback: hear, ref: cfg.omni.text ? "given" : "heard", ...(cfg.dramaModel ? { modelPath: cfg.dramaModel } : {}) }
+        // the model's revision, the clip and its words, and the line as told (directions in): a changed direction voices the line again;
+        // a take made without hear-back says so, and one made with it keeps the key it always had, so approved takes stay valid
+        ? { engine: "drama", text, say: told, voice: cfg.omni.identity, speed: cfg.speed, model: DRAMA.revision, take: "line+stretch", rules: DRAMA_RULES, check: CHECK_VERSION, ref: cfg.omni.text ? "given" : "heard", ...(cfg.dramaModel ? { modelPath: cfg.dramaModel } : {}), ...(hear ? {} : { hearback: false }) }
         : omni
         // check: the rules a take is cut, retaken and levelled by (voicecheck.py VERSION); ref: whether
         // the voice's reference has a transcript, given or heard back, which clones it better; a run's

@@ -1552,8 +1552,8 @@ is moved, and nothing deleted (an entry is overwritten when its bytes differ). *
 in the worktree, which `worktree.sh --remove` trashes after a merge: the next edit to kakeya-every-dimension re-voiced 50 Drama 3
 runs (about 40 minutes) and the new takes sounded unlike the approved cut (#131); weight-space paid about 17 minutes twice (#157).
 The key already holds what identifies a take per engine (`bin/voice.mjs`: text, voice bytes or built-in `voicesRevision`,
-speed, and for Drama and OmniVoice `CHECK_VERSION`; the Drama key includes its hear-back selection because it controls
-whether Drama retries takes and writes word times, plus its model revision `DRAMA.revision` and `DRAMA_RULES`, adding the configured `dramaModel` path only when an override is selected so default-model keys keep their
+speed, and for Drama and OmniVoice `CHECK_VERSION`; the Drama key includes its model revision `DRAMA.revision` and `DRAMA_RULES`, marks a take made without hear-back
+(`hearback: false`: no retries, no word times) so it is voiced again once hear-back is on, and leaves a heard take's key as it always was, adding the configured `dramaModel` path only when an override is selected so default-model keys keep their
 existing bytes. The path is the override's identity: use a new folder for new weights and do not replace an override in place,
 because its weights are not hashed. The OmniVoice key omits the model `revision` configured in `bin/omnivoice-voices.json` and the Kokoro
 key holds only `say`, `voice` and `speed`), so it is the address. **Consequences.** A take is found by its key, never its file name, so inserting a sentence
