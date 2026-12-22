@@ -1,10 +1,10 @@
-// Review packet helpers and generated packet behavior (D101).
+// Pieces of bin/review.mjs that are pure enough to test without Chrome (D101).
 import assert from "node:assert/strict";
-import { spawnSync } from "node:child_process";
-import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
+import { memeAlsoIn, memesUsed } from "../bin/meme.mjs";
 import { REPO, round } from "../bin/lib.mjs";
 import { moodRows, moodSchedule } from "../bin/moods.mjs";
 import { duplicateStills, moveAside } from "../bin/measure.mjs";
@@ -84,28 +84,16 @@ test("shotsIn names each screenshot's capture file from its picture", () => {
   assert.equal(shotsIn(html)[0].key, "abc123");
 });
 
-test("the review packet lists other videos that used an animated meme template", () => {
-  const root = mkdtempSync(join(tmpdir(), "shipshow-packet-memes-"));
-  const dir = join(root, "current");
-  cpSync(join(REPO, "template"), dir, { recursive: true });
-  writeFileSync(join(dir, "timing.json"), JSON.stringify({
-    total: 6, scenes: [{ id: "01-intro", start: 0, duration: 6, sentences: [{ text: "Everyone thinks so.", start: 0.5, duration: 4 }] }],
-  }));
-  writeFileSync(join(dir, "scenes.html"), '<section data-scene="01-intro"><figure class="ss-meme" data-meme="relay"><span>First</span><span>Second</span></figure></section>');
-
-  const others = join(root, "channel", "videos");
-  for (const name of ["other-a", "other-b"]) {
-    const video = join(others, name);
-    mkdirSync(video, { recursive: true });
-    writeFileSync(join(video, "scenes.html"), '<section><figure data-meme="relay"></figure></section>');
+test("the packet's also-in column finds an animated template by its id and a clip by its URL", () => {
+  const root = mkdtempSync(join(tmpdir(), "shipshow-memes-used-"));
+  const clip = "https://x.test/cat.gif";
+  for (const [name, html] of [["me", 'data-meme="relay"'], ["other-a", 'data-meme="relay"'], ["other-b", `data-meme="relay" data-clip="${clip}"`]]) {
+    mkdirSync(join(root, "videos", name), { recursive: true });
+    writeFileSync(join(root, "videos", name, "scenes.html"), `<figure ${html}></figure>`);
   }
-  const env = { ...process.env, SHIPSHOW_MEMES_CACHE: join(root, "meme-cache"), SHIPSHOW_MEMEGEN_FILES: join(REPO, "test", "fixtures", "memegen"), SHIPSHOW_VIDEOS: others };
-  const build = spawnSync(process.execPath, [join(REPO, "bin", "build.mjs"), dir], { env, encoding: "utf8" });
-  assert.equal(build.status, 0, build.stderr);
-  const review = spawnSync(process.execPath, [join(REPO, "bin", "review.mjs"), dir], { env, encoding: "utf8" });
-  assert.equal(review.status, 0, `${review.stderr}\n${review.stdout}`);
-  const row = readFileSync(join(dir, "review", "packet.md"), "utf8").split("\n").find((line) => line.startsWith("| `relay` |"));
-  assert.ok(row, "the animated template has a Memes row");
-  assert.match(row, /other-a/);
-  assert.match(row, /other-b/);
+  const used = memesUsed(root);
+  // an animated template carries its own id and the clip the build fetched, which no scenes.html names
+  assert.equal(memeAlsoIn({ id: "relay", clip: "https://files.test/templates/relay/default.gif" }, used, "me"), "other-a, other-b");
+  assert.equal(memeAlsoIn({ id: "clip", clip }, used, "me"), "other-b");
+  assert.equal(memeAlsoIn({ id: "drake" }, used, "me"), "");
 });

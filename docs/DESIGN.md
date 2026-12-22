@@ -1052,7 +1052,7 @@ both name the videos that reused them.
 "cracking"), an under-sold hook, checking and solving never compared in the same terms, an exponent chart he could not read,
 memes shown for two seconds as afterthoughts, and the same few templates across his videos. **Costs.** A longer video (the
 fifth cut is 17.4 minutes); a scan of every video's scenes.html on each search and packet. **Tested** by tests on
-`memesUsed` and a packet generated from a synthetic animated-template reuse, and by the fifth cut's round (accuracy, clarity, engagement), whose findings were fixed.
+`memesUsed` and `memeAlsoIn`, and by the fifth cut's round (accuracy, clarity, engagement), whose findings were fixed.
 
 ### D71. A new act's music hands off instead of crossfading (2026-10-28)
 **Decision.** Where a mood changes the music, the old bed fades out from the act's last word (no earlier than 4 s and no later than
