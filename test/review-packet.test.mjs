@@ -4,6 +4,7 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, writeFil
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
+import { memeAlsoIn, memesUsed } from "../bin/meme.mjs";
 import { REPO, round } from "../bin/lib.mjs";
 import { moodRows, moodSchedule } from "../bin/moods.mjs";
 import { duplicateStills, moveAside } from "../bin/measure.mjs";
@@ -81,4 +82,18 @@ test("moveAside moves a folder under a stamp, never overwrites one, and does not
 test("shotsIn names each screenshot's capture file from its picture", () => {
   const html = '<figure data-shot="https://x.test/a" class="ss-shot" data-shot-url="https://x.test/a" data-shot-taken="2026-11-01" data-shot-marked="yes" data-find="hi"><div><img src="assets/shots/abc123.png" /></div></figure>';
   assert.equal(shotsIn(html)[0].key, "abc123");
+});
+
+test("the packet's also-in column finds an animated template by its id and a clip by its URL", () => {
+  const root = mkdtempSync(join(tmpdir(), "shipshow-memes-used-"));
+  const clip = "https://x.test/cat.gif";
+  for (const [name, html] of [["me", 'data-meme="relay"'], ["other-a", 'data-meme="relay"'], ["other-b", `data-meme="relay" data-clip="${clip}"`]]) {
+    mkdirSync(join(root, "videos", name), { recursive: true });
+    writeFileSync(join(root, "videos", name, "scenes.html"), `<figure ${html}></figure>`);
+  }
+  const used = memesUsed(root);
+  // an animated template carries its own id and the clip the build fetched, which no scenes.html names
+  assert.equal(memeAlsoIn({ id: "relay", clip: "https://files.test/templates/relay/default.gif" }, used, "me"), "other-a, other-b");
+  assert.equal(memeAlsoIn({ id: "clip", clip }, used, "me"), "other-b");
+  assert.equal(memeAlsoIn({ id: "drake" }, used, "me"), "");
 });
