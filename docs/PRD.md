@@ -5,7 +5,7 @@ in the same change (`AGENTS.md`, *Docs that stay current*). How it is built and 
 [DESIGN.md](DESIGN.md). Dates are absolute. Status is one of **done**, **in progress**,
 **planned**, **open**.
 
-Last reviewed: 2026-12-16 (N7: Drama model override cache identity; N9: 78 pipeline tests; F70: the outsider critic, D116; F57: Test & Compare thumbnails and titles, D115; N7 done: generated pictures cached across worktrees, D112; F31 re-statused once docs/PLAN.md was retired; F23 names the stadium theme, D109; D110 the viewer the title draws; N9 names CI's security job).
+Last reviewed: 2026-12-22 (F58 and D70: the packet matches meme template IDs and clip URLs when listing reused memes).
 
 ## Problem
 

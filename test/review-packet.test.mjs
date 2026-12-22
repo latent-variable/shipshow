@@ -1,6 +1,7 @@
-// Pieces of bin/review.mjs that are pure enough to test without Chrome (D101).
+// Review packet helpers and generated packet behavior (D101).
 import assert from "node:assert/strict";
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { spawnSync } from "node:child_process";
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
@@ -81,4 +82,30 @@ test("moveAside moves a folder under a stamp, never overwrites one, and does not
 test("shotsIn names each screenshot's capture file from its picture", () => {
   const html = '<figure data-shot="https://x.test/a" class="ss-shot" data-shot-url="https://x.test/a" data-shot-taken="2026-11-01" data-shot-marked="yes" data-find="hi"><div><img src="assets/shots/abc123.png" /></div></figure>';
   assert.equal(shotsIn(html)[0].key, "abc123");
+});
+
+test("the review packet lists other videos that used an animated meme template", () => {
+  const root = mkdtempSync(join(tmpdir(), "shipshow-packet-memes-"));
+  const dir = join(root, "current");
+  cpSync(join(REPO, "template"), dir, { recursive: true });
+  writeFileSync(join(dir, "timing.json"), JSON.stringify({
+    total: 6, scenes: [{ id: "01-intro", start: 0, duration: 6, sentences: [{ text: "Everyone thinks so.", start: 0.5, duration: 4 }] }],
+  }));
+  writeFileSync(join(dir, "scenes.html"), '<section data-scene="01-intro"><figure class="ss-meme" data-meme="relay"><span>First</span><span>Second</span></figure></section>');
+
+  const others = join(root, "channel", "videos");
+  for (const name of ["other-a", "other-b"]) {
+    const video = join(others, name);
+    mkdirSync(video, { recursive: true });
+    writeFileSync(join(video, "scenes.html"), '<section><figure data-meme="relay"></figure></section>');
+  }
+  const env = { ...process.env, SHIPSHOW_MEMES_CACHE: join(root, "meme-cache"), SHIPSHOW_MEMEGEN_FILES: join(REPO, "test", "fixtures", "memegen"), SHIPSHOW_VIDEOS: others };
+  const build = spawnSync(process.execPath, [join(REPO, "bin", "build.mjs"), dir], { env, encoding: "utf8" });
+  assert.equal(build.status, 0, build.stderr);
+  const review = spawnSync(process.execPath, [join(REPO, "bin", "review.mjs"), dir], { env, encoding: "utf8" });
+  assert.equal(review.status, 0, `${review.stderr}\n${review.stdout}`);
+  const row = readFileSync(join(dir, "review", "packet.md"), "utf8").split("\n").find((line) => line.startsWith("| `relay` |"));
+  assert.ok(row, "the animated template has a Memes row");
+  assert.match(row, /other-a/);
+  assert.match(row, /other-b/);
 });
