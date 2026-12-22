@@ -1046,11 +1046,13 @@ MLX module now has the cache calls) and by the memory each take prints on the ne
 the result lands, and every mechanism gets numbers and an animation of why (`explain-concept`); a meme compresses one idea, a
 recap meme is held and walked through, and `memesUsed` in `bin/meme.mjs` tells `npm run memes` and the packet's *Memes* table
 ("also in") which other videos used a template or clip, so a repeat is visible and `critic-engagement` can call it.
+The packet matches both a meme's template ID and its clip URL against `scenes.html`, so animated templates and `data-clip` figures
+both name the videos that reused them.
 **Why.** The owner's notes on eth-is-false's fourth cut: cringe lines ("a very rude title", "a heist in three moves",
 "cracking"), an under-sold hook, checking and solving never compared in the same terms, an exponent chart he could not read,
 memes shown for two seconds as afterthoughts, and the same few templates across his videos. **Costs.** A longer video (the
-fifth cut is 17.4 minutes); a scan of every video's scenes.html on each search and packet. **Tested** by a unit test on
-`memesUsed`, and by the fifth cut's round (accuracy, clarity, engagement), whose findings were fixed.
+fifth cut is 17.4 minutes); a scan of every video's scenes.html on each search and packet. **Tested** by unit tests on
+`memesUsed` and the packet's reuse lookup, and by the fifth cut's round (accuracy, clarity, engagement), whose findings were fixed.
 
 ### D71. A new act's music hands off instead of crossfading (2026-10-28)
 **Decision.** Where a mood changes the music, the old bed fades out from the act's last word (no earlier than 4 s and no later than

@@ -468,6 +468,12 @@ export function memesUsed(root = REPO) {
   return used;
 }
 
+/** Other videos that use this meme: animated template IDs and clip URLs both come from scenes.html. */
+export function memeAlsoIn(meme, used, current) {
+  return [...new Set([...(used.get(meme.id) || []), ...(used.get(meme.clip) || [])])]
+    .filter((video) => video !== current).join(", ") || "";
+}
+
 // ---- the catalog ----
 
 /** The catalog list, from the cache unless `refresh` (or there is none yet). */

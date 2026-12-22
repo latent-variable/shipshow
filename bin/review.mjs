@@ -9,7 +9,7 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, writeFile
 import { basename, join } from "node:path";
 import { createHash } from "node:crypto";
 import { BASE_SPM, BASE_WPM, HF, config, die, localDir, reviewPlan, round, run, syllables, videoDir, recordStep } from "./lib.mjs";
-import { memesIn, memesUsed } from "./meme.mjs";
+import { memeAlsoIn, memesIn, memesUsed } from "./meme.mjs";
 import { creditLines, portraitsIn } from "./portrait.mjs";
 import { footageIn } from "./footage.mjs";
 import { cacheDir as shotCacheDir, shotsIn } from "./shot.mjs";
@@ -135,8 +135,7 @@ const memes = memesIn(html);
 if (memes.length) {
   out.push("## Memes", "", "Each meme is a third-party picture, fetched at build: a memegen template, or a clip (GIF, MP4 or WebM) the figure names. Credit it in `sources.md` (template and source), and judge that its text is short and readable (`critic-visuals`). An animated one is a video the build made, starting at its cue and looping to the end of its scene.", "");
   const used = memesUsed(), me = basename(dir);
-  const others = (x) => [...(used.get(x.clip ?? x.id) || [])].filter((v) => v !== me).join(", ") || "";
-  out.push(md(memes.map((x) => [`\`${x.id}\``, x.clip ? "animated" : "still", x.name, x.clip && x.clip !== x.source ? `${x.source} (clip: ${x.clip})` : x.source, x.lines.map((l) => l || "(blank)").join(" / "), others(x)]), ["template", "kind", "name", "source", "lines", "also in"]), "");
+  out.push(md(memes.map((x) => [`\`${x.id}\``, x.clip ? "animated" : "still", x.name, x.clip && x.clip !== x.source ? `${x.source} (clip: ${x.clip})` : x.source, x.lines.map((l) => l || "(blank)").join(" / "), memeAlsoIn(x, used, me)]), ["template", "kind", "name", "source", "lines", "also in"]), "");
 }
 const footage = footageIn(html);
 if (footage.length) {

@@ -11,7 +11,7 @@ import { join } from "node:path";
 import { test } from "node:test";
 import { promisify } from "node:util";
 import { REPO } from "../bin/lib.mjs";
-import { boxPlacement, boxSpan, cropRect, gifFrames, imageSize, memesIn, memesUsed, parseConfig, parseCrop, search } from "../bin/meme.mjs";
+import { boxPlacement, boxSpan, cropRect, gifFrames, imageSize, memeAlsoIn, memesIn, memesUsed, parseConfig, parseCrop, search } from "../bin/meme.mjs";
 
 const FIX = join(REPO, "test", "fixtures", "memegen");
 const tiny = readFileSync(join(FIX, "templates", "tiny", "config.yml"), "utf8");
@@ -364,6 +364,29 @@ test("memesUsed says which videos already use a template or a clip, across video
     assert.deepEqual([...used.get("gru")], ["c"], "a video about another code base counts too");
     assert.equal(used.get("pooh"), undefined);
   } finally { if (prev !== undefined) process.env.SHIPSHOW_LOCAL = prev; }
+});
+
+test("the packet's also-in lookup finds animated templates by ID and clips by URL", () => {
+  const root = mkdtempSync(join(tmpdir(), "kx-packet-memes-"));
+  const put = (name, html) => {
+    const dir = join(root, "videos", name);
+    mkdirSync(dir, { recursive: true });
+    writeFileSync(join(dir, "scenes.html"), html);
+  };
+  const clip = "https://i.imgflip.com/x.mp4";
+  put("a", `<figure data-meme="rollsafe"></figure><figure data-clip="${clip}"></figure><figure data-meme="drake"></figure>`);
+  put("b", '<figure data-meme="rollsafe"></figure><figure data-meme="drake"></figure>');
+  put("current", `<figure data-meme="rollsafe"></figure><figure data-clip="${clip}"></figure><figure data-meme="drake"></figure>`);
+  const previous = process.env.SHIPSHOW_LOCAL;
+  process.env.SHIPSHOW_LOCAL = join(root, "local");
+  try {
+    const used = memesUsed(root);
+    const rows = memesIn(`<figure data-meme="rollsafe" data-meme-name="Roll Safe" data-meme-source="https://example.test/rollsafe" data-meme-clip="https://raw.example.test/rollsafe/default.gif"><span class="ss-meme-line">Sure</span></figure><figure data-meme="clip" data-meme-name="x" data-meme-source="${clip}" data-meme-clip="${clip}"><span class="ss-meme-line">Sure</span></figure><figure data-meme="drake" data-meme-name="Drake" data-meme-source="https://example.test/drake"><span class="ss-meme-line">No</span></figure>`);
+    assert.deepEqual(rows.map((row) => memeAlsoIn(row, used, "current")), ["a, b", "a", "a, b"]);
+  } finally {
+    if (previous === undefined) delete process.env.SHIPSHOW_LOCAL;
+    else process.env.SHIPSHOW_LOCAL = previous;
+  }
 });
 
 test("a moving meme inside a cued wrap starts its clip on the wrap's cue, not its scene's start (D99)", async () => {
