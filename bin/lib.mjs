@@ -67,7 +67,7 @@ export function videoDir(arg) {
   return dir;
 }
 
-/** Why the built page (index.html) is not the one the scene inputs describe, or null. A build that refuses (a cue, a scene) leaves the last good page on disk, so render and package must not take that page for this video's (#259). `settings: false` leaves out video.json and local/config.json: package reads the title, tags and description from them itself, and those are edited after the render. */
+/** Why the built page (index.html) is not the one the scene inputs describe, or null. A build that refuses (a cue, a scene) leaves the last good page on disk, so render and package must not take that page for this video's (#259). Package allows YouTube metadata edits after render but compares the render settings snapshot written by build. */
 export function pageProblem(dir, { settings = true } = {}) {
   const page = join(dir, "index.html");
   if (!existsSync(page)) return "no index.html yet: node bin/build.mjs first";
@@ -82,9 +82,17 @@ export function pageProblem(dir, { settings = true } = {}) {
   // an existing theme can predate the page, so its mtime says nothing: compare the theme the page was built with (build.mjs meta.json).
   // A page with no recorded theme (built before this check) is unknown, so it is refused too (#263).
   const meta = join(dir, "meta.json");
-  const builtWith = existsSync(meta) ? JSON.parse(readFileSync(meta, "utf8")).theme : undefined;
+  const recorded = existsSync(meta) ? JSON.parse(readFileSync(meta, "utf8")) : {};
+  const builtWith = recorded.theme;
   const wanted = config(dir).theme;
-  return builtWith === wanted ? null : `the page was built with theme ${builtWith ?? "(not recorded)"} but video.json asks for ${wanted}, so the page is out of date: node bin/build.mjs first`;
+  if (builtWith !== wanted) return `the page was built with theme ${builtWith ?? "(not recorded)"} but video.json asks for ${wanted}, so the page is out of date: node bin/build.mjs first`;
+  if (!settings) {
+    if (!recorded.renderSettings) return "the render settings were not recorded when index.html was built, so the render cannot be verified: node bin/build.mjs and npm run render first";
+    if (JSON.stringify(ordered(recorded.renderSettings)) !== JSON.stringify(ordered(renderSettings(dir)))) {
+      return "render-affecting settings changed after index.html was built, so the render is out of date: node bin/build.mjs and npm run render first";
+    }
+  }
+  return null;
 }
 
 // Speed is a multiplier on ShipShow's base pace, not Kokoro's own: at speed 1 Kokoro runs at
@@ -139,6 +147,19 @@ export function localConfig() {
   const p = join(localDir(), "config.json");
   return existsSync(p) ? JSON.parse(readFileSync(p, "utf8")) : {};
 }
+
+/** Settings that affect the built page or rendered video; YouTube metadata is read at package time and may change after render. */
+export function renderSettings(dir) {
+  const own = JSON.parse(readFileSync(join(dir, "video.json"), "utf8"));
+  const without = (settings, excluded) => Object.fromEntries(Object.entries(settings).filter(([key]) => !excluded.includes(key)));
+  return {
+    video: without(own, ["youtube", "builtBy", "importance", "importance_reason", "shows_code", "audience", "review"]),
+    local: without(localConfig(), ["youtube", "review"]),
+  };
+}
+
+const ordered = (value) => Array.isArray(value) ? value.map(ordered)
+  : value && typeof value === "object" ? Object.fromEntries(Object.keys(value).sort().map((key) => [key, ordered(value[key])])) : value;
 
 /** A theme's folder: a client's own in local/themes/ first, then the shared themes/. */
 export function themeDir(name) {

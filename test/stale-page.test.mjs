@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { mkdirSync, mkdtempSync, readdirSync, utimesSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, readdirSync, utimesSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
@@ -21,7 +21,7 @@ function video(times, theme = readdirSync(join(REPO, "themes"))[0], builtWith = 
     "timing.json": JSON.stringify({ total: 5, scenes: [] }),
     "script/01-intro.txt": "Hello.",
     "index.html": "<html></html>",
-    "meta.json": JSON.stringify({ id: "stale-video", name: "Stale", theme: builtWith }),
+    "meta.json": JSON.stringify({ id: "stale-video", name: "Stale", theme: builtWith, renderSettings: { video: { title: "Stale", theme }, local: {} } }),
   };
   for (const [f, body] of Object.entries(files)) writeFileSync(join(dir, f), body);
   writeFileSync(join(out, "stale-video.mp4"), "mp4");
@@ -66,8 +66,28 @@ test("a YouTube title edited after the render is packaged without a new build or
   const now = Date.now() / 1000; // later than the checkout wrote the theme
   const { dir, out } = video({ "index.html": now + 10, "video.json": now + 30 });
   utimesSync(join(out, "stale-video.mp4"), now + 20, now + 20); // page, then render, then the title
+  const config = JSON.parse(readFileSync(join(dir, "video.json"), "utf8"));
+  config.youtube.title = "An updated title";
+  writeFileSync(join(dir, "video.json"), JSON.stringify(config));
+  utimesSync(join(dir, "video.json"), now + 30, now + 30);
   const r = pack(dir, out);
   assert.doesNotMatch(r.stderr, /out of date|render again/, "the title is read by package itself, so the page is not stale");
   // it got past the freshness checks to the next thing this bare fixture lacks
   assert.match(r.stderr, /no thumbnail\.html/);
+});
+
+test("package refuses when render-affecting video settings changed after the render", () => {
+  const now = Date.now() / 1000;
+  for (const setting of [{ flair: { ambient: "stars" } }, { loudness: -16 }]) {
+    const { dir, out } = video({ "index.html": now + 10, "video.json": now + 5 });
+    utimesSync(join(out, "stale-video.mp4"), now + 20, now + 20);
+    const config = JSON.parse(readFileSync(join(dir, "video.json"), "utf8"));
+    Object.assign(config, setting);
+    writeFileSync(join(dir, "video.json"), JSON.stringify(config));
+    utimesSync(join(dir, "video.json"), now + 30, now + 30);
+
+    const r = pack(dir, out);
+    assert.equal(r.status, 1, r.stdout + r.stderr);
+    assert.match(r.stderr, /render-affecting settings changed after index\.html was built/);
+  }
 });
