@@ -5,7 +5,7 @@ in the same change (`AGENTS.md`, *Docs that stay current*). How it is built and 
 [DESIGN.md](DESIGN.md). Dates are absolute. Status is one of **done**, **in progress**,
 **planned**, **open**.
 
-Last reviewed: 2026-12-22 (F58 and D70: the packet matches meme template IDs and clip URLs when listing reused memes).
+Last reviewed: 2026-12-23 (F57 and D118: packaging checks render settings and sound-kit inputs while allowing YouTube metadata edits).
 
 ## Problem
 

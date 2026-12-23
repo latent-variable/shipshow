@@ -88,8 +88,10 @@ export function pageProblem(dir, { settings = true } = {}) {
   if (builtWith !== wanted) return `the page was built with theme ${builtWith ?? "(not recorded)"} but video.json asks for ${wanted}, so the page is out of date: node bin/build.mjs first`;
   if (!settings) {
     if (!recorded.renderSettings) return "the render settings were not recorded when index.html was built, so the render cannot be verified: node bin/build.mjs and npm run render first";
-    if (JSON.stringify(ordered(recorded.renderSettings)) !== JSON.stringify(ordered(renderSettings(dir)))) {
-      return "render-affecting settings changed after index.html was built, so the render is out of date: node bin/build.mjs and npm run render first";
+    if (!Array.isArray(recorded.renderSettings.files)) return "the render input files were not recorded when index.html was built, so the render cannot be verified: node bin/build.mjs and npm run render first";
+    const current = renderSettings(dir, recorded.renderSettings.files.map(({ path }) => path));
+    if (JSON.stringify(ordered(recorded.renderSettings)) !== JSON.stringify(ordered(current))) {
+      return "render-affecting inputs changed after index.html was built, so the render is out of date: node bin/build.mjs and npm run render first";
     }
   }
   return null;
@@ -149,12 +151,13 @@ export function localConfig() {
 }
 
 /** Settings that affect the built page or rendered video; YouTube metadata is read at package time and may change after render. */
-export function renderSettings(dir) {
+export function renderSettings(dir, files = []) {
   const own = JSON.parse(readFileSync(join(dir, "video.json"), "utf8"));
   const without = (settings, excluded) => Object.fromEntries(Object.entries(settings).filter(([key]) => !excluded.includes(key)));
   return {
     video: without(own, ["youtube", "builtBy", "importance", "importance_reason", "shows_code", "audience", "review"]),
     local: without(localConfig(), ["youtube", "review"]),
+    files: [...new Set(files)].sort().map((path) => ({ path, hash: existsSync(path) ? createHash("sha256").update(readFileSync(path)).digest("hex") : null })),
   };
 }
 
