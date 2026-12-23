@@ -268,16 +268,23 @@ export function sfxSettings(value) {
  *  Returns {sounds, tonic, find(file)}: `find` looks for a sound file in the kit's folder, local/sfx/, the theme and the video. */
 export function loadKit(settings, dir, themeName) {
   const theme = themeName ? themeDir(themeName) : null;
-  const place = (name) => [
+  const places = (name) => [
     join(dir, name), join(REPO, name), join(localDir(), "sfx", name), join(localDir(), "sfx", `${name}.json`),
     join(localDir(), "sfx", name, "sfx.json"), join(localDir(), "themes", name, "sfx.json"), join(REPO, "themes", name, "sfx.json"),
-  ].find((p) => existsSync(p) && /\.json$/.test(p));
+  ];
   const files = [DEFAULT_KIT];
+  const inputs = new Set(files);
   if (settings.kit && settings.kit !== "default") {
-    const p = place(settings.kit);
+    const choices = places(settings.kit).filter((p) => /\.json$/.test(p));
+    choices.forEach((p) => inputs.add(p));
+    const p = choices.find(existsSync);
     if (!p) throw new Error(`no sound kit "${settings.kit}": a path, a name in local/sfx/ (<name>.json or <name>/sfx.json), or a theme with an sfx.json`);
     files.push(p);
-  } else if (theme && existsSync(join(theme, "sfx.json"))) files.push(join(theme, "sfx.json"));
+  } else if (theme) {
+    const p = join(theme, "sfx.json");
+    inputs.add(p);
+    if (existsSync(p)) files.push(p);
+  }
   const sounds = {}, roots = [];
   let tonic = "C";
   for (const f of files) {
@@ -288,11 +295,13 @@ export function loadKit(settings, dir, themeName) {
   }
   const search = [...roots, join(localDir(), "sfx"), theme, dir].filter(Boolean);
   const find = (file) => {
-    const p = search.map((r) => join(r, file)).find((q) => existsSync(q));
+    const choices = search.map((r) => join(r, file));
+    choices.forEach((p) => inputs.add(p));
+    const p = choices.find(existsSync);
     if (!p) throw new Error(`sound file "${file}" is in none of: ${search.join(", ")}`);
     return p;
   };
-  return { sounds, tonic, find };
+  return { sounds, tonic, find, get inputs() { return [...inputs]; } };
 }
 
 // ---------------------------------------------------------------- the rules
@@ -465,5 +474,5 @@ export function sfxTrack({ dir, cfg, timing, sections, script, moods = [] }) {
   }
   writeWav(join(dir, "assets", "sfx.wav"), { rate: RATE, channels: 2, samples });
   writeFileSync(record, JSON.stringify({ reference, under: settings.under, tonic, key: beds[0] ?? null, beds, levels, events }, null, 2) + "\n");
-  return { events, levels, reference, tonic };
+  return { events, levels, reference, tonic, inputs: kit.inputs };
 }
