@@ -101,7 +101,7 @@ the rule makes a stale number loud, not a stale claim, so read the docs you touc
 
 - Security gate: `npm run audit:deps && npm run audit:code` (both in CI as the `security` job). Fix a finding first; carry one only with its reason (`osv-scanner.toml`, or a `nosemgrep` / `gitleaks:allow` comment at the line).
 - When you add or rename a skill, list it in the skills table above and in the PRD.
-- How to write an entry, and what `npm test` and CI check: `docs/DESIGN.md`, *Keeping these files current*.
+- How to write an entry, and what `npm test` and CI check: `docs/DESIGN.md`, *Keeping these files current*. Editing `docs/PRD.md` sets its `Last reviewed` date to today in the same commit: `npm test` reads the date from git, so it passes before the commit and fails after it.
 - **Bump nothing by hand in `plugin.json`:** it has no `version`, so the commit SHA versions the plugin.
 
 
