@@ -22,7 +22,7 @@ import { footageScene } from "./footage.mjs";
 import { portraitScene } from "./portrait.mjs";
 import { shotScene } from "./shot.mjs";
 import { picturesCache, restorePictures, storePictures } from "./pictures.mjs";
-import { REPO, config, die, dropsIn, unbalancedTags, flairCss, musicBed, norm, round, seedFor, themeCss, videoDir, recordStep, missingLocalFiles } from "./lib.mjs";
+import { REPO, config, die, dropsIn, unbalancedTags, flairCss, musicBed, norm, round, seedFor, themeCss, videoDir, recordStep, missingLocalFiles, renderSettings } from "./lib.mjs";
 import { resolveMoods } from "./moods.mjs";
 import { sfxTrack } from "./sfx.mjs";
 import { escapeHtml as esc } from "./html.mjs";
@@ -211,7 +211,7 @@ const html = readFileSync(join(REPO, "kit", "shell.html"), "utf8")
   .replace("{{script}}", () => script);
 writeFileSync(join(dir, "index.html"), html);
 // the theme is recorded so a later change of video.json "theme" is seen as a stale page (pageProblem, #263)
-writeFileSync(join(dir, "meta.json"), JSON.stringify({ id: basename(dir), name: cfg.title, theme: cfg.theme }, null, 2) + "\n");
+writeFileSync(join(dir, "meta.json"), JSON.stringify({ id: basename(dir), name: cfg.title, theme: cfg.theme, renderSettings: renderSettings(dir, sfx?.inputs || []) }, null, 2) + "\n");
 
 // GSAP from this repo's own install, so a render needs no network.
 const gsap = join(REPO, "node_modules", "gsap", "dist", "gsap.min.js");

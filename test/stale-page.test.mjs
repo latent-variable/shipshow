@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { spawnSync } from "node:child_process";
-import { mkdirSync, mkdtempSync, readdirSync, utimesSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, utimesSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
@@ -21,7 +22,7 @@ function video(times, theme = readdirSync(join(REPO, "themes"))[0], builtWith = 
     "timing.json": JSON.stringify({ total: 5, scenes: [] }),
     "script/01-intro.txt": "Hello.",
     "index.html": "<html></html>",
-    "meta.json": JSON.stringify({ id: "stale-video", name: "Stale", theme: builtWith }),
+    "meta.json": JSON.stringify({ id: "stale-video", name: "Stale", theme: builtWith, renderSettings: { video: { title: "Stale", theme }, local: {}, files: [] } }),
   };
   for (const [f, body] of Object.entries(files)) writeFileSync(join(dir, f), body);
   writeFileSync(join(out, "stale-video.mp4"), "mp4");
@@ -31,9 +32,9 @@ function video(times, theme = readdirSync(join(REPO, "themes"))[0], builtWith = 
   return { dir, out };
 }
 
-function pack(dir, out) {
+function pack(dir, out, local = join(out, "..", "local")) {
   // SHIPSHOW_LOCAL points at an empty layer, so this machine's own local/config.json cannot stand in for the case under test
-  return spawnSync(process.execPath, [join(REPO, "bin", "package.mjs"), dir], { cwd: REPO, encoding: "utf8", env: { ...process.env, SHIPSHOW_OUT: out, SHIPSHOW_LOCAL: join(out, "..", "local") } });
+  return spawnSync(process.execPath, [join(REPO, "bin", "package.mjs"), dir], { cwd: REPO, encoding: "utf8", env: { ...process.env, SHIPSHOW_OUT: out, SHIPSHOW_LOCAL: local } });
 }
 
 test("package refuses a render of a page built before a scene was edited, even with the timing unchanged (#259)", () => {
@@ -66,8 +67,73 @@ test("a YouTube title edited after the render is packaged without a new build or
   const now = Date.now() / 1000; // later than the checkout wrote the theme
   const { dir, out } = video({ "index.html": now + 10, "video.json": now + 30 });
   utimesSync(join(out, "stale-video.mp4"), now + 20, now + 20); // page, then render, then the title
+  const config = JSON.parse(readFileSync(join(dir, "video.json"), "utf8"));
+  config.youtube.title = "An updated title";
+  writeFileSync(join(dir, "video.json"), JSON.stringify(config));
+  utimesSync(join(dir, "video.json"), now + 30, now + 30);
   const r = pack(dir, out);
   assert.doesNotMatch(r.stderr, /out of date|render again/, "the title is read by package itself, so the page is not stale");
   // it got past the freshness checks to the next thing this bare fixture lacks
   assert.match(r.stderr, /no thumbnail\.html/);
+});
+
+test("package refuses when render-affecting video settings changed after the render", () => {
+  const now = Date.now() / 1000;
+  for (const setting of [{ flair: { ambient: "stars" } }, { loudness: -16 }]) {
+    const { dir, out } = video({ "index.html": now + 10, "video.json": now + 5 });
+    utimesSync(join(out, "stale-video.mp4"), now + 20, now + 20);
+    const config = JSON.parse(readFileSync(join(dir, "video.json"), "utf8"));
+    Object.assign(config, setting);
+    writeFileSync(join(dir, "video.json"), JSON.stringify(config));
+    utimesSync(join(dir, "video.json"), now + 30, now + 30);
+
+    const r = pack(dir, out);
+    assert.equal(r.status, 1, r.stdout + r.stderr);
+    assert.match(r.stderr, /render-affecting inputs changed after index\.html was built/);
+  }
+});
+
+test("package refuses changed local config and missing render snapshots", () => {
+  const now = Date.now() / 1000;
+  const localCase = video({ "index.html": now + 10, "video.json": now + 5 });
+  utimesSync(join(localCase.out, "stale-video.mp4"), now + 20, now + 20);
+  const local = join(localCase.out, "local");
+  mkdirSync(local);
+  writeFileSync(join(local, "config.json"), JSON.stringify({ speed: 1.1 }));
+  const localResult = pack(localCase.dir, localCase.out, local);
+  assert.equal(localResult.status, 1, localResult.stdout + localResult.stderr);
+  assert.match(localResult.stderr, /render-affecting inputs changed after index\.html was built/);
+
+  const oldCase = video({ "index.html": now + 10, "video.json": now + 5 });
+  utimesSync(join(oldCase.out, "stale-video.mp4"), now + 20, now + 20);
+  writeFileSync(join(oldCase.dir, "meta.json"), JSON.stringify({ theme: readdirSync(join(REPO, "themes"))[0] }));
+  const oldResult = pack(oldCase.dir, oldCase.out);
+  assert.equal(oldResult.status, 1, oldResult.stdout + oldResult.stderr);
+  assert.match(oldResult.stderr, /render settings were not recorded/);
+});
+
+test("package refuses when a configured local sound kit changed after render", () => {
+  const now = Date.now() / 1000;
+  const { dir, out } = video({ "index.html": now + 10, "video.json": now + 5 });
+  utimesSync(join(out, "stale-video.mp4"), now + 20, now + 20);
+  const local = join(out, "local");
+  mkdirSync(join(local, "sfx"), { recursive: true });
+  const config = { sfx: { kit: "custom" } };
+  writeFileSync(join(local, "config.json"), JSON.stringify(config));
+  const kitFile = join(local, "sfx", "custom.json");
+  writeFileSync(kitFile, JSON.stringify({ tonic: "C", sounds: { ding: { voice: "ding" } } }));
+
+  const hash = (path) => existsSync(path) ? createHash("sha256").update(readFileSync(path)).digest("hex") : null;
+  const meta = JSON.parse(readFileSync(join(dir, "meta.json"), "utf8"));
+  meta.renderSettings = {
+    video: { title: "Stale", theme: readdirSync(join(REPO, "themes"))[0] },
+    local: config,
+    files: [join(REPO, "kit", "sfx.json"), kitFile].sort().map((path) => ({ path, hash: hash(path) })),
+  };
+  writeFileSync(join(dir, "meta.json"), JSON.stringify(meta));
+
+  writeFileSync(kitFile, JSON.stringify({ tonic: "D", sounds: { ding: { voice: "ding" } } }));
+  const r = pack(dir, out, local);
+  assert.equal(r.status, 1, r.stdout + r.stderr);
+  assert.match(r.stderr, /render-affecting inputs changed after index\.html was built/);
 });
