@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { spawnSync } from "node:child_process";
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, utimesSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, renameSync, utimesSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
@@ -19,7 +19,7 @@ function video(times, theme = readdirSync(join(REPO, "themes"))[0], builtWith = 
   const files = {
     "video.json": JSON.stringify({ title: "Stale", theme, youtube: { title: "A stale page", description: "Built, then edited." } }),
     "scenes.html": "<section data-scene=\"01-intro\"></section>",
-    "timing.json": JSON.stringify({ total: 5, scenes: [] }),
+    "timing.json": JSON.stringify({ total: 5, scenes: [{ id: "01-intro", start: 0, duration: 5, sentences: [] }] }),
     "script/01-intro.txt": "Hello.",
     "index.html": "<html></html>",
     "meta.json": JSON.stringify({ id: "stale-video", name: "Stale", theme: builtWith, renderSettings: { video: { title: "Stale", theme }, local: {}, files: [] } }),
@@ -43,6 +43,41 @@ test("package refuses a render of a page built before a scene was edited, even w
   const r = pack(dir, out);
   assert.equal(r.status, 1, r.stdout + r.stderr);
   assert.match(r.stderr, /not packaged: script\/01-intro\.txt changed after index\.html was built/);
+});
+
+test("package refuses a render when a script represented in timing.json was deleted (#270)", () => {
+  const { dir, out } = video({});
+  const retired = join(dir, "script", "02-retired.txt");
+  writeFileSync(retired, "This scene is in the built timing.\n");
+  const timing = join(dir, "timing.json");
+  writeFileSync(timing, JSON.stringify({ total: 5, scenes: [
+    { id: "01-intro", start: 0, duration: 2, sentences: [] },
+    { id: "02-retired", start: 2, duration: 3, sentences: [] },
+  ] }));
+  utimesSync(retired, 900, 900);
+  utimesSync(timing, 900, 900);
+  renameSync(retired, `${retired}.removed`);
+  const now = Date.now() / 1000;
+  utimesSync(join(dir, "index.html"), now + 10, now + 10);
+  utimesSync(join(out, "stale-video.mp4"), now + 20, now + 20);
+
+  const r = pack(dir, out);
+  assert.equal(r.status, 1, r.stdout + r.stderr);
+  assert.match(r.stderr, /script set does not match timing\.json \(script\/02-retired\.txt is missing\)/);
+});
+
+test("package refuses a render when a new script was never voiced (#270)", () => {
+  const { dir, out } = video({});
+  const added = join(dir, "script", "02-new.txt");
+  writeFileSync(added, "Written, never voiced.\n");
+  utimesSync(added, 900, 900);
+  const now = Date.now() / 1000;
+  utimesSync(join(dir, "index.html"), now + 10, now + 10);
+  utimesSync(join(out, "stale-video.mp4"), now + 20, now + 20);
+
+  const r = pack(dir, out);
+  assert.equal(r.status, 1, r.stdout + r.stderr);
+  assert.match(r.stderr, /script\/02-new\.txt is not in timing\.json/);
 });
 
 test("package refuses a render when the theme's CSS changed after the page was built (#259)", () => {

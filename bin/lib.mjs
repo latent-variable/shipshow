@@ -79,6 +79,15 @@ export function pageProblem(dir, { settings = true } = {}) {
   const inputs = [...(settings ? [join(dir, "video.json"), join(localDir(), "config.json")] : []), join(dir, "scenes.html"), join(dir, "timing.json"), ...scripts, theme];
   const newer = inputs.find((f) => existsSync(f) && statSync(f).mtimeMs > built);
   if (newer) return `${relative(dir, newer)} changed after index.html was built, so the page is out of date: node bin/build.mjs first`;
+  const timingFile = join(dir, "timing.json");
+  if (existsSync(timingFile)) {
+    const currentScenes = new Set(scripts.map((f) => basename(f, ".txt")));
+    const timedScenes = new Set(JSON.parse(readFileSync(timingFile, "utf8")).scenes.map((scene) => scene.id));
+    const missing = [...timedScenes].filter((id) => !currentScenes.has(id)).map((id) => `script/${id}.txt is missing`);
+    const unvoiced = [...currentScenes].filter((id) => !timedScenes.has(id)).map((id) => `script/${id}.txt is not in timing.json`);
+    const mismatch = [...missing, ...unvoiced];
+    if (mismatch.length) return `script set does not match timing.json (${mismatch.join(", ")}); run voice.mjs then build.mjs first`;
+  }
   // an existing theme can predate the page, so its mtime says nothing: compare the theme the page was built with (build.mjs meta.json).
   // A page with no recorded theme (built before this check) is unknown, so it is refused too (#263).
   const meta = join(dir, "meta.json");
