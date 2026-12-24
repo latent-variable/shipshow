@@ -400,7 +400,8 @@ tested range stays 1.0 to 1.3.
 ### D43. Sound effects are placed on cues, refuse two habits, and are set against the voice (2026-10-26)
 **Decision.** Ported in spirit from DAIS product-videos (`studio/sfx.py`), fitted to ShipShow, where every cued element's time
 (`data-at`) and every sentence's start are already known at build, so nothing is measured from a browser. `data-sfx="name"`
-on a cued element (offset, gain, step in `data-sfx-*`) or `sfx(name, time, {gain, step})` in the scene script; the script is
+on a cued element (offset, gain, step in `data-sfx-*`), including a top-level `.ss-frame` element with its scene-qualified cue,
+or `sfx(name, time, {gain, step})` in the scene script; script `cueAt("#id")` resolves cues in both scene and lifted frame markup. The script is
 read as text, with `cueAt`, `sceneStart` and `sceneEnd` evaluated in a sandbox, so CI needs no Chrome (kit.js defines the same
 helpers and a no-op `sfx` so the page still runs). `bin/sfx.mjs` writes `assets/sfx.wav` (stereo, 48 kHz, track 32, as the
 music bed) and `assets/sfx.json`. Synthesis is Node (`bin/sounds.mjs`), seeded, so a render repeats and CI tests it; there is
