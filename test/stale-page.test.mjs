@@ -5,7 +5,7 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, renameSy
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
-import { REPO } from "../bin/lib.mjs";
+import { REPO, renderSettings, themeCss } from "../bin/lib.mjs";
 
 // A finished video whose last build wrote index.html at t=1000 s, with its render made after that. Each input is then
 // dated by hand, so the test does not depend on how fast the checkout wrote the files. package.mjs is run as a script,
@@ -16,6 +16,8 @@ function video(times, theme = readdirSync(join(REPO, "themes"))[0], builtWith = 
   mkdirSync(join(dir, "script"), { recursive: true });
   const out = join(root, "out");
   mkdirSync(out);
+  const local = join(root, "local");
+  mkdirSync(local);
   const files = {
     "video.json": JSON.stringify({ title: "Stale", theme, youtube: { title: "A stale page", description: "Built, then edited." } }),
     "scenes.html": "<section data-scene=\"01-intro\"></section>",
@@ -25,6 +27,17 @@ function video(times, theme = readdirSync(join(REPO, "themes"))[0], builtWith = 
     "meta.json": JSON.stringify({ id: "stale-video", name: "Stale", theme: builtWith, renderSettings: { video: { title: "Stale", theme }, local: {}, files: [] } }),
   };
   for (const [f, body] of Object.entries(files)) writeFileSync(join(dir, f), body);
+  const previous = process.env.SHIPSHOW_LOCAL;
+  process.env.SHIPSHOW_LOCAL = local;
+  try {
+    themeCss(JSON.parse(readFileSync(join(dir, "video.json"), "utf8")).theme, dir);
+    const meta = JSON.parse(readFileSync(join(dir, "meta.json"), "utf8"));
+    meta.renderSettings = renderSettings(dir);
+    writeFileSync(join(dir, "meta.json"), JSON.stringify(meta));
+  } finally {
+    if (previous === undefined) delete process.env.SHIPSHOW_LOCAL;
+    else process.env.SHIPSHOW_LOCAL = previous;
+  }
   writeFileSync(join(out, "stale-video.mp4"), "mp4");
   const dated = { ...Object.fromEntries(Object.keys(files).map((f) => [f, 900])), "index.html": 1000, ...times };
   for (const [f, t] of Object.entries(dated)) utimesSync(join(dir, f), t, t);
@@ -86,6 +99,46 @@ test("package refuses a render when the theme's CSS changed after the page was b
   const r = pack(dir, out);
   assert.equal(r.status, 1, r.stdout + r.stderr);
   assert.match(r.stderr, /themes\/.*\/theme\.css changed after index\.html was built/);
+});
+
+test("package refuses a render when a copied theme asset changed after the page was built (#275)", () => {
+  const now = Date.now() / 1000;
+  const name = "stale-asset-test";
+  const { dir, out } = video({ "index.html": now + 10, "video.json": 900 });
+  const local = join(out, "..", "local");
+  const theme = join(local, "themes", name);
+  const font = join(theme, "fonts", "demo.woff2");
+  mkdirSync(join(theme, "fonts"), { recursive: true });
+  writeFileSync(join(theme, "theme.css"), '@font-face { src: url("fonts/demo.woff2"); }');
+  writeFileSync(font, "font before build");
+  const config = JSON.parse(readFileSync(join(dir, "video.json"), "utf8"));
+  config.theme = name;
+  writeFileSync(join(dir, "video.json"), JSON.stringify(config));
+
+  const previous = process.env.SHIPSHOW_LOCAL;
+  process.env.SHIPSHOW_LOCAL = local;
+  try {
+    themeCss(name, dir);
+    const meta = JSON.parse(readFileSync(join(dir, "meta.json"), "utf8"));
+    meta.theme = name;
+    meta.renderSettings = renderSettings(dir);
+    writeFileSync(join(dir, "meta.json"), JSON.stringify(meta));
+  } finally {
+    if (previous === undefined) delete process.env.SHIPSHOW_LOCAL;
+    else process.env.SHIPSHOW_LOCAL = previous;
+  }
+
+  // Keep timestamps older than the built page so the content snapshot, not an mtime, proves freshness.
+  const copiedFont = join(dir, "assets", "theme", "fonts", "demo.woff2");
+  for (const path of [join(theme, "theme.css"), font, copiedFont, join(dir, "video.json")]) utimesSync(path, 900, 900);
+  writeFileSync(font, "changed font with an old timestamp");
+  utimesSync(font, 900, 900);
+  utimesSync(join(dir, "index.html"), now + 10, now + 10);
+  utimesSync(join(out, "stale-video.mp4"), now + 20, now + 20);
+
+  const r = pack(dir, out, local);
+  assert.equal(r.status, 1, r.stdout + r.stderr);
+  assert.match(r.stderr, /theme assets changed after index\.html was built/);
 });
 
 test("package refuses a render built with another theme, even when the new theme's CSS predates the page (#263)", () => {
@@ -163,6 +216,7 @@ test("package refuses when a configured local sound kit changed after render", (
   meta.renderSettings = {
     video: { title: "Stale", theme: readdirSync(join(REPO, "themes"))[0] },
     local: config,
+    themeAssets: meta.renderSettings.themeAssets,
     files: [join(REPO, "kit", "sfx.json"), kitFile].sort().map((path) => ({ path, hash: hash(path) })),
   };
   writeFileSync(join(dir, "meta.json"), JSON.stringify(meta));

@@ -15,10 +15,10 @@ import { RATE, pitch, render } from "../bin/sounds.mjs";
 const KIT = JSON.parse(readFileSync(join(REPO, "kit", "sfx.json"), "utf8"));
 
 /** A 12 s video: one scene, sentence A 0.5 to 5.5 s and sentence B 7 to 11 s, with a stand-in narration. */
-function video({ body, script = "", config = {}, local } = {}) {
+function video({ body, frame = "", script = "", config = {}, local } = {}) {
   const dir = join(mkdtempSync(join(tmpdir(), "kx-sfx-")), "demo");
   cpSync(join(REPO, "template"), dir, { recursive: true });
-  writeFileSync(join(dir, "scenes.html"), `<section data-scene="01-intro">\n${body ?? ""}\n</section>\n<section data-scene="02-idea">\n<div data-cue="+1">x</div>\n</section>\n${script ? `<script>\n${script}\n</script>` : ""}`);
+  writeFileSync(join(dir, "scenes.html"), `<section data-scene="01-intro">\n${body ?? ""}\n</section>\n${frame}\n<section data-scene="02-idea">\n<div data-cue="+1">x</div>\n</section>\n${script ? `<script>\n${script}\n</script>` : ""}`);
   writeFileSync(join(dir, "video.json"), JSON.stringify({ title: "demo", ...config }));
   writeFileSync(join(dir, "timing.json"), JSON.stringify({
     total: 16,
@@ -36,6 +36,21 @@ function video({ body, script = "", config = {}, local } = {}) {
 }
 const build = (v) => spawnSync(process.execPath, [join(REPO, "bin", "build.mjs"), v.dir], { encoding: "utf8", env: v.env });
 const events = (v) => JSON.parse(readFileSync(join(v.dir, "assets", "sfx.json"), "utf8"));
+
+test("top-level frame sounds are mixed and their cues are available to script sfx", () => {
+  const v = video({
+    frame: `<div class="ss-frame"><div id="frame-thump" data-cue="01-intro:+3" data-sfx="thump">Frame</div></div>`,
+    script: `sfx("ding", cueAt("#frame-thump") + 1.5);`,
+  });
+  const r = build(v);
+  assert.equal(r.status, 0, r.stderr);
+  assert.deepEqual(events(v).events.map((e) => [e.name, e.t, e.scene, e.source]), [
+    ["thump", 3, "01-intro", "data-sfx"],
+    ["ding", 4.5, "01-intro", "script"],
+  ]);
+  const track = readWav(join(v.dir, "assets", "sfx.wav"));
+  assert.ok(track.samples.some((sample) => sample !== 0), "the frame sound must reach the mixed audio track");
+});
 
 test("a sound is placed from the cue's own time, plus its offset, and from a script's cueAt", () => {
   const v = video({

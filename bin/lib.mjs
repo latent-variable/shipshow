@@ -95,9 +95,15 @@ export function pageProblem(dir, { settings = true } = {}) {
   const builtWith = recorded.theme;
   const wanted = config(dir).theme;
   if (builtWith !== wanted) return `the page was built with theme ${builtWith ?? "(not recorded)"} but video.json asks for ${wanted}, so the page is out of date: node bin/build.mjs first`;
+  if (!settings && !recorded.renderSettings) return "the render settings were not recorded when index.html was built, so the render cannot be verified: node bin/build.mjs and npm run render first";
+  if (!settings && !Array.isArray(recorded.renderSettings.files)) return "the render input files were not recorded when index.html was built, so the render cannot be verified: node bin/build.mjs and npm run render first";
+  if (!Array.isArray(recorded.renderSettings?.themeAssets)) return "the theme assets were not recorded when index.html was built, so the page cannot be verified: node bin/build.mjs and npm run render first";
+  const currentThemeAssets = themeAssetSnapshot(wanted, dir);
+  if (JSON.stringify(recorded.renderSettings.themeAssets) !== JSON.stringify(currentThemeAssets)) {
+    return "theme assets changed after index.html was built, so the page is out of date: node bin/build.mjs first";
+  }
+  if (currentThemeAssets.some(({ hash, copyHash }) => hash !== copyHash)) return "theme assets are missing or differ from the selected theme; run node bin/build.mjs first";
   if (!settings) {
-    if (!recorded.renderSettings) return "the render settings were not recorded when index.html was built, so the render cannot be verified: node bin/build.mjs and npm run render first";
-    if (!Array.isArray(recorded.renderSettings.files)) return "the render input files were not recorded when index.html was built, so the render cannot be verified: node bin/build.mjs and npm run render first";
     const current = renderSettings(dir, recorded.renderSettings.files.map(({ path }) => path));
     if (JSON.stringify(ordered(recorded.renderSettings)) !== JSON.stringify(ordered(current))) {
       return "render-affecting inputs changed after index.html was built, so the render is out of date: node bin/build.mjs and npm run render first";
@@ -166,6 +172,7 @@ export function renderSettings(dir, files = []) {
   return {
     video: without(own, ["youtube", "builtBy", "importance", "importance_reason", "shows_code", "audience", "review"]),
     local: without(localConfig(), ["youtube", "review"]),
+    themeAssets: themeAssetSnapshot(config(dir).theme, dir),
     files: [...new Set(files)].sort().map((path) => ({ path, hash: existsSync(path) ? createHash("sha256").update(readFileSync(path)).digest("hex") : null })),
   };
 }
@@ -180,6 +187,30 @@ export function themeDir(name) {
   }
   const known = [join(localDir(), "themes"), join(REPO, "themes")].filter(existsSync).flatMap((r) => readdirSync(r));
   die(`no theme "${name}": the themes are ${[...new Set(known)].join(", ")} (skills/theme makes a new one)`);
+}
+
+/** A selected theme's copied assets and their hashes, including the copies used by this video. */
+export function themeAssetSnapshot(name, videoFolder) {
+  const root = themeDir(name);
+  const files = [];
+  const visit = (folder, top = false) => {
+    for (const entry of readdirSync(folder, { withFileTypes: true })) {
+      if (top && entry.name === "theme.css") continue;
+      const path = join(folder, entry.name);
+      if (entry.isDirectory()) visit(path);
+      else if (entry.isFile()) files.push(path);
+    }
+  };
+  visit(root, true);
+  return files.sort().map((path) => {
+    const copied = join(videoFolder, "assets", "theme", relative(root, path));
+    return {
+      path,
+      hash: createHash("sha256").update(readFileSync(path)).digest("hex"),
+      copy: relative(videoFolder, copied),
+      copyHash: existsSync(copied) ? createHash("sha256").update(readFileSync(copied)).digest("hex") : null,
+    };
+  });
 }
 
 /** A theme's CSS, with its relative url()s pointed at assets/theme/, where its files are

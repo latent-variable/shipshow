@@ -441,15 +441,18 @@ export function bedKeys(dir, music, moods = []) {
 }
 
 /** Gather the video's sounds, enforce the rules, and write assets/sfx.wav and assets/sfx.json.
- *  `html` is the processed scene markup (with data-at), `script` the scenes.html script text.
+ *  `sections` and `frame` are processed markup (with data-at), `script` is the scenes.html script text.
  *  Returns the events placed ([] when sound is off or none are asked for, and no track is written). */
-export function sfxTrack({ dir, cfg, timing, sections, script, moods = [] }) {
+export function sfxTrack({ dir, cfg, timing, sections, frame = "", script, moods = [] }) {
   const settings = sfxSettings(cfg.sfx), record = join(dir, "assets", "sfx.json");
   const none = () => { mkdirSync(join(dir, "assets"), { recursive: true }); writeFileSync(record, JSON.stringify({ events: [] }) + "\n"); return null; };
   const ids = {}, starts = {}, ends = {};
   for (const sc of timing.scenes) { starts[sc.id] = sc.start; ends[sc.id] = round(sc.start + sc.duration); }
   const markup = [];
-  for (const s of sections) { Object.assign(ids, cueTimes(s.body)); markup.push(...markupEvents(s.body, s.id)); }
+  for (const s of [...sections, ...(frame ? [{ id: "frame", body: frame }] : [])]) {
+    Object.assign(ids, cueTimes(s.body));
+    markup.push(...markupEvents(s.body, s.id));
+  }
   const events = [...markup, ...scriptEvents(script, { ids, starts, ends })];
   if (!settings.on || !events.length) return none();
   for (const e of events) e.scene = timing.scenes.find((s) => e.t >= s.start && e.t < s.start + s.duration)?.id ?? timing.scenes.at(-1).id;
