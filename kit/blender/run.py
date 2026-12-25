@@ -169,6 +169,8 @@ def settings(engine, samples):
         s.eevee.taa_render_samples = samples
         s.eevee.use_raytracing = True
         s.eevee.use_shadows = True
+        if job["quality"] == "final":
+            s.eevee.shadow_pool_size = "2048"   # MB. At the default 512 a corridor of 18 lamps ran out at 1080p and drew hard wrong patches
         if any(m.node_tree and any(n.type == "VOLUME_SCATTER" for n in m.node_tree.nodes) for m in bpy.data.materials):
             cam = s.camera
             s.eevee.volumetric_tile_size = "4"

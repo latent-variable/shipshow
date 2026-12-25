@@ -118,11 +118,12 @@ function draw(job, where) {
   return new Promise((ok, no) => {
     // --factory-startup: none of the person's add-ons load, a live server among them. --offline-mode: no network.
     const p = spawn(blender.path, ["-b", "--factory-startup", "--offline-mode", "--python-exit-code", "3", "--python", join(KIT, "run.py"), "--", file], { stdio: ["ignore", "pipe", "pipe"] });
-    let report = null, log = "", rest = "";
+    let report = null, log = "", rest = "", short = false;
     const read = (d) => {
       const lines = (rest + d).split("\n");
       rest = lines.pop();
       for (const l of lines) {
+        if (l.includes("Shadow buffer full")) { short = true; continue; }
         if (!l.startsWith("SS {")) { if (!/^(Fra:|Saved:|Time:|\s*$|\d\d:\d\d)/.test(l)) log = (log + l + "\n").slice(-6000); continue; }
         const x = JSON.parse(l.slice(3));
         if (x.done) report = x;
@@ -133,7 +134,10 @@ function draw(job, where) {
     p.stdout.on("data", read);
     p.stderr.on("data", read);
     p.on("error", no);
-    p.on("close", (code) => (code === 0 && report ? ok(report) : no(new Error(`Blender stopped (${code}):\n${log.trim().split("\n").slice(-14).join("\n")}`))));
+    p.on("close", (code) => {
+      if (short) console.warn(`${where}: Blender ran out of shadow memory, so some shadows are missing or wrong: look at the picture, and use fewer lamps that cast shadows`);
+      return code === 0 && report ? ok(report) : no(new Error(`Blender stopped (${code}):\n${log.trim().split("\n").slice(-14).join("\n")}`));
+    });
   });
 }
 

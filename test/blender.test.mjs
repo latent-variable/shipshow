@@ -17,6 +17,7 @@ import { join } from "node:path";
 if (process.argv[2] === "--version") { console.log("Blender " + (process.env.FAKE_VERSION || "5.3.0")); process.exit(0); }
 const job = JSON.parse(readFileSync(process.argv.at(-1), "utf8"));
 appendFileSync(process.env.FAKE_LOG, JSON.stringify(job) + "\\n");
+if (process.env.FAKE_SHADOWS) console.log("Error: Shadow buffer full, may result in missing shadows and lower performance. (4705 / 2048)");
 if (process.env.FAKE_FAIL) { console.log("Error: the script makes no camera"); process.exit(3); }
 const frames = Math.round(job.length * job.fps);
 for (let i = 0; i < Math.ceil(frames / job.fps); i++) {
@@ -111,6 +112,12 @@ test("a script that fails stops the build with the scene and what Blender said, 
   assert.match(r.stderr, /scene 01-box.*the script makes no camera/s);
   assert.deepEqual(readdirSync(join(v.root, "cache")).filter((f) => f.endsWith(".mp4")), []);
   assert.equal(v.run("build.mjs").status, 0, "the turn is given up after a failure");
+});
+
+test("Blender running out of shadow memory is said out loud, naming the scene", () => {
+  const r = video().run("build.mjs", [], { FAKE_SHADOWS: "1" });
+  assert.equal(r.status, 0);
+  assert.match(r.stderr, /scene 01-box.*ran out of shadow memory/);
 });
 
 test("a label follows its pin; the shot's last frame can come back in a later scene, its pins with it", () => {
