@@ -16,7 +16,7 @@
 // script's own words, one line at a time. Writes index.html, meta.json, assets/vendor/gsap.min.js
 // and assets/theme/ (the theme's fonts and images).
 import { copyFileSync, cpSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { basename, join } from "node:path";
+import { basename, join, relative } from "node:path";
 import { MEME_FONTS_CSS, memeScene } from "./meme.mjs";
 import { liftFrames } from "./frame.mjs";
 import { footageScene } from "./footage.mjs";
@@ -184,7 +184,7 @@ const html = readFileSync(join(REPO, "kit", "shell.html"), "utf8")
   .replace("{{script}}", () => script);
 writeFileSync(join(dir, "index.html"), html);
 // the theme is recorded so a later change of video.json "theme" is seen as a stale page (pageProblem, #263)
-writeFileSync(join(dir, "meta.json"), JSON.stringify({ id: basename(dir), name: cfg.title, theme: cfg.theme, ...(blenderUsed.length ? { blender: blenderUsed.map((u) => ({ scene: u.id, quality: u.quality })) } : {}),
+writeFileSync(join(dir, "meta.json"), JSON.stringify({ id: basename(dir), name: cfg.title, theme: cfg.theme, ...(blenderUsed.length ? { blender: blenderUsed.map((u) => ({ scene: u.id, quality: u.quality, reads: blenderInputs(u.scene.script).map((f) => relative(dir, f)) })) } : {}),
   renderSettings: renderSettings(dir, [...(sfx?.inputs || []), ...blenderUsed.flatMap((u) => blenderInputs(u.scene.script))]) }, null, 2) + "\n");
 
 // GSAP from this repo's own install, so a render needs no network.

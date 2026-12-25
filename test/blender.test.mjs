@@ -139,11 +139,15 @@ test("mistakes name the scene: a word never said, a missing script, a malformed 
   }
 });
 
-test("a changed script makes the built page out of date", () => {
-  const v = video();
-  assert.equal(v.run("build.mjs", ["--final"]).status, 0);
-  spawnSync("touch", ["-t", "203001010000", join(v.dir, "blender", "parts.py")]);
-  assert.match(v.run("render.mjs").stderr, /parts\.py changed after index\.html was built/);
+test("a changed script, or a picture it reads, makes the built page out of date", () => {
+  for (const [file, at] of [["parts.py", "blender/parts.py"], ["label.png", "label.png"]]) {
+    const v = video(), shot = join(v.dir, "blender", readdirSync(join(v.dir, "blender")).find((f) => f !== "parts.py" && f.endsWith(".py")));
+    writeFileSync(join(v.dir, "label.png"), "x");
+    writeFileSync(shot, readFileSync(shot, "utf8") + '\n# shot.file("../label.png")\n');
+    assert.equal(v.run("build.mjs", ["--final"]).status, 0);
+    spawnSync("touch", ["-t", "203001010000", join(v.dir, at)]);
+    assert.ok(v.run("render.mjs").stderr.includes(`${file} changed after index.html was built`), at);
+  }
 });
 
 test("one drawing at a time: many drawings each get a turn, alone, and a killed one gives its turn up", async () => {

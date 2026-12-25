@@ -76,8 +76,9 @@ export function pageProblem(dir, { settings = true } = {}) {
   const scripts = existsSync(scriptDir) ? readdirSync(scriptDir).filter((f) => f.endsWith(".txt")).map((f) => join(scriptDir, f)) : [];
   // what build.mjs reads into the page: the scenes, the timing, the video's config, this person's config and the theme's CSS
   const theme = join(themeDir(config(dir).theme), "theme.css");
-  const blenderDir = join(dir, "blender");
-  const blender = existsSync(blenderDir) ? readdirSync(blenderDir).filter((f) => f.endsWith(".py")).map((f) => join(blenderDir, f)) : [];   // the scripts of its Blender scenes (D121)
+  const meta = join(dir, "meta.json");
+  const recorded = existsSync(meta) ? JSON.parse(readFileSync(meta, "utf8")) : {};
+  const blender = (recorded.blender ?? []).flatMap((b) => (b.reads ?? []).map((f) => join(dir, f)));   // the scripts and pictures its Blender scenes were drawn from (D121)
   const inputs = [...(settings ? [join(dir, "video.json"), join(localDir(), "config.json")] : []), join(dir, "scenes.html"), join(dir, "timing.json"), ...scripts, theme, ...blender];
   const newer = inputs.find((f) => existsSync(f) && statSync(f).mtimeMs > built);
   if (newer) return `${relative(dir, newer)} changed after index.html was built, so the page is out of date: node bin/build.mjs first`;
@@ -92,8 +93,6 @@ export function pageProblem(dir, { settings = true } = {}) {
   }
   // an existing theme can predate the page, so its mtime says nothing: compare the theme the page was built with (build.mjs meta.json).
   // A page with no recorded theme (built before this check) is unknown, so it is refused too (#263).
-  const meta = join(dir, "meta.json");
-  const recorded = existsSync(meta) ? JSON.parse(readFileSync(meta, "utf8")) : {};
   const builtWith = recorded.theme;
   const wanted = config(dir).theme;
   if (builtWith !== wanted) return `the page was built with theme ${builtWith ?? "(not recorded)"} but video.json asks for ${wanted}, so the page is out of date: node bin/build.mjs first`;
