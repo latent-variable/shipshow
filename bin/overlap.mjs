@@ -52,7 +52,7 @@ function scan({ minOpacity, minShare }) {
   for (const [el, nodes] of own) { const rects = lines(nodes); if (rects.length) items.push({ el, nodes, rects }); }
   // Pictures.
   for (const el of document.querySelectorAll("img, video")) {
-    if (skipped(el)) continue;
+    if (skipped(el) || el.closest(".ss-blender")) continue;   // a Blender shot is the scene's ground; its labels belong over it (D121)
     const r = el.getBoundingClientRect();
     if (r.width > 2 && r.height > 2) items.push({ el, rects: [r] });
   }

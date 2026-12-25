@@ -10,6 +10,6 @@ const step = (cmd, args) => {
   if (r.status !== 0) process.exit(r.status ?? 1);
 };
 step(process.execPath, [join(REPO, "bin", "voice.mjs"), dir, ...process.argv.slice(3)]);
-step(process.execPath, [join(REPO, "bin", "build.mjs"), dir, ...process.argv.slice(3)]);   // --theme reaches the build
+step(process.execPath, [join(REPO, "bin", "build.mjs"), dir, ...process.argv.slice(3), ...(process.argv.includes("--draft") ? [] : ["--final"])]);   // --theme reaches the build; a full render needs full Blender scenes
 step(HF, ["lint", dir]);
 step(process.execPath, [join(REPO, "bin", "render.mjs"), dir, ...process.argv.slice(3)]);

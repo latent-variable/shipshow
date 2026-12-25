@@ -16,6 +16,7 @@ import { writeFileSync } from "node:fs";
 import { DRAMA, DRAMA_PY, HF, REPO, VENV_PY, localConfig, ttsEnv } from "./lib.mjs";
 import { MAX, MIN, pythonVersion, supportedPython } from "./python.mjs";
 import { hearbackAvailable } from "./hearback.mjs";
+import { findBlender } from "./blender.mjs";
 
 let bad = 0;
 const check = (name, ok, fix) => {
@@ -101,6 +102,10 @@ const wantDrama = process.argv.includes("--drama");
     const r = spawnSync(dpy, [join(REPO, "bin", "drama.py"), spec], { encoding: "utf8" });
     optional("Drama 3 speaks", r.status === 0 && existsSync(wav), (r.stderr || r.stdout || "").trim().slice(-400), true);
   }
+}
+{
+  const b = findBlender();   // optional: only a video with a data-blender scene needs it (DESIGN D121)
+  optional(`Blender, for 3D scenes${b.version ? ` (have ${b.version})` : ""}`, !b.why, b.why, false);
 }
 if (!bad) {
   const wav = join(mkdtempSync(join(tmpdir(), "kx-")), "doctor.wav");

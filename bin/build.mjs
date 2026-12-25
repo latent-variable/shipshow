@@ -1,5 +1,5 @@
 // Write a video's HyperFrames composition from its scenes, script and voice timing.
-//   node bin/build.mjs videos/<name>          (run bin/voice.mjs first)
+//   node bin/build.mjs videos/<name> [--final]   (run bin/voice.mjs first; --final draws Blender scenes at full quality)
 // Reads scenes.html: a <style>, one <section data-scene="<script file name>"> per scene, and
 // optionally a <script> that adds to the timeline. Inside a scene, an element with
 //   data-cue="word"     arrives when the voice says the first word starting with "word"
@@ -10,12 +10,13 @@
 // GIF, MP4 or WebM) with a <span> per line is a meme (bin/meme.mjs); a moving one becomes a video; a
 // <figure class="ss-portrait" data-commons="File:..."> is a credited Wikimedia Commons photo (bin/portrait.mjs).
 // <figure class="ss-shot" data-shot="<url>"> is a screenshot of a real page, taken in headless Chrome (bin/shot.mjs).
+// <figure class="ss-blender" data-blender="blender/<shot>.py" data-beats="open: word"> is a scene drawn in Blender (bin/blender.mjs).
 // The look is the theme (video.json "theme", themes/ or local/themes/) under the
 // video's own styles, and video.json "flair" overrides the theme's motion. Captions are the
 // script's own words, one line at a time. Writes index.html, meta.json, assets/vendor/gsap.min.js
 // and assets/theme/ (the theme's fonts and images).
 import { copyFileSync, cpSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { basename, join } from "node:path";
+import { basename, join, relative } from "node:path";
 import { MEME_FONTS_CSS, memeScene } from "./meme.mjs";
 import { liftFrames } from "./frame.mjs";
 import { footageScene } from "./footage.mjs";
@@ -23,11 +24,12 @@ import { portraitScene } from "./portrait.mjs";
 import { shotScene } from "./shot.mjs";
 import { picturesCache, restorePictures, storePictures } from "./pictures.mjs";
 import { REPO, config, die, dropsIn, unbalancedTags, flairCss, musicBed, norm, round, seedFor, themeCss, videoDir, recordStep, missingLocalFiles, renderSettings } from "./lib.mjs";
-import { resolveMoods } from "./moods.mjs";
+import { cssTokens, resolveMoods } from "./moods.mjs";
+import { cueTime, heardAts } from "./cue.mjs";
+import { blenderInputs, blenderScenes } from "./blender.mjs";
 import { sfxTrack } from "./sfx.mjs";
 import { escapeHtml as esc } from "./html.mjs";
 
-const CUE_LEAD = 0.15;      // a piece lands just before its word, so the eye gets there with the ear
 const LINE_WORDS = 12;      // the longest caption line
 const WEAK = new Set(["a", "an", "the", "to", "of", "and", "or", "but", "in", "on", "at", "for", "with", "by", "as", "its", "their", "that"]); // never the last word of a line
 
@@ -43,38 +45,6 @@ const token = (name, fallback) => theme.match(new RegExp(`${name}:\\s*([\\w.-]+)
 const KARAOKE = token("--cap-style", "plain") === "karaoke";
 const CAP_WORDS = +token("--cap-words", LINE_WORDS);
 const byId = Object.fromEntries(timing.scenes.map((s) => [s.id, s]));
-
-/** The time of each word of a sentence when it was timed from what was heard (bin/voice.mjs, Whisper), else null. */
-const heardAts = (s) => (s.words?.length === s.text.split(" ").length ? s.words.map((x) => x.at) : null);
-
-/** Every word of a scene with the time the voice reaches it: when Whisper heard it, else its share of its sentence's letters. */
-function wordTimes(scene) {
-  const out = [];
-  for (const s of scene.sentences) {
-    const words = s.text.split(" ");
-    const heard = heardAts(s);
-    const total = s.text.replace(/\s/g, "").length || 1;
-    let before = 0;
-    words.forEach((w, k) => {
-      out.push({ word: w, at: heard ? heard[k] : s.start + (before / total) * s.duration });
-      before += w.length;
-    });
-  }
-  return out;
-}
-
-function cueTime(scene, cue, where) {
-  if (/^\+\d+(\.\d+)?$/.test(cue)) return round(scene.start + parseFloat(cue));
-  const [word, nth = "1"] = cue.split("#");
-  const hits = wordTimes(scene).filter((w) => norm(w.word).startsWith(norm(word)));
-  if (hits.length < +nth) die(`${where}: data-cue="${cue}", but scene ${scene.id} says "${word}" ${hits.length} time(s)`);
-  // A bare word that occurs more than once lands on the first, which is easy to miss
-  // ("picture" also matches "pictures"): say so, and how to pick another.
-  if (!cue.includes("#") && hits.length > 1) {
-    console.warn(`${where}: data-cue="${cue}" matches ${hits.length} words (${hits.map((h) => h.word).join(", ")}); landing on the first. Add #2, #3... to pick another.`);
-  }
-  return round(Math.max(scene.start + 0.1, hits[+nth - 1].at - CUE_LEAD));
-}
 
 /** A sentence cut into caption lines: at a comma or colon once a few words are in, and at CAP_WORDS (a line never ends on a function word). */
 function lines(text) {
@@ -135,7 +105,7 @@ function captions() {
 }
 
 // scenes.html: its styles, its script, and its sections.
-const src = readFileSync(join(dir, "scenes.html"), "utf8");
+let src = readFileSync(join(dir, "scenes.html"), "utf8");
 const pictures = picturesCache();
 const stalePictures = [];
 if (pictures) { // generated pictures outlive the worktree (D112): keep what is here, bring back what is not
@@ -153,6 +123,9 @@ const { moods, fonts: moodFonts, warnings: moodWarnings } = resolveMoods(cfg, ti
 for (const w of moodWarnings) console.warn(w);
 const styles = [...src.matchAll(/<style>([\s\S]*?)<\/style>/g)].map((m) => m[1]).join("\n");
 const script = [...src.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => m[1]).join("\n");
+const { src: drawn, used: blenderUsed } = await blenderScenes(src, dir, { byId, cueTime, quality: process.argv.includes("--final") ? "final" : "draft",
+  tokensAt: (at) => ({ ...(moods.findLast((m) => m.start <= at)?.tokens ?? cssTokens(theme)), ...cssTokens(styles) }) });
+src = drawn;
 const lifted = liftFrames(src, (qualified, where, kind) => {
   const colon = qualified.indexOf(":");
   if (colon < 1) die(`${where}: data-${kind}="${qualified}" needs a scene-qualified cue (<scene>:<cue>)`);
@@ -211,7 +184,8 @@ const html = readFileSync(join(REPO, "kit", "shell.html"), "utf8")
   .replace("{{script}}", () => script);
 writeFileSync(join(dir, "index.html"), html);
 // the theme is recorded so a later change of video.json "theme" is seen as a stale page (pageProblem, #263)
-writeFileSync(join(dir, "meta.json"), JSON.stringify({ id: basename(dir), name: cfg.title, theme: cfg.theme, renderSettings: renderSettings(dir, sfx?.inputs || []) }, null, 2) + "\n");
+writeFileSync(join(dir, "meta.json"), JSON.stringify({ id: basename(dir), name: cfg.title, theme: cfg.theme, ...(blenderUsed.length ? { blender: blenderUsed.map((u) => ({ scene: u.id, quality: u.quality, reads: blenderInputs(u.scene.script).map((f) => relative(dir, f)) })) } : {}),
+  renderSettings: renderSettings(dir, [...(sfx?.inputs || []), ...blenderUsed.flatMap((u) => blenderInputs(u.scene.script))]) }, null, 2) + "\n");
 
 // GSAP from this repo's own install, so a render needs no network.
 const gsap = join(REPO, "node_modules", "gsap", "dist", "gsap.min.js");

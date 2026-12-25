@@ -160,7 +160,7 @@ pins users to it until someone bumps it, so it is omitted and the commit SHA ver
 **Facts from the docs that shaped it.** Only `name` is required, in kebab-case, and may not start
 with `claude-`, `anthropic-`, `anthropics-` or `cc-plugin-`, or equal a reserved name. Skills load
 namespaced as `/<plugin>:<skill>`. An enabled plugin's skill names and descriptions sit in context
-every turn (measured: 25 skills, 9,011 characters, about 2,253 tokens), so descriptions stay short
+every turn (measured: 26 skills, 9,351 characters, about 2,338 tokens), so descriptions stay short
 and SKILL.md under 500 lines (longest 259). A bundled script is found with `${CLAUDE_SKILL_DIR}`, so
 the scripts live inside their skills, not in `bin/`. `${CLAUDE_PLUGIN_ROOT}` is substituted in skill
 and agent bodies, hooks and MCP configs, but is not exported to Bash-tool commands. A `CLAUDE.md` at
@@ -1688,6 +1688,19 @@ builder's mistake. **Costs.** One more critic per round, about one ninth more to
 ### D120. Theme asset changes make the built page stale (2026-12-24)
 **Decision.** `renderSettings` records hashes for every non-CSS file copied from the selected theme, plus the corresponding copies in the video's `assets/theme/`. `pageProblem` compares that snapshot before either render or package, catching changed, added, removed and missing files even when timestamps do not show the change. **Why.** Issue #275: changing a theme font or image after build left the copied old asset usable, while the CSS-only freshness check still passed. **Costs.** A changed theme asset requires build and render again. **Tested.** `test/stale-page.test.mjs` edits a copied font while keeping its timestamp older than the page and verifies that packaging refuses it.
 
+### D121. A scene may be drawn in Blender, from text, on the voice's clock (2026-12-24)
+**Decision.** `data-blender` names a Python script beside the video. `bin/blender.mjs` turns its beats (spoken words) into
+seconds, draws it headless and gives the page the clip on the same seekable video track as footage (D77). Words stay in the
+page: a script can pin a point, and `kit.js` moves a label along its path. **Why.** Some ideas are a place or a mechanism,
+and a page draws those flat; a clip made by hand would lose the two things that make a ShipShow video easy to change, text
+sources and timing from the voice. **How it holds.** A drawing is named by a hash of all it depends on, so a rebuild draws
+only what changed; movement is a function of time, as in the kit (D50), so stills, drafts and finals agree; Blender starts
+with factory settings and offline, so no add-on or its server loads; one drawing runs at a time on a machine (a file lock its process holds, so a killed one lets go); pieces of one
+second let a stopped drawing go on. A build draws drafts because a final costs 30 to 65 s per second of video, and `render`
+refuses a page holding one. **Rejected.** Blender's live server (any Python sent to it runs); transparent clips over the page
+(heavier, and the light no longer belongs to one picture); words in 3D (no captions check, contrast check or overlap check sees
+them); Cycles by default (truer, twice the time, and six minutes to compile on first use): a script asks for it.
+
 ## Behaviour
 
 What an agent or person observes. Each line is checkable against the cited file.
@@ -1712,6 +1725,7 @@ What an agent or person observes. Each line is checkable against the cited file.
   It compares a take with its text after spelling numbers out on both sides: a year read as a year or a quantity, a
   decimal, a time, an ordinal, and a percent sign as the word (Whisper writes "40%" for a take that said "forty percent", #61).
 - `build` also places sound effects (D43): a `data-sfx` or `sfx()` call becomes a sound in `assets/sfx.wav`, peaking (or starting) at the cue; it stops on a run of one sound, on a sound over a sentence's first word, and on an unknown sound; `"sfx": false` turns it off. `review` lists each sound with its time, scene, level against the voice and audible span under *Sound effects*.
+- `build` draws each `ss-blender` figure (D121): a word the scene never says, a missing script or a script that fails stops it naming the scene; a missing or old Blender leaves a card in a draft and stops a final; `render` refuses a page that holds a draft one.
 - `render` writes `out/<name>.mp4`; `make` chains voice, build, lint and render.
 - `build` expands each `ss-portrait` figure (D48): a refused licence, a missing file or an unreachable Commons with nothing cached stops it naming the scene and the file; `review` lists each portrait under *Portraits*, and every portrait and screenshot under *Credits* and in `review/credits.txt`; the credit is not drawn on the photo (D57).
 - `build` expands each `ss-shot` figure (D56) from the cache, or by capturing the page in headless Chrome: a page that cannot be loaded, a `data-select` with no match or `data-find` words not on the page stops it naming the scene and the page, and leaves nothing in the cache; `review` lists each under *Screenshots* with its capture date. A screenshot of a file in the video's folder, with no `data-source`, is credited by its file name (the bar's own text), never its absolute `file://` path, which would print the builder's home directory into the public description (#260).

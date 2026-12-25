@@ -482,6 +482,19 @@
         },
       });
       const ANIMS = [...Object.keys(SIMPLE), ...Object.keys(SPECIAL)];
+      // Pins (bin/blender.mjs): a label's holder follows a thing in a Blender shot. Its path is "frame,x,y,seen ...",
+      // straight between the points; before the shot it waits at the first, after it stays at the last.
+      document.querySelectorAll("[data-pin-path]").forEach((el) => {
+        const from = +el.dataset.pinFrom, path = el.dataset.pinPath.split(" ").map((p) => p.split(",").map(Number));
+        const at = (t, k) => {
+          const f = (t - from) * 30;
+          let i = path.findIndex((p) => p[0] > f);
+          if (i < 0) i = path.length;
+          const a = path[Math.max(0, i - 1)], b = path[Math.min(path.length - 1, i)];
+          return a === b || k === 3 ? a[k] : a[k] + (b[k] - a[k]) * Math.min(1, Math.max(0, (f - a[0]) / (b[0] - a[0])));
+        };
+        driveBy(el, { x: (t) => toPx(at(t, 1)), y: (t) => toPx(at(t, 2)), opacity: (t) => at(t, 3) });
+      });
       document.querySelectorAll("[data-at]").forEach((el) => {
         const name = el.dataset.anim || token("--entrance", "up"), at = +el.dataset.at;
         if (SPECIAL[name]) return SPECIAL[name](el, at);
