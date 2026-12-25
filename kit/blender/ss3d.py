@@ -201,7 +201,10 @@ def box(size, at=(0, 0, 0), mat=None, bevel=None, name="box"):
 
 
 def lathe(profile, at=(0, 0, 0), mat=None, axis="z", sides=72, round_=False, bevel=0.0, name="lathe"):
-    """A turned shape from [(radius, along the axis), ...]: a pot, a knob, a pin, a leg. Closed at both ends."""
+    """A turned shape from [(radius, along the axis), ...]: a pot, a knob, a pin, a leg. Closed at both ends, or a
+    ring (a rim, a hoop) when the last point is the first again."""
+    ring = len(profile) > 3 and tuple(profile[0]) == tuple(profile[-1])
+    profile = profile[:-1] if ring else profile
     v, f = [], []
     for r, h in profile:
         for i in range(sides):
@@ -209,11 +212,13 @@ def lathe(profile, at=(0, 0, 0), mat=None, axis="z", sides=72, round_=False, bev
             c, s = max(r, 1e-4) * math.cos(a), max(r, 1e-4) * math.sin(a)
             v.append({"z": (c, s, h), "y": (c, h, s), "x": (h, c, s)}[axis])
     n = len(profile)
-    for j in range(n - 1):
+    for j in range(n if ring else n - 1):
+        a, b = j * sides, (j + 1) % n * sides
         for i in range(sides):
             k = (i + 1) % sides
-            f.append((j * sides + i, j * sides + k, (j + 1) * sides + k, (j + 1) * sides + i))
-    f += [tuple(range(sides)), tuple(range((n - 1) * sides, n * sides))]
+            f.append((a + i, a + k, b + k, b + i))
+    if not ring:
+        f += [tuple(range(sides)), tuple(range((n - 1) * sides, n * sides))]
     o = mesh(name, v, f, mat)
     o.location = at
     if bevel:

@@ -76,7 +76,8 @@ Two to four in a video is usually plenty. Cutting between the kinds is what give
 - **Hold still while a label is up**, and hold the last frame for a second.
 - **Light from three sides**: a warm key, a cooler fill at a third of it, a rim behind to cut the subject from the
   background. Give levels, not watts: `level=1` is a full key at any distance.
-- **Metal shows what it reflects.** It needs large soft panels to mirror, one of them square on to its flat face.
+- **Metal shows what it reflects.** A flat polished face mirrors what is behind the camera, so put a large, weak panel there
+  (`seen=0.8`); without it brass is black.
 - **Real edges are round.** `box` and `cylinder` come bevelled; keep it. `grain` and `vary` stop a surface looking like
   plastic.
 - **Take the theme's colours** for whatever carries meaning (`shot.color("accent")`), so the page's gold and the shot's
