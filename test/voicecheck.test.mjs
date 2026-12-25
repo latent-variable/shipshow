@@ -16,6 +16,9 @@ process.env.SHIPSHOW_TAKES_CACHE = "off";   // the voice runs here use fake work
 
 const BIN = join(REPO, "bin");
 const python = (py, code, args = []) => spawnSync(py, ["-c", `import sys; sys.path.insert(0, ${JSON.stringify(BIN)})\n${code}`, ...args], { encoding: "utf8" });
+// These run the voice workers with a pretend model: their turn (D122) is taken on a file of their own, never the machine's.
+process.env.VOICE_LOCK_FILE = join(mkdtempSync(join(tmpdir(), "ss-voicecheck-")), "voice.lock");
+
 const can = (py, mods) => !!py && spawnSync(py, ["-c", `import ${mods}`], { stdio: "ignore" }).status === 0;
 const plain = ["python3", "python"].find((p) => can(p, "sys"));
 const numeric = [VENV_PY, "python3"].find((p) => can(p, "numpy, soundfile"));

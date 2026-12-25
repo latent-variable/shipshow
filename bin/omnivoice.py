@@ -44,6 +44,7 @@ import soundfile as sf
 
 import hearback
 import voicecheck
+import voiceturn
 import wordtime
 
 SPEC = json.loads((Path(__file__).parent / "omnivoice-voices.json").read_text())
@@ -221,7 +222,9 @@ def main(spec_path):
     clip, ref_text = reference(spec["voice"], spec["cache"])
     # MLX keeps freed GPU memory for reuse, on a big Mac nearly all of it: cap it, as bin/drama.py does (DESIGN D69).
     mx.set_cache_limit(2 * 1024 ** 3)
-    model = load_model(snapshot_download(SPEC["model"], revision=SPEC["revision"]))
+    weights = snapshot_download(SPEC["model"], revision=SPEC["revision"])   # a first download does not hold the turn
+    voiceturn.take("shipshow omnivoice")
+    model = load_model(weights)
     tokens = create_voice_clone_prompt(str(clip), tokenizer=model.audio_tokenizer, max_duration_s=REF_SECONDS)
     mx.eval(tokens)
     if not ref_text and hear_on:

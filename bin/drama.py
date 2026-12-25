@@ -18,8 +18,8 @@ instead of starting cold (D83; each kept take's first and last chunk are saved b
 local/voices/ (3 to 30 s, with the words spoken in it beside it as <name>.txt) or a built-in one. The clip goes to the
 model exactly as recorded, never denoised (D53).
 
-The model loads once (about 22 GB, peaking near 35 GB), so this refuses to start when less than NEED_GB looks free;
-SHIPSHOW_DRAMA_FORCE=1 starts anyway. Each take is checked before it is kept:
+The model loads once (about 22 GB, peaking near 35 GB), so it waits for this machine's turn
+(bin/voiceturn.py) and then refuses to start when less than NEED_GB looks free; SHIPSHOW_DRAMA_FORCE=1 skips that check. Each take is checked before it is kept:
   - a take that comes out silent, whose last TAIL_DROP seconds are silence, or that stalls for GAP_DROP seconds inside
     (words dropped, every time measured), is made again with the next seed;
   - its edges are trimmed to the voice, read against the take's own background (a clone copies its clip's hiss);
@@ -47,6 +47,7 @@ import soundfile as sf
 
 import hearback
 import voicecheck
+import voiceturn
 import wordtime
 
 SPEC = json.loads((Path(__file__).parent / "omnivoice-voices.json").read_text())
@@ -271,10 +272,6 @@ def main(spec_path):
     from mlx_audio.tts.utils import load_model
 
     spec = json.loads(Path(spec_path).read_text())
-    free = available_gb()
-    if free is not None and free < NEED_GB and os.environ.get("SHIPSHOW_DRAMA_FORCE") != "1":
-        raise SystemExit(f"only {free:.0f} GB of memory looks free and Drama 3 peaks near 35 GB: close something "
-                         f"(mlx-stop unloads mlx-serve), or set SHIPSHOW_DRAMA_FORCE=1")
     hear_on = spec.get("hearback", True) and hearback.available()
     floor = spec.get("min", hearback.MIN)
     clip, ref_text = reference(spec["voice"])
@@ -291,7 +288,13 @@ def main(spec_path):
     # process to 114 GB (113 GB of it that cache; the 4-bit model is about 24 GB), eth-is-false, 2026-10-27. Cap the cache,
     # and empty it after each take. The audio does not change.
     mx.set_cache_limit(int(float(os.environ.get("SHIPSHOW_DRAMA_CACHE_GB", "2")) * 1024 ** 3))
-    model = load_model(model_path(spec["model"]))
+    weights = model_path(spec["model"])   # a first download does not hold the turn
+    voiceturn.take("shipshow drama")
+    free = available_gb()
+    if free is not None and free < NEED_GB and os.environ.get("SHIPSHOW_DRAMA_FORCE") != "1":
+        raise SystemExit(f"only {free:.0f} GB of memory looks free and Drama 3 peaks near 35 GB: close something "
+                         f"(mlx-stop unloads mlx-serve), or set SHIPSHOW_DRAMA_FORCE=1")
+    model = load_model(weights)
     ref = {"ref_audio": str(clip), "ref_text": ref_text}
     for i, job in enumerate(spec["jobs"], 1):
         best = None
