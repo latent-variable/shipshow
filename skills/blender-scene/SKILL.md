@@ -106,6 +106,9 @@ under 20 seconds: longer is dearer to redo than to split.
 
 ## Traps
 
+- **Look at stills with `--final` before a final.** A draft draws a quarter of the pixels and hides what only full size shows:
+  with many lamps Eevee can run out of shadow memory and draw hard, wrong patches. The command says so when it does.
+- **Hiding a group does not hide what is in it**: set `hide_render` on each of its `.children`.
 - **Boolean cuts want closed shapes**: `mesh`, `lathe` and the rest close theirs. Cut first, `soften` after.
 - **A flat face shaded in triangles** was smoothed: `cut` and `keep` guard against it; `smooth(o)` on a cut object undoes it.
 - **A shiny door mirrors the lamp as a bright square.** `softbox(..., seen=0)` lights without being reflected.
