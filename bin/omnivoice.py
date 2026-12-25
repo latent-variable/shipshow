@@ -219,6 +219,8 @@ def main(spec_path):
     hear_on = spec.get("hearback", True) and hearback.available()
     floor = spec.get("min", hearback.MIN)
     clip, ref_text = reference(spec["voice"], spec["cache"])
+    # MLX keeps freed GPU memory for reuse, on a big Mac nearly all of it: cap it, as bin/drama.py does (DESIGN D69).
+    mx.set_cache_limit(2 * 1024 ** 3)
     model = load_model(snapshot_download(SPEC["model"], revision=SPEC["revision"]))
     tokens = create_voice_clone_prompt(str(clip), tokenizer=model.audio_tokenizer, max_duration_s=REF_SECONDS)
     mx.eval(tokens)
@@ -255,6 +257,7 @@ def main(spec_path):
         hearback.write_check(job["wav"], job.get("key", ""), job["text"], got, heard, faults, timing)
         print(f"voiced {i}/{len(spec['jobs'])}" + (f" ({got:.0%} heard back)" if got is not None else "")
               + (f", {timing['matched']}/{timing['words']} words timed from what was heard" if timing else ""), flush=True)
+        mx.clear_cache()
 
 
 if __name__ == "__main__":
