@@ -13,7 +13,7 @@ def build(shot):
     softbox((DOOR_W / 2 + 18, -110, 94), (DOOR_W / 2 - 8, 0, LOCK_Z), 90, 0.22, (1, 0.92, 0.82), seen=0.8)      # behind us: what the lock's flat face shows
     cam = camera(32, blur=0.35)
     lock = Vector((DOOR_W / 2 - 8, -1, LOCK_Z))
-    done = min(shot.length, shot.beat("fit") + 0.6)
+    done = min(shot.length, shot.beat("lock") + 0.6)
 
     def frame(t):
         k = ease(t / done)

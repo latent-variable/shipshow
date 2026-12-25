@@ -27,9 +27,12 @@ Two sources: `examples/ledgerly/` in this repo (a fictional code base; no custom
 | Invoice 1042 is organization 7's and invoice 1043 is organization 31's | [read] `logs/access-sample.log` |
 | The fix is to ask for the caller's organization too | [inferred] The list route already does: `api/routes/invoices.js` line 10. The line shown is a proposal and is labelled so; it is not in the code |
 
+| With the condition, company 7's request for 1043 comes back not found | [inferred] The query finds no row, and `api/routes/invoices.js` line 16 answers 404 |
+| Every route needs the check; one missed leaves a hole | [read] The status route has the same hole today: `api/routes/invoices.js` lines 20 to 23 |
+| A customer signs in, then opens another company's invoice; no password was stolen | [inferred] What the two rows above allow. A made-up customer of a made-up service |
+
 ## Left out, and why
 
-- The status route has the same hole (lines 20 to 23): one example is enough for one idea.
 - Lock picking, and what else a lock can hold: another video.
 
 ## The 3D shots

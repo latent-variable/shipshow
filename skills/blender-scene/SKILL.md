@@ -76,6 +76,9 @@ Two to four in a video is usually plenty. Cutting between the kinds is what give
 - **Hold still while a label is up**, and hold the last frame for a second.
 - **Light from three sides**: a warm key, a cooler fill at a third of it, a rim behind to cut the subject from the
   background. Give levels, not watts: `level=1` is a full key at any distance.
+- **Draw stills on the real voice before you call a shot done.** Two beats that read well apart in the script can be under two
+  seconds apart when spoken, and two figures then walk into each other. Give each thing that travels its own time.
+- **Show only what is known.** A handle that vanishes says somebody took it; if nobody ever found one, draw a door without it.
 - **Metal shows what it reflects.** A flat polished face mirrors what is behind the camera, so put a large, weak panel there
   (`seen=0.8`); without it brass is black.
 - **Real edges are round.** `box` and `cylinder` come bevelled; keep it. `grain` and `vary` stop a surface looking like

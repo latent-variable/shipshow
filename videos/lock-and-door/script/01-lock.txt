@@ -1,1 +1,2 @@
-Every lock asks one question. Does this key fit?
+A customer signs in, then opens another company's invoice.
+No password was stolen. The lock worked.
