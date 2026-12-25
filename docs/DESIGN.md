@@ -1695,7 +1695,7 @@ page: a script can pin a point, and `kit.js` moves a label along its path. **Why
 and a page draws those flat; a clip made by hand would lose the two things that make a ShipShow video easy to change, text
 sources and timing from the voice. **How it holds.** A drawing is named by a hash of all it depends on, so a rebuild draws
 only what changed; movement is a function of time, as in the kit (D50), so stills, drafts and finals agree; Blender starts
-with factory settings and offline, so no add-on or its server loads; one drawing runs at a time on a machine; pieces of one
+with factory settings and offline, so no add-on or its server loads; one drawing runs at a time on a machine (a file lock its process holds, so a killed one lets go); pieces of one
 second let a stopped drawing go on. A build draws drafts because a final costs 30 to 65 s per second of video, and `render`
 refuses a page holding one. **Rejected.** Blender's live server (any Python sent to it runs); transparent clips over the page
 (heavier, and the light no longer belongs to one picture); words in 3D (no captions check, contrast check or overlap check sees

@@ -8,7 +8,7 @@
 // data-cue. An element around a label with data-pin="<name>" follows shot.pin("<name>", ...) across the screen.
 import { spawn, spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { closeSync, copyFileSync, existsSync, mkdirSync, mkdtempSync, openSync, readFileSync, readdirSync, renameSync, statSync, writeFileSync, writeSync } from "node:fs";
+import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, renameSync, statSync, writeFileSync } from "node:fs";
 import { homedir, tmpdir } from "node:os";
 import { basename, dirname, join, relative, resolve } from "node:path";
 import { REPO, config, die, flag, recordStep, round, themeCss, videoDir } from "./lib.mjs";
@@ -108,43 +108,14 @@ export function sceneKey({ script, length, beats, colors, quality }, version) {
   return sha(JSON.stringify(["blender1", bytes, length, beats, colors, quality, QUALITY[quality], FPS, version])).slice(0, 20);
 }
 
-const alive = (pid) => { try { process.kill(pid, 0); return true; } catch (e) { return e.code === "EPERM"; } };
-
-/** One drawing at a time on this machine: the graphics are shared with everything else on it. Waits its turn. */
-async function turn(work) {
-  const lock = join(blenderCache(), "turn");
-  mkdirSync(blenderCache(), { recursive: true });
-  for (let told = false; ;) {
-    try {
-      const fd = openSync(lock, "wx");
-      writeSync(fd, String(process.pid));
-      closeSync(fd);
-      break;
-    } catch (e) {
-      if (e.code !== "EEXIST") throw e;
-      const pid = +readFileSync(lock, "utf8") || 0;
-      // Its owner is gone (or finished: it leaves "0"): take it by a rename, which only one waiter can win.
-      if ((pid === 0 && Date.now() - statSync(lock).mtimeMs > 1000) || (pid && !alive(pid))) {
-        try { renameSync(lock, join(blenderCache(), "turn-last")); } catch { /* another waiter took it */ }
-        continue;
-      }
-      if (!told && pid) console.log(`waiting for another Blender drawing on this machine (process ${pid})`);
-      told ||= Boolean(pid);
-      await new Promise((r) => setTimeout(r, 500));
-    }
-  }
-  try { return await work(); } finally {
-    try { if (readFileSync(lock, "utf8") === String(process.pid)) renameSync(lock, join(blenderCache(), "turn-last")); } catch { /* already given up */ }
-  }
-}
-
 /** Run Blender headless on a job and give back its last report. Throws with what the script said when it fails. */
 function draw(job, where) {
   const blender = findBlender();
   if (blender.why) throw new Error(blender.why);
   const file = join(mkdtempSync(join(tmpdir(), "ss-blender-")), "job.json");
-  writeFileSync(file, JSON.stringify(job));
-  return turn(() => new Promise((ok, no) => {
+  mkdirSync(blenderCache(), { recursive: true });
+  writeFileSync(file, JSON.stringify({ ...job, turn: join(blenderCache(), "turn") }));   // run.py waits its turn on this file
+  return new Promise((ok, no) => {
     // --factory-startup: none of the person's add-ons load, a live server among them. --offline-mode: no network.
     const p = spawn(blender.path, ["-b", "--factory-startup", "--offline-mode", "--python-exit-code", "3", "--python", join(KIT, "run.py"), "--", file], { stdio: ["ignore", "pipe", "pipe"] });
     let report = null, log = "", rest = "";
@@ -155,6 +126,7 @@ function draw(job, where) {
         if (!l.startsWith("SS {")) { if (!/^(Fra:|Saved:|Time:|\s*$|\d\d:\d\d)/.test(l)) log = (log + l + "\n").slice(-6000); continue; }
         const x = JSON.parse(l.slice(3));
         if (x.done) report = x;
+        else if (x.waiting) console.log(`${where}: waiting for another Blender drawing on this machine`);
         else if (x.piece && (x.piece % 5 === 0 || x.piece === x.of)) console.log(`  ${where}: ${x.piece} of ${x.of} s drawn, ${x.seconds} s so far`);
       }
     };
@@ -162,7 +134,7 @@ function draw(job, where) {
     p.stderr.on("data", read);
     p.on("error", no);
     p.on("close", (code) => (code === 0 && report ? ok(report) : no(new Error(`Blender stopped (${code}):\n${log.trim().split("\n").slice(-14).join("\n")}`))));
-  }));
+  });
 }
 
 const jobFor = (scene, extra) => ({ script: scene.script, length: scene.length, fps: FPS, beats: scene.beats, colors: scene.colors, quality: scene.quality,

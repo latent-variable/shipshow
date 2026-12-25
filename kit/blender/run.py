@@ -21,6 +21,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 job = json.load(open(sys.argv[sys.argv.index("--") + 1], encoding="utf8"))
 sys.dont_write_bytecode = True
 sys.path[:0] = [HERE, os.path.dirname(job["script"])]
+import ss_turn  # noqa: E402  (beside this file, on the path from here on)
+
+ss_turn.take(job["turn"])
 
 
 def say(**k):

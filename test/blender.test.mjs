@@ -2,7 +2,7 @@
 // --version and draws grey pieces with ffmpeg, so the tests cover the build around it. The last test runs the real one
 // when it is installed.
 import assert from "node:assert/strict";
-import { spawnSync } from "node:child_process";
+import { spawn, spawnSync } from "node:child_process";
 import { chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -144,6 +144,25 @@ test("a changed script makes the built page out of date", () => {
   assert.equal(v.run("build.mjs", ["--final"]).status, 0);
   spawnSync("touch", ["-t", "203001010000", join(v.dir, "blender", "parts.py")]);
   assert.match(v.run("render.mjs").stderr, /parts\.py changed after index\.html was built/);
+});
+
+test("one drawing at a time: many drawings each get a turn, alone, and a killed one gives its turn up", async () => {
+  const dir = mkdtempSync(join(tmpdir(), "ss-turn-")), log = join(dir, "log"), lock = join(dir, "turn");
+  const code = `import sys, time; sys.path.insert(0, ${JSON.stringify(join(REPO, "kit", "blender"))}); sys.dont_write_bytecode = True
+import ss_turn; ss_turn.take(${JSON.stringify(lock)}); f = open(${JSON.stringify(log)}, "a")
+f.write("in "); f.flush(); time.sleep(float(sys.argv[1])); f.write("out "); f.flush()`;
+  const start = (seconds) => spawn("python3", ["-c", code, String(seconds)]);
+  const ended = (p) => new Promise((ok) => p.on("close", ok));
+  const first = start(60);
+  while (!existsSync(log) || readFileSync(log, "utf8") !== "in ") await new Promise((r) => setTimeout(r, 20));
+  const rest = Array.from({ length: 8 }, () => start(0.02)), said = [];
+  rest[0].stdout.on("data", (d) => said.push(String(d)));
+  const codes = Promise.all(rest.map(ended));
+  while (!said.length) await new Promise((r) => setTimeout(r, 20));
+  first.kill("SIGKILL");
+  assert.deepEqual(await codes, Array(8).fill(0));
+  assert.match(said.join(""), /"waiting": true/);
+  assert.equal(readFileSync(log, "utf8"), "in " + "in out ".repeat(8));
 });
 
 test("the small parts: beats, colours, pin paths, when to look, what a script reads", () => {

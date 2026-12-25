@@ -13,12 +13,12 @@
   },
   "voice": "bm_fable",
   "speed": 1.15,
-  "lead": 0.9,
-  "hold": 2.5,
+  "lead": 0.7,
+  "hold": 4,
   "pauses": {
-    "01-lock": 0.6,
-    "02-pins": 1.1,
-    "04-doors": 0.9
+    "01-lock": 0.5,
+    "02-pins": 0.8,
+    "04-doors": 0.8
   },
   "say": {
     "Ledgerly": "Ledger lee",

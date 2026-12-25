@@ -27,26 +27,26 @@
 <section data-scene="02-pins">
   <figure class="ss-blender" data-blender="blender/pins.py" data-beats="open: inside; gap: gap#1; key: key; line: meet; turn: turns"></figure>
   <div class="ss-pin" data-pin="pin3"><div class="tag" data-cue="pins" data-anim="fade">five pins, each cut in two</div></div>
-  <div class="ss-pin ss-pin-below" data-pin="gap"><div class="tag gold" data-cue="gap#1" data-anim="fade">the gap</div></div>
+  <div class="ss-pin ss-pin-below" data-pin="gap"><div class="tag gold" data-cue="gap#1" data-anim="left">the gap</div></div>
 </section>
 
 <section data-scene="03-token">
   <div class="ss-heading">The key is a token</div>
   <div class="ss-code file" data-cue="+0.2" data-anim="up"><span class="row"><span class="n">6</span>  const session = await verifySession(req.headers.<mark data-cue="token" data-anim="highlight">authorization</mark>);</span><span class="row"><span class="n">7</span>  if (!session) <mark data-cue="stops" data-anim="highlight">return res.status(401)</mark>.json({ error: "not signed in" });</span><span class="row"><span class="n">8</span>  req.user = { <mark data-cue="who" data-anim="highlight">id: session.userId</mark>, <mark data-cue="company" data-anim="highlight">orgId: session.orgId</mark>, role: session.role };</span></div>
   <div class="where" style="top:470px">Ledgerly (fictional) · api/middleware/auth.js · lines 6 to 8</div>
-  <div class="two" style="top:600px"><div class="ss-card bad-end" data-cue="stops" data-anim="pop">No good token<small>401, not signed in</small></div><div class="ss-card good-end" data-cue="company" data-anim="up">A good token<small>this person, from company 7</small></div></div>
+  <div class="two" style="top:600px"><div class="ss-card bad-end" data-cue="stops" data-anim="pop">No good token<small>401, not signed in</small></div><div class="ss-card good-end" data-cue="company" data-anim="right">A good token<small>this person, from company 7</small></div></div>
 </section>
 
 <section data-scene="04-doors">
   <figure class="ss-blender" data-blender="blender/doors.py" data-beats="turn: nobody"></figure>
-  <div class="ss-pin" data-pin="door3"><div class="tag" data-cue="company's" data-anim="fade">company 7<small>invoice 1042</small></div></div>
-  <div class="ss-pin" data-pin="door4"><div class="tag" data-cue="invoices" data-anim="fade">company 31<small>invoice 1043</small></div></div>
+  <div class="ss-pin" data-pin="door3"><div class="tag" data-cue="company's" data-anim="pop">company 7<small>invoice 1042</small></div></div>
+  <div class="ss-pin" data-pin="door4"><div class="tag" data-cue="invoices" data-anim="pop">company 31<small>invoice 1043</small></div></div>
 </section>
 
 <section data-scene="05-check">
   <div class="ss-heading">Nobody asks whose it is</div>
   <div class="ss-code file" data-cue="+0.2" data-anim="up"><span class="row wrap"><span class="n">15</span>  const invoice = await db.oneOrNone("select * from invoices <mark data-cue="number" data-anim="highlight">where id = $1</mark>", [req.params.id]);</span><span class="row"><span class="n">16</span>  if (!invoice) return res.status(404).end();</span></div>
   <div class="where" style="top:466px">Ledgerly (fictional) · api/routes/invoices.js · lines 15 to 16</div>
-  <div class="ss-code fix" style="top:540px" data-cue="condition" data-anim="fade"><small>proposed, not in the code yet</small>... where id = $1 <b>and org_id = $2</b>", [req.params.id, <b>req.user.orgId</b>]</div>
-  <div class="two" style="top:710px"><div class="ss-card bad-end" data-cue="asks" data-anim="up">Company 7 asks for 1043<small data-cue="hands" data-anim="left">today: gets company 31's invoice</small></div><div class="ss-card good-end" data-cue="found" data-anim="up">Company 7 asks for 1043<small>with the check: 404, not found</small></div></div>
+  <div class="ss-code fix" style="top:540px" data-cue="condition" data-anim="grow"><small>proposed, not in the code yet</small>... where id = $1 <b>and org_id = $2</b>", [req.params.id, <b>req.user.orgId</b>]</div>
+  <div class="two" style="top:710px"><div class="ss-card bad-end" data-cue="asks" data-anim="up">Company 7 asks for 1043<small data-cue="hands" data-anim="left">today: gets company 31's invoice</small></div><div class="ss-card good-end" data-cue="found" data-anim="right">Company 7 asks for 1043<small>with the check: 404, not found</small></div></div>
 </section>
