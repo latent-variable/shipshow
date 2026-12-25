@@ -1040,6 +1040,8 @@ was voiced and asked whether a bigger model than needed was running. It was not:
 showed the worker at 114 GB, 113 GB of it GPU buffers MLX had freed and kept to reuse, with no limit set; paragraph takes made it
 grow faster. **Costs.** A buffer is allocated again instead of reused; the audio is the same. **Tested** by the suite (the fake
 MLX module now has the cache calls) and by the memory each take prints on the next voice run.
+**Update 2026-12-25.** `bin/omnivoice.py` has the same 2 GB cap and empties the cache after each take. Over six takes its cache
+had grown to 8.2 GB and was still growing; capped it stays at 2.0 GB, and the six WAVs are byte for byte the same.
 
 ### D70. An AI narrator is self-aware, comparisons are like for like, and memes are compression that is not reused (2026-10-28)
 **Decision.** An explainer an AI narrates says so and is funny from that vantage, never with slang worn like a costume
