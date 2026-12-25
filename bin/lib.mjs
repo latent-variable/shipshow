@@ -514,12 +514,19 @@ export function groupRuns(says, limit = 45) {
 export const norm = (w) => w.toLowerCase().replace(/[^a-z0-9]/g, "");
 
 /** Run a command, resolve with its stdout, reject with its output on failure. */
-export function run(cmd, args, opts = {}) {
+export function run(cmd, args, { tell, ...opts } = {}) {
   return new Promise((ok, fail) => {
     const p = spawn(cmd, args, { stdio: ["ignore", "pipe", "pipe"], ...opts });
     let out = "", err = "";
     p.stdout?.on("data", (d) => (out += d));
-    p.stderr?.on("data", (d) => (err += d));
+    let line = "";
+    p.stderr?.on("data", (d) => {
+      err += d;
+      if (!tell) return;
+      const lines = (line + d).split("\n");
+      line = lines.pop();
+      lines.forEach(tell);
+    });
     p.on("error", fail);
     p.on("close", (code) => (code === 0 ? ok(out) : fail(new Error(`${basename(cmd)} exited ${code}\n${out.slice(-800)}${err.slice(-800)}`))));
   });

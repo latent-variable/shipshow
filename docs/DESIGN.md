@@ -1703,6 +1703,18 @@ refuses a page holding one. **Rejected.** Blender's live server (any Python sent
 (heavier, and the light no longer belongs to one picture); words in 3D (no captions check, contrast check or overlap check sees
 them); Cycles by default (truer, twice the time, and six minutes to compile on first use): a script asks for it.
 
+### D122. One voice model at a time on a machine (2026-12-25)
+**Decision.** `bin/drama.py` and `bin/omnivoice.py` take an exclusive file lock just before the model loads and keep it until
+the process ends (`bin/voiceturn.py`). The file is `~/.cache/voice.lock`, outside every checkout, so other tools on the machine
+that load a voice model can take the same one; its holder writes one line of JSON (`pid`, `cwd`, `since`, `tool`). A job that
+waits says who holds it at once and every minute, and stops after 30 minutes. Drama 3's memory check runs with the turn in hand.
+**Why.** Two voice jobs from two folders overlapped on 2026-12-25 and memory in use went from 36 to 95 of 128 GB. **How it
+holds.** The system drops the lock when its process ends, however it ends, so a killed job leaves nothing to clean up; nobody
+deletes the file, since two jobs could then each lock one. `voice` holds a worker's output until it ends, so it passes on the
+worker's `voice turn:` lines as they come. **Rejected.** Sharing the Blender lock (D121): one is graphics, the other memory.
+Holding the turn while a first model download runs. **Costs.** A forgotten job blocks others for up to 30 minutes, by name.
+OmniVoice (about 1.5 GB) has no memory check of its own. Kokoro is small and takes no turn. **Tested.** `test/voiceturn.test.mjs`.
+
 ## Behaviour
 
 What an agent or person observes. Each line is checkable against the cited file.
@@ -1721,6 +1733,7 @@ What an agent or person observes. Each line is checkable against the cited file.
   word.
 - `build` expands each `ss-meme` figure (D42, and D49 for a `data-clip` or an animated template, which becomes a video): an unknown template, an unreachable source with nothing cached, or more spans than
   the template has boxes stops it naming the scene; `review` lists each meme's template and source; `memes <words>` searches the catalog.
+- `voice` with OmniVoice or Drama 3 waits for this machine's turn before it loads the model (D122): it prints `voice turn: waiting ... for pid ... in <folder>` at once and every minute, and fails after 30 minutes naming the holder.
 - `voice` also levels every take and, with faster-whisper installed, hears each back (`bin/voice.mjs`,
   `bin/hearback.py`, `bin/voicecheck.py`; D44): it prints `LISTEN` for a sentence under 0.97 or kept with a fault, and
   records them in `timing.json` `voiceCheck`, which `review` prints as *Voice checks*.

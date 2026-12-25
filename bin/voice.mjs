@@ -136,13 +136,16 @@ async function voiceAllOmni() {
     jobs: jobs.map((j) => ({ text: j.say, written: j.text, wav: j.wav, key: j.key, parts: j.parts, seed: parseInt(createHash("sha256").update(j.key).digest("hex").slice(0, 8), 16) })),
   }));
   try {
-    await run(py, [join(REPO, "bin", "omnivoice.py"), spec]);
+    await run(py, [join(REPO, "bin", "omnivoice.py"), spec], sayTurn);
   } catch (e) {
     die(`OmniVoice failed\n${e.message}\nnpm run doctor -- --omnivoice says what is missing.`);
   }
   for (const j of jobs) writeFileSync(j.keyFile, j.key);
   console.log(`voiced ${jobs.length}/${jobs.length}`);
 }
+
+// A worker's output is held until it ends, but a wait for this machine's turn (bin/voiceturn.py) is said as it happens.
+const sayTurn = { tell: (line) => line.startsWith("voice turn:") && console.log(line) };
 
 // Drama 3 loads a model of about 22 GB, so one process voices every stale line too.
 async function voiceAllDrama() {
@@ -165,7 +168,7 @@ async function voiceAllDrama() {
     }),
   }));
   try {
-    await run(py, [join(REPO, "bin", "drama.py"), spec]);
+    await run(py, [join(REPO, "bin", "drama.py"), spec], sayTurn);
   } catch (e) {
     die(`Drama 3 failed\n${e.message}\nnpm run doctor -- --drama says what is missing.`);
   }
