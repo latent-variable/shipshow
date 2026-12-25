@@ -18,6 +18,7 @@
     "new": "node bin/new.mjs",
     "voice": "node bin/voice.mjs",
     "build": "node bin/build.mjs",
+    "blender": "node bin/blender.mjs",
     "check": "hyperframes check",
     "preview": "hyperframes preview",
     "render": "node bin/render.mjs",

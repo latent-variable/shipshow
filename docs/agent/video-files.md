@@ -231,3 +231,20 @@ Pauses shrink with it. The most specific wins: `--speed` on
 `make` or `voice`, then `video.json`, then the person's `local/config.json`, then 1.25, or 1.0 for an essay
 (`bin/lib.mjs`, `config`, `ESSAY_SPEED`). A take is re-voiced when its speed changes.
 
+
+## Blender scenes (D121)
+
+`<figure class="ss-blender" data-blender="blender/<shot>.py" data-beats="open: look; turn: turns#2"></figure>` fills the
+frame with a scene drawn in Blender. It runs from the scene's start, or its own `data-cue`, to the scene's end; each beat
+is a cue turned into seconds and handed to the script (`shot.beat`, `shot.after`). The script defines `build(shot)` with
+the helpers of `kit/blender/ss3d.py`. Theme colours reach it from the tokens in force at that moment, moods included
+(`shot.color`). It may import modules beside it and read pictures through `shot.file("name.png")`, written as a plain string.
+
+- `shot.pin("lid", thing)` with `<div class="ss-pin" data-pin="lid">...</div>` keeps a label on a moving thing; the cue
+  and entrance go on the label inside, never on the holder.
+- `<figure class="ss-blender" data-blender-last="<scene>">` shows that scene's last frame, still; its pins work there too.
+- The clip's name is a hash of the script, what it imports and reads, `kit/blender/`, the length, the beats, the colours,
+  the quality and Blender's version. A changed one is drawn again; the rest come from `~/.cache/shipshow/blender/`.
+- Without Blender a draft shows a card in its place and says so, and a final build stops. A video with no such figure
+  never looks for Blender.
+- The review packet lists each under *Blender scenes* with its quality, beats and cost.

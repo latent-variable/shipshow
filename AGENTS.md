@@ -57,6 +57,7 @@ The skills in `skills/` are the team's baseline. Each person tailors on top of t
 | `glossary` | One name per concept, across script, captions and scenes |
 | `explain-handoff` | Return a finished video with its status, next step and open questions |
 | `explainer-video` | Make or update a video. You are the builder |
+| `blender-scene` | Draw a scene in Blender, timed to the voice: when 3D earns its place, setting out a shot, the look-and-fix loop |
 | `critic-loop` | Judge a video with fresh critics, fix, repeat until they pass; add a new critic |
 | `publish` | Put a finished video on YouTube: title, thumbnail, description, the upload folder, then the link recorded |
 | `tailor` | Record how one person wants their explainers, in `local/` |
@@ -131,6 +132,7 @@ The table is the short form; every flag, check and refusal is in `docs/agent/com
 | `npm run new -- <folder>` | A new video from `template/` (`videos/x` for this repo, `local/videos/x` for any other code base) |
 | `npm run voice -- <folder>` | One take per sentence (`--engine omnivoice`, `--engine drama`, `--no-hearback`), then `assets/narration.wav` and `timing.json` |
 | `npm run build -- <folder>` | `index.html` from `scenes.html` and the timing |
+| `npm run blender -- <folder> [scene]` | Stills of its Blender scenes, one after each beat, to look at before any render (`--at`, `--clip`, `--final`) |
 | `npm run check -- <folder>` | HyperFrames' own check: lint, layout, motion, caption contrast |
 | `npm run preview -- <folder>` | The HyperFrames studio |
 | `npm run render -- <folder>` | `out/<name>.mp4`, audio mastered to `video.json` `loudness` (-14 LUFS by default; one gain and a limiter, never compression); runs with `HF_CAPTURE_PARALLEL_STREAM=true` unless you set it (D103) |
@@ -172,6 +174,7 @@ The full table of files, every `video.json` field and every section below is in 
 - **Review.** The plan's dials resolve in `reviewPlan` in `bin/lib.mjs`, the builder sets `importance`, and the builder says the spend before round 1 and stops past it (`critic-loop`, *Spend is part of the plan*); no dial lowers the floor (`skills/critic-loop`).
 - **Memes.** `data-meme` fills the template's text boxes with a `<span>` per line; never memegen's rendered images (watermark, baked-in text); an unknown id, an unreachable source with nothing cached or too many spans stops the build; a scene holding a moving meme or footage keeps its times in `data-scene-start` and `data-scene-duration`, because HyperFrames refuses a video inside a timed element; the template pictures are fetched, never committed, and the review packet's template and `source` are credited in `sources.md` (D42, D49, D81).
 - **Footage** (D77). `data-footage` plays a local file once at 1x and holds its last frame; URLs are refused (`bin/footage.mjs`).
+- **Blender scenes** (D121, optional). `data-blender="blender/<shot>.py"` with `data-beats` draws a scene in Blender from the voice's timing, headless and only when something it depends on changed; words stay in the page (`data-pin` follows a thing in the shot), a build draws drafts, `make` and `--final` full quality, and `render` refuses a page holding a draft (`blender-scene` skill).
 - **Portraits.** `data-commons` fetches a Commons photo (`bin/portrait.mjs`); the licence gate accepts only public domain, CC0, CC BY and CC BY-SA, stops the build otherwise, and the credits from `review` go in `sources.md` and the description (D57); read the file page before publishing.
 - **Screenshots** (D56). `data-shot` captures a real page in headless Chrome (`bin/shot.mjs`); a page that will not load or words not on it stops the build; `data-lines="1"` keeps only the lines holding the words and one more above and below; the pages are third-party, captured, never committed.
 - **Music.** `video.json` `music` puts a bed under the narration (`musicBed` in `bin/lib.mjs`); a missing file warns and builds without music, and a generated track is never committed (its licence is its maker's); check it for vocals before using it.

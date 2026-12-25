@@ -1,0 +1,1 @@
+Every lock asks one question. Does this key fit?

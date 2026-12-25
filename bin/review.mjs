@@ -12,6 +12,7 @@ import { BASE_SPM, BASE_WPM, HF, config, die, localDir, reviewPlan, round, run, 
 import { memeAlsoIn, memesIn, memesUsed } from "./meme.mjs";
 import { creditLines, portraitsIn } from "./portrait.mjs";
 import { footageIn } from "./footage.mjs";
+import { blenderIn } from "./blender.mjs";
 import { cacheDir as shotCacheDir, shotsIn } from "./shot.mjs";
 import { moodRows } from "./moods.mjs";
 import { overlaps } from "./overlap.mjs";
@@ -142,6 +143,11 @@ if (footage.length) {
   out.push("## Footage", "", "The video's own recordings play once at 1x. A hold keeps the final frame on screen until the scene ends.", "");
   out.push(md(footage.map((x) => [x.scene, x.file, `${round(x.length)} s`, `${x.from} s`, `${x.start} s`, x.hold > 0 ? `yes, ${x.hold} s` : "no"]), ["scene", "file", "length", "from in file", "start in scene", "holds last frame"]), "");
 }
+const drawn = blenderIn(html);
+if (drawn.length) {
+  out.push("## Blender scenes", "", "Scenes drawn in 3D from a script beside the video (`bin/blender.mjs`), with the page's words over them. Judge whether each explains or moves the story in a way a page scene could not, whether what it shows is true at every moment, and whether it looks like the same film as its neighbours. A draft has a quarter of the pixels and half the frames: judge its movement and layout, never its sharpness.", "");
+  out.push(md(drawn.map((x) => [x.scene, x.script, x.quality, x.engine, x.length ? `${x.start} s, for ${round(x.length)} s` : "still", x.beats.map((b) => `${b.name} at ${b.at} s`).join(", ") || "(none)", x.cost]), ["scene", "script", "quality", "renderer, samples", "in the scene", "beats", "cost to draw"]), "");
+}
 const portraits = portraitsIn(html);
 if (portraits.length) {
   out.push("## Portraits", "", "Each portrait is a Wikimedia Commons photo, checked at build to be public domain, CC0, CC BY or CC BY-SA. Copy each row into `sources.md` (file page, author, licence, licence link). The credit is not drawn on the photo unless the theme or figure sets `--portrait-credit: block`; it goes in the video's description instead (*Credits*, below, and `review/credits.txt`).", "");
@@ -170,7 +176,7 @@ if (credits.length) {
 }
 out.push("## Stillness", "", "The longest stretch of each scene in which nothing new appears: the scene's start, each cue and its end are the moments something changes.", "");
 out.push(md(timing.scenes.map((sc) => {
-  const st = stillStretches(sc, cues.filter((c) => c.scene === sc.id).map((c) => c.at));
+  const st = stillStretches(sc, [...cues.filter((c) => c.scene === sc.id).map((c) => c.at), ...drawn.filter((d) => d.scene === sc.id).flatMap((d) => d.beats.map((b) => b.at))].sort((a, b) => a - b));
   return [sc.id, round(st.seconds), `${round(st.from)} s to ${round(st.to)} s`];
 }), ["scene", "longest still stretch (s)", "between"]), "");
 // Devices (bin/devices.mjs, D96): what editing moves this video makes, and which the person's other videos already made.

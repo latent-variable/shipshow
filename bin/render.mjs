@@ -9,6 +9,9 @@ const dir = videoDir(process.argv[2]);
 const stale = pageProblem(dir);
 if (stale) die(stale);
 const draft = process.argv.includes("--draft");
+// A Blender scene in the page may still be a quick draft (D121): a full render never ships one.
+const rough = (JSON.parse(readFileSync(join(dir, "meta.json"), "utf8")).blender ?? []).filter((b) => b.quality !== "final");
+if (rough.length && !draft) die(`the page holds draft Blender scenes (${rough.map((b) => b.scene).join(", ")}): node bin/build.mjs ${process.argv[2]} --final first, or render with --draft`);
 mkdirSync(outDir(), { recursive: true });
 const out = join(outDir(), `${outName(dir)}${draft ? "-draft" : ""}.mp4`);
 const t0 = Date.now();

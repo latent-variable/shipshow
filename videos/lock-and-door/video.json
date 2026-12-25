@@ -1,0 +1,17 @@
+{
+  "title": "The key fits. Whose door is it?",
+  "builtBy": "Opus 5.6",
+  "kind": "feature",
+  "importance": "normal",
+  "importance_reason": "The repo's example of Blender scenes cut together with page scenes; it is public and people copy from it, but no decision rests on it",
+  "shows_code": true,
+  "audience": "A developer who signs users in and has not met the difference between who you are and what you may touch. After it they can say why a valid token is not enough, and what one condition closes the hole.",
+  "theme": "vault",
+  "flair": { "camera": "none", "transition": "fade" },
+  "voice": "bm_fable",
+  "speed": 1.15,
+  "lead": 1.2,
+  "hold": 2.5,
+  "pauses": { "01-lock": 0.9, "02-pins": 1.2, "04-doors": 1.6 },
+  "say": { "Ledgerly": "Ledger lee", "API": "A P I" }
+}

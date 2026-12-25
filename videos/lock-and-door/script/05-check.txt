@@ -1,0 +1,3 @@
+This route finds an invoice by its number, and never asks whose it is.
+The fix is one more condition: the invoice must belong to your company.
+The lock knows who came in. Each door still has to check the name.
