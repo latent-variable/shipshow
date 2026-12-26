@@ -1,0 +1,15 @@
+{"styles": {
+ "ground": {"relief": 0.62, "tone": 0.075, "layers": [[0.026, 0.150, 0.042, false], [0.040, 0.080, 0.022, false]]},
+ "wall": {"order": 0, "flow": "along:x", "layers": [[0.016, 0.085, 0.022, false], [0.012, 0.036, 0.0100, true]], "tone": 0.12, "relief": 0.75, "soften": 0.006, "edge": 0.1},
+ "metal": {"order": 1, "layers": [[0.0100, 0.044, 0.0125, false], [0.0065, 0.018, 0.0052, true]], "tone": 0.10, "relief": 0.85, "soften": 0.003, "keep": 0.10, "punch": 1.1, "edge": 0.45},
+ "pane": {"order": 0, "flow": "along:z", "layers": [[0.0100, 0.040, 0.0130, false]], "tone": 0.10, "relief": 0.8, "keep": 0.0, "edge": 0.2},
+ "bar": {"order": 2, "layers": [[0.0070, 0.030, 0.0050, false]], "keep": 0.35, "edge": 0.0},
+ "paper": {"order": 2, "flow": "along:y", "layers": [[0.0085, 0.036, 0.0110, false], [0.0070, 0.016, 0.0050, true]], "tone": 0.07, "relief": 0.8, "soften": 0.002, "keep": 0.30, "punch": 1.06, "edge": 0.35},
+ "page": {"order": 3, "flow": "along:x", "layers": [[0.0100, 0.044, 0.0130, false], [0.0050, 0.014, 0.0042, true]], "tone": 0.05, "relief": 0.75, "soften": 0.0010, "keep": 0.50, "punch": 1.05, "edge": 0.4},
+ "wood": {"order": 0, "flow": "along:y", "layers": [[0.014, 0.110, 0.020, false]], "tone": 0.14, "relief": 0.8, "soften": 0.004, "edge": 0.2},
+ "flame": {"order": 4, "flow": "along:y", "layers": [[0.0060, 0.034, 0.0075, false]], "tone": 0.12, "relief": 1.1, "soften": 0.001, "keep": 0.15, "punch": 1.15, "edge": 0.0},
+ "red": {"order": 5, "layers": [[0.0040, 0.010, 0.0050, false]], "keep": 0.7, "edge": 0.0},
+ "glow": {"order": 5, "layers": [[0.0050, 0.012, 0.0060, false]], "keep": 0.6, "edge": 0.0},
+ "eye": {"order": 3, "layers": [[0.0040, 0.008, 0.0035, false]], "keep": 0.6, "edge": 0.1},
+ "iris": {"order": 4, "layers": [[0.0040, 0.008, 0.0035, false]], "keep": 0.8, "edge": 0.0},
+ "wisp": {"order": 2, "layers": [[0.0055, 0.040, 0.0030, false]], "keep": 0.2, "edge": 0.0}}}

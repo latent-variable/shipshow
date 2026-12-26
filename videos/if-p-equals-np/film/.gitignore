@@ -1,0 +1,8 @@
+# Material you bring or that a build makes
+env.sh
+cache/
+out/
+voice
+voice/
+data/*
+!data/*.json

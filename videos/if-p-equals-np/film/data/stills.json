@@ -1,0 +1,35 @@
+{
+ "friend.jpg": {
+  "title": "THIS MAN IS YOUR FRIEND. RUSSIAN - NARA - 515795.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:THIS_MAN_IS_YOUR_FRIEND._RUSSIAN_-_NARA_-_515795.jpg",
+  "licence": "Public domain",
+  "credit": "U.S. National Archives and Records Administration",
+  "author": "Unknown author Unknown author or not provided",
+  "about": "",
+  "date": "between 1941 and 1945 date QS:P571,+1941-00-00T00:00:00Z/8,P1319,+1941-00-00T00:00:00Z/9,P1326,+1945-00-00T00:00:00Z/9",
+  "shown_date": "between 1941 and 1945",
+  "shows": "US government wartime poster, 'This man is your FRIEND. Russian. He fights for FREEDOM'. National Archives identifier 515795."
+ },
+ "arlington.jpg": {
+  "title": "Arlington Hall 1943.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Arlington_Hall_1943.jpg",
+  "licence": "Public domain",
+  "credit": "U.S. Army archives",
+  "author": "U.S. Army photographer",
+  "about": "U.S. Army Signals Intelligence Service cryptologists at work at Arlington Hall, Virginia circa 1943",
+  "date": "circa 1943 date QS:P,+1943-00-00T00:00:00Z/9,P1480,Q5727902",
+  "shown_date": "about 1943",
+  "shows": "US Army Signals Intelligence Service staff at work at Arlington Hall, Virginia. US Army photograph."
+ },
+ "sis.png": {
+  "title": "Ann Caracristi (right) at work at SIS.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Ann_Caracristi_(right)_at_work_at_SIS.png",
+  "licence": "Public domain",
+  "credit": "Photographer not recorded; reproduced by the National Security Agency in Sharing the Burden",
+  "author": "Unknown author Unknown author",
+  "about": "Women cryptologists of the SIS at work at w:Arlington Hall . At the right front is w:Ann Caracristi , who would later become deputy director of NSA.",
+  "date": "circa 1944 date QS:P,+1944-00-00T00:00:00Z/9,P1480,Q5727902",
+  "shown_date": "about 1944",
+  "shows": "Women of the US Army Signals Intelligence Service at Arlington Hall; Ann Caracristi is at the right front. Reproduced in the NSA booklet Sharing the Burden. It is a year or so later than the scene it stands in, and nobody in it is said to be Gene Grabeel."
+ }
+}
