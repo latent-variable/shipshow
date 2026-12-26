@@ -36,4 +36,29 @@ Newest last. The general lessons live in `docs/agent/crosscut-format.md`.
 | 30 | What the accused deny, in small captions | Fen says it aloud, for Weisband and for the mining company | A voice that accuses while small print denies is not even-handed |
 | 31 | "We don't know who had the number" straight after "in the custody of the United States" | A caption with what the filing does allege, and that nobody has shown who moved the coins | The order hinted at an answer the evidence does not give |
 
-**Still open:** how strongly to separate fact from fiction on screen; the final YouTube title; how often a style may return.
+## The second cut
+
+The first cut ran 13:05. Its pictures were liked; the voice, the sound, some transitions and the captions were not.
+
+| # | Tried | Decided | Why |
+|---|---|---|---|
+| 32 | Fen's usual "relaxed, telling a friend" manner for the whole film | "Low and close to the microphone, almost under his breath" as the base | The friendly manner was too excited for the subject, and it fought every darker direction given with it |
+| 33 | A deeper source clip, to make him darker | Dropped | It was a different man. A mood is directed, not cloned |
+| 34 | Tape, wire and undertone effects on the voice | Dropped, all three | Each was worse than the plain directed reading |
+| 35 | One direction for a whole line, whole lines at a time | 162 phrases, each with its own intention and a silence placed by hand; two to four readings, the livelier one kept | Pace and spacing were the real fault, not the tone. Words were rushed because nothing told him what each one was for |
+| 36 | The intention "flat, giving nothing away" | Never direct a phrase as flat | It came out flat, and it was noticed |
+| 37 | Slowing the readings down to the wanted pace | At most a sixth, and silence does the rest | Stretching irons out the tune of the voice |
+| 38 | Music, fans and effects all under the narration | One thing plays under him at a time, and every word stands 12 dB clear in the range speech lives in | It was crowded. The score rises in his rests instead, so the feeling comes from the gaps |
+| 39 | A line explaining what a white hat is | Cut, with seven more lines that said what the picture showed | "The visuals speak for themselves." Trust the viewer; explain only the mathematics |
+| 40 | Captions burned into the picture | A separate subtitle file, off unless the viewer turns it on | Words over the picture for everybody, to serve a choice the player already offers |
+| 41 | A camera roll out of the mining hall | A level shot and a plain cut | A fresh viewer called it unfinished: it cut away at the steepest point of the tilt |
+| 42 | A second INTERMISSION card before the gala | The first stays, the second went | A fresh viewer thought the film was over |
+| 43 | One corridor shot for 21 seconds | The doors act out the argument: one opens, several open, they shut, all open | A good picture stops being one when nothing changes in it |
+| 44 | Real pages cropped to fit the frame | Every line of a real document is shown whole, or not at all | A line of the court filing began in the middle of a word and looked doctored |
+| 45 | "The man they accuse denies the charges" | Added: "His lawyers say the coins were stolen in 2020, by persons unknown" | Denying the charges is not his answer to the question the film asks next, which is who had the number |
+| 46 | "They had months" | "It was meant to take forever" | The pool appeared in April 2020 and was emptied that December, so the coins did sit there for months; that anybody spent them searching is a guess, and "they" pointed at nobody |
+| 47 | "Their unreleased models have found weaknesses" | "While testing unreleased models, their researchers found weaknesses" | It is what the two companies said |
+| 48 | "There's one rule. Never use a page twice" | "But there's a rule you can't break" | The page must also be random and secret |
+| 49 | Fast strobing on the title and the coins | No more than three flashes in any second, measured over the whole film | It is unpleasant, and a risk to some viewers |
+
+**Still open:** the final YouTube title; how often a style may return.

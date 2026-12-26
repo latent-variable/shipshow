@@ -12,7 +12,7 @@ class Shot:
     def __init__(self, w, h, a):
         self.w, self.h, self.a = w, h, a; s = self.s = h / 1080; self.look = dict(exposure=1.0, vignette=.36, grain_=.020, bloom=.08, halation=.02); n = typeset.noise; r = np.random.default_rng(6); y, x = np.mgrid[0:h, 0:w].astype("f4") / s; L = Layer(w, h)
         for i, l in enumerate(("weaknesses in some", "of the cryptography", "that protects the internet")): L.text(l, "print", (170, 170, 140)[i], 960, (300, 490, 670)[i], "mm")
-        L.text("OpenAI and Anthropic, December 5, 2026", "print", 64, 960, 880, "mm")
+        L.text("Researchers at OpenAI and Anthropic, December 5, 2026", "print", 58, 930, 880, "mm")
         for yy in (90, 985): L.line([(0, yy), (1920, yy)], 9); [L.disc(q, yy, 17, w=6) for q in range(40, 1920, 80)]
         m = cv2.GaussianBlur(L.f(), (0, 0), 1.6 * s); brush = np.clip(.86 + .14 * n(h, w, 9 * s, 7) + .10 * n(h, w, 40 * s, 8), .45, 1); m = (m * brush)[..., None]; self.i, self.j = np.floor((x) / T).astype(int), np.floor((y + 40) / T).astype(int); id = self.j * 13 + self.i; tone = r.normal(1, .035, 200)[id][..., None]; al = np.array([.80, .81, .78], "f4") * tone * (1 + .02 * n(h, w, 30 * s, 3))[..., None]; al = al * (1 - m) + m * np.array([.018, .070, .34], "f4") * (1 + .25 * n(h, w, 14 * s, 9)[..., None])
         u, v = (x / T) % 1 - .5, ((y + 40) / T) % 1 - .5; e = .5 - np.maximum(abs(u), abs(v)); g = np.clip((e - .010) / .008, 0, 1)[..., None]; bev = np.clip(1 - (e - .012) / .035, 0, 1); al = al * g + (1 - g) * np.array([.26, .25, .23], "f4"); nx, ny = r.normal(0, .05, 200)[id] + bev * np.sign(u) * .5 * (abs(u) > abs(v)) + .012 * n(h, w, 60 * s, 4), r.normal(0, .05, 200)[id] + bev * np.sign(v) * .5 * (abs(v) >= abs(u)) + .012 * n(h, w, 60 * s, 5)

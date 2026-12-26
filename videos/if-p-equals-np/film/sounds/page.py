@@ -1,6 +1,6 @@
 """Section 2 by ear: a room at night, paper, a pen, one press, one fire. All of it arithmetic."""
 import numpy as np
-from sound import R, T, Bus, add, bp, clunk, db, fade, hp, lp, modes, nz, rng, room
+from sound import R, T, Bus, add, bp, clunk, db, fade, hp, lp, modes, nz, rng, stage
 
 
 def tick(f=1.):
@@ -79,7 +79,7 @@ def effects(cut, n):
     for q in (.8, 2.7, 4.6): near.put(pen(.9), a + q, -36, -.3); near.put(paper(.3), a + q + 1.1, -34, -.3)
     a, b = S["117"]; w = T(b - a); dry.put(fade(np.stack([bp(nz(b - a), 180, 700) * (.6 + .4 * np.sin(.9 * w + p)) for p in (0, 1.4)], 1), .3, .3), a, -36); near.put(pen(.6), a + 3.0, -42, .3)
     for q in A["118"]["turns"]: near.put(tick(.6), S["118"][0] + q, -31); near.put(clunk(170, .7, .5), S["118"][0] + q + .40, -26, rng.uniform(-.3, .3))
-    near.put(paper(.5), S["119"][0] + .1, -29); near.put(paper(.7), S["119"][0] + A["119"]["view"][3][0] + .2, -33, .2)
+    near.put(paper(.5), S["119"][0] + .1, -29); near.put(paper(.7), S["119"][0] + A["119"]["light"][3][0] + .3, -33, .2)
 
     a = S["122"][0]; near.put(pen(1.5), a + .1, -35, -.1); c = a + 1.3
     for i in range(3): hall.put(lp(clunk(58, 1., .15), 600), c + .2 + .85 * i, -27 + 2 * i, .5 - .15 * i)          # three steps; the pen has stopped
@@ -93,4 +93,4 @@ def effects(cut, n):
     a, b = S["126"]; w = A["126"]                             # a relay a year
     for i in range(31): near.put(tick(1.1), a + w["go"] + (w["stop"] - w["go"]) * i / 30, -32 + (8 if i == 30 else 0), .1)
     near.put(tick(.5), S["127"][0] + A["127"]["off"], -16, .2)
-    return (dry.x + room(near.x, .32, .14, 4200, 8) + room(hall.x, .9, .4, 2600, 9)) * db(2.5)
+    return stage(cut, n, dry=dry, near=near, hall=hall)

@@ -1,5 +1,5 @@
 """A 24-frame clip at 30, without the stutter: each frame is moved along its own motion to the moment we need.
-args: file, in, speed, hold (stop the clip here, seconds into it), zoom ((t, cx, cy, width share), ...), fade [in, out start, out end], grain"""
+args: file, in, speed (or hit), hold (stop the clip here, seconds into it), zoom ((t, cx, cy, width share), ...), fade [in, out start, out end], grain, calm (seconds: how slowly the light of any part of the frame may change, so that turning metal does not flash)"""
 import os
 import cv2
 import numpy as np
@@ -8,6 +8,7 @@ from kit.look import grain, keys
 
 class Shot:
     def __init__(self, w, h, a):
+        if "hit" in a: a = dict(a, speed=(a["hit"][0] - a.get("in", 0)) / a["hit"][1])          # hit = [clip second, moment]: played at the pace that puts one on the other
         self.w, self.h, self.a, self.look = w, h, a, {}
         self.v = cv2.VideoCapture(os.path.expandvars(a["file"])); assert self.v.isOpened(), a["file"]
         self.fps, self.n = self.v.get(5), int(self.v.get(7)); self.c = {}; self.i = -1; self.fl = {}
@@ -38,7 +39,8 @@ class Shot:
         F, G = self.fl[i]
         m = lambda I, V, q: cv2.remap(I, self.yx[0] - V[..., 0] * q, self.yx[1] - V[..., 1] * q, cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE).astype("f4")
         a, b = m(A, F, f), m(B, G, 1 - f)
-        return a * (1 - f) + b * f
+        u = np.clip((cv2.GaussianBlur(np.abs(a - b).max(-1), (0, 0), 3.) - 10) / 20, 0, 1)[..., None]                 # where the two do not agree, one of them alone: never a double image
+        q = f * (1 - u) + (f > .5) * u; return a * (1 - q) + b * q
 
     def frame(self, t, dt, spp, n):
         a, w, h = self.a, self.w, self.h
@@ -46,6 +48,9 @@ class Shot:
         z = keys(t, *[(k[0], k[1:]) for k in a["zoom"]]) if a.get("zoom") else (.5, .5, 1.)
         q = w / 1920 / z[2]
         x = cv2.warpAffine(x, np.float32([[q, 0, w / 2 - z[0] * 1920 * q], [0, q, h / 2 - z[1] * 1080 * q]]), (w, h), flags=cv2.INTER_AREA if q < 1 else cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE) / 255
+        if a.get("calm"):
+            l = cv2.resize(x @ np.array([.114, .587, .299][::-1], "f4"), (96, 54), interpolation=cv2.INTER_AREA) + .02; l = cv2.GaussianBlur(l, (0, 0), 2.5)
+            self.l = l if t < dt / 2 or not hasattr(self, "l") else self.l + (l - self.l) * (1 - np.exp(-dt / a["calm"])); x = x * cv2.resize(np.clip(self.l / l, *a.get('within', (.75, 1.2))), (w, h), interpolation=cv2.INTER_CUBIC)[..., None]
         if a.get("fade"):
             i, o0, o1 = a["fade"]; x = x * float(np.clip(t / i if i else 1, 0, 1) * np.clip((o1 - t) / max(o1 - o0, 1e-3), 0, 1)) ** 1.5
         return (np.clip(x + grain(h, w, .8 * max(h / 1080, .5), n)[..., None] * a.get("grain", .010), 0, 1) * 255 + .5).astype("u1")

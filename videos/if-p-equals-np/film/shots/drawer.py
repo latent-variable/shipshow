@@ -18,7 +18,7 @@ void face(vec3 ro, vec3 rd, float z, bool only, inout Hit h) {     // fronts of 
   float chip = smoothstep(.80, .90, fbm(p.xy * 34.) * .75 + .55 * bev); h.alb = mix(h.alb, vec3(.20, .19, .17), (sc * .5 + chip) * .55);
   vec2 l = q - vec2(0, .14); vec2 a = abs(l) - vec2(.30, .105); float m = max(a.x, a.y);
   if (m < 0.) { bool in_ = m < -.022; h.n = normalize(vec3((in_ ? 0. : 1.) * (a.x > a.y ? vec2(sign(l.x), 0) : vec2(0, sign(l.y))) * (m < -.011 ? -1. : 1.) * .8, 1.)); h.alb = vec3(.62, .45, .22) * (.5 + .5 * w); h.metal = true; h.rough = .34;
-    if (in_) { h.metal = false; h.rough = .8; h.spec = .02; vec2 u = l / vec2(.556, .166) + .5; float row = clamp(2. - id.x, 0., 4.); float k = texture(cd, vec2(u.x, (row + 1. - u.y) / 8.)).r; h.alb = mix(vec3(.76, .69, .53) * (.8 + .3 * w), vec3(.05), k); } } }
+    if (in_) { h.metal = false; h.rough = .8; h.spec = .02; vec2 u = l / vec2(.556, .166) + .5; float row = clamp(3. - id.x, 0., 8.) * 4. + mod(1. - id.y, 4.); float k = texture(cd, vec2(u.x, (row + 1. - u.y) / 36.)).r; h.alb = mix(vec3(.76, .69, .53) * (.8 + .3 * w), vec3(.05), k); } } }
 void pull(vec3 ro, vec3 rd, vec3 c, inout Hit h) { // a cup handle: half a lying cylinder
   vec3 o = ro - c; float A = dot(rd.yz, rd.yz), B = dot(o.yz, rd.yz), K = dot(o.yz, o.yz) - .0064, D = B * B - A * K; if (D < 0.) return; D = sqrt(D);
   for (int s = 0; s < 2; s++) { float t = (-B + (s == 0 ? -D : D)) / A; vec3 p = o + rd * t; if (t > 1e-4 && t < h.t && abs(p.x) < .19 && p.z > 0. && p.y > -.03) { put(h, t, normalize(vec3(0, p.yz)), vec3(.62, .45, .22) * (.6 + .5 * vn(p.xy * 30. + c.xy)), .28, .05); h.metal = true; return; } } }
@@ -44,11 +44,11 @@ class Shot:
         self.a = a
         r = np.random.default_rng(4)
         it = []
-        for i in range(8):
-            it.append((f"{1939 + min(i, 4)}", "typed", 128, 256, i * 160 + 84, "mm"))
+        for i in range(36):                                                                  # a column is a year, 1939 to 1945 from the right; down it, the quarters
+            if 4 <= i < 32: it += [(f"{1938 + i // 4}", "typed", 92, 256, i * 160 + 56, "mm"), (("Jan - Mar", "Apr - Jun", "Jul - Sep", "Oct - Dec")[i % 4], "typed", 50, 256, i * 160 + 122, "mm")]
         from shots.cipher import groups
         k = typeset.typed(1024, 1024, groups(18, 7, 12), 32, 70, 60, 54, 12)
-        self.s = gl.Scene(SRC, w, h, dict(cd=(typeset.ink(typeset.mask(512, 1280, it), 2, .3, .8, 1.8) * 255).astype("u1"), ti=(typeset.ink(k, 3, .3, 1., 1.8) * 255).astype("u1")))
+        self.s = gl.Scene(SRC, w, h, dict(cd=(typeset.ink(typeset.mask(512, 5760, it), 2, .3, .8, 1.8) * 255).astype("u1"), ti=(typeset.ink(k, 3, .3, 1., 1.8) * 255).astype("u1")))
         self.look = dict(exposure=1.35, bloom=.06, halation=.06, vignette=.6, grain_=.030, tint=(1.03, 1., .92))
 
     def z(self, t):

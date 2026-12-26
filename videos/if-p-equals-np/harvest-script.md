@@ -1,5 +1,8 @@
 # HARVEST, script (locked for voice, 2026-12-25)
 
+**This is the first cut's script, kept for its scene descriptions.** The second cut's words, with the direction and the silence
+for every phrase, are in `film/direct.txt`; `decisions.md` rows 32 to 49 say what changed and why.
+
 Two true stories cut against each other, and one question under both. Present tense, dated, short sentences, except where a sentence needs to run. Fen never explains a feeling.
 
 **The spine.** Bitcoin is a lock that P = NP would open. The one-time pad is a lock that P = NP could never open. Both got opened without it. The film says so before the title.

@@ -8,8 +8,8 @@ from kit import typeset
 class Caption:
     def __init__(self, w, h, caps, foot=False):
         self.c = []; s = h / 1080
-        for text, a, b, *at in caps:
-            ls = text.split("\n"); hh = int((150 + 52 * len(ls)) * s); m = typeset.mask(w, hh, [(l, "book", int(43 * s), w // 2, int((75 + 26 + 52 * i) * s), "mm") for i, l in enumerate(ls)]); m = np.maximum(m, .55 * cv2.GaussianBlur(m, (0, 0), s))
+        for text, a, b, *at in caps:                       # at: a height of its own, and a size of its own
+            ls = text.split("\n"); z = at[1] if len(at) > 1 else 43; g = z * 52 / 43; hh = int((150 + g * len(ls)) * s); m = typeset.mask(w, hh, [(l, "book", int(z * s), w // 2, int((75 + g / 2 + g * i) * s), "mm") for i, l in enumerate(ls)]); m = np.maximum(m, .55 * cv2.GaussianBlur(m, (0, 0), s))
             sh = np.clip(cv2.GaussianBlur(np.clip(cv2.GaussianBlur(m, (0, 0), 13 * s) * 5, 0, 1), (0, 0), 12 * s) * 1.1 + cv2.GaussianBlur(m, (0, 0), 4 * s) * .8, 0, 1); y0 = int(at[0] * h - hh / 2) if at else int(h - hh + 28 * s) if foot else int(-14 * s); self.c.append([a, b, y0, m[..., None], sh[..., None], None])
 
     def on(self, x, t):

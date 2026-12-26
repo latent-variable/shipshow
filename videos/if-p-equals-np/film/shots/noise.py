@@ -15,16 +15,17 @@ class Shot:
         a = cv2.resize(r.random((h * 480 // 1080, w * 640 // 1920)).astype("f4") ** 1.6, (w, h), interpolation=cv2.INTER_LINEAR)
         a = .25 * a + .75 * cv2.resize(r.random((h * 600 // 1080, w * 900 // 1920)).astype("f4") ** 2.2, (w, h), interpolation=cv2.INTER_NEAREST)
         y = np.arange(h)
-        bar = (.5 + .5 * np.sin(2 * np.pi * (y / h * 1.3 + n * .23))) ** 2
-        a = a * (.30 + .7 * bar[:, None])
+        bar = (.5 + .5 * np.sin(2 * np.pi * (y / h * 1.3 + n * .012))) ** 2
+        a = a * (.62 + .38 * bar[:, None])
         tear = (r.normal(0, 1, h // 40 + 1).repeat(40)[:h] * w * .03 * (r.random(h // 40 + 1).repeat(40)[:h] > .55)).astype(int)
         a = np.stack([np.roll(a[i], tear[i]) for i in range(h)])
+        q = np.random.default_rng(90)                              # the torn lines drift; they do not jump about, or they strobe
         for _ in range(3):
-            k = r.integers(0, h - 30)
-            a[k:k + r.integers(3, 22)] *= r.uniform(1.4, 2.6)
-        roll = int(((n * .31) % 1) * h)
+            k = (q.integers(0, h - 30) + n * q.integers(2, 5) * h // 1080) % (h - 30)
+            a[k:k + q.integers(3, 22)] *= q.uniform(1.2, 1.6)
+        roll = int(((n * .012 + .3) % 1) * h)
         a[max(0, roll - 26):roll] *= .05
-        x = np.stack([a, a * .98, a * .90], -1) * [.86, .80, .74][n % 3]
+        x = np.stack([a, a * .98, a * .90], -1) * [.80, .79, .78][n % 3]
         x = cv2.GaussianBlur(x, (0, 0), 1.1 * h / 1080)
         x *= 255
         # the lamp holds still while everything else tears

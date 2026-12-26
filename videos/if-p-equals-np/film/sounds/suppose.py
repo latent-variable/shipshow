@@ -1,7 +1,7 @@
 """Section 3 by ear: relays and electric light; then clockwork; then nearly nothing. The intermission is a room that will not stop clapping."""
 import numpy as np
 from shots.charcoal import marks
-from sound import R, T, Bus, add, bp, clunk, db, fade, hp, late, lp, modes, nz, rng, room
+from sound import R, T, Bus, add, bp, clunk, db, fade, hp, late, lp, modes, nz, rng, stage
 
 
 def tick(f=1.):
@@ -84,4 +84,4 @@ def effects(cut, n):
     g = S["334"][0]; near.put(z(), g + .1, -26, -.4); near.put(z(), g + .7, -26, .5)
     for q, p in zip(np.sort(rng.uniform(1.0, 3.6, 16)), rng.uniform(-.9, .9, 16)): near.put(z(), g + q, -31, p)
     a = S["334"][0]; near.put(tick(.45), a + (5.05 - A["334"]["in"]) / A["334"]["speed"], -17); near.put(lp(clunk(64, 1., .2), 700), a + (5.05 - A["334"]["in"]) / A["334"]["speed"], -20)
-    out = dry.x + room(near.x, .22, .10, 5000, 11) + room(hall.x, 1.15, .42, 3800, 12); return out[:n]
+    return stage(cut, n, 0, dry=dry, near=near, hall=hall)

@@ -38,7 +38,10 @@ film on the ILOVEYOU worm). We take craft from there: never footage, bumps, joke
 - **Rooms, not performances.** An empty room with one thing wrong in it is stronger than an actor, and easier to make.
 - **The voice stops and the screen finishes the sentence**: the sum, the name, the reply. The best device there is.
 - **The motif carries the cuts.** One object or colour, in every scene, however different.
-- **Narration:** present tense, short, dated. Silence and picture carry turns. Cut the line that says what the picture shows.
+- **Narration:** present tense, short, dated. Silence and picture carry turns.
+- **Trust the viewer.** Cut the line that says what the picture shows, or why a joke is one. The voice explains the hard idea
+  and nothing else.
+- **No captions in the picture.** Subtitles are a separate file the viewer can switch on.
 - **Mix the sources:** archive film, our 3D, generated clips, type, screens. No two neighbours from the same source.
 - **Fact and invention never look alike** when a viewer could mistake one for the other.
 
@@ -62,6 +65,31 @@ in one plain sentence, and make the picture be that sentence.
 number was right, and two edits were still false: events shown in the wrong order, and two places joined on screen as if one had
 robbed the other.
 
+**Real documents are shown whole.** A page cropped through a word looks altered, and then the film does too.
+
+**A long shot has to change.** Past about ten seconds, something in it moves with the argument, or it is cut.
+
+**No more than three flashes in any second**, large or small, meant or not. Measure it over the finished film.
+
+## The voice
+
+Pace and spacing matter more than tone, and no effect replaces them.
+
+- **Direct phrases, not lines.** Split the script where a person would breathe. Give each phrase an intention somebody could play
+  ("inviting, a coin already in his hand"), never an adjective for the whole film, and never "flat".
+- **Place the silences by hand**, a number of seconds after each phrase. Asking the voice for a pause loses words.
+- **Record two or more readings** of each phrase. Keep one with every word right, then the one whose pitch moves most.
+- **Slow a reading by a sixth at most.** More takes the tune out of it.
+- **Accusations and denials are read level**, with equal weight.
+- A line can be redone alone. The first film's phrases, as written, are in `videos/if-p-equals-np/film/direct.txt`.
+
+## The mix
+
+- **One thing under the voice at a time**: the score, or a room, or an effect.
+- **Every word stands at least 12 dB clear** of everything else between 250 and 3800 Hz. Measure each word, not the average.
+- **The score rises in the rests** and gives way before he speaks. That is where the atmosphere is.
+- **An effect belongs to a room**: its level, its echo and its ending come from the place on screen.
+
 ## Pace, measured on the reference
 
 22 minutes, about 15 cuts a minute, median shot 2.8 s, 53 shots under a second and 28 over eight. It opens slowly (6 cuts in the
@@ -73,7 +101,7 @@ True silence comes three times. Cuts mostly do not land on a sound. Use these as
 1. Two true stories and the hinge, on one page. Facts checked while the script is drafted.
 2. Script, then a hard edit by somebody who did not write it.
 3. Test frames, one per style, before animation. Tone is settled here, not after a finished sequence.
-4. Voice, then pictures cut to the voice. Footage, clips, 3D and music are made side by side.
+4. Voice, phrase by phrase, then pictures cut to the voice. Footage, clips, 3D and music are made side by side.
 5. The first minute, with sound, watched as a film. Then the rest.
 6. Critics, last pass by a fresh one. Update this page.
 

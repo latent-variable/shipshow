@@ -7,7 +7,7 @@ from shots import glide
 
 class Shot(glide.Shot):
     def __init__(self, w, h, a):
-        super().__init__(w, h, dict(a, speed=.99)); yy, xx = np.mgrid[0:h, 0:w].astype("f4"); self.d = np.abs(xx / w - .468); self.edge = [0, .045, .10, .17, .27, .40, 9]
+        super().__init__(w, h, dict(a, speed=.99)); yy, xx = np.mgrid[0:h, 0:w].astype("f4"); self.d = np.abs(xx / w - .490); self.edge = [0, .045, .10, .17, .27, .40, 9]
 
     def frame(self, t, dt, spp, n):
         a, w, h = self.a, self.w, self.h; u = min(t / a["slow"], 1.); c = a["in"] + (a["rest"] - a["in"]) * (2 * u - u * u); f = super().at(c)[..., ::-1] / 255

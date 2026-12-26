@@ -11,6 +11,7 @@ from concurrent.futures import ProcessPoolExecutor
 HERE = os.path.dirname(os.path.abspath(__file__))
 os.chdir(HERE)
 sys.path.insert(0, HERE)
+from kit.cross import KEYS as CROSS, cross  # noqa: E402
 from kit.cut import Cut, FPS  # noqa: E402
 
 FF = ["ffmpeg", "-hide_banner", "-loglevel", "error", "-y"]
@@ -32,6 +33,7 @@ def sources(s):
 def key(s, size, spp):
     h = hashlib.sha256(json.dumps([s["make"], s.get("args"), s["f1"] - s["f0"], size, spp], sort_keys=True).encode())
     if s.get("cap"): h.update(json.dumps([s["cap"], s.get("foot")]).encode()); h.update(open("kit/caption.py", "rb").read())
+    if any(k in s for k in CROSS): h.update(json.dumps([s.get(k) for k in CROSS]).encode()); h.update(open("kit/cross.py", "rb").read())
     for f in sorted(sources(s)):
         h.update(open(f, "rb").read())
     return h.hexdigest()[:12]
@@ -52,7 +54,8 @@ def draw(s, size, spp):
     off = s.get("args", {}).get("offset", 0) if s["make"] == "field" else 0
     for i in range(s["f1"] - s["f0"]):
         x = shot.frame(i / FPS + off, 1 / FPS, spp, s["f0"] + i)
-        p.stdin.write(cap.on(x if x.dtype == np.uint8 else finish(x, s["f0"] + i, **shot.look), i / FPS).tobytes())
+        x = x if x.dtype == np.uint8 else finish(x, s["f0"] + i, **shot.look)
+        p.stdin.write(cap.on(cross(x, s, i / FPS, (s["f1"] - s["f0"]) / FPS), i / FPS).tobytes())
     p.stdin.close()
     assert p.wait() == 0
     os.replace(tmp, out)
@@ -93,9 +96,9 @@ def main():
     name = "out/" + cut.d["film"].get("out", "cold-open") + ("" if final else "-draft")
     enc = ["-c:v", "libx264", "-preset", "medium" if final else "veryfast", "-crf", "18" if final else "20", "-maxrate", "32M", "-bufsize", "48M", "-pix_fmt", "yuv420p", "-threads", "6", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-c:a", "aac", "-b:a", "320k", "-movflags", "+faststart"]
     subprocess.run(FF + ["-f", "concat", "-safe", "0", "-i", lst, "-i", wav, "-map", "0:v", "-map", "1:a", *enc, name + ".mp4"], check=True)
+    import subs                                              # the words go beside the film, not on it
+    subs.srt(cut, name + ".srt")
     if final:
-        import subs
-        subs.burn(cut, lst, wav, name + "-subs.mp4", enc)
         import credits
         credits.write(cut, "out/credits.json" if "out" not in cut.d["film"] else name + "-credits.json")
 

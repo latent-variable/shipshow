@@ -7,7 +7,7 @@ title = "HARVEST, section 1, The Number, and Intermission A"
 out = "01-number"
 sounds = "number"
 end = "1-12:end +20.9"
-voice = "voice"
+voice = "voice"         # word times come from here; every time below hangs on a word
 line = 48                # letters in a subtitle
 size = [1920, 1080]
 
@@ -20,33 +20,30 @@ HARVEST_MUSIC = "music"
 [[voice]]
 id = "1-01"
 at = 8.5
-rests = [[1, 0.6], [2, 0.5]]
 [[voice]]
 id = "1-02"
 at = "1-01:end +1.3"
-rests = [[1, 3.4], [2, 0.5]]
+gaps = [["coin", 3.9]]
 [[voice]]
 id = "1-03"
 at = "1-02:end +6.15"
-rests = [[1, 0.4], [2, 3.0], [3, 1.0]]
+gaps = [["seconds", 3.5], ["years", 1.5]]
 [[voice]]
 id = "1-04"
 at = "1-03:end +8.0"
 [[voice]]
 id = "1-05"
 at = "1-04:end +1.1"
-rests = [[1, 1.2], [2, 2.2]]
+gaps = [["once", 1.7], ["check", 2.7]]
 [[voice]]
 id = "1-06"
 at = "1-05:end +1.5"
-rests = [[1, 0.3], [2, 0.5], [3, 0.9]]
 [[voice]]
 id = "1-07"
 at = "1-06:end +1.5"
 [[voice]]
 id = "1-08"
 at = "1-07:end +1.1"
-rests = [[3, 0.5]]
 [[voice]]
 id = "1-09"
 at = "1-08:end +1.9"
@@ -59,36 +56,44 @@ at = "1-10:end +8.0"
 [[voice]]
 id = "1-12"
 at = "1-11:end +1.2"
-rests = [[1, 0.4], [2, 0.8]]
 
 # ---- the print makes itself
 [[shot]]
 id = "101-title"
 at = 0.0
+room = "shop"
+lead = 0.4
+rise = [1.1, 0.95, 0.12, 0.90, 0.20]
 make = "press"
 args = { at = [0.7, 1.7, 2.7], up = 5.0 }
 [[shot]]
 id = "102-coin"
 at = 5.85
+room = "void"
+lead = 0.4
 make = "glide"
-args = { file = "$HARVEST_NOIR/move-4.mp4", in = 0.05 }
+args = { file = "$HARVEST_NOIR/move-4.mp4", in = 0.05, calm = 2.0, within = [0.5, 1.0] }
 
 # ---- a wallet is a number
 [[shot]]
 id = "103-wallet"
 subs = "top"
 at = "1-01:start -0.25"
+room = "shop"
 make = "wallet"
 args = { open = 0.45, rise = "1-01:secret" }
 [[shot]]
 id = "104-money"
 subs = "top"
 at = "1-01:Whoever -0.1"
+lead = 0.4
 make = "plate"
-args = { file = "$HARVEST_FOOTAGE/money-sheets-01.mp4", in = 5.4, paper = "cream", inks = ["black", "teal"], crop = [0.06, 0.12, 0.94, 0.80], lamp = [148, 150] }
+args = { file = "$HARVEST_FOOTAGE/money-sheets-01.mp4", in = 5.4, speed = 0.6, paper = "cream", inks = ["black", "teal"], crop = [0.06, 0.12, 0.94, 0.80], lamp = [148, 150] }
 [[shot]]
 id = "105-no-bank"
 at = "1-01:There's -0.1"
+room = "office"
+lead = 0.35
 make = "plate"
 args = { file = "$HARVEST_FOOTAGE/phone-tap-01.mp4", in = 0.0, speed = 0.06, push = 0.03, paper = "cream", inks = ["blue", "yellow"], flood = true, cell = 12, crop = [0.0, 0.10, 1.0, 0.90], lamp = [1764, 160] }
 
@@ -97,24 +102,28 @@ args = { file = "$HARVEST_FOOTAGE/phone-tap-01.mp4", in = 0.0, speed = 0.06, pus
 id = "106-doubling"
 subs = "top"
 at = "1-02:start -0.35"
+room = "shop"
 make = "doubling"
 args = { steps = ["1-02:coin +0.15", "1-02:coin +1.25", "1-02:coin +2.05", "1-02:coin +2.75", "1-02:coin +3.35", "1-02:Ten", "1-02:Ten +0.35", "1-02:Ten +0.7", "1-02:Ten +1.05", "1-02:thousand", "1-02:doubles", "1-02:doubles +0.62"] }
 [[shot]]
 id = "106b-overflow"          # the same thing with weight: it folds over on itself until the frame cannot hold it
 at = "1-02:doubles +1.2"
+room = "void"
 make = "glide"
-args = { file = "$HARVEST_NOIR/move-4.mp4", in = 5.0 }
+args = { file = "$HARVEST_NOIR/move-4.mp4", in = 5.0, calm = 0.5, within = [0.6, 1.05] }
 [[shot]]
 id = "106c-endless"
 at = "1-02:doubles +3.85"
 make = "glide"
-args = { file = "$HARVEST_NOIR/move-4.mp4", in = 8.15 }
+args = { file = "$HARVEST_NOIR/move-4.mp4", in = 8.15, speed = 0.86 }
 
 # ---- what a billion guesses a second is worth
 [[shot]]
 id = "107-machine"
 at = "1-03:start -0.2"
 subs = [0.72, 0.045]
+room = "servers"
+lead = 0.5
 make = "plate"
 args = { file = "$HARVEST_FOOTAGE/tape-reels-01.mp4", in = 1.0, paper = "white", inks = ["black", "ochre"], crop = [0.02, 0.10, 0.98, 0.84], strip = [790, 900], lamp = [1786, 120] }
 [[shot]]
@@ -126,6 +135,7 @@ args = { file = "$HARVEST_FOOTAGE/console-lights-01.mp4", in = 4.6, speed = 1.0,
 [[shot]]
 id = "108-four-seconds"
 at = "1-03:Thirty-two -0.1"
+room = "shop"
 make = "scan"
 args = { go = 0.3 }
 [[shot]]
@@ -136,6 +146,7 @@ args = { grow = 2.7 }
 [[shot]]
 id = "110-256"
 at = "1-03:proper -0.25"
+rise = [0.45, 0.08, 0.12, 0.95, 0.11]
 make = "key256"
 args = { mode = "need", marks = [[0, 0], ["1-03:has", 40], ["1-03:fifty-six +0.2", 256]], big = "1-03:end +0.35" }
 
@@ -143,14 +154,18 @@ args = { mode = "need", marks = [[0, 0], ["1-03:has", 40], ["1-03:fifty-six +0.2
 [[shot]]
 id = "112-sun"
 at = "1-03:end +3.5"
+room = "desert"
+lead = 0.7
 make = "glide"
-args = { file = "$HARVEST_GEN/sun-01.mp4", in = 0.4, speed = 1.2 }
+args = { file = "$HARVEST_GEN/sun-01.mp4", in = 0.4, speed = 1.1 }
 
 # ---- PICTURE TWO: quick to check, slow to find
 [[shot]]
 id = "113-check"
 at = "1-05:start -0.3"
 subs = 0.955
+room = "vault"
+rise = [1.2, 0.50, 0.45, 0.94, 0.09]
 make = "lock"
 args = { mode = "check", in = "1-05:knows -0.55", turn = "1-05:once" }
 [[shot]]
@@ -171,6 +186,8 @@ args = { at = [0.0, 0.22, 0.44, 0.66, 0.88, 1.1], out = "1-05:gap -0.05", wide =
 id = "116-p"
 at = "1-06:start -0.7"
 subs = 0.97
+room = "shop"
+rise = [0.5, 0.95, 0.12, 0.93, 0.13]
 make = "copper"
 args = { p = "1-06:P -0.35", items_p = "1-06:computer", np = "1-06:NP -0.1", items_np = "1-06:check", close = "1-06:question", stop = "1-06:quick +0.4", dur = 4.5, plain = true, lamp = [0.93, 0.13], view = [[[0, -0.5, 7.0], [0, 0.02, 0]], [[0, -0.4, 6.5], [0, 0.02, 0]]] }
 [[shot]]
@@ -181,9 +198,16 @@ args = { p = "1-06:P -0.35", items_p = "1-06:computer", np = "1-06:NP -0.1", ite
 [[shot]]            # the same thing again, on a stage
 id = "116c-spots"
 at = "1-06:Everything -0.25"
+room = "void"
 make = "spots"
 light = "1-06:quick -0.2"
-args = { close = "1-06:question +0.4", stop = "1-06:quick#2 +0.5", dur = 10, lamp = [90, 80] }
+args = { enter = [0.2, "1-06:also +0.1"], close = "1-06:question", stop = "1-06:they're -0.1", same = ["1-06:they're -0.2", "1-06:same +0.35"], dur = 10, lamp = [90, 80] }
+[[shot]]            # the question itself, in pencil: filled in it is checked in a second; empty it has to be found
+id = "116d-sudoku"
+at = "1-06:whether#2 -0.3"
+room = "office"
+make = "sudoku"
+args = { check = "1-06:quick -0.1", find = "1-06:also#2 -0.05", seen = "1-06:never -0.35", dur = 6, lamp = [1800, 90] }
 [[shot]]
 id = "117-prize"
 at = "1-07:start -0.15"
@@ -196,6 +220,8 @@ args = { yes = "1-07:million", no = "1-07:either" }
 id = "118-tie"
 at = "1-08:start -0.4"
 subs = 0.945
+room = "cloth"
+rise = [0.6, 0.30, 0.25, 0.96, 0.05]
 make = "weave"
 args = { mode = "tie", at = [-0.7, 0.75, 1.8, 2.85], join = "1-08:tied -0.1", view = [[0, 500, 420, 1.35], [1.0, 960, 578, 0.92], [7, 960, 577, 0.925]], lamp = [1850, 60] }
 [[shot]]            # each is unpicked, and sewn again as rows of one timetable
@@ -218,27 +244,42 @@ args = { mode = "out", again = ["1-08:method -0.1", "1-08:worked -0.1", "1-08:ev
 [[shot]]
 id = "120-fan"
 at = "1-09:start -0.4"
+room = "servers"
+lead = 0.6
 make = "still"
 args = { file = "$HARVEST_NOIR/frame-3-hall-object.png", zoom = [[0, 0.50, 0.50, 0.99], [4, 0.49, 0.50, 0.93]] }
 [[shot]]
 id = "121-thirty-two"
 at = "1-10:start -0.3"
 subs = 0.965
+room = "shop"
+rise = [0.6, 0.05, 0.28, 0.94, 0.12]
 make = "key256"
 args = { mode = "stop", from = 0.15, stop = "1-10:times" }
 [[shot]]
 id = "122-real-time"
 at = "1-10:end +1.3"
+room = "vault"
 make = "lock"
 args = { mode = "run", go = 0.4, open = 0.75 }
 [[shot]]
-id = "123-months"
-at = "1-11:start -0.25"
+id = "123-days"
+at = "1-11:start -0.85"
+room = "office"
+land = [1.1, 0.50, 0.50, 0.50, 0.42, 1.35]
 make = "calendar"
-args = { days = ["1-11:need", "1-11:need +0.4", "1-11:need +0.8"], months = "1-11:months +0.25" }
+args = { days = ["1-11:need", "1-11:need +0.4", "1-11:need +0.8"], months = 99 }
+[[shot]]            # the sun again, from the first time we looked for a number
+id = "123b-forever"
+at = "1-11:It -0.45"
+room = "desert"
+lead = 0.4
+make = "glide"
+args = { file = "$HARVEST_GEN/sun-01.mp4", in = 2.0, speed = 0.9 }
 [[shot]]
 id = "124-signed"
 at = "1-12:start -0.25"
+room = "desk"
 make = "sign"
 args = { one = true, at = [0.12] }
 [[shot]]
@@ -250,12 +291,14 @@ args = { open = 99, rise = 99, ink = "sand", guess = [0.35, "1-12:number +0.1"] 
 [[shot]]
 id = "124c-forged"
 at = "1-12:stranger#2 -0.15"
+fall = [0.7, 0.24, 0.50, 0.935, 0.13]
 make = "sign"
-args = { at = [-9.0, "1-12:sign", "1-12:prove"] }
+args = { at = [-9.0, "1-12:sign", "1-12:name +0.25"] }
 
 [[shot]]
 id = "125-lamp"
 at = "1-12:end +0.8"
+room = "desk"
 make = "last"
 args = { out = 2.0, end = 3.6 }
 
@@ -263,62 +306,73 @@ args = { out = 2.0, end = 3.6 }
 [[shot]]
 id = "129-card"
 at = "1-12:end +4.4"
+room = "desert"
 make = "interval"
 args = { style = "desert", dur = 1.6, lamp = [1800, 960] }
 [[shot]]
 id = "130-bury"
 at = "1-12:end +6.0"
+lead = 0.8
+rise = [0.8, 0.98, 0.42, 0.07, 0.13]
 make = "glide"
+cap = [["Invented scene", 0.5, 99, 0.94]]
 args = { file = "$HARVEST_GEN/desert-01.mp4", speed = 0.9 }
 [[shot]]
 id = "131-pat"
 at = "1-12:end +8.4"
 make = "glide"
+cap = [["Invented scene", -1, 99, 0.94]]
 args = { file = "$HARVEST_GEN/desert-02.mp4", in = 0.6, speed = 0.95 }
 [[shot]]
 id = "132-beams"
 at = "1-12:end +11.0"
+rise = [0.5, 0.50, 0.75, 0.96, 0.42]
 make = "glide"
-args = { file = "$HARVEST_GEN/desert-03.mp4", in = 0.3, speed = 0.9 }
+cap = [["Invented scene", -1, 99, 0.94]]
+args = { file = "$HARVEST_GEN/desert-03.mp4", in = 1.45, speed = 0.9 }
 [[shot]]
 id = "133-nod"
 at = "1-12:end +14.0"
 make = "glide"
+cap = [["Invented scene", -1, 99, 0.94]]
 args = { file = "$HARVEST_GEN/desert-06.mp4", in = 2.2, speed = 0.9 }
 [[shot]]
 id = "134-dig"
 at = "1-12:end +17.0"
 make = "glide"
+cap = [["Invented scene", -1, 2.9, 0.94]]
 args = { file = "$HARVEST_GEN/desert-05.mp4", speed = 0.9, fade = [0, 2.9, 3.5] }
 
-[[music]]           # a patient bass and brushes: a sum being done
-file = "$HARVEST_MUSIC/b.wav"
+[[music]]           # a sum being done
+file = "$HARVEST_CUES/coin-audio.flac"
 at = 5.0
-until = "1-03:end +3.7"
-lufs = -31
+until = "1-03:end +3.4"
+in = 14.0
+up = 1.0
+down = 0.4
+
+[[music]]           # the sun, and nothing after it
+file = "$HARVEST_CUES/void-audio.flac"
+at = "1-03:end +3.2"
+until = "1-04:end +0.8"
+in = 59.5
 up = 1.5
-down = 0.3
-[[music]]           # the drone, for the sun
-file = "$HARVEST_MUSIC/c.wav"
-at = "1-03:end +3.6"
-until = "1-03:end +7.4"
-in = 24.0
-lufs = -31
-up = 1.5
-down = 2.5
-[[music]]
-file = "$HARVEST_MUSIC/b.wav"
-at = "1-05:start +1.5"
+down = 1.0
+
+[[music]]           # the cloth: patterns joining one by one
+file = "$HARVEST_CUES/loom-audio.flac"
+at = "1-06:start -0.6"
 until = "1-08:end +1.4"
-in = 46.0
-lufs = -31
-up = 1.5
-down = 0.6
-[[music]]           # the intermission: the bass from the opening, further off
-file = "$HARVEST_MUSIC/a.wav"
-at = "1-12:end +6.0"
-until = "1-12:end +20.6"
-in = 6.0
-lufs = -26.5
+in = 4.5
 up = 2.5
+down = 0.6
+
+[[music]]           # the intermission
+file = "$HARVEST_CUES/dig-audio.flac"
+at = "1-12:end +5.2"
+until = "1-12:end +20.6"
+in = 9.0
+up = 2.0
 down = 3.0
+gain = 1
+

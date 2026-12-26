@@ -8,7 +8,7 @@ SRC = """
 float sm(float a, float b, float k) { float h = clamp(.5 + .5 * (b - a) / k, 0., 1.); return mix(b, a, h) - k * h * (1. - h); }
 vec2 hat(vec3 p) {                       // distance, part (0 felt, 1 band)
   float an = atan(p.z, p.x), r = length(vec2(p.x, p.z * .86));
-  float bend = .17 * pow(abs(p.z) / 1.05, 2.) - .10 * smoothstep(.45, 1.35, p.x) - .02 * smoothstep(.5, 1.3, -p.x);
+  float bend = .17 * pow(abs(p.z) / 1.05, 2.) - .10 * smoothstep(.45, 1.35, p.x) - .10 * smoothstep(.45, 1.35, -p.x);
   float br = length(vec2(max(r - 1.20, 0.), max(abs(p.y - bend) - .010, 0.))) - .013;
   vec3 q = p - vec3(-.02, 0., 0.); float tp = 1. - .15 * smoothstep(.0, .95, q.y); q.xz /= tp;
   float pinch = .17 * smoothstep(.30, .85, q.y) * exp(-pow((q.x - .42) / .30, 2.)); q.z = sign(q.z) * (abs(q.z) + pinch * smoothstep(.0, .3, abs(q.z)));
@@ -18,7 +18,7 @@ vec2 hat(vec3 p) {                       // distance, part (0 felt, 1 band)
   return band < f ? vec2(band, 1) : vec2(f, 0); }
 void scene(vec3 ro, vec3 rd, float tm, inout Hit h) {
   float t; vec3 n; vec3 p;
-  if (box(ro, rd, vec3(.3, -.32, 0.), vec3(3.4, .30, 1.45), h.t, t, n)) { p = ro + rd * t; float s = fbm(p.xz * vec2(3., 60.)); vec3 a = vec3(.10, .105, .11) * (.7 + .6 * s); float hole = 0.;
+  if (box(ro, rd, vec3(.3, -.430, 0.), vec3(3.4, .30, 1.45), h.t, t, n)) { p = ro + rd * t; float s = fbm(p.xz * vec2(3., 60.)); vec3 a = vec3(.10, .105, .11) * (.7 + .6 * s); float hole = 0.;
     put(h, t, normalize(n + .03 * (vec3(vn(p.xz * 40.), 0., vn(p.xz * 40. + 7.)) - .5)), vec3(.36, .37, .39) * (.6 + .5 * s), .34 + .2 * s, .05); h.metal = true; }
   if (box(ro, rd, vec3(0., .5, 0.), vec3(1.42, .62, 1.42), h.t, t, n)) { t = max(t, .001); if (all(lessThan(abs(ro - vec3(0, .5, 0)), vec3(1.42, .62, 1.42)))) t = .004;
     float t0 = t; for (int i = 0; i < 110; i++) { p = ro + rd * t; vec2 d = hat(p); if (d.x < .0006) { if (t >= h.t) return; vec2 e = vec2(.0025, 0); n = normalize(vec3(hat(p + e.xyy).x - hat(p - e.xyy).x, hat(p + e.yxy).x - hat(p - e.yxy).x, hat(p + e.yyx).x - hat(p - e.yyx).x));

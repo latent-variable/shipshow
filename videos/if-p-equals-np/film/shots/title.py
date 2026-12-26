@@ -52,9 +52,8 @@ class Shot:
 
     def frame(self, t, dt, spp, n):
         up = self.a.get("up", .5)
-        b = keys(t, (up, (0.,)), (up + .9, (1.,)))[0] * (1 + .03 * np.sin(t * 7) * np.sin(t * 2.3))
-        if up < t < up + .30:
-            b = max(b, .5 * (np.sin(t * 95) > .2))                  # an old tube catching
+        b = keys(t, (up + .45, (.42,)), (up + 1.35, (1.,)))[0] * (1 + .03 * np.sin(t * 7) * np.sin(t * 2.3))
+        if t < up + .45: b = .42 * np.exp(-max(0, t - up - .07) / .06) * (t >= up)        # an old tube: it catches once, dies, and catches for good
         L = [((-3.4 + .22 * t, 2.2, 1.5), .22, (5.2 * b + .0, 5.6 * b, 6.6 * b), None, -1), ((*self.dot, .20), .02, (.035, .0012, .0004), None, -1)]
         x = self.s.render(self.cam, t, dt, spp, L, [b, 1., *self.dot], seed=n)
         return gl.lamp(x, self.cam(t), (*self.dot, 0.), .9, core=2.4)

@@ -42,7 +42,7 @@ def typed(w, h, rows, size, x0, y0, lead, seed=0, face="typed", pitch=None, wear
                 im = Image.new("L", (size * 2, size * 2), 0)
                 ImageDraw.Draw(im).text((size, size * 1.4), c, 255, F, anchor="ms")
                 glyph[c] = np.asarray(im, "f4") / 255
-            x, y = x0 + i * pitch + r.normal() * size * .012 * wear, y0 + j * lead + (hash(c) % 5 - 2) * size * .006 * wear + r.normal() * size * .010 * wear
+            x, y = x0 + i * pitch + r.normal() * size * .012 * wear, y0 + j * lead + (ord(c) % 5 - 2) * size * .006 * wear + r.normal() * size * .010 * wear
             xi, yi = int(x), int(y)
             M = np.float32([[1, r.normal() * .008 * wear, x - xi], [r.normal() * .008 * wear, 1, y - yi]])
             g = cv2.warpAffine(glyph[c], M, (size * 2, size * 2)) * np.clip(r.normal(.86, .10 * wear), .45, 1)

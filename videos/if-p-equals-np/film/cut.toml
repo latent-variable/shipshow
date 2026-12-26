@@ -1,11 +1,11 @@
 # HARVEST, section 0, the cold open. One table per shot, in order. A shot runs until the next one starts.
-# at    seconds, or a word Fen says: "0-03:hacker -0.2"
+# at    seconds, or a word Fen says: "0-03:left -0.2"
 # make  a file in shots/, with its args      file  a clip instead (add in = seconds, speed = 1)
 # Swap a shot: change its table, run ./build.sh. Only that shot is drawn again.
 
 [film]
-end = 94.6
-voice = "voice"
+end = "0-08:end +8.7"
+voice = "voice"         # word times come from here; every time below hangs on a word
 size = [1920, 1080]
 
 [places]            # where material lives; override with environment variables of the same name
@@ -19,184 +19,184 @@ id = "0-01"
 at = 1.3
 [[voice]]
 id = "0-02"
-at = 14.6
-[[voice]]
+at = "0-01:end +12.0"
+[[voice]]           # the message, the hat, and then this
 id = "0-03"
-at = 19.9
-[[voice]]
+at = "0-02:end +7.3"
+[[voice]]           # the register has said the sum by now
 id = "0-04"
-at = 37.9
+at = "0-03:end +6.6"
 [[voice]]
 id = "0-05"
-at = 45.9
-[[voice]]
+at = "0-04:end +3.2"
+[[voice]]           # the poster is read in the gap
 id = "0-06"
-at = 59.1
+at = "0-05:end +1.2"
+gaps = [["Soviet", 5.0]]
 [[voice]]
 id = "0-07"
-at = 71.0
+at = "0-06:end +4.4"
 [[voice]]
 id = "0-08"
-at = 76.4
+at = "0-07:end +1.5"
 
 # ---- 2022 -------------------------------------------------------------------------------------------------------------
 [[shot]]
 id = "01-date"
 at = 0
+room = "desk"
 make = "screen"
 args = { mode = "date", cam = "date", type_at = 0.7 }
 
-[[shot]]            # the note, letter by letter; the keys are at 'offset' into this take
+[[shot]]            # an empty line and a cursor while he speaks; then only the keys
 id = "02-note-a"
-at = 3.3
+at = "0-01:somebody -0.5"
 make = "screen"
-args = { mode = "note", cam = "follow", offset = 0.5, lamp_at = [0.80, 0.15] }
+args = { mode = "note", cam = "follow", keys = "0-01:end +0.5", lamp_at = [0.80, 0.15] }
 
 [[shot]]
 id = "03-note-b"
-at = 5.72
+at = "0-01:end +3.38"
 make = "screen"
-args = { mode = "note", cam = "low", offset = 2.92, lamp_at = [0.82, 0.30] }
+args = { mode = "note", cam = "low", keys = "0-01:end +0.5", lamp_at = [0.82, 0.30] }
 
-[[shot]]            # the whole of it, then four seconds
+[[shot]]            # the whole of it, then three seconds
 id = "04-note-c"
-at = 8.55
+at = "0-01:end +6.25"
 make = "screen"
-args = { mode = "note", cam = "all", offset = 5.75 }
+args = { mode = "note", cam = "all", keys = "0-01:end +0.5" }
 
 [[shot]]            # the real block the note is in, printed to the horizon
 id = "05-ledger"
-at = 14.4
-shade = true
+at = "0-01:end +11.1"
+room = "void"
+lead = 0.7
+rise = [0.9, 0.45, 0.40]
+fall = [0.6, 0.64, 0.36, 0.64, 0.28]
 make = "ledger"
 samples = 64
-args = { dur = 5.4 }
+args = { dur = 7.0 }
 
-[[shot]]            # the joke stays in the picture
-id = "06-hat"
-at = "0-03:start -0.15"
-make = "hat"
-args = { dur = 3.6 }
-
-[[shot]]
-id = "07-polite"
-at = "0-03:writer -0.35"
-shade = true
+[[shot]]            # one word of it
+id = "07-whitehat"
+at = "0-02:end +0.7"
+room = "desk"
 make = "screen"
-args = { mode = "note", cam = "saving", offset = 30, lamp_at = [0.86, 0.20] }
+args = { mode = "note", cam = "hat", offset = 2.85, stop = 2.85, lamp_at = [0.93, 0.26] }
 
-[[shot]]            # 127,000 lights, counted
-id = "08-field"
-at = "0-03:the#2 -0.10"
-make = "field"
-args = { dur = 8 }
+[[shot]]            # no words: the picture says it
+id = "06-hat"
+at = "0-02:end +3.1"
+fall = [0.7, 0.93, 0.26, 0.87, 0.24]
+make = "hat"
+args = { dur = 3.8 }
 
-[[shot]]            # the hall is ours, in 3D, inked
+[[shot]]            # the hall is ours, in 3D, inked. Forward, slowly
 id = "09-hall"
-at = "0-03:eighteen -0.25"
-make = "film"
-args = { file = "$HARVEST_NOIR/move-3-hall.mp4", in = 0.1, speed = 1.05 }
+at = "0-03:hundred -2.0"          # the level stretch only: the clip banks after 1.6 s
+room = "servers"
+lead = 0.8
+tail = 0.8
+make = "glide"
+args = { file = "$HARVEST_NOIR/move-3-hall.mp4", in = 0.0 }
 
-[[shot]]
-id = "10-field-cut"
-at = "0-03:left -0.20"
+[[shot]]            # still forward: 127,000 lights, counted. They leave while he says how long it took
+id = "08-field"
+at = "0-03:hundred -0.45"
+room = "void"
 make = "field"
-args = { dur = 8, offset = 3.6, cut = 3.4, rate = 0.55 }
+args = { dur = 9, cut = "0-03:left -0.1", gone = "0-03:hours +0.6" }
 
-[[shot]]
-id = "10b-fans"
-at = "0-03:mining -0.10"
-make = "film"
-args = { file = "$HARVEST_NOIR/move-3-hall.mp4", in = 2.75 }
-
-[[shot]]
-id = "10c-field-out"
-at = "0-03:in -0.10"
-make = "field"
-args = { dur = 8, offset = 5.6, cut = 3.4, rate = 0.62 }
-
-[[shot]]            # nobody speaks: the screen says it first
+[[shot]]            # nobody speaks: the register says it first
 id = "11-sum"
-at = "0-03:end +0.55"
+at = "0-03:end +0.9"
+room = "vault"
+rise = [0.45, 0.10, 0.10]
 make = "counter"
-args = { to = 3500000000, run = 2.6, dur = 5.0 }
+cap = [["Value in December 2020 (Arkham)", 0.5, 99, 0.90]]
+args = { to = 3500000000, run = 2.6, dur = 5.2 }
 
-[[shot]]
+[[shot]]            # the same hall. The breakers go after the last word
 id = "12-hall-dark"
-at = "0-04:it -0.30"
-make = "film"
-args = { file = "$HARVEST_NOIR/move-3-hall.mp4", in = 5.35, speed = 1.05, dark = 1.75 }
+at = "0-04:start -0.6"
+room = "servers"
+lead = 0.6
+make = "glide"
+args = { file = "$HARVEST_NOIR/move-3-hall.mp4", in = 5.9, hit = [7.2, "0-04:end +0.35"], zoom = [[0, 0.5, 0.5, 1.0], [6.0, 0.5, 0.46, 0.88]], dark = "0-04:end +0.35" }
 
 # ---- 1943 -------------------------------------------------------------------------------------------------------------
-[[shot]]
+[[shot]]            # a hard cut, and meant
 id = "13-static"
-at = 44.35
+at = "0-04:end +1.65"
+room = "desk"
 make = "noise"
 args = { x = 0.43, y = 0.43 }
 
 [[shot]]
 id = "14-february"
-at = 44.85
-ink = "dark"
+at = "0-04:end +2.15"
+room = "archive"
 make = "cipher"
-args = { mode = "stamp", text = ["FEBRUARY", "1943"], dur = 3.6 }
+args = { mode = "stamp", text = ["FEBRUARY", "1943"], dur = 4.0 }
 
-[[shot]]
+[[shot]]            # the chalk is heard first
 id = "15-school"
 at = "0-05:a -0.20"
+room = "school"
 make = "board"
-args = { dur = 3.2 }
+args = { dur = 3.4 }
 
 [[shot]]
 id = "16-arlington"
 at = "0-05:now -0.15"
+room = "archive"
+lead = 0.6
 make = "photo"
 args = { still = "data/arlington.jpg", cam = "table", dur = 4.4 }
-
 
 [[shot]]
 id = "17-groups"
 at = "0-05:thousands -0.30"
-shade = true
 make = "cipher"
-args = { mode = "page", dur = 2.0, lamp_at = [0.90, 0.10] }
+args = { mode = "page", dur = 2.2, lamp_at = [0.90, 0.10] }
 
 [[shot]]
 id = "18-towers"
 at = "0-05:nobody -0.10"
 make = "towers"
-args = { dur = 2.6 }
+args = { dur = 3.2 }
 
 [[shot]]
 id = "19-moscow"
-at = "0-06:start -0.35"
-shade = true
+at = "0-06:start -0.40"
 make = "cipher"
-args = { mode = "word", text = "MOSCOW", dur = 2.2, lamp_at = [0.86, 0.14] }
+args = { mode = "word", text = "MOSCOW", dur = 2.4, lamp_at = [0.86, 0.14] }
 
-[[shot]]            # a real US government poster of the war
+[[shot]]            # a real US government poster of the war. He does not read it out: time to read it twice
 id = "20-friend"
-at = "0-06:the -0.10"
-subs = [0.5, 0.032]
+at = "0-06:soviet +1.35"
+room = "street"
+lead = 0.5
 make = "photo"
-args = { still = "data/friend.jpg", cam = "wall", dur = 3.0 }
+args = { still = "data/friend.jpg", cam = "wall", dur = 4.6 }
 
 [[shot]]
 id = "21-years"
-at = "0-06:the#2 -0.15"
+at = "0-06:the -0.30"
+room = "archive"
 make = "drawer"
-args = { mode = "labels", dur = 3.6 }
+args = { mode = "labels", dur = 3.9 }
 
 [[shot]]            # two pushes
 id = "22-drawer"
-at = "0-06:end +0.25"
+at = "0-06:end +0.35"
 make = "drawer"
-args = { out = 0.95, pushes = [[0.55, 0.34], [1.75, 0.0]], dur = 3.4 }
+args = { out = 0.95, pushes = [[0.55, 0.34], [1.85, 0.0]], dur = 3.6 }
 
 [[shot]]
 id = "23-pad"
 at = "0-07:start -0.35"
-shade = true
+room = "desk"
 make = "cipher"
 args = { mode = "pad", seed = 14, dur = 3.2, lamp_at = [0.80, 0.07] }
 
@@ -204,51 +204,60 @@ args = { mode = "pad", seed = 14, dur = 3.2, lamp_at = [0.80, 0.07] }
 id = "23b-pad-close"
 at = "0-07:on -0.20"
 make = "cipher"
-args = { mode = "pad", seed = 14, close = true, dur = 2.4, lamp_at = [0.2425, 0.27], light = [[0, 1], [1.62, 1], [1.69, 0]] }
+args = { mode = "pad", seed = 14, close = true, dur = 2.6, lamp_at = [0.2425, 0.27], light = [[0, 1], ["0-07:end +0.30", 1], ["0-07:end +0.37", 0]] }
 
-[[shot]]
+[[shot]]            # its lamp is the pad's lamp; the two rooms come up round it
 id = "24-split"
-at = "0-08:start -0.25"
-subs = [0.75, 0.94]
+at = "0-08:start -0.35"
+rise = [0.6, 0.2425, 0.27, 0.2425, 0.27, 0.70, 0.27]
+lead = 0.5
 make = "split"
 samples = 64
 args = { left = { make = "ledger", args = { cam = "still", dur = 4 } }, right = { make = "drawer", args = { out = 0.62, dur = 4, cam = "still" } } }
 
 # ---- the question -----------------------------------------------------------------------------------------------------
-[[shot]]            # homes
+[[shot]]            # homes; their lamp stands where the ledger's stood
 id = "25-homes"
 at = "0-08:but -0.20"
+room = "street"
+lead = 0.8
 make = "city"
-args = { still = "$HARVEST_GEN/work/stills/C2-312-image.png", lamp = [915, 374], zoom = [[0, 0.530, 0.475, 0.33], [4, 0.520, 0.468, 0.29]] }
+args = { still = "$HARVEST_GEN/work/stills/C2-312-image.png", lamp = [915, 374], zoom = [[0, 0.5614, 0.4191, 0.33], [4, 0.5614, 0.4191, 0.29]] }
 
 [[shot]]
 id = "25b-city"
 at = "0-08:every -0.15"
 make = "blackout"     # the push ends with the lamp where the title's dot will be; 'out' is when the lights go, for the sound
-args = { file = "$HARVEST_GEN/city-01.mp4", in = 0.4, out = [1.6, 4.65], lamp = [0.5833, 0.6075], zoom = [[0, 0.5, 0.5, 1.0], [6.6, 0.402, 0.6253, 0.74]] }
+args = { file = "$HARVEST_GEN/city-01.mp4", in = 0.4, out = ["0-08:nobody +0.3", "0-08:end +0.45"], lamp = [0.5833, 0.6075], zoom = [[0, 0.5, 0.5, 1.0], ["0-08:end +2.6", 0.402, 0.6253, 0.74]] }
 
 [[shot]]            # the lamp has not moved: it is the dot
 id = "26-title"
-at = 89.3
+at = "0-08:end +3.4"
+room = "vault"
 make = "title"
 args = { up = 0.45, lamp = [0.745, 0.476] }
 
-# ---- beds: one at a time, level, never swelling ----------------------------------------------------------------------
-[[music]]           # 2022: a bass, mostly rests
-file = "$HARVEST_MUSIC/a.wav"
-at = 14.4
-until = 44.35
-in = 4.0
-lufs = -31
-up = 1.5
-down = 0.01         # the static cuts it
-
-[[music]]           # 1943: the archive drone; its first 20 s run loud, so they are brought down
-file = "$HARVEST_MUSIC/c.wav"
-at = 47.4
-until = 86.0
-in = 0.0
-lufs = -30
+# ---- one cue for each world. How loud it is from second to second is decided in the mix ---------------------------------
+[[music]]           # 2022: it starts under the ledger and the static cuts it
+file = "$HARVEST_CUES/ledger-audio.flac"
+at = "0-01:end +10.6"
+until = "0-04:end +1.65"
+in = 16.0
 up = 2.5
-down = 2.2
-trim = [[0, 21, -2.5]]
+down = 0.01
+
+[[music]]           # 1943
+file = "$HARVEST_CUES/archive43-audio.flac"
+at = "0-04:end +2.9"
+until = "0-08:but +0.1"
+in = 0.0
+up = 2.5
+down = 1.6
+
+[[music]]           # the city. It is gone before the last light is
+file = "$HARVEST_CUES/city2-audio.flac"
+at = "0-08:but -0.9"
+until = "0-08:end +0.2"
+in = 0.0
+up = 1.2
+down = 1.2
