@@ -30,5 +30,7 @@ Newest last. The general lessons live in `docs/agent/crosscut-format.md`.
 | 24 | Trusting sampled frames | A one-frame flicker check on every section | A face went black for single frames that no sheet showed |
 | 25 | The mining hall and the archive side by side, their lights becoming one | The mining hall alone, going dark | The cut said a government took the coins; nobody has shown that. A picture is a claim too |
 | 26 | Statement, then price, then old coins | "Hours before that statement, bitcoin had touched..." | The real order was the reverse. Two true facts in the wrong order make a false one |
+| 27 | Intermissions of 30 and 25 s | About 15 s each, opened by a card that says INTERMISSION | A first-time viewer took the first one for padding: a joke with no words needs a frame and a short run |
+| 28 | The first viewer would cut the white hat and the last message | Both stay | The hat is the film's first dry joke; the message is meant to be anybody's |
 
 **Still open:** how strongly to separate fact from fiction on screen; the final YouTube title; how often a style may return.

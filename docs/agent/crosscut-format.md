@@ -48,6 +48,10 @@ Put a frame every two seconds on one sheet. If neighbours share a material, an a
 however good each shot is. Do it per section: part two of the first film taught well and failed this. Check the motif too: a red
 lamp that always sits in the same corner stops being noticed.
 
+**Ask a stranger to explain it back.** Give someone who knows nothing the frames and the transcript, and ask for the idea in their
+own words and the moment they would have left. The first answer tests the teaching, the second the pace. Fix what they missed;
+judge what they disliked.
+
 **A cut is a claim.** Give an outside fact checker the pictures with their times, not only the words. In the first film every
 number was right, and two edits were still false: events shown in the wrong order, and two places joined on screen as if one had
 robbed the other.
