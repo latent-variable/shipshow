@@ -1,11 +1,12 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { spawnSync } from "node:child_process";
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, renameSync, utimesSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, renameSync, utimesSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
-import { REPO, renderSettings, themeCss } from "../bin/lib.mjs";
+import { REPO, pageProblem, renderSettings, themeCss } from "../bin/lib.mjs";
+import { shotKey, shotSpec } from "../bin/shot.mjs";
 
 // A finished video whose last build wrote index.html at t=1000 s, with its render made after that. Each input is then
 // dated by hand, so the test does not depend on how fast the checkout wrote the files. package.mjs is run as a script,
@@ -56,6 +57,48 @@ test("package refuses a render of a page built before a scene was edited, even w
   const r = pack(dir, out);
   assert.equal(r.status, 1, r.stdout + r.stderr);
   assert.match(r.stderr, /not packaged: script\/01-intro\.txt changed after index\.html was built/);
+});
+
+test("edited local media stales render and package, and local screenshot bytes change the cache key (#285)", () => {
+  const { dir, out } = video({});
+  const screenshot = join(dir, "page.html"), footage = join(dir, "footage.mp4");
+  writeFileSync(screenshot, "<html>before</html>");
+  const encoded = spawnSync("ffmpeg", ["-v", "error", "-f", "lavfi", "-i", "color=red:size=64x48:rate=30:duration=1", "-c:v", "libx264", "-pix_fmt", "yuv420p", footage], { encoding: "utf8" });
+  assert.equal(encoded.status, 0, encoded.stderr);
+  writeFileSync(join(dir, "scenes.html"), '<section data-scene="01-intro"><figure data-shot="page.html"></figure><figure data-footage="footage.mp4"></figure></section>');
+
+  const cache = mkdtempSync(join(tmpdir(), "shipshow-local-shot-cache-"));
+  const spec = shotSpec('data-shot="page.html"', dir);
+  const keyBefore = shotKey(spec);
+  const entry = join(cache, keyBefore);
+  mkdirSync(entry);
+  cpSync(join(REPO, "test", "fixtures", "memegen", "templates", "tiny", "default.png"), join(entry, "shot.png"));
+  writeFileSync(join(entry, "meta.json"), JSON.stringify({ url: spec.url, select: spec.select, find: spec.find, title: "Local page", capturedAt: "2026-12-26", mark: null, light: true }));
+
+  const built = spawnSync(process.execPath, [join(REPO, "bin", "build.mjs"), dir], { cwd: REPO, encoding: "utf8", env: { ...process.env, SHIPSHOW_SHOTS_CACHE: cache } });
+  assert.equal(built.status, 0, built.stdout + built.stderr);
+  const meta = JSON.parse(readFileSync(join(dir, "meta.json"), "utf8"));
+  assert.deepEqual(meta.mediaSources.map(({ path }) => path).sort(), [screenshot, footage].sort(), "build records both local sources");
+
+  writeFileSync(screenshot, "<html>edited after build</html>");
+  writeFileSync(footage, "footage edited after build");
+  for (const file of [screenshot, footage]) utimesSync(file, 900, 900);
+  const keyAfter = shotKey(shotSpec('data-shot="page.html"', dir));
+  assert.notEqual(keyAfter, keyBefore, "a local screenshot edit must take a fresh capture on rebuild");
+
+  const local = join(out, "..", "local");
+  const previous = process.env.SHIPSHOW_LOCAL;
+  process.env.SHIPSHOW_LOCAL = local;
+  try {
+    assert.match(pageProblem(dir), /footage or local screenshot sources changed after index\.html was built/);
+    assert.match(pageProblem(dir, { settings: false }), /footage or local screenshot sources changed after index\.html was built/);
+  } finally {
+    if (previous === undefined) delete process.env.SHIPSHOW_LOCAL;
+    else process.env.SHIPSHOW_LOCAL = previous;
+  }
+  const r = pack(dir, out, local);
+  assert.equal(r.status, 1, r.stdout + r.stderr);
+  assert.match(r.stderr, /footage or local screenshot sources changed after index\.html was built/);
 });
 
 test("package refuses a render when a script represented in timing.json was deleted (#270)", () => {
