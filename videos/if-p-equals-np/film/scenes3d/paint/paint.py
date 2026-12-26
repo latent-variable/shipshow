@@ -54,7 +54,7 @@ SW, SH = 64, 24
 
 def brush():
     src = os.path.join(HERE, "splat.c")
-    tag = hashlib.sha1(open(src, "rb").read()).hexdigest()[:12]
+    tag = hashlib.sha256(open(src, "rb").read()).hexdigest()[:12]
     lib = os.path.join(tempfile.gettempdir(), f"oilpaint-{os.getuid()}-{tag}.so")
     if not os.path.exists(lib):
         cc = shutil.which("cc") or shutil.which("clang") or shutil.which("gcc")
