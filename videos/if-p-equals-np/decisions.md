@@ -19,5 +19,8 @@ Newest last. The general lessons live in `docs/agent/crosscut-format.md`.
 | 13 | "P and NP" explained as two words | A coin flipped 32, 64 and 256 times | The viewer feels the gap before it is named |
 | 14 | Both stories as examples of P = NP | One is a lock P = NP would open, the other one it never could, and both were opened without it; said before the title | Neither was a P = NP event, and the contrast teaches more |
 | 15 | Red screens and red cursors | A pinpoint red lamp only | A glowing red monitor is the reference channel's own image |
+| 16 | The title as a card after the blackout | The last red lamp stays where it is and becomes the dot of the question mark | The motif turns into the question; the cut disappears |
+| 17 | China's claim about who took the coins | Left out | Disputed, and we could not read the report or settle what the US answered |
+| 18 | One set of shots per scene, drawn in advance | A cut list in text: each shot starts on a word Fen says, and any shot can be swapped alone | Better shots keep landing; the edit should not wait for them |
 
 **Still open:** how strongly to separate fact from fiction on screen; the final YouTube title; how often a style may return.
