@@ -15,5 +15,9 @@ Newest last. The general lessons live in `docs/agent/crosscut-format.md`.
 | 9 | "Governments hoard everything" | Say who claims it, and that Europol finds no clear evidence at scale | The careful version is more convincing |
 | 10 | "Old coins start to move" as the first sign | Kept, marked as imagined | Some 2009-2010 coins really moved in December 2026, with no theft shown |
 | 11 | Best available video model | Only models licensed for this channel | One strong model is authorised for the company only |
+| 12 | A cold open on 1943 | It opens on the real note left in bitcoin's ledger, July 2022 | Stranger, more recent, and it is a true document |
+| 13 | "P and NP" explained as two words | A coin flipped 32, 64 and 256 times | The viewer feels the gap before it is named |
+| 14 | Both stories as examples of P = NP | One is a lock P = NP would open, the other one it never could, and both were opened without it; said before the title | Neither was a P = NP event, and the contrast teaches more |
+| 15 | Red screens and red cursors | A pinpoint red lamp only | A glowing red monitor is the reference channel's own image |
 
 **Still open:** how strongly to separate fact from fiction on screen; the final YouTube title; how often a style may return.

@@ -20,7 +20,7 @@ film on the ILOVEYOU worm). We take craft from there: never footage, bumps, joke
 
 1. **Cold open.** A date on black, then story A in the middle of something. Hard cut to story B. One line says what they share.
    The question. Title.
-2. **Story A, part one**, which teaches the easy half of the idea and stops before its answer. TO BE CONTINUED.
+2. **Story A, part one**, which teaches the easy half of the idea and leaves on a discovery, never a summary.
 3. **Story B, part one**, which teaches the hard half and leaves on a person.
 4. **Intermission.** 8 to 15 seconds, no words, in a style used nowhere else. A complete small idea, strange or darkly funny.
 5. **Suppose.** The idea's branches taken seriously, each in its own style. Marked as imagined, so it can go all the way.
@@ -34,10 +34,19 @@ film on the ILOVEYOU worm). We take craft from there: never footage, bumps, joke
   knows is said plainly: it reads as confidence.
 - **Say early what the stories are not.** If a story only resembles the idea, the film says where the likeness ends.
 - **Each scene has its own style, light and pace**, chosen for what it means. Only the narrator and one small motif run through.
+  Inside a scene, still change the picture: a wide, an object, something abstract. A place may come back, changed: that is memory.
+- **Rooms, not performances.** An empty room with one thing wrong in it is stronger than an actor, and easier to make.
+- **The voice stops and the screen finishes the sentence**: the sum, the name, the reply. The best device there is.
 - **The motif carries the cuts.** One object or colour, in every scene, however different.
 - **Narration:** present tense, short, dated. Silence and picture carry turns. Cut the line that says what the picture shows.
 - **Mix the sources:** archive film, our 3D, generated clips, type, screens. No two neighbours from the same source.
 - **Fact and invention never look alike** when a viewer could mistake one for the other.
+
+## Pace, measured on the reference
+
+22 minutes, about 15 cuts a minute, median shot 2.8 s, 53 shots under a second and 28 over eight. It opens slowly (6 cuts in the
+first minute, then 11, then 23). A fifth of it has no narration. Narration runs about 120 words a minute, 12 words a sentence.
+True silence comes three times. Cuts mostly do not land on a sound. Use these as a sense of scale, not targets.
 
 ## Making one
 
