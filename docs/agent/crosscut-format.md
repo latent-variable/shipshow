@@ -1,0 +1,56 @@
+# Crosscut: the true-story thriller format
+
+Status: living. First film: HARVEST (`videos/if-p-equals-np/`), whose `decisions.md` records what was tried and why.
+Update this page when a film teaches something; replace a rule, don't stack a second one on it.
+
+## What it is
+
+A documentary thriller for adults that explains one hard idea. Two TRUE stories are cut against each other, the idea is the
+hinge between them, and they meet at the end. The energy comes from internet documentaries (the reference studied was Disrupt's
+film on the ILOVEYOU worm). We take craft from there: never footage, bumps, jokes, lines or marks.
+
+| It is | It is not |
+|---|---|
+| true, dated, specific | an invented stand-in for something real |
+| for adults: stakes, money, the state, consequences | gentle, cute, reassuring |
+| a new texture every few seconds | one look for the whole film |
+| dry | jokey, or a narrator who explains feelings |
+
+## The shape
+
+1. **Cold open.** A date on black, then story A in the middle of something. Hard cut to story B. One line says what they share.
+   The question. Title.
+2. **Story A, part one**, which teaches the easy half of the idea and stops before its answer. TO BE CONTINUED.
+3. **Story B, part one**, which teaches the hard half and leaves on a person.
+4. **Intermission.** 8 to 15 seconds, no words, in a style used nowhere else. A complete small idea, strange or darkly funny.
+5. **Suppose.** The idea's branches taken seriously, each in its own style. Marked as imagined, so it can go all the way.
+6. **Now.** What is true today, who said it, and what is hype. The driest and funniest part.
+7. **The stories meet.** A fact, not a moral. End on something of the viewer's.
+
+## Rules
+
+- **Real first.** Look for the real event before inventing anyone. If a true story exists, an invented character is the weaker choice.
+- **Every date and figure is checked against a primary source before it is voiced.** An allegation is called one. What nobody
+  knows is said plainly: it reads as confidence.
+- **Say early what the stories are not.** If a story only resembles the idea, the film says where the likeness ends.
+- **Each scene has its own style, light and pace**, chosen for what it means. Only the narrator and one small motif run through.
+- **The motif carries the cuts.** One object or colour, in every scene, however different.
+- **Narration:** present tense, short, dated. Silence and picture carry turns. Cut the line that says what the picture shows.
+- **Mix the sources:** archive film, our 3D, generated clips, type, screens. No two neighbours from the same source.
+- **Fact and invention never look alike** when a viewer could mistake one for the other.
+
+## Making one
+
+1. Two true stories and the hinge, on one page. Facts checked while the script is drafted.
+2. Script, then a hard edit by somebody who did not write it.
+3. Test frames, one per style, before animation. Tone is settled here, not after a finished sequence.
+4. Voice, then pictures cut to the voice. Footage, clips, 3D and music are made side by side.
+5. The first minute, with sound, watched as a film. Then the rest.
+6. Critics, last pass by a fresh one. Update this page.
+
+## Sources
+
+- **Archive:** public domain or CC0, the rights noted for each clip, soundtrack removed. Being on an archive site is not a licence.
+- **Generated:** check that the model's licence covers this channel. Identify nobody. Reject the default look: glossy, floating, vague.
+- **3D:** rooms, machines, light and scale are its strengths. Faces are the slowest thing to get right.
+- **Paint and print looks:** passes over a normal render, so things still read as what they are.

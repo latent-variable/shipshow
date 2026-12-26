@@ -1,0 +1,19 @@
+# HARVEST: what was decided, and why
+
+Newest last. The general lessons live in `docs/agent/crosscut-format.md`.
+
+| # | Tried | Decided | Why |
+|---|---|---|---|
+| 1 | A vault and a scale, narrated throughout | Dropped as a story; the scale may appear once | Clear but narrated like a diagram: no room for picture or music |
+| 2 | Three complete restylings (paper, noir, clay) | No new worlds; style is a pass over a readable scene | The things had to stay recognisable |
+| 3 | Six passes on one scene: banknote, noir, oil, print, grade, inlay | Oil paint chosen, the others kept as tools | Representative and still distinctive |
+| 4 | A violinist locked out of a bank, 52 s finished in oil with score | Dropped whole; the paint tool kept | It played to small children. Hours went into finish before the tone was tested |
+| 5 | A widow and an encrypted drive | Dropped on paper | Adult, but it shrank a big subject to a private one |
+| 6 | HARVEST: a state archive, a crew, a source, all invented | The subject and title kept | States hoarding data and thieves after wallets are the real stakes |
+| 7 | One look for the film | Every scene its own style, with intermissions | A viewer in 2026 has seen everything; sameness loses them |
+| 8 | Invented characters | Two true stories: Venona and the LuBian bitcoin | The reference works because it is true. The truth had the better ending |
+| 9 | "Governments hoard everything" | Say who claims it, and that Europol finds no clear evidence at scale | The careful version is more convincing |
+| 10 | "Old coins start to move" as the first sign | Kept, marked as imagined | Some 2009-2010 coins really moved in December 2026, with no theft shown |
+| 11 | Best available video model | Only models licensed for this channel | One strong model is authorised for the company only |
+
+**Still open:** how strongly to separate fact from fiction on screen; the final YouTube title; how often a style may return.
