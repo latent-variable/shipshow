@@ -705,7 +705,7 @@ stills and 17 to 21 s with three clips (standard quality). A `slam` text entranc
 **Costs.** A first build of a clip needs the network, and ffmpeg and ffprobe (already required). A GIF's transparency is flattened, not
 kept. A clip is looped, never held on its last frame, and its own sound is dropped. The look is bound to the source's size: Imgflip
 clips are 266 to 960 px, soft at 800 px. The white caption band some clips carry (Dafoe's was 29%, found by measuring a frame, not guessed)
-is cut with `data-crop`. Clips are third-party and unlicensed: fetched, never committed, a published video relies on fair use and
+is cut with `data-crop`. A cue at or after the scene end stops the build before encoding, naming the scene, figure and cue. Clips are third-party and unlicensed: fetched, never committed, a published video relies on fair use and
 commentary norms, and that is the publisher's call (D42).
 
 ### D50. The lofi theme, and ambient layers that sway, wrap and jump (2026-10-26)

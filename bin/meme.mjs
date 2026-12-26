@@ -387,6 +387,7 @@ export async function memeScene(html, dir, sceneId, ctx = { start: 0, end: 10, a
     const where = `scene ${sceneId}: ${clip !== undefined ? "data-clip" : "data-meme"}="${id}"`;
     const cue = cueOf(html, m.index, attrs);
     const start = cue ? ctx.at(cue) : ctx.start, window = ctx.end - start;
+    if (!(window > 0)) die(`${where}: data-cue="${cue}" lands at or after the scene end`);
     mkdirSync(join(dir, "assets", "memes"), { recursive: true });
     if (clip !== undefined) {
       if (attrOf(attrs, "data-meme") !== undefined) die(`${where}: a figure takes data-meme or data-clip, not both`);

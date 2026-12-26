@@ -181,6 +181,19 @@ function demoWithClips(figure) {
   return dir;
 }
 
+test("a moving figure whose cue reaches the scene end stops with the scene and cue", () => {
+  const figures = [
+    `<figure class="ss-meme" data-clip="clips/band.mp4" data-cue="+6"></figure>`,
+    `<figure class="ss-meme" data-meme="blink" data-cue="+6"><span>Top</span><span>Bottom</span></figure>`,
+  ];
+  for (const figure of figures) {
+    const dir = demoWithClips(figure);
+    const r = build(dir, env());
+    assert.equal(r.status, 1, r.stderr);
+    assert.match(r.stderr, /scene 01-intro: data-(?:clip|meme)="[^"]+": data-cue="\+6" lands at or after the scene end/);
+  }
+});
+
 test("a GIF's frames are counted from its blocks: a moving one has several, a still picture none", () => {
   assert.equal(gifFrames(readFileSync(join(FIX, "templates", "blink", "default.gif"))), 3);
   assert.equal(gifFrames(readFileSync(join(CLIPS, "band.gif"))), 10);
