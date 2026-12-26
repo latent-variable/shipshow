@@ -42,6 +42,12 @@ film on the ILOVEYOU worm). We take craft from there: never footage, bumps, joke
 - **Mix the sources:** archive film, our 3D, generated clips, type, screens. No two neighbours from the same source.
 - **Fact and invention never look alike** when a viewer could mistake one for the other.
 
+## Checking a cut
+
+Put a frame every two seconds on one sheet. If neighbours share a material, an angle or a colour, the section is one picture,
+however good each shot is. Do it per section: part two of the first film taught well and failed this. Check the motif too: a red
+lamp that always sits in the same corner stops being noticed.
+
 ## Pace, measured on the reference
 
 22 minutes, about 15 cuts a minute, median shot 2.8 s, 53 shots under a second and 28 over eight. It opens slowly (6 cuts in the

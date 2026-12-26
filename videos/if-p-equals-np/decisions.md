@@ -22,5 +22,7 @@ Newest last. The general lessons live in `docs/agent/crosscut-format.md`.
 | 16 | The title as a card after the blackout | The last red lamp stays where it is and becomes the dot of the question mark | The motif turns into the question; the cut disappears |
 | 17 | China's claim about who took the coins | Left out | Disputed, and we could not read the report or settle what the US answered |
 | 18 | One set of shots per scene, drawn in advance | A cut list in text: each shot starts on a word Fen says, and any shot can be swapped alone | Better shots keep landing; the edit should not wait for them |
+| 19 | Part two as a run of papers on a dark table | At least five of those shots become different worlds, and the printing works in oil gets room | The teaching was right and the pictures were one picture: a section needs the same variety as the film |
+| 20 | A 3D charcoal interrogation room | A charcoal drawing that widens until a second man is there | It was finished first and was better |
 
 **Still open:** how strongly to separate fact from fiction on screen; the final YouTube title; how often a style may return.
