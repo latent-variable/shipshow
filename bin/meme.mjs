@@ -387,10 +387,11 @@ export async function memeScene(html, dir, sceneId, ctx = { start: 0, end: 10, a
     const where = `scene ${sceneId}: ${clip !== undefined ? "data-clip" : "data-meme"}="${id}"`;
     const cue = cueOf(html, m.index, attrs);
     const start = cue ? ctx.at(cue) : ctx.start, window = ctx.end - start;
-    if (!(window > 0)) die(`${where}: data-cue="${cue}" lands at or after the scene end`);
+    const mustPlay = () => { if (!(window > 0)) die(`${where}: data-cue="${cue}" lands at or after the scene end`); };   // a moving figure only
     mkdirSync(join(dir, "assets", "memes"), { recursive: true });
     if (clip !== undefined) {
       if (attrOf(attrs, "data-meme") !== undefined) die(`${where}: a figure takes data-meme or data-clip, not both`);
+      mustPlay();
       let file, video, band;
       try {
         file = await clipFile(clip, dir);
@@ -408,6 +409,7 @@ export async function memeScene(html, dir, sceneId, ctx = { start: 0, end: 10, a
     try { tpl = await loadTemplate(id); } catch (e) { die(`${where}: ${e.message}`); }
     const lines = [...inner.matchAll(/<span([^>]*)>([\s\S]*?)<\/span>/g)].map((s) => ({ attrs: s[1], html: s[2].trim() }));
     if (tpl.animated) {
+      mustPlay();
       // A box with its own start and stop is shown in that part of every loop, counted from the figure's cue, where
       // the video starts (kit.js); a template with none is drawn as before.
       const timed = tpl.boxes.slice(0, lines.length).some((b) => boxSpan(b));
