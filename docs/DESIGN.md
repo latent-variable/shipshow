@@ -849,13 +849,15 @@ records one box per line the words run over, so the kit draws a marker on exactl
 a later word. The figure shows a bar naming the page (`data-source` names the address to cite when the page captured is an
 embed: an X post is captured through `platform.twitter.com/embed/Tweet.html?id=<id>&theme=dark`, which needs no sign-in). A bare host or path in `data-source` is credited with `https://` added; a labelled one (`trmlabs.com · TRM Labs, Oct 29`, the bar's own text) is credited exactly as written, so the description never carries a fabricated scheme. The
 capture is kept in `~/.cache/shipshow/shots/<key>/` (`SHIPSHOW_SHOTS_CACHE`), keyed by every input that changes the picture and
-`VERSION`; a page that cannot be loaded, an element or words not on it, stops the build naming the scene and the page; nothing is
-cached for a failed capture. `review` lists each under *Screenshots* with the date it was captured. **Why.** The owner, on the
+`VERSION`; local page files also include their content hash, so editing one takes a fresh capture. Remote pages stay cached until
+their cache folder is removed. A page that cannot be loaded, an element or words not on it, stops the build naming the scene and
+the page; nothing is cached for a failed capture. `review` lists each under *Screenshots* with the date it was captured. **Why.** The owner, on the
 fifth cut of never-about-the-code: "if we could get screenshots of 'you don't understand this code' in people's PRs that we can
 reference, as opposed to just making a note of it". A card that paraphrases a comment asks the viewer to trust the video; the
 page itself is the evidence, and a mock comment (the fifth cut's "senior-reviewer commented on PR #4021") reads as invented.
-**Costs.** A capture takes 3 to 8 s and needs the network once; a page can change or vanish, so the cached picture is what the
-video shows, and its capture date is in the packet. The pictures are third-party, never committed, shown as commentary.
+**Costs.** A capture takes 3 to 8 s; a remote page can change or vanish, so its cached picture is what the video shows until the
+cache is removed, and its capture date is in the packet. Local pages are refreshed when their bytes change. The pictures are
+third-party, never committed, shown as commentary.
 
 ### D57. A photo's credit goes in the description, not on the photo (2026-10-27; changes D48's look)
 **Decision.** The portrait's credit line stays in the built page and the packet, but is hidden unless a theme or figure sets
