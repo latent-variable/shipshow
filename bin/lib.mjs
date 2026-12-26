@@ -3,8 +3,9 @@ import { spawn, spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { appendFileSync, copyFileSync, cpSync, existsSync, mkdirSync, readFileSync, readdirSync, renameSync, statSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
-import { basename, delimiter, dirname, join, relative, resolve } from "node:path";
+import { basename, delimiter, dirname, isAbsolute, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { htmlAttr } from "./html.mjs";
 
 export const REPO = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 export const HF = join(REPO, "node_modules", ".bin", "hyperframes");
@@ -74,7 +75,7 @@ export function pageProblem(dir, { settings = true } = {}) {
   const built = statSync(page).mtimeMs;
   const scriptDir = join(dir, "script");
   const scripts = existsSync(scriptDir) ? readdirSync(scriptDir).filter((f) => f.endsWith(".txt")).map((f) => join(scriptDir, f)) : [];
-  // what build.mjs reads into the page: the scenes, the timing, the video's config, this person's config and the theme's CSS
+  // What build reads into the page: scene inputs, local media sources, configs, the theme CSS and Blender inputs.
   const theme = join(themeDir(config(dir).theme), "theme.css");
   const meta = join(dir, "meta.json");
   const recorded = existsSync(meta) ? JSON.parse(readFileSync(meta, "utf8")) : {};
@@ -82,6 +83,12 @@ export function pageProblem(dir, { settings = true } = {}) {
   const inputs = [...(settings ? [join(dir, "video.json"), join(localDir(), "config.json")] : []), join(dir, "scenes.html"), join(dir, "timing.json"), ...scripts, theme, ...blender];
   const newer = inputs.find((f) => existsSync(f) && statSync(f).mtimeMs > built);
   if (newer) return `${relative(dir, newer)} changed after index.html was built, so the page is out of date: node bin/build.mjs first`;
+  const currentMedia = fileSnapshot(localMediaPaths(readFileSync(page, "utf8"), dir));
+  if (!Array.isArray(recorded.mediaSources)) {
+    if (currentMedia.length) return "footage, clip or local screenshot sources were not recorded when index.html was built; run node bin/build.mjs first";
+  } else if (JSON.stringify(recorded.mediaSources) !== JSON.stringify(currentMedia)) {
+    return "footage, clip or local screenshot sources changed after index.html was built, so the page is out of date: node bin/build.mjs first";
+  }
   const timingFile = join(dir, "timing.json");
   if (existsSync(timingFile)) {
     const currentScenes = new Set(scripts.map((f) => basename(f, ".txt")));
@@ -111,6 +118,25 @@ export function pageProblem(dir, { settings = true } = {}) {
     }
   }
   return null;
+}
+
+function localMediaPaths(html, dir) {
+  const unescape = (value) => value.replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
+  const paths = new Set();
+  for (const [, attrs] of html.matchAll(/<figure\b([^>]*)>/g)) {
+    const shot = unescape(htmlAttr(attrs, "data-shot") || "");
+    if (shot && !/^(?:https?:\/\/|[a-z]+:|\/\/)/i.test(shot)) paths.add(resolve(dir, shot));
+    const footage = unescape(htmlAttr(attrs, "data-footage") || "");
+    if (footage && !/^(?:[a-z][a-z\d+.-]*:|\/\/)/i.test(footage)) paths.add(isAbsolute(footage) ? footage : resolve(dir, footage));
+    const clip = htmlAttr(attrs, "data-clip") || "";   // as written: meme.mjs opens it without unescaping
+    if (clip && !/^https?:\/\//i.test(clip)) paths.add(resolve(dir, clip));
+  }
+  return paths;
+}
+
+/** A stable byte snapshot for files copied or read while building a page. */
+export function fileSnapshot(files) {
+  return [...new Set(files)].sort().map((path) => ({ path, hash: existsSync(path) ? createHash("sha256").update(readFileSync(path)).digest("hex") : null }));
 }
 
 // Speed is a multiplier on ShipShow's base pace, not Kokoro's own: at speed 1 Kokoro runs at
@@ -174,7 +200,7 @@ export function renderSettings(dir, files = []) {
     video: without(own, ["youtube", "builtBy", "importance", "importance_reason", "shows_code", "audience", "review"]),
     local: without(localConfig(), ["youtube", "review"]),
     themeAssets: themeAssetSnapshot(config(dir).theme, dir),
-    files: [...new Set(files)].sort().map((path) => ({ path, hash: existsSync(path) ? createHash("sha256").update(readFileSync(path)).digest("hex") : null })),
+    files: fileSnapshot(files),
   };
 }
 
@@ -514,12 +540,19 @@ export function groupRuns(says, limit = 45) {
 export const norm = (w) => w.toLowerCase().replace(/[^a-z0-9]/g, "");
 
 /** Run a command, resolve with its stdout, reject with its output on failure. */
-export function run(cmd, args, opts = {}) {
+export function run(cmd, args, { tell, ...opts } = {}) {
   return new Promise((ok, fail) => {
     const p = spawn(cmd, args, { stdio: ["ignore", "pipe", "pipe"], ...opts });
     let out = "", err = "";
     p.stdout?.on("data", (d) => (out += d));
-    p.stderr?.on("data", (d) => (err += d));
+    let line = "";
+    p.stderr?.on("data", (d) => {
+      err += d;
+      if (!tell) return;
+      const lines = (line + d).split("\n");
+      line = lines.pop();
+      lines.forEach(tell);
+    });
     p.on("error", fail);
     p.on("close", (code) => (code === 0 ? ok(out) : fail(new Error(`${basename(cmd)} exited ${code}\n${out.slice(-800)}${err.slice(-800)}`))));
   });

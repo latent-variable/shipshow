@@ -27,7 +27,7 @@ import { createHash } from "node:crypto";
 import { cpSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { join, resolve } from "node:path";
-import { pathToFileURL } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { die, REPO } from "./lib.mjs";
 import { imageSize } from "./meme.mjs";
 import { escapeHtml as esc, htmlAttr } from "./html.mjs";
@@ -65,7 +65,9 @@ export function shotSpec(attrs, videoDir) {
 
 /** The cache folder's name for a spec: every input that changes the picture. */
 export function shotKey(spec) {
-  return createHash("sha256").update(JSON.stringify({ v: VERSION, ...spec })).digest("hex").slice(0, 16);
+  const source = new URL(spec.url).protocol === "file:" ? fileURLToPath(spec.url) : null;
+  const input = source ? { ...spec, sourceHash: existsSync(source) ? createHash("sha256").update(readFileSync(source)).digest("hex") : null } : spec;
+  return createHash("sha256").update(JSON.stringify({ v: VERSION, ...input })).digest("hex").slice(0, 16);
 }
 
 /** Where a page came from, as a reader would say it: host and path, no scheme, no query. */
@@ -228,12 +230,16 @@ export function figureHtml(attrs, inner, shot) {
 
 /** A scene's HTML with each screenshot figure expanded; copies each picture into <video>/assets/shots/.
  *  Stops naming the scene and the page when a page cannot be loaded, an element or the words are missing. */
-export async function shotScene(html, dir, sceneId) {
+export async function shotScene(html, dir, sceneId, inputs = null) {
   const figs = [...html.matchAll(/<figure([^>]*\bdata-shot="[^"]*"[^>]*)>([\s\S]*?)<\/figure>/g)];
   let out = html;
   for (const [whole, attrs, inner] of figs) {
     let shot;
-    try { shot = await loadShot(shotSpec(attrs, dir)); } catch (e) { die(`scene ${sceneId}: data-shot="${attrOf(attrs, "data-shot")}": ${e.message}`); }
+    try {
+      const spec = shotSpec(attrs, dir);
+      if (new URL(spec.url).protocol === "file:") inputs?.add(fileURLToPath(spec.url));
+      shot = await loadShot(spec);
+    } catch (e) { die(`scene ${sceneId}: data-shot="${attrOf(attrs, "data-shot")}": ${e.message}`); }
     mkdirSync(join(dir, "assets", "shots"), { recursive: true });
     cpSync(shot.image, join(dir, "assets", "shots", shot.name));
     out = out.replace(whole, () => figureHtml(attrs, inner, shot));

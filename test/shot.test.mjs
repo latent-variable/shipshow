@@ -99,6 +99,22 @@ test("a shot that cannot be taken stops the build, naming the scene and the page
   assert.match(bad.stderr, /scene 01-intro: data-shot="ftp:\/\/x": .*not an http\(s\) URL/);
 });
 
+test("editing a local screenshot page bypasses its cached capture", () => {
+  const attrs = `data-shot="page.html"`;
+  const dir = demo(`<figure class="ss-shot" ${attrs}></figure>`);
+  writeFileSync(join(dir, "page.html"), "<html><body>Before edit</body></html>");
+  const cache = cached(attrs, dir, {});
+  const env = { SHIPSHOW_SHOTS_CACHE: cache, SHIPSHOW_CHROME: "/nonexistent/chrome" };
+
+  const first = build(dir, env);
+  assert.equal(first.status, 0, first.stderr);
+
+  writeFileSync(join(dir, "page.html"), "<html><body>After edit</body></html>");
+  const second = build(dir, env);
+  assert.notEqual(second.status, 0, "the changed page must miss the old capture cache");
+  assert.match(second.stderr, /no Chrome to capture with|Browser was not found/);
+});
+
 test("the credits for a description: a line per portrait and per screenshot, the embed cited by its real address", () => {
   assert.deepEqual(creditLines(
     [{ file: "File:Edsger Wybe Dijkstra.jpg", author: "Hamilton Richards", licence: "CC BY-SA 3.0", page: "https://commons.wikimedia.org/wiki/File:Edsger_Wybe_Dijkstra.jpg" },

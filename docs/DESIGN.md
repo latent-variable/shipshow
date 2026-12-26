@@ -705,7 +705,7 @@ stills and 17 to 21 s with three clips (standard quality). A `slam` text entranc
 **Costs.** A first build of a clip needs the network, and ffmpeg and ffprobe (already required). A GIF's transparency is flattened, not
 kept. A clip is looped, never held on its last frame, and its own sound is dropped. The look is bound to the source's size: Imgflip
 clips are 266 to 960 px, soft at 800 px. The white caption band some clips carry (Dafoe's was 29%, found by measuring a frame, not guessed)
-is cut with `data-crop`. Clips are third-party and unlicensed: fetched, never committed, a published video relies on fair use and
+is cut with `data-crop`. A cue at or after the scene end stops the build before encoding, naming the scene, figure and cue. Clips are third-party and unlicensed: fetched, never committed, a published video relies on fair use and
 commentary norms, and that is the publisher's call (D42).
 
 ### D50. The lofi theme, and ambient layers that sway, wrap and jump (2026-10-26)
@@ -849,13 +849,15 @@ records one box per line the words run over, so the kit draws a marker on exactl
 a later word. The figure shows a bar naming the page (`data-source` names the address to cite when the page captured is an
 embed: an X post is captured through `platform.twitter.com/embed/Tweet.html?id=<id>&theme=dark`, which needs no sign-in). A bare host or path in `data-source` is credited with `https://` added; a labelled one (`trmlabs.com · TRM Labs, Oct 29`, the bar's own text) is credited exactly as written, so the description never carries a fabricated scheme. The
 capture is kept in `~/.cache/shipshow/shots/<key>/` (`SHIPSHOW_SHOTS_CACHE`), keyed by every input that changes the picture and
-`VERSION`; a page that cannot be loaded, an element or words not on it, stops the build naming the scene and the page; nothing is
-cached for a failed capture. `review` lists each under *Screenshots* with the date it was captured. **Why.** The owner, on the
+`VERSION`; local page files also include their content hash, so editing one takes a fresh capture. Remote pages stay cached until
+their cache folder is removed. A page that cannot be loaded, an element or words not on it, stops the build naming the scene and
+the page; nothing is cached for a failed capture. `review` lists each under *Screenshots* with the date it was captured. **Why.** The owner, on the
 fifth cut of never-about-the-code: "if we could get screenshots of 'you don't understand this code' in people's PRs that we can
 reference, as opposed to just making a note of it". A card that paraphrases a comment asks the viewer to trust the video; the
 page itself is the evidence, and a mock comment (the fifth cut's "senior-reviewer commented on PR #4021") reads as invented.
-**Costs.** A capture takes 3 to 8 s and needs the network once; a page can change or vanish, so the cached picture is what the
-video shows, and its capture date is in the packet. The pictures are third-party, never committed, shown as commentary.
+**Costs.** A capture takes 3 to 8 s; a remote page can change or vanish, so its cached picture is what the video shows until the
+cache is removed, and its capture date is in the packet. Local pages are refreshed when their bytes change. The pictures are
+third-party, never committed, shown as commentary.
 
 ### D57. A photo's credit goes in the description, not on the photo (2026-10-27; changes D48's look)
 **Decision.** The portrait's credit line stays in the built page and the packet, but is hidden unless a theme or figure sets
@@ -1679,7 +1681,7 @@ builder's mistake. **Costs.** One more critic per round, about one ninth more to
 `test/critics-run.test.mjs`; the docs rule counts the skill and draws the card.
 
 ### D117. A render and its package are only as new as the page they show (2026-12-20)
-**Decision.** A failed build leaves the last good `index.html` on disk, so `render` and `package` check the page before they use it. `pageProblem` in `bin/lib.mjs` refuses a page that is missing, or older than any input `build` reads: `video.json`, `scenes.html`, `timing.json`, `script/*.txt`, `local/config.json` and the theme's `theme.css`. The render settings snapshot is D118; D120 adds hashes for the selected theme's source assets and the copies under `assets/theme/`. `package` leaves the config files out of the mtime check because the upload's title, tags and description live there and are edited after the render; it also refuses a render older than `index.html`. **Why.** Issue #259: a build refused a new ding, the chain hid the failure, and render produced an MP4 of the old scenes; package checked only that the MP4 was newer than `timing.json`, so an unchanged timing let it through. **Rejected.** Deleting `index.html` at the start of every build: the scripts never delete files (AGENTS.md). **Costs.** Render refuses until `build` runs again after any input changes, which is the point. **Tested.** `test/stale-page.test.mjs` runs `bin/package.mjs` against a fake render: a scene edited after the build, and a theme edited after the build, are both refused, and a YouTube title edited after the render is not.
+**Decision.** A failed build leaves the last good `index.html` on disk, so `render` and `package` check the page before they use it. `pageProblem` in `bin/lib.mjs` refuses a page that is missing, or older than any input `build` reads: `video.json`, `scenes.html`, `timing.json`, `script/*.txt`, `local/config.json` and the theme's `theme.css`. It also compares byte snapshots of local footage, clip and screenshot source files recorded by `build`, so edits are caught even when timestamps do not show them. The render settings snapshot is D118; D120 adds hashes for the selected theme's source assets and the copies under `assets/theme/`. `package` leaves the config files out of the mtime check because the upload's title, tags and description live there and are edited after the render; it also refuses a render older than `index.html`. **Why.** Issue #259: a build refused a new ding, the chain hid the failure, and render produced an MP4 of the old scenes; package checked only that the MP4 was newer than `timing.json`, so an unchanged timing let it through. **Rejected.** Deleting `index.html` at the start of every build: the scripts never delete files (AGENTS.md). **Costs.** Render refuses until `build` runs again after any input changes, which is the point. **Tested.** `test/stale-page.test.mjs` checks changed local media for both render and package freshness; it also runs `bin/package.mjs` against a fake render and verifies that scene and theme changes are refused while a YouTube title edit after render is allowed.
 
 ### D118. Packaging verifies the render settings used by the build (2026-12-23)
 **Decision.** `build` records the video's and local layer's render settings in `meta.json`, excluding YouTube metadata and fields used only by packaging or review. It also records hashes for the sound-kit JSON files it could resolve and any sound files used by the build. `package` compares that snapshot with current settings and file contents, then still allows YouTube metadata to be edited after render. The snapshot includes `loudness`, which affects rendered audio but not `index.html`; missing snapshots are refused because an older render cannot be verified. **Why.** Issue #271: `package` skipped settings freshness entirely to permit post-render YouTube edits, so a changed `flair`, `music`, `sfx`, `moods`, `seed`, `loudness` or sound kit could ship an older render. **Costs.** A package from a build made before this snapshot must be built and rendered again. **Tested.** `test/stale-page.test.mjs` checks that changes to `flair`, `loudness`, local settings and a local sound kit are refused while a post-render YouTube title edit still reaches packaging; it also refuses metadata without a snapshot.
@@ -1703,6 +1705,18 @@ refuses a page holding one. **Rejected.** Blender's live server (any Python sent
 (heavier, and the light no longer belongs to one picture); words in 3D (no captions check, contrast check or overlap check sees
 them); Cycles by default (truer, twice the time, and six minutes to compile on first use): a script asks for it.
 
+### D122. One voice model at a time on a machine (2026-12-25)
+**Decision.** `bin/drama.py` and `bin/omnivoice.py` take an exclusive file lock just before the model loads and keep it until
+the process ends (`bin/voiceturn.py`). The file is `~/.cache/voice.lock`, outside every checkout, so other tools on the machine
+that load a voice model can take the same one; its holder writes one line of JSON (`pid`, `cwd`, `since`, `tool`). A job that
+waits says who holds it at once and every minute, and stops after 30 minutes. Drama 3's memory check runs with the turn in hand.
+**Why.** Two voice jobs from two folders overlapped on 2026-12-25 and memory in use went from 36 to 95 of 128 GB. **How it
+holds.** The system drops the lock when its process ends, however it ends, so a killed job leaves nothing to clean up; nobody
+deletes the file, since two jobs could then each lock one. `voice` holds a worker's output until it ends, so it passes on the
+worker's `voice turn:` lines as they come. **Rejected.** Sharing the Blender lock (D121): one is graphics, the other memory.
+Holding the turn while a first model download runs. **Costs.** A forgotten job blocks others for up to 30 minutes, by name.
+OmniVoice (about 1.5 GB) has no memory check of its own. Kokoro is small and takes no turn. **Tested.** `test/voiceturn.test.mjs`.
+
 ## Behaviour
 
 What an agent or person observes. Each line is checkable against the cited file.
@@ -1721,6 +1735,7 @@ What an agent or person observes. Each line is checkable against the cited file.
   word.
 - `build` expands each `ss-meme` figure (D42, and D49 for a `data-clip` or an animated template, which becomes a video): an unknown template, an unreachable source with nothing cached, or more spans than
   the template has boxes stops it naming the scene; `review` lists each meme's template and source; `memes <words>` searches the catalog.
+- `voice` with OmniVoice or Drama 3 waits for this machine's turn before it loads the model (D122): it prints `voice turn: waiting ... for pid ... in <folder>` at once and every minute, and fails after 30 minutes naming the holder.
 - `voice` also levels every take and, with faster-whisper installed, hears each back (`bin/voice.mjs`,
   `bin/hearback.py`, `bin/voicecheck.py`; D44): it prints `LISTEN` for a sentence under 0.97 or kept with a fault, and
   records them in `timing.json` `voiceCheck`, which `review` prints as *Voice checks*.
