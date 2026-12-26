@@ -24,5 +24,9 @@ Newest last. The general lessons live in `docs/agent/crosscut-format.md`.
 | 18 | One set of shots per scene, drawn in advance | A cut list in text: each shot starts on a word Fen says, and any shot can be swapped alone | Better shots keep landing; the edit should not wait for them |
 | 19 | Part two as a run of papers on a dark table | At least five of those shots become different worlds, and the printing works in oil gets room | The teaching was right and the pictures were one picture: a section needs the same variety as the film |
 | 20 | A 3D charcoal interrogation room | A charcoal drawing that widens until a second man is there | It was finished first and was better |
+| 21 | "They're now worth about fifteen billion" | "On that day, they're worth about fifteen billion" | A scene earlier the film shows bitcoin near $41,000, so "now" was false. Read every number against the other scenes, not only its source |
+| 22 | A photographed chair with cable ties | The same chair in chalk | The photo looked like evidence from a real case where people were hurt |
+| 23 | Three branches told in one place | A hall with three doors, and a world behind each | The viewer always knows which "suppose" they are in |
+| 24 | Trusting sampled frames | A one-frame flicker check on every section | A face went black for single frames that no sheet showed |
 
 **Still open:** how strongly to separate fact from fiction on screen; the final YouTube title; how often a style may return.

@@ -228,7 +228,7 @@ A gala. A mathematician is handed a cheque the size of a door: $1,000,000. Appla
 
 *Type: OCTOBER 14, 2025. Noir ink again, but it is daylight.*
 
-> October, 2025. A court filing in Brooklyn lists a hundred and twenty-seven thousand bitcoin. Analysts match them to the mining company's missing coins. They're now worth about fifteen billion dollars.
+> October, 2025. A court filing in Brooklyn lists a hundred and twenty-seven thousand bitcoin. Analysts match them to the mining company's missing coins. On that day, they're worth about fifteen billion dollars.
 
 > Prosecutors say they're the proceeds of a fraud empire run from Cambodia, now in the custody of the United States.
 
