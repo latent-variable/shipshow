@@ -1,0 +1,299 @@
+# HARVEST, section 4, December; section 5, Custody; and the end credits. Same rules as cut.toml.   ./build.sh 04-december.toml [draft] [shot ids]
+# Each December fact has a world of its own: snow, steel, glass, tile, plaster, copper. Section 5 is daylight and few shots.
+
+[film]
+title = "HARVEST, section 4, December, section 5, Custody, and end credits"
+out = "04-december"
+sounds = "december"
+end = "5-05:end +34.1"
+voice = "voice"
+line = 48
+size = [1920, 1080]
+
+[places]
+HARVEST_GEN = "../gen"
+HARVEST_NOIR = "../noir"
+HARVEST_FOOTAGE = "footage"
+HARVEST_MUSIC = "music"
+
+[[voice]]
+id = "4-01"
+at = 3.6
+[[voice]]
+id = "4-02"
+at = "4-01:end +2.0"
+[[voice]]
+id = "4-03"
+at = "4-02:end +1.6"
+[[voice]]
+id = "4-04"
+at = "4-03:end +1.5"
+rests = [[2, 0.9]]
+[[voice]]
+id = "4-05"
+at = "4-04:end +2.0"
+rests = [[2, -0.7], [3, -0.2], [4, -0.4]]
+[[voice]]
+id = "4-06"
+at = "4-05:end +2.0"
+[[voice]]
+id = "5-01"
+at = "4-06:end +3.8"
+[[voice]]
+id = "5-02"
+at = "5-01:end +1.4"
+rests = [[2, 1.6]]
+[[voice]]
+id = "5-03"
+at = "5-02:end +1.6"
+[[voice]]
+id = "5-04"
+at = "5-03:end +11.2"
+[[voice]]
+id = "5-05"
+at = "5-04:end +2.8"
+
+# the month, trodden in snow. on 'move', the ground does
+[[shot]]
+id = "401-snow"
+at = 0
+make = "snow"
+args = { crack = "4-01:move", dur = 7, lamp = [1800, 110] }
+
+# the press release's own sentence, cut in steel
+[[shot]]
+id = "402-stencil"
+at = "4-02:start -0.7"
+make = "stencil"
+args = { dur = 9, lamp = [1800, 985] }
+
+# no case is shown, so here is the case
+[[shot]]
+id = "403-case"
+at = "4-02:It -0.25"
+subs = 0.955
+make = "vitrine"
+args = { dur = 4.2, lamp = [0.12, 0.2] }
+
+# the two companies' own words. they don't say which, and the word goes
+[[shot]]
+id = "404-tiles"
+at = "4-03:start -0.7"
+subs = 0.135
+make = "azulejo"
+args = { crack = "4-03:weaknesses", fall = "4-03:they#2 +0.3", dur = 11, lamp = [110, 900] }
+
+[[shot]]
+id = "405-ceiling"
+at = "4-03:immediate -0.3"
+make = "detector"
+args = { dur = 2.4 }
+
+# heights are the prices, to scale
+[[shot]]
+id = "406-stairs"
+at = "4-04:start -0.5"
+subs = 0.955
+make = "stairs"
+cap = [["Back near $50,000 by December 25", "4-04:It +0.2", "4-04:Coins -0.35"]]
+args = { touch = "4-04:dollars", back = "4-04:It -0.1", dur = 5.6, lamp = [0.93, 0.10] }
+
+[[shot]]
+id = "407-wake"
+at = "4-04:Coins -0.35"
+make = "wake"
+args = { go = ["4-04:had#2", "4-04:started", "4-04:to", "4-04:move", "4-04:too"], dur = 8, lamp = [1810, 100] }
+
+# one take, played by the voice; then in at the last door
+[[shot]]
+id = "407b-spots"
+at = "4-05:start -0.8"
+make = "spots"
+args = { close = 99, stop = 100, dur = 5, lamp = [1835, 70] }
+
+[[shot]]
+id = "408-corridor"
+at = "4-05:A -0.35"
+make = "takes"
+foot = true
+subs = "top"
+ink = "light"
+cap = [["Press reports: a weaker form of elliptic curve cryptography, the family bitcoin uses.\nNo break of bitcoin has been shown.", 0.15, 6.0]]
+args = { file = "$HARVEST_GEN/corridor-01.mp4", play = [[0, 0.875], [0.4, 0.92], [1.36, 2.12], ["4-05:computer -0.4", 2.42], ["4-05:computer +1.264", 4.5], ["4-05:fast -0.2", 4.6], ["4-05:fast +1.24", 6.4]], zoom = [[0, 0.5, 0.5, 1.0], ["4-05:kind", 0.53, 0.50, 0.90], ["4-05:computer", 0.5, 0.5, 0.96], ["4-05:fast#1", 0.5, 0.48, 0.84], ["4-05:end +1.6", 0.495, 0.452, 0.045]], fade = [0, "4-05:end +0.9", "4-05:end +1.55"] }
+
+[[shot]]
+id = "409-archive"
+at = "4-05:end +1.6"
+make = "glide"
+args = { file = "$HARVEST_NOIR/move-5-racks.mp4", in = 3.65, speed = 0.62 }
+
+# ---- 5. every hook is empty but one
+[[shot]]
+id = "501-tag"
+at = "4-06:end +1.5"
+subs = [0.2, 0.94]
+make = "tag"
+args = { text = "CUSTODY", sub = "Part Five", dur = 6, lamp = [1800, 520] }
+
+# the court's own page 2. no name or address is on it
+[[shot]]
+id = "502-filing"
+at = "5-01:A -0.4"
+subs = "top"
+make = "filing"
+args = { view = [[0, 352, 408, 460], ["5-01:Analysts", 362, 392, 268]], dur = 5, lamp = [1810, 990] }
+
+[[shot]]
+id = "503-match"
+at = "5-01:Analysts -0.3"
+make = "match"
+args = { fit = "5-01:coins +0.1", dur = 5, lamp = [110, 960] }
+
+[[shot]]
+id = "504-cage"
+at = "5-01:On -0.35"
+make = "cage"
+args = { dur = 4, lamp = [0.92, 0.14] }
+
+# the sentence, and then what comes after it
+[[shot]]
+id = "505-white"
+at = "5-01:end +0.35"
+subs = "top"
+make = "filing"
+args = { view = [[0, 352, 424, 470], ["5-02:that", 356, 426, 452]], dur = 16, lamp = [120, 130] }
+
+# what is said, and what he says to it. no person, and it comes to rest level
+[[shot]]
+id = "505b-scale"
+at = "5-02:that -0.3"
+make = "scale"
+cap = [["No final ruling reported as of December 2026.", "5-02:denies -0.25", "5-02:The#5 -0.4"]]
+args = { left = ["accused", "5-02:mining"], right = ["denies", "5-02:denies"], dur = 8, lamp = [120, 960] }
+
+[[shot]]
+id = "505c-white"
+at = "5-02:The#5 -0.4"
+subs = 0.94
+make = "filing"
+args = { view = [[0, 356, 426, 440], ["5-03:start +0.2", 380, 458, 340], ["5-03:there +0.6", 372, 470, 230], ["5-03:end +2.9", 447, 475.5, 66], ["5-03:end +4.6", 450, 475.5, 60]], dur = 16, lamp = [1800, 130] }
+
+# the mining hall, alone. nobody has shown where the coins went, so nothing stands beside it
+[[shot]]
+id = "506-hall"
+at = "5-03:end +4.6"
+make = "lastlamp"
+args = { file = "$HARVEST_NOIR/move-3-hall-1080.mp4", in = 1.5, rest = 2.6, slow = 2.2, off = [2.3, 2.65, 3.0, 3.35, 3.7, 4.05], lamp = [0.8598, 0.2295], dur = 7.2 }
+
+# the note, on the screen it was typed on
+[[shot]]
+id = "507-answer"
+at = "5-03:end +10.4"
+make = "answer"
+cap = [["Prosecutors say the accused kept records of the wallets' seed phrases.\nNobody has shown who moved the coins.", 0.3, "5-04:end +1.2"]]
+args = { dur = 8, lamp_at = [0.92, 0.2] }
+
+[[shot]]
+id = "508-dawn"
+at = "5-04:end +1.3"
+make = "dawn"
+args = { file = "$HARVEST_NOIR/frame-1-dawn.png", zoom = [[0, 0.5, 0.5, 0.97], ["5-05:end +1.6", 0.5, 0.49, 0.86]], dur = 11 }
+
+[[shot]]
+id = "509-sent"
+at = "5-05:end +1.6"
+make = "sent"
+args = { go = 1.3, dur = 4.2, lamp = [0.88, 0.2] }
+
+# four seconds of the room
+[[shot]]
+id = "510-night"
+at = "5-05:end +5.8"
+make = "night"
+args = { file = "$HARVEST_GEN/phone-01.mp4", in = 3.6, speed = 0.9, zoom = [[0, 0.40, 0.55, 0.80], [5, 0.40, 0.55, 0.77]] }
+
+# one more
+[[shot]]
+id = "511-another"
+at = "5-05:end +10.2"
+make = "another"
+args = { file = "$HARVEST_NOIR/move-1-1080.mp4", in = 0.0, light = [0.62, 0.585], on = 2.4, dur = 5 }
+
+[[shot]]
+id = "512-black"
+at = "5-05:end +15.0"
+make = "black"
+
+# ---- end credits, 20 s
+[[shot]]
+id = "601-voice"
+at = "5-05:end +16.5"
+make = "credits"
+args = { card = "voice", dur = 5, lamp = [960, 1010] }
+
+[[shot]]
+id = "602-papers"
+at = "5-05:end +20.9"
+make = "credits"
+args = { card = "papers", dur = 5, lamp = [960, 1040] }
+
+[[shot]]
+id = "603-film"
+at = "5-05:end +25.3"
+make = "credits"
+args = { card = "film", dur = 5, lamp = [960, 1010] }
+
+[[shot]]
+id = "604-made"
+at = "5-05:end +29.7"
+make = "credits"
+args = { card = "made", dur = 5, out = 3.9, lamp = [960, 1010] }
+
+[[music]]
+file = "$HARVEST_MUSIC/c.wav"
+at = "4-02:start -0.5"
+until = "4-03:They#2 +0.2"
+in = 12.0
+lufs = -30
+up = 2.0
+down = 0.1
+[[music]]
+file = "$HARVEST_MUSIC/b.wav"
+at = "4-04:start -0.3"
+until = "4-04:It +0.1"
+in = 30.0
+lufs = -31
+up = 0.3
+down = 0.05
+[[music]]
+file = "$HARVEST_MUSIC/c.wav"
+at = "4-05:start +0.5"
+until = "4-05:end +1.5"
+in = 40.0
+lufs = -29
+up = 2.5
+down = 0.05
+[[music]]
+file = "$HARVEST_MUSIC/c.wav"
+at = "5-01:A -0.3"
+until = "5-03:start -0.4"
+in = 80.0
+lufs = -32
+up = 2.5
+down = 0.6
+[[music]]
+file = "$HARVEST_MUSIC/a.wav"
+at = "5-04:start +0.5"
+until = "5-05:end +1.5"
+in = 70.0
+lufs = -30
+up = 3.0
+down = 1.2
+[[music]]
+file = "$HARVEST_MUSIC/a.wav"
+at = "5-05:end +16.9"
+until = "5-05:end +33.6"
+in = 90.0
+lufs = -28
+up = 1.5
+down = 3.0

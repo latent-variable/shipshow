@@ -1,0 +1,293 @@
+# HARVEST, section 2, The Page. Same rules as cut.toml.   ./build.sh 02-page.toml [draft] [shot ids]
+# No two neighbours share a material, an angle or a colour. Handwriting is always the secret; type is a page of the pad, or what is sent.
+# move-2 is the printing works in oil: street 0.0, press 2.0, delivery table 4.8, digits 8.0 (5), 8.6 (3), 9.2 (8), fire 9.9 to 12.0
+
+[film]
+title = "HARVEST, section 2, The Page"
+out = "02-page"
+sounds = "page"
+end = "2-13:end +4.4"
+voice = "voice"
+line = 48
+size = [1920, 1080]
+
+[places]
+HARVEST_GEN = "../gen"
+HARVEST_NOIR = "../noir"
+HARVEST_FOOTAGE = "footage"
+HARVEST_MUSIC = "music"
+
+[[voice]]
+id = "2-01"
+at = 6.4
+[[voice]]
+id = "2-02"
+at = "2-01:end +1.1"
+rests = [[1, 2.5], [2, 0.4], [3, 1.0]]
+[[voice]]
+id = "2-03"
+at = "2-02:end +1.9"
+rests = [[1, 0.8], [2, 0.6], [3, 3.6], [4, 0.8]]
+[[voice]]
+id = "2-04"
+at = "2-03:end +2.9"
+rests = [[1, 0.2], [2, 0.6], [3, 0.5]]
+[[voice]]
+id = "2-05"
+at = "2-04:end +4.7"
+rests = [[1, 0.6]]
+[[voice]]
+id = "2-06"
+at = "2-05:end +1.3"
+rests = [[1, 0.5], [2, 2.7]]
+[[voice]]
+id = "2-07"
+at = "2-06:end +5.8"
+[[voice]]
+id = "2-08"
+at = "2-07:end +4.0"
+rests = [[1, 0.3], [2, 0.5]]
+[[voice]]
+id = "2-09"
+at = "2-08:end +3.7"
+rests = [[1, 0.4], [2, 0.4]]
+[[voice]]
+id = "2-10"
+at = "2-09:end +9.4"
+rests = [[2, -0.3], [3, -0.7]]
+[[voice]]
+id = "2-11"
+at = "2-10:end +3.2"
+rests = [[1, 0.2], [2, 0.4]]
+[[voice]]
+id = "2-12"
+at = "2-11:end +2.1"
+rests = [[1, 1.0]]
+[[voice]]
+id = "2-13"
+at = "2-12:end +1.7"
+rests = [[1, 0.7]]
+[[shot]]            # pressed into the paper, no ink; the light finds it
+id = "101-title"
+at = 0
+make = "desk"
+args = { mode = "title", dur = 5.0, lamp = [0.12, 0.84] }
+[[shot]]            # oil: Moscow, snow
+id = "101b-moscow"
+at = 4.3
+make = "glide"
+args = { file = "$HARVEST_NOIR/move-2-1080.mp4", in = 0.0, speed = 0.75, hold = 1.96 }
+[[shot]]            # a one-time pad, and its top page coming off
+id = "102-pad"
+at = "2-01:start -0.3"
+make = "desk"
+args = { mode = "pad", dur = 4.8, tear = "2-01:pad +0.1", lamp = [0.9, 0.86] }
+[[shot]]            # a real sum, digit by digit, with a fingertip
+id = "103-pane"
+at = "2-02:start -0.5"
+make = "pane"
+args = { letters = "2-02:turn", nums = "2-02:numbers", page = "2-02:page", sum = "2-02:ones +0.3", lamp = [90, 990] }
+[[shot]]            # oil: the digits
+id = "104-five"
+at = "2-02:Say +0.1"
+subs = [0.18, 0.895]
+make = "glide"
+args = { file = "$HARVEST_NOIR/move-2-1080.mp4", in = 8.0, speed = 0.8, hold = 8.55, zoom = [[0, 0.5, 0.5, 1.0], [2.4, 0.5, 0.5, 0.94]] }
+[[shot]]
+id = "104b-three"
+at = "2-02:page#2 -0.1"
+subs = [0.17, 0.895]
+make = "glide"
+args = { file = "$HARVEST_NOIR/move-2-1080.mp4", in = 8.6, speed = 0.8, hold = 9.15, zoom = [[0, 0.5, 0.5, 0.94], [2.4, 0.5, 0.5, 1.0]] }
+[[shot]]
+id = "104c-eight"
+at = "2-02:You#2 -0.2"
+subs = [0.17, 0.895]
+make = "glide"
+args = { file = "$HARVEST_NOIR/move-2-1080.mp4", in = 9.2, speed = 0.8, hold = 9.85, zoom = [[0, 0.5, 0.5, 1.0], [2.4, 0.5, 0.5, 0.92]] }
+[[shot]]            # the other side, in another light
+id = "105-other"
+at = "2-02:other -0.6"
+make = "desk"
+args = { mode = "sum", back = true, dur = 5.5, at = [0.15, "2-02:has +0.2", "2-02:end +0.7"], away = "2-02:takes", lamp = [0.5, 0.93] }
+[[shot]]            # the eight is taken
+id = "106-tape"
+at = "2-03:start -0.6"
+make = "tape"
+args = { stop = 1.0, take = "2-03:eight +0.35", lamp = [150, 170] }
+[[shot]]            # all ten pass, all ten fit
+id = "107-windows"
+at = "2-03:It -0.35"
+make = "desk"
+args = { mode = "windows", dur = 10.6, lamp = [0.93, 0.9], stops = [[-1, 8], ["2-03:five -0.15", 5], ["2-03:one -0.1", 1], ["2-03:seven +0.9", 2], ["2-03:seven +1.28", 3], ["2-03:seven +1.66", 4], ["2-03:seven +2.04", 6], ["2-03:seven +2.42", 7], ["2-03:seven +2.8", 9], ["2-03:seven +3.25", 0]] }
+[[shot]]            # one telegram, six pages, six messages: each sum is true
+id = "108-fits"
+at = "2-03:Every -0.3"
+subs = 0.955
+make = "desk"
+args = { mode = "fits", dur = 6, turns = [0, 1.1, 2.1, 3.0, 3.9, 4.7], eye = [[[0.0, 2.62, 0.25], [0, 0, 0]], [[0.02, 2.45, 0.22], [0, 0, 0]]], wood = [0.012, 0.05, 0.038], roll = 0.0, lamp = [0.05, 0.1] }
+[[shot]]            # every message there could be, and no mark on any
+id = "109-wall"
+at = "2-03:end +1.0"
+make = "wall"
+args = { dur = 7.8, lamp = [0.08, 0.8] }
+[[shot]]            # oil: used once, and burned
+id = "110-fire"
+at = "2-04:one -0.5"
+make = "glide"
+args = { file = "$HARVEST_NOIR/move-2-1080.mp4", in = 9.9334, speed = 0.42, hold = 11.96 }
+[[shot]]            # oil: the press
+id = "111-press"
+at = "2-04:end +0.5"
+make = "glide"
+args = { file = "$HARVEST_NOIR/move-2-1080.mp4", in = 2.0, speed = 1, hold = 4.76 }
+[[shot]]            # a page; the same page
+id = "111b-twice"
+at = "2-04:end +2.4"
+make = "mended"
+args = { file = "$HARVEST_NOIR/move-2-1080.mp4", in = 4.8, speed = 1, hold = 7.96, mend = [229] }
+[[shot]]            # every one there twice
+id = "112-field"
+at = "2-05:start -0.1"
+subs = [0.2, 0.05]
+make = "desk"
+args = { mode = "field", dur = 4, dim = 99, tint = [0.62, 0.86, 1.35], lamp = [0.5, 0.05] }
+[[shot]]            # 35,000 sheets at a tenth of a millimetre is three and a half metres
+id = "112b-tower"
+at = "2-05:more -0.4"
+make = "tower"
+args = { dur = 6.5, dim = "2-05:Nobody +0.6", lamp = [0.16, 0.86] }
+[[shot]]            # the page takes itself away
+id = "113-plates"
+at = "2-06:start -0.5"
+make = "plates"
+args = { one = 0.2, two = "2-06:messages -0.1", less = "2-06:subtract", gone = "2-06:cancels -0.2", lamp = [1790, 960] }
+[[shot]]            # a wrong guess makes nonsense, a right one makes sense
+id = "114-guess"
+at = "2-06:What's -0.4"
+subs = "top"
+make = "desk"
+args = { mode = "guess", dur = 10, guess = [["2-06:guess -0.2", "BUYMOREJAM"], ["2-06:end +1.5", "MEETATNOON"]], eye = [[[0.58, 2.72, 1.12], [0.02, 0, -0.05]], [[0.40, 2.66, 1.08], [0.0, 0, -0.05]]], roll = -0.06, wood = [0.02, 0.02, 0.025], lamp = [0.06, 0.9] }
+[[shot]]            # summer to snow without a cut; the pile grows
+id = "115-seasons"
+at = "2-07:start -0.6"
+make = "seasons"
+args = { dur = 6.6, lamp = [165, 470] }
+[[shot]]
+id = "116-date"
+at = "2-08:start -0.7"
+make = "desk"
+args = { mode = "carbon", text = "DECEMBER 20, 1946", at = 0.3, dur = 3.4, lamp = [0.5, 0.1] }
+[[shot]]            # somebody is still at work; nobody is shown
+id = "117-window"
+at = "2-08:A -0.3"
+make = "latework"
+args = { dur = 6.6, lamp = [210, 900] }
+[[shot]]
+id = "118-tiles"
+at = "2-08:Names -0.6"
+make = "tiles"
+args = { rows = ["BOHR", "FERMI", "BETHE"], dur = 5, turns = [0.6, 0.88, 1.16, 1.44, 1.85, 2.08, 2.31, 2.54, 2.77, 3.1, 3.3, 3.5, 3.7, 3.9] }
+[[shot]]            # the real telegram, once: the names, then from whom and to whom
+id = "119-telegram"
+at = "2-09:start -0.4"
+make = "telegram"
+cap = [["Telegram 1699, New York to Moscow, December 2, 1944. The declassified page.", 0.3, "2-09:end +2.0"]]
+args = { view = [[0, 340, 409, 520], ["2-09:start +0.1", 340, 409, 520], ["2-09:They're +1.3", 352, 449.7, 302], ["2-09:Somebody -0.5", 353, 449.7, 298], ["2-09:Somebody +0.8", 314, 417.5, 470], ["2-09:end +2.0", 314, 417.5, 464]], dur = 10, lamp = [1850, 60] }
+[[shot]]            # test film, silent
+id = "121-test"
+at = "2-09:end +2.0"
+make = "reel"
+args = { file = "$HARVEST_FOOTAGE/mannequins-desert-01.mp4", caption = "Test film. Nevada, 1955", lamp = [120, 1010] }
+[[shot]]
+id = "121b-test"
+at = "2-09:end +4.4"
+make = "reel"
+args = { file = "$HARVEST_FOOTAGE/mannequin-house-01.mp4", caption = "Test film. Nevada, 1955", lamp = [120, 1010] }
+[[shot]]            # charcoal. the second man is in the room before Fen mentions him
+id = "122-gardner"
+at = "2-10:start -2.8"
+make = "glide"
+args = { file = "$HARVEST_GEN/gardner-01.mp4", in = 2.1, speed = 0.62, hold = 7.95 }
+[[shot]]            # and over the work itself
+id = "122b-shadow"
+at = "2-10:Later -0.35"
+subs = 0.115
+make = "desk"
+args = { mode = "shadow", come = -1.5, dur = 3.4, tint = [0.72, 1.0, 0.98], wood = [0.01, 0.03, 0.03], lamp = [0.05, 0.92] }
+[[shot]]            # two lines on a card; the second is never filled in
+id = "122c-index"
+at = "2-10:He -0.3"
+make = "index"
+args = { rows = [["Answer", "denies it", "2-10:denies"], ["Spying charge", "none", "2-10:charged"]], dur = 6.8, lamp = [1810, 1000] }
+[[shot]]            # the press again: new pages
+id = "123-next"
+at = "2-11:start -0.4"
+make = "glide"
+args = { file = "$HARVEST_NOIR/move-2-1080.mp4", in = 3.3, speed = 0.36, hold = 4.76, zoom = [[0, 0.42, 0.5, 0.86], [4.0, 0.5, 0.5, 1.0]] }
+[[shot]]            # a page nobody has used
+id = "123b-page"
+at = "2-11:It -0.35"
+make = "desk"
+args = { mode = "pad", cold = true, dur = 4, tear = "2-11:next -0.35", eye = [[[0.1, 0.95, 2.35], [0.0, 0.26, 0.0]], [[-0.1, 1.05, 2.1], [0.0, 0.3, 0.0]]], roll = 0.05, wood = [0.02, 0.03, 0.045], lamp = [0.12, 0.2] }
+[[shot]]            # the drawers again, all of them; one is open now
+id = "124-vault"
+at = "2-11:touch -0.65"
+make = "vault"
+args = { dur = 4 }
+[[shot]]
+id = "125-england"
+at = "2-12:start -0.9"
+subs = 0.955
+make = "bulb"
+args = { text = "ENGLAND, 1950", dur = 5, lamp = [1800, 470] }
+[[shot]]            # somebody pulls out the other chair
+id = "125b-chair"
+at = "2-12:Fuchs +0.4"
+subs = "off"
+make = "desk"
+args = { mode = "bulb", text = "", at = 99, chair = 0.4, dur = 5, lamp = [0.93, 0.5] }
+[[shot]]
+id = "126-years"
+at = "2-13:start -0.4"
+make = "tube"
+args = { a = 1950, b = 1980, go = 0.25, stop = "2-13:until +0.45", dur = 3.4, lamp = [960, 985] }
+[[shot]]            # what there is of it
+id = "127-pieces"
+at = "2-13:Only -0.4"
+subs = [0.745, 0.42]
+make = "jigsaw"
+args = { dur = 6, off = "2-13:end +2.0", lamp = [1800, 960] }
+
+[[music]]           # the drone from the archive
+file = "$HARVEST_MUSIC/c.wav"
+at = 1.0
+until = "2-03:start +0.2"
+in = 22.0
+lufs = -31
+up = 3.0
+down = 2.0
+[[music]]           # the opening's bass, for the work
+file = "$HARVEST_MUSIC/a.wav"
+at = "2-05:start +1.0"
+until = "2-07:end +3.1"
+in = 34.0
+lufs = -31
+up = 3.0
+down = 1.5
+[[music]]
+file = "$HARVEST_MUSIC/c.wav"
+at = "2-08:start +2.0"
+until = "2-09:end +2.0"
+in = 60.0
+lufs = -31
+up = 3.0
+down = 0.4
+[[music]]
+file = "$HARVEST_MUSIC/c.wav"
+at = "2-10:start +0.5"
+until = "2-13:end +2.0"
+in = 90.0
+lufs = -31
+up = 3.0
+down = 0.15

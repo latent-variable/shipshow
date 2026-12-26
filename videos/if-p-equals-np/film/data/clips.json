@@ -1,0 +1,521 @@
+{
+ "notes": "No H3 model used. LTX-2.5 not used: its licence (2026-08-11) adds disclosure, metadata and watermark duties that 2.3's does not.",
+ "clips": [
+  {
+   "file": "city-01.mp4",
+   "group": "city going dark",
+   "seconds": 8.5,
+   "size": "1920x1080",
+   "still": {
+    "file": "work/stills/C1-301-image.png",
+    "model": "MOSS-Image SFT",
+    "workflow": "moss-t2i",
+    "seed": 301,
+    "prompt": "A photograph of an enormous dense city at night taken from a high hillside through a long lens, so the towers are stacked flat against one another and fill the whole frame from the bottom edge to just below the top. Thousands of lit windows, sodium-orange street grids between the blocks, a few cold white office floors, a thin strip of starless blue-black sky along the top. Slight haze, heat shimmer, deep blacks, coarse high-ISO grain, no star bursts. An invented city with plain rectangular apartment blocks and offices, no famous landmarks. Near the centre, slightly right, on the roof of one mid-height tower, one single red aircraft warning lamp glows, the only red light in the picture. Level horizon, still air, nobody in sight. An unretouched documentary photograph, muted, no neon signs, no lettering, no logos.",
+    "license": "Apache-2.0, commercial=yes"
+   },
+   "post": "city.py: lights put out building by building, far to near; one red rooftop lamp kept; heat shimmer, grain",
+   "verdict": "Keep. Holds 3.5 s on the one red lamp, long enough for the title.",
+   "clip": {
+    "model": "none: animated from the still by our own script",
+    "license": "our own code"
+   }
+  },
+  {
+   "file": "desert-01.mp4",
+   "group": "intermission A, desert",
+   "seconds": 6.04,
+   "size": "1920x1080",
+   "still": {
+    "file": "work/stills/A1-102-image.png",
+    "model": "MOSS-Image SFT",
+    "workflow": "moss-t2i",
+    "seed": 102,
+    "prompt": "A frame from a 1970s crime film shot on 35mm colour negative at night in the desert, lit only by car headlights: hard, low, slightly yellow beams raking along the ground from the side, long black shadows, everything outside the beams pure black, dust hanging in the light, visible grain, warm sand and dead black sky. On his knees in the sand beside a small neat hole is a heavy-set man of about fifty-five with a grey moustache, receding dark hair, a well-cut charcoal three-piece suit, white shirt and burgundy tie, sand on his knees and cuffs, lowering a small plain steel cash box into the hole with both hands, careful as if putting a baby to bed. A long-handled shovel stands upright in the sand next to him. The headlights come from the right edge of the frame. In the far darkness at top left there is a single pinpoint red light. The camera is at ground level a few feet away, he is left of centre, half the frame is black. Played completely straight, like a deadpan comedy. Natural worn skin, creased wool, real dust. No lettering, no logos, no guns, no body, no blood.",
+    "license": "Apache-2.0, commercial=yes"
+   },
+   "post": "hold.py: grade held to the still",
+   "verdict": "Keep. He lets the box drop, then kneels looking pleased. Hands are clean.",
+   "clip": {
+    "model": "LTX-2.3 22B",
+    "workflow": "ltx23-i2v-1080p",
+    "seed": 41,
+    "prompt": "Night in the desert, lit by a car headlight. The kneeling man in the charcoal suit lowers the steel box straight down into the hole with both hands until it disappears below the edge, lets go, and draws his hands back out empty, looking down into the hole with satisfaction. Dust drifts through the headlight beam. The shovel stays standing in the sand. The tiny red light far away blinks slowly. The camera is locked off on a tripod and does not move at all. One continuous shot, natural speed, no cuts, no slow motion, no zoom, no new objects, no text. Quiet night desert, wind, distant insects, no music, no speech.",
+    "negative": "workflow default",
+    "license": "commercial=conditional: LTX-2 Community License (2026-01-05), OK under US$10M group revenue; Gemma Terms of Use for the text encoder"
+   }
+  },
+  {
+   "file": "desert-02.mp4",
+   "group": "intermission A, desert",
+   "seconds": 5.04,
+   "size": "1920x1080",
+   "still": {
+    "file": "work/stills/A2b-162-image.png",
+    "model": "MOSS-Image SFT",
+    "workflow": "moss-t2i",
+    "seed": 162,
+    "prompt": "A frame from a 1970s crime film shot on 35mm colour negative at night in the desert, lit only by car headlights: hard, low, slightly yellow beams raking along the ground from the side, long black shadows, everything outside the beams pure black, dust hanging in the light, visible grain, warm sand and dead black sky. A close side view at ground level. A heavy-set man of about fifty-five with a grey moustache, receding dark hair, a well-cut charcoal three-piece suit, white shirt and burgundy tie, kneels on the desert floor in profile, sand on his knees, patting down a low rounded heap of loose dry desert sand with the flat of his bare right hand, the way one pats a dog, his left hand resting on his thigh. The heap is only a few inches high, the same colour as the ground around it, grains sliding down its sides, finger marks pressed into it. He looks down at it with a small private satisfied smile. Hard yellow headlight beam from the right edge of the frame on his face and hand, the rest of him in black shadow. A long-handled shovel lies flat on the ground behind him. In the far darkness at top left, one pinpoint red light. Played completely straight, like a deadpan comedy. Natural worn skin, creased wool, real dust. No lettering, no logos, no guns, no body, no blood.",
+    "license": "Apache-2.0, commercial=yes"
+   },
+   "post": "hold.py: grade held to the still",
+   "verdict": "Keep. Pats the mound, then sits back satisfied.",
+   "clip": {
+    "model": "LTX-2.3 22B",
+    "workflow": "ltx23-i2v-1080p",
+    "seed": 42,
+    "prompt": "Night in the desert, lit by a car headlight. The kneeling man in the charcoal suit pats the heap of sand gently three times with his flat hand, as one pats a dog; grains of sand slide down its sides. He gives one small satisfied nod and his smile widens slightly. Dust drifts through the headlight beam. The tiny red light far away blinks slowly. The camera is locked off on a tripod and does not move at all. One continuous shot, natural speed, no cuts, no slow motion, no zoom, no new objects, no text. Quiet night desert, wind, distant insects, no music, no speech.",
+    "negative": "workflow default",
+    "license": "commercial=conditional: LTX-2 Community License (2026-01-05), OK under US$10M group revenue; Gemma Terms of Use for the text encoder"
+   }
+  },
+  {
+   "file": "desert-03.mp4",
+   "group": "intermission A, desert",
+   "seconds": 5.04,
+   "size": "1920x1080",
+   "still": {
+    "file": "work/stills/A3b-171-image.png",
+    "model": "MOSS-Image SFT",
+    "workflow": "moss-t2i",
+    "seed": 171,
+    "prompt": "A frame from a 1970s crime film shot on 35mm colour negative at night in the desert, lit only by car headlights: hard, low, slightly yellow beams raking along the ground from the side, long black shadows, everything outside the beams pure black, dust hanging in the light, visible grain, warm sand and dead black sky. The view through the front of a car at night: at the very bottom edge of the frame, the dark curve of a car bonnet, and ahead of it, lit flat and frontally by the car's own headlights, an endless flat desert plain with hundreds and hundreds of low fresh mounds of sand going back to the horizon. Beside every mound stands one man in a good dark suit, white shirt and tie, holding a long-handled shovel, more than a hundred men spread wide across the entire frame from edge to edge, near ones waist-high in the frame, far ones tiny, all scattered far apart, all standing still and staring straight into the headlights, caught. Black sky above. Very far away, right on the horizon near the right edge, one pinpoint red tail light. Played completely straight, like a deadpan comedy. Natural worn skin, creased wool, real dust. No lettering, no logos, no guns, no body, no blood.",
+    "license": "Apache-2.0, commercial=yes"
+   },
+   "post": "sweep.py: headlight sweep over the bonnet, using still A3b-173 as the neighbouring plain; grade held",
+   "verdict": "Keep. The reveal. The car rolls forward very slowly after the sweep settles.",
+   "clip": {
+    "model": "LTX-2.3 22B",
+    "workflow": "ltx23-i2v-1080p",
+    "seed": 46,
+    "prompt": "The view over the bonnet of a stationary car at night. Its headlights light a desert plain where a crowd of men in dark suits stand beside mounds of sand holding shovels, staring into the light. Everybody stands completely still, only breathing and blinking. Dust drifts slowly through the headlight beams close to the camera. The red tail lights far away on the horizon glow. The camera is locked off and does not move at all, the car does not move. One continuous shot, natural speed, no cuts, no zoom, no text. Idling engine, wind, no music, no speech.",
+    "negative": "workflow default",
+    "license": "commercial=conditional: LTX-2 Community License (2026-01-05), OK under US$10M group revenue; Gemma Terms of Use for the text encoder"
+   }
+  },
+  {
+   "file": "desert-04.mp4",
+   "group": "intermission A, desert",
+   "seconds": 2.75,
+   "size": "1920x1080",
+   "still": {
+    "file": "work/stills/A4-132-image.png",
+    "model": "MOSS-Image SFT",
+    "workflow": "moss-t2i",
+    "seed": 132,
+    "prompt": "A frame from a 1970s crime film shot on 35mm colour negative at night in the desert, lit only by car headlights: hard, low, slightly yellow beams raking along the ground from the side, long black shadows, everything outside the beams pure black, dust hanging in the light, visible grain, warm sand and dead black sky. A frontal, flat, wide group shot straight into the headlight beam: exactly five men of different ages and builds, all in good dark suits and ties, standing far apart from one another on the sand at different distances from the camera, each beside his own small mound of fresh sand, each holding a long shovel upright like a walking stick. They look straight into the light, polite, embarrassed, squinting slightly, like strangers meeting in a lift. Behind them, smaller and smaller, more men in suits with shovels fade into the blackness. Far off at the right edge one pinpoint red light. Played completely straight, like a deadpan comedy. Natural worn skin, creased wool, real dust. No lettering, no logos, no guns, no body, no blood.",
+    "license": "Apache-2.0, commercial=yes"
+   },
+   "post": "hold.py: grade held; cut at 2.75 s, before the camera starts to push in",
+   "verdict": "Keep, short. The other four glance at the grey-haired man, he nods. Only he nods. Take 1 (A4c) rejected: all bow, but a white light spills over the sand. Superseded by desert-06.",
+   "clip": {
+    "model": "LTX-2.3 22B",
+    "workflow": "ltx23-i2v-1080p",
+    "seed": 144,
+    "prompt": "Five men in dark suits stand on the sand at night holding shovels, staring at the camera with embarrassed polite faces. They blink. The grey-haired man in the middle dips his chin once in a small courteous nod and lifts it again to look back at the camera. A moment later the other four each do the same: a quick small nod of the head only, chin down and straight back up, eyes returning to the camera. Their backs stay straight, their shoulders, hands, feet and shovels do not move. The warm yellow light stays exactly the same from beginning to end, the ground in front of them is dry sand and does not change. Locked-off camera on a tripod. One continuous shot, natural speed, no cuts, no zoom, no text. Quiet night wind, no music, no speech.",
+    "negative": "bowing, bending over, leaning forward, new light, white light, light beam moving, water, wet ground, smoke, colour shift, camera movement, zoom, warped faces, extra people, text, watermark",
+    "license": "commercial=conditional: LTX-2 Community License (2026-01-05), OK under US$10M group revenue; Gemma Terms of Use for the text encoder"
+   }
+  },
+  {
+   "file": "desert-05.mp4",
+   "group": "intermission A, desert",
+   "seconds": 6.04,
+   "size": "1920x1080",
+   "still": {
+    "file": "work/stills/A5-142-image.png",
+    "model": "MOSS-Image SFT",
+    "workflow": "moss-t2i",
+    "seed": 142,
+    "prompt": "A frame from a 1970s crime film shot on 35mm colour negative at night in the desert, lit only by car headlights: hard, low, slightly yellow beams raking along the ground from the side, long black shadows, everything outside the beams pure black, dust hanging in the light, visible grain, warm sand and dead black sky. A long-lens shot of deep darkness. Far away in the middle of the frame, small, lit only by the dull red glow of a single car tail light beside him, a man in rolled-up shirt sleeves and a flat cap, seen from behind, is digging in the sand with a shovel, relaxed and unhurried, next to an opened small mound. In the near foreground, out of focus along the bottom, are the dark humps of a row of other small mounds. Almost the whole frame is black. The only light is that one small red lamp and the faint red edge it puts on the man, the shovel blade and the dust. Played completely straight, like a deadpan comedy. Natural worn skin, creased wool, real dust. No lettering, no logos, no guns, no body, no blood.",
+    "license": "Apache-2.0, commercial=yes"
+   },
+   "post": "hold.py: grade held to the still",
+   "verdict": "Keep. Unhurried digging. Two tail lamps, not one.",
+   "clip": {
+    "model": "LTX-2.3 22B",
+    "workflow": "ltx23-i2v-1080p",
+    "seed": 45,
+    "prompt": "Far away in the night desert a man in a white shirt and flat cap digs steadily and without hurry: he pushes the shovel into the mound, lifts a load of sand and tosses it aside to the left, and then does it again. The sand falls and dust blows through the light. The red tail lights of the car behind him glow steadily. The row of dark mounds in the foreground does not move. The camera is locked off on a tripod and does not move at all. One continuous shot, natural speed, no cuts, no slow motion, no zoom, no new objects, no text. Quiet night desert, wind, distant insects, no music, no speech.",
+    "negative": "workflow default",
+    "license": "commercial=conditional: LTX-2 Community License (2026-01-05), OK under US$10M group revenue; Gemma Terms of Use for the text encoder"
+   }
+  },
+  {
+   "file": "gala-01.mp4",
+   "group": "intermission B, gala",
+   "seconds": 4.21,
+   "size": "1920x1080",
+   "still": {
+    "file": "work/stills/B1-203-image.png",
+    "model": "MOSS-Image SFT",
+    "workflow": "moss-t2i",
+    "seed": 203,
+    "prompt": "A still from a dry European satirical film, a black-tie gala in an old hotel ballroom, photographed on a clean digital cinema camera, perfectly symmetrical, locked off, wide lens, even warm champagne-gold light from one huge crystal chandelier, cream walls, dark red carpet, everything sharp, slightly cold and observational. On a low stage at the end of the room, dead centre, two officials in dinner jackets, one at each side, hold up a completely blank white presentation cheque as big as a door, taller than they are, plain empty white card with a thin gold border. In front of it stands a small, thin, bewildered mathematician of about sixty with wild grey hair, thick glasses and a brown corduroy jacket among all the black tie, arms hanging. In the foreground are the backs of the heads of rows of guests, hands raised clapping. High on the wall above the stage is one tiny red lamp. Ordinary faces of different ages, unflattering, real pores and creases, ill-fitting dinner jackets. No lettering, no numbers, no logos anywhere.",
+    "license": "Apache-2.0, commercial=yes"
+   },
+   "post": "hold.py: grade held; cut at 4.2 s, before the applause thins out",
+   "verdict": "Keep. Cheque is blank for type. Slight slow push in, so the type must be tracked.",
+   "clip": {
+    "model": "LTX-2.3 22B",
+    "workflow": "ltx23-i2v-1080p",
+    "seed": 51,
+    "prompt": "A black-tie gala. The guests in the foreground and along the walls clap steadily. The two officials in dinner jackets hold the big blank white card still. The small mathematician in the brown corduroy jacket stands stiffly with his arms hanging, blinks, looks a little to the left, then a little to the right, unsure what to do, and swallows. The card stays completely blank. The camera is locked off on a tripod and does not move at all. The light does not change. One continuous shot, natural speed, no cuts, no slow motion, no zoom, no text. Steady applause in a large room, no music, no speech.",
+    "negative": "camera movement, zoom, warped hands, extra fingers, morphing faces, text, letters, numbers, logo, watermark, light change, colour shift, cartoon, CGI",
+    "license": "commercial=conditional: LTX-2 Community License (2026-01-05), OK under US$10M group revenue; Gemma Terms of Use for the text encoder"
+   }
+  },
+  {
+   "file": "gala-02.mp4",
+   "group": "intermission B, gala",
+   "seconds": 5.04,
+   "size": "1920x1080",
+   "still": {
+    "file": "work/stills/B2-212-image.png",
+    "model": "MOSS-Image SFT",
+    "workflow": "moss-t2i",
+    "seed": 212,
+    "prompt": "A still from a dry European satirical film, a black-tie gala in an old hotel ballroom, photographed on a clean digital cinema camera, perfectly symmetrical, locked off, wide lens, even warm champagne-gold light from one huge crystal chandelier, cream walls, dark red carpet, everything sharp, slightly cold and observational. A medium close shot, straight on, of a small thin mathematician of about sixty with wild grey hair, thick glasses and a brown corduroy jacket, standing in front of a huge blank white card. He is looking down at a plain black phone held low in his right hand, its pale light on his chin and glasses; the screen faces him and cannot be seen. His mouth is slightly open. On each side of him, cut off by the frame, the shoulders and clapping hands of an official in a dinner jacket. One tiny red lamp on the wall in the background. Ordinary faces of different ages, unflattering, real pores and creases, ill-fitting dinner jackets. No lettering, no numbers, no logos anywhere.",
+    "license": "Apache-2.0, commercial=yes"
+   },
+   "post": "hold.py: grade held",
+   "verdict": "Keep. Best acting of the set. Phone back is plain, screen never seen. Superseded by gala-06.",
+   "clip": {
+    "model": "LTX-2.3 22B",
+    "workflow": "ltx23-i2v-1080p",
+    "seed": 52,
+    "prompt": "A small thin mathematician in thick glasses stands in front of a blank white card looking down at the phone in his hand. His thumb moves once over the screen. He brings the phone slightly closer, frowns, stops breathing for a moment, and his face slowly falls. He does not look up. The men beside him and the guests behind keep clapping steadily and smiling. The phone's back faces us. The camera is locked off on a tripod and does not move at all. The light does not change. One continuous shot, natural speed, no cuts, no slow motion, no zoom, no text. Steady applause in a large room, no music, no speech.",
+    "negative": "camera movement, zoom, warped hands, extra fingers, morphing faces, text, letters, numbers, logo, watermark, light change, colour shift, cartoon, CGI",
+    "license": "commercial=conditional: LTX-2 Community License (2026-01-05), OK under US$10M group revenue; Gemma Terms of Use for the text encoder"
+   }
+  },
+  {
+   "file": "gala-03.mp4",
+   "group": "intermission B, gala",
+   "seconds": 4.0,
+   "size": "1920x1080",
+   "still": {
+    "file": "work/stills/B4-232-image.png",
+    "model": "MOSS-Image SFT",
+    "workflow": "moss-t2i",
+    "seed": 232,
+    "prompt": "A still from a dry European satirical film, a black-tie gala in an old hotel ballroom, photographed on a clean digital cinema camera, perfectly symmetrical, locked off, wide lens, even warm champagne-gold light from one huge crystal chandelier, cream walls, dark red carpet, everything sharp, slightly cold and observational. Looking from the stage, square on, at row behind row of seated guests in black tie and evening dress, filling the frame to the back of the hall, about sixty people, all clapping politely with hands raised at chest height, fixed social smiles. The enormous lit crystal chandelier hangs over them at the top of the frame. One tiny red lamp high on the back wall. Ordinary faces of different ages, unflattering, real pores and creases, ill-fitting dinner jackets. No lettering, no numbers, no logos anywhere.",
+    "license": "Apache-2.0, commercial=yes"
+   },
+   "post": "hold.py: grade held; pingpong.py: first 1.4 s played back and forth to 4 s, because a man with a microphone walks into the raw take at 1.5 s",
+   "verdict": "Keep as a short cutaway, 2 to 3 s. Not the same room as gala-04, so do not cut straight between them.",
+   "clip": {
+    "model": "LTX-2.3 22B",
+    "workflow": "ltx23-i2v-1080p",
+    "seed": 54,
+    "prompt": "A bright ballroom seen from the stage, rows of seated guests in black tie all clapping steadily, hands meeting again and again at chest height, with fixed polite smiles held a little too long. Everybody stays seated. The camera is locked off on a tripod and does not move at all. The light does not change. One continuous shot, natural speed, no cuts, no slow motion, no zoom, no text. Steady applause in a large room, no music, no speech.",
+    "negative": "camera movement, zoom, warped hands, extra fingers, morphing faces, text, letters, numbers, logo, watermark, light change, colour shift, cartoon, CGI",
+    "license": "commercial=conditional: LTX-2 Community License (2026-01-05), OK under US$10M group revenue; Gemma Terms of Use for the text encoder"
+   }
+  },
+  {
+   "file": "gala-04.mp4",
+   "group": "intermission B, gala",
+   "seconds": 8.0,
+   "size": "1920x1080",
+   "still": {
+    "file": "work/stills/B3-221-image.png",
+    "model": "MOSS-Image SFT",
+    "workflow": "moss-t2i",
+    "seed": 221,
+    "prompt": "A still from a dry European satirical film, a black-tie gala in an old hotel ballroom, photographed on a clean digital cinema camera, perfectly symmetrical, locked off, wide lens, even warm champagne-gold light from one huge crystal chandelier, cream walls, dark red carpet, everything sharp, slightly cold and observational. Now the chandelier is off and the ballroom is in darkness. Seen from the stage, square on, row behind row of seated guests in black tie and evening dress fill the whole frame to the back of the hall, about sixty people. Every one has a phone lying in the lap, and every face is lit from below by its cold bluish-white light, chins and nostrils bright, eye sockets dark. All of them are still clapping politely with their hands raised at chest height, looking sideways at their neighbours, nobody smiling. No other light in the room except one tiny red lamp high on the back wall. Ordinary faces of different ages, unflattering, real pores and creases, ill-fitting dinner jackets. No lettering, no numbers, no logos anywhere.",
+    "license": "Apache-2.0, commercial=yes"
+   },
+   "post": "gala.py: phones come on row by row, chandelier goes off at 4.6 s, clapping looped back and forth from the first 3.2 s because the raw take stops clapping at about 4 s",
+   "verdict": "Keep. The clapping carries on in the dark to the last frame.",
+   "clip": {
+    "model": "LTX-2.3 22B",
+    "workflow": "ltx23-i2v-1080p",
+    "seed": 53,
+    "prompt": "A dark ballroom seen from the stage, rows of seated guests in black tie lit from below by the phones in their laps. All of them clap steadily and politely, hands meeting again and again at chest height, glancing sideways at their neighbours without smiling, waiting for somebody else to stop first. Everybody stays seated. The phones stay lying in their laps. The camera is locked off on a tripod and does not move at all. The light does not change. One continuous shot, natural speed, no cuts, no slow motion, no zoom, no text. Steady applause in a large room, no music, no speech.",
+    "negative": "camera movement, zoom, warped hands, extra fingers, morphing faces, text, letters, numbers, logo, watermark, light change, colour shift, cartoon, CGI",
+    "license": "commercial=conditional: LTX-2 Community License (2026-01-05), OK under US$10M group revenue; Gemma Terms of Use for the text encoder"
+   }
+  },
+  {
+   "file": "sun-01.mp4",
+   "group": "sun going out",
+   "seconds": 8.0,
+   "size": "1920x1080",
+   "still": {
+    "file": "work/stills/D1-403-image.png",
+    "model": "MOSS-Image SFT",
+    "workflow": "moss-t2i",
+    "seed": 403,
+    "prompt": "A 1970s colour reversal photograph, Kodachrome-like, very contrasty and saturated, shot with a long lens. A single plain grey steel office desk with an empty office chair pushed back from it stands alone on a flat cracked salt plain. Directly behind it, enormous, compressed by the long lens and touching the horizon, hangs the sun: one huge perfectly round orange-white disc several times taller than the desk, its lower edge rippling in the heat. The desk is almost a silhouette. On the desk is one old mechanical adding machine with one tiny red pilot light. The sky is a hot gradient from yellow to deep burnt orange. Nobody there. Fine dust on the film, slight halation around the disc, minimal, severe, dead centre composition, no lettering.",
+    "license": "Apache-2.0, commercial=yes"
+   },
+   "post": "sun.py: the disc swells to white, shrinks to an ember and goes out; pilot lamp keeps blinking",
+   "verdict": "Keep. The lamp blinks alone for the last 2.4 s.",
+   "clip": {
+    "model": "none: animated from the still by our own script",
+    "license": "our own code"
+   }
+  },
+  {
+   "file": "desert-06.mp4",
+   "group": "intermission A, desert",
+   "seconds": 5.17,
+   "size": "1920x1080",
+   "still": {
+    "file": "work/stills/A4-132-image.png",
+    "model": "MOSS-Image SFT",
+    "workflow": "moss-t2i",
+    "seed": 132,
+    "prompt": "A frame from a 1970s crime film shot on 35mm colour negative at night in the desert, lit only by car headlights: hard, low, slightly yellow beams raking along the ground from the side, long black shadows, everything outside the beams pure black, dust hanging in the light, visible grain, warm sand and dead black sky. A frontal, flat, wide group shot straight into the headlight beam: exactly five men of different ages and builds, all in good dark suits and ties, standing far apart from one another on the sand at different distances from the camera, each beside his own small mound of fresh sand, each holding a long shovel upright like a walking stick. They look straight into the light, polite, embarrassed, squinting slightly, like strangers meeting in a lift. Behind them, smaller and smaller, more men in suits with shovels fade into the blackness. Far off at the right edge one pinpoint red light. Played completely straight, like a deadpan comedy. Natural worn skin, creased wool, real dust. No lettering, no logos, no guns, no body, no blood.",
+    "license": "Apache-2.0, commercial=yes"
+   },
+   "post": "desert-04 followed by a second LTX take that starts on its last frame (A4e, first 2.45 s); joined at 2.75 s, grade held",
+   "verdict": "Use instead of desert-04. The grey-haired man nods, then all five nod together and look up. The join does not show in the frames either side of it.",
+   "clip": {
+    "model": "LTX-2.3 22B",
+    "workflow": "ltx23-i2v-1080p",
+    "seed": 144,
+    "prompt": "Five men in dark suits stand on the sand at night holding shovels, staring at the camera with embarrassed polite faces. They blink. The grey-haired man in the middle dips his chin once in a small courteous nod and lifts it again to look back at the camera. A moment later the other four each do the same: a quick small nod of the head only, chin down and straight back up, eyes returning to the camera. Their backs stay straight, their shoulders, hands, feet and shovels do not move. The warm yellow light stays exactly the same from beginning to end, the ground in front of them is dry sand and does not change. Locked-off camera on a tripod. One continuous shot, natural speed, no cuts, no zoom, no text. Quiet night wind, no music, no speech.",
+    "negative": "bowing, bending over, leaning forward, new light, white light, light beam moving, water, wet ground, smoke, colour shift, camera movement, zoom, warped faces, extra people, text, watermark",
+    "license": "commercial=conditional: LTX-2 Community License (2026-01-05), OK under US$10M group revenue; Gemma Terms of Use for the text encoder"
+   },
+   "clip_second_take": {
+    "model": "LTX-2.3 22B",
+    "workflow": "ltx23-i2v-1080p",
+    "seed": 244,
+    "prompt": "Five men in dark suits stand on the sand at night holding shovels, looking straight at the camera, polite and embarrassed. All five men nod once together: each dips his chin down in a small courteous nod and lifts it straight back up to look at the camera again. The men further back do the same. Then nobody moves. Their backs stay straight, their shoulders, hands, feet and shovels do not move. The warm yellow light and the dry sand stay exactly the same. The camera is bolted to the ground, the framing never changes. One continuous shot, natural speed, no cuts, no zoom, no text. Quiet night wind, no music, no speech.",
+    "negative": "bowing, bending over, leaning forward, new light, white light, light beam moving, water, wet ground, smoke, colour shift, camera movement, zoom, warped faces, extra people, text, watermark, dolly, push in",
+    "license": "commercial=conditional: LTX-2 Community License (2026-01-05), OK under US$10M group revenue; Gemma Terms of Use for the text encoder"
+   }
+  },
+  {
+   "file": "coin-01.mp4",
+   "group": "coin, 1930s spark photograph",
+   "seconds": 7.0,
+   "size": "1920x1080",
+   "still": {
+    "file": "work/stills/E2-513-image.png",
+    "model": "MOSS-Image SFT",
+    "workflow": "moss-t2i",
+    "seed": 513,
+    "prompt": "A black and white extreme macro high-speed flash photograph from a 1930s science laboratory: one plain worn silver coin, blank and smooth with only a ridged edge, balanced exactly upright on its edge on a scratched black slate bench, at the instant after landing, with a small burst of dust and slate grit frozen in the air round its lower rim. Camera at bench level, square on, very close, the coin fills half the height of the frame. Behind it is absolute black. One hard spark light from the upper left, one long knife-edged shadow going right. Deep in the black at the far left, a pinpoint red pilot lamp, the only colour in the picture. Glass-plate sharpness, silver-gelatin tones, scratches in the emulsion. No lettering, no portrait.",
+    "license": "Apache-2.0, commercial=yes"
+   },
+   "post": "coin.py: the coin's own metal cut from the still and turned in 3D over the blurred empty bench; grain, dust and lamp added",
+   "verdict": "Keep. Rises, turns, hangs, falls out of frame. Blank coin, no face.",
+   "still_edit": {
+    "file": "work/edits/plate-image.png",
+    "model": "Qwen-Image 2.1 (edit)",
+    "workflow": "qwen-edit",
+    "seed": 77,
+    "prompt": "Remove the coin from <image1>, together with its shadow and all the dust and grit around it. Leave an empty scratched black slate bench and the plain black background where it stood. Keep the lamp, the small red light, the reflections on the bench, the film scratches, the framing and the light exactly the same.",
+    "license": "commercial=conditional: outputs used on the project owner's decision (2026-10-27), on Qwen's clarification that outputs are not licensed Materials; the Qwen Research License text itself is unchanged (non-commercial for the Materials) with no written confirmation; do not redistribute the weights"
+   },
+   "clip": {
+    "model": "none: animated from the still by our own script",
+    "license": "our own code"
+   }
+  },
+  {
+   "file": "coin-02.mp4",
+   "group": "coin, 1930s spark photograph",
+   "seconds": 6.0,
+   "size": "1920x1080",
+   "still": {
+    "file": "work/stills/E2-513-image.png",
+    "model": "MOSS-Image SFT",
+    "workflow": "moss-t2i",
+    "seed": 513,
+    "prompt": "A black and white extreme macro high-speed flash photograph from a 1930s science laboratory: one plain worn silver coin, blank and smooth with only a ridged edge, balanced exactly upright on its edge on a scratched black slate bench, at the instant after landing, with a small burst of dust and slate grit frozen in the air round its lower rim. Camera at bench level, square on, very close, the coin fills half the height of the frame. Behind it is absolute black. One hard spark light from the upper left, one long knife-edged shadow going right. Deep in the black at the far left, a pinpoint red pilot lamp, the only colour in the picture. Glass-plate sharpness, silver-gelatin tones, scratches in the emulsion. No lettering, no portrait.",
+    "license": "Apache-2.0, commercial=yes"
+   },
+   "post": "coin.py land: the coin falls in at 0.6 s, hits at 1.25 s, and everything stops with the grit still in the air",
+   "verdict": "Keep. Lands on its edge and stops dead (the script's 'it stops early'). Holds to 6 s for type. The first LTX take was rejected: smears in the air, never came to rest.",
+   "still_edit": {
+    "file": "work/edits/plate-image.png",
+    "model": "Qwen-Image 2.1 (edit)",
+    "workflow": "qwen-edit",
+    "seed": 77,
+    "prompt": "Remove the coin from <image1>, together with its shadow and all the dust and grit around it. Leave an empty scratched black slate bench and the plain black background where it stood. Keep the lamp, the small red light, the reflections on the bench, the film scratches, the framing and the light exactly the same.",
+    "license": "commercial=conditional: outputs used on the project owner's decision (2026-10-27), on Qwen's clarification that outputs are not licensed Materials; the Qwen Research License text itself is unchanged (non-commercial for the Materials) with no written confirmation; do not redistribute the weights"
+   },
+   "clip": {
+    "model": "none: animated from the still by our own script",
+    "license": "our own code"
+   }
+  },
+  {
+   "file": "chair-01.mp4",
+   "group": "chair, 2000s flash snapshot, 4:3",
+   "seconds": 5.0,
+   "size": "1440x1080",
+   "still": {
+    "file": "work/stills/G1-701-image.png",
+    "model": "MOSS-Image SFT",
+    "workflow": "moss-t2i",
+    "seed": 701,
+    "prompt": "A police evidence photograph taken with a cheap compact digital camera and its built-in flash in 2004: harsh flat frontal flash, hard shadow directly behind, greenish white balance, blown highlights near the camera, noisy black corners, a little barrel distortion, slightly crooked framing. In the middle of a bare concrete garage floor stands one ordinary wooden kitchen chair with a slatted back, empty, turned a little away from the camera. One white plastic cable tie, cut open, hangs loosely from the right-hand upright of its back. A second cut cable tie lies on the concrete beside a chair leg. Behind it a blank grey roller garage door. At the upper right on the wall one pinpoint red light on a small alarm sensor. Nobody there, nothing else on the floor, clean and dry. No blood, no lettering, no numbers, no date stamp.",
+    "license": "Apache-2.0, commercial=yes"
+   },
+   "post": "still_fx.py chair: dark garage, pre-flash, flash at 0.75 s, then the picture it took, with sensor noise and hand shake",
+   "verdict": "Keep. 4:3. Two ties in the picture: one on the chair back, one at the leg.",
+   "clip": {
+    "model": "none: animated from the still by our own script",
+    "license": "our own code"
+   }
+  },
+  {
+   "file": "phone-01.mp4",
+   "group": "phone, night interior",
+   "seconds": 8.0,
+   "size": "1920x1080",
+   "still": {
+    "file": "work/stills/I1-901-image.png",
+    "model": "MOSS-Image SFT",
+    "workflow": "moss-t2i",
+    "seed": 901,
+    "prompt": "A photograph taken in a completely dark bedroom at three in the morning, very high ISO, noisy shadows. On a small plain wooden nightstand at the lower left a plain black smartphone lies face up beside a half-empty glass of water and a pair of folded spectacles. The phone's screen is on and seen from such a low, flat angle that only a thin bright sliver of it shows; its cold blue-white light washes up over the bare plaster wall behind, showing every bump of the plaster, and throws the enlarged shadow of the water glass up the wall. The edge of a crumpled pillow at the right, nobody in the bed. Everything else falls into black. On the wall socket low down, one pinpoint red charger light. Real, plain, unstyled, off-centre framing. No lettering, no logos, no icons.",
+    "license": "Apache-2.0, commercial=yes"
+   },
+   "post": "still_fx.py phone: dark, the screen wakes at 1.2 s, dims at 4.7 s, off by 6.1 s; lamp stays",
+   "verdict": "Keep. The screen is blank white, so type can be tracked on.",
+   "clip": {
+    "model": "none: animated from the still by our own script",
+    "license": "our own code"
+   }
+  },
+  {
+   "file": "gala-05.mp4",
+   "group": "intermission B, gala",
+   "seconds": 6.5,
+   "size": "1920x1080",
+   "still": {
+    "file": "work/stills/B3-221-image.png",
+    "model": "MOSS-Image SFT",
+    "workflow": "moss-t2i",
+    "seed": 221,
+    "prompt": "A still from a dry European satirical film, a black-tie gala in an old hotel ballroom, photographed on a clean digital cinema camera, perfectly symmetrical, locked off, wide lens, even warm champagne-gold light from one huge crystal chandelier, cream walls, dark red carpet, everything sharp, slightly cold and observational. Now the chandelier is off and the ballroom is in darkness. Seen from the stage, square on, row behind row of seated guests in black tie and evening dress fill the whole frame to the back of the hall, about sixty people. Every one has a phone lying in the lap, and every face is lit from below by its cold bluish-white light, chins and nostrils bright, eye sockets dark. All of them are still clapping politely with their hands raised at chest height, looking sideways at their neighbours, nobody smiling. No other light in the room except one tiny red lamp high on the back wall. Ordinary faces of different ages, unflattering, real pores and creases, ill-fitting dinner jackets. No lettering, no numbers, no logos anywhere.",
+    "license": "Apache-2.0, commercial=yes"
+   },
+   "post": "gala-04's own still relit by Qwen edit, LTX applause, first 3 s steadied and looped back and forth, grade held, red sign replaced by the same pinpoint lamp",
+   "verdict": "Cuts straight to gala-04: same room, seats, people, framing and lamp. The clapping is a loop, reversing at 3.0 and 5.9 s.",
+   "still_edit": {
+    "file": "work/edits/lit-image.png",
+    "model": "Qwen-Image 2.1 (edit)",
+    "workflow": "qwen-edit",
+    "seed": 77,
+    "prompt": "Turn the chandelier in <image1> up to full brightness so the whole ballroom is brightly and evenly lit in warm champagne-gold light, walls, ceiling and people. Remove every phone from the laps, and remove all the blue light. The same guests in the same seats and the same clothes, hands in the same clapping positions, now facing forward towards the camera with polite fixed smiles. Keep the room, the wall ornaments, the doors, the small red lamp on the back wall, the stage edge, the red carpet and the framing exactly the same.",
+    "license": "commercial=conditional: outputs used on the project owner's decision (2026-10-27), on Qwen's clarification that outputs are not licensed Materials; the Qwen Research License text itself is unchanged (non-commercial for the Materials) with no written confirmation; do not redistribute the weights"
+   },
+   "clip": {
+    "model": "LTX-2.3 22B",
+    "workflow": "ltx23-i2v-1080p",
+    "seed": 255,
+    "prompt": "A packed ballroom under a bright chandelier, seen from the stage. Every guest in every row sits and claps steadily, hands meeting again and again at chest height, with fixed polite smiles held a little too long. A few glance sideways at their neighbours without turning their heads, and keep clapping. Everybody stays seated and nobody stops. The chandelier burns steadily and the small red light on the back wall glows. The camera is locked off on a tripod and does not move at all. The light does not change. One continuous shot, natural speed, no cuts, no slow motion, no zoom, no text. Steady applause in a large room, no music, no speech.",
+    "negative": "camera movement, zoom, warped hands, extra fingers, morphing faces, text, letters, numbers, logo, watermark, light change, colour shift, cartoon, CGI",
+    "license": "commercial=conditional: LTX-2 Community License (2026-01-05), OK under US$10M group revenue; Gemma Terms of Use for the text encoder"
+   }
+  },
+  {
+   "file": "house-01.mp4",
+   "group": "suburban house, pre-dawn",
+   "seconds": 6.0,
+   "size": "1920x1080",
+   "still": {
+    "file": "work/stills/F1-602-image.png",
+    "model": "MOSS-Image SFT",
+    "workflow": "moss-t2i",
+    "seed": 602,
+    "prompt": "A large-format colour photograph of an ordinary American single-storey suburban house at the last minute of dusk in early winter, seen square on from across the street. Fog, wet asphalt, a clipped dead lawn, a concrete path leading straight to the front door. The porch light is on, a weak yellow-green bulb. The front door is standing wide open and inside there is only blackness, no light in any window. A family car sits in the driveway with its boot closed. Blue-violet dusk everywhere except the small pool of sick yellow light on the step. Beside the garage door one pinpoint red alarm light. Nobody anywhere, nothing broken, nothing out of place, very still, long exposure, fine grain, muted colour, slightly underexposed. No lettering, no house number, no number plate, no logos.",
+    "license": "Apache-2.0, commercial=yes"
+   },
+   "post": "steadied to frame 0, 2% crop, grade held .85",
+   "verdict": "Keep. The door is open from the first frame and moves an inch. Fog drifts.",
+   "clip": {
+    "model": "LTX-2.3 22B",
+    "workflow": "ltx23-i2v-1080p",
+    "seed": 62,
+    "prompt": "A quiet suburban house just before dawn. Nobody is there. Thin fog drifts slowly from left to right behind the roof and through the bare trees. The front door stands open and the inside stays completely black; the door moves an inch in the draught and is still again. The porch light burns steadily and its reflection trembles in the wet path. The small red light by the garage glows steadily. The camera is locked off on a tripod and does not move at all. One continuous shot, natural speed, no cuts, no zoom, no text. Low hum of a porch light, distant wind, no music, no speech.",
+    "negative": "camera movement, zoom, dolly, push in, people, figures, faces, text, letters, numbers, logo, watermark, morphing, cartoon, light change, colour shift",
+    "license": "commercial=conditional: LTX-2 Community License (2026-01-05), OK under US$10M group revenue; Gemma Terms of Use for the text encoder"
+   }
+  },
+  {
+   "file": "gala-06.mp4",
+   "group": "intermission B, gala",
+   "seconds": 5.04,
+   "size": "1920x1080",
+   "still": {
+    "file": "work/stills/B2-212-image.png",
+    "model": "MOSS-Image SFT",
+    "workflow": "moss-t2i",
+    "seed": 212,
+    "prompt": "A still from a dry European satirical film, a black-tie gala in an old hotel ballroom, photographed on a clean digital cinema camera, perfectly symmetrical, locked off, wide lens, even warm champagne-gold light from one huge crystal chandelier, cream walls, dark red carpet, everything sharp, slightly cold and observational. A medium close shot, straight on, of a small thin mathematician of about sixty with wild grey hair, thick glasses and a brown corduroy jacket, standing in front of a huge blank white card. He is looking down at a plain black phone held low in his right hand, its pale light on his chin and glasses; the screen faces him and cannot be seen. His mouth is slightly open. On each side of him, cut off by the frame, the shoulders and clapping hands of an official in a dinner jacket. One tiny red lamp on the wall in the background. Ordinary faces of different ages, unflattering, real pores and creases, ill-fitting dinner jackets. No lettering, no numbers, no logos anywhere.",
+    "license": "Apache-2.0, commercial=yes"
+   },
+   "post": "cheque replaced by Qwen edit using gala-01's still as the reference, LTX take, steadied, 1.2% crop",
+   "verdict": "Use instead of gala-02. Square-cornered, door-sized blank cheque with gala-01's gold border. The phone lights his face throughout; the men keep clapping. A slight ease back remains, so track type onto the cheque.",
+   "still_edit": {
+    "file": "work/edits/cheque-image.png",
+    "model": "Qwen-Image 2.1 (edit)",
+    "workflow": "qwen-edit",
+    "seed": 77,
+    "prompt": "Replace the rounded white board behind the man in <image1> with the huge white presentation cheque from <image2>: a flat, completely blank white rectangle with sharp square corners and a thin gold border line near its edge, much wider and taller than before, its top edge well above his head, reaching almost to the clapping men on both sides. Keep the man, his face, hair, glasses, jacket, hand and phone, the two clapping men, the guests, the small red lamp, the room and the framing exactly the same. The cheque has no writing on it.",
+    "license": "commercial=conditional: outputs used on the project owner's decision (2026-10-27), on Qwen's clarification that outputs are not licensed Materials; the Qwen Research License text itself is unchanged (non-commercial for the Materials) with no written confirmation; do not redistribute the weights"
+   },
+   "clip": {
+    "model": "LTX-2.3 22B",
+    "workflow": "ltx23-i2v-1080p",
+    "seed": 271,
+    "prompt": "A small thin mathematician in thick glasses stands in front of a huge blank white presentation cheque, looking down at the phone in his hand. The cold blue-white light of the phone screen shines up on his chin, mouth, glasses and shirt front, bright and steady for the whole shot. His thumb moves once. His mouth stays a little open; he stops breathing, and his face slowly falls. He does not look up. The two men in black tie on either side of him clap without stopping, hands meeting again and again until the very end, and the guests behind them clap too. The phone's back faces us. The camera is locked off on a tripod and does not move at all. The light does not change. One continuous shot, natural speed, no cuts, no slow motion, no zoom, no text. Steady applause in a large room, no music, no speech.",
+    "negative": "camera movement, zoom, warped hands, extra fingers, morphing faces, text, letters, numbers, logo, watermark, light change, colour shift, cartoon, CGI, dark phone screen, unlit face, hands at sides, smiling mathematician",
+    "license": "commercial=conditional: LTX-2 Community License (2026-01-05), OK under US$10M group revenue; Gemma Terms of Use for the text encoder"
+   }
+  },
+  {
+   "file": "corridor-01.mp4",
+   "group": "corridor of locked doors",
+   "seconds": 9.5,
+   "size": "1920x1080",
+   "still": {
+    "file": "work/stills/H1-801-image.png",
+    "model": "MOSS-Image SFT",
+    "workflow": "moss-t2i",
+    "seed": 801,
+    "prompt": "One-point perspective, perfectly symmetrical wide-angle photograph down a very long, narrow institutional corridor, Eastern European public building, 1980s: glossy mint-green paint up to shoulder height and dirty cream above, brown linoleum floor with a dull shine, buzzing fluorescent tubes along the ceiling, one of them dead. Along both walls, evenly spaced, are identical heavy closed steel doors painted grey-green, about ten on each side, each with a round lock and a plain handle, all of them shut. At the far end, tiny, the corridor stops at a last closed door with one pinpoint red lamp glowing above it. Nobody there. Cold green cast, slightly overexposed tubes, 16mm television film grain, sharp from front to back. No lettering, no signs, no numbers on the doors.",
+    "license": "Apache-2.0, commercial=yes"
+   },
+   "post": "doors.py: every door is a hinged panel moved in 3D over the still. The LTX take was rejected as a shot; only its straight-on door face is used, as the doors' surface. The tubes then fail one by one",
+   "verdict": "Keep. One door at 1.0 s, several from 2.5 s, every door from 3.5 s, the last door at 5.35 s, tubes out from 6.55 to 8.1 s, then only the red lamp. Cut at 6.4 s if the lights should stay on.",
+   "clip": {
+    "model": "LTX-2.3 22B",
+    "workflow": "ltx23-i2v-1080p",
+    "seed": 82,
+    "prompt": "A long empty corridor of locked steel doors. For a moment nothing moves. Then the nearest door on the left swings slowly open inward, showing a pitch-black room. Then the next doors on both sides swing open, one after another, faster and faster, all the way down the corridor to the far end, until every door stands open on darkness. Nobody appears. The small red light at the far end glows steadily, the fluorescent tubes stay on. The camera is locked off on a tripod and does not move at all. One continuous shot, natural speed, no cuts, no zoom, no text. Heavy steel latches and hinges, one after another, no music, no speech.",
+    "negative": "camera movement, zoom, dolly, push in, people, figures, faces, text, letters, numbers, logo, watermark, morphing, cartoon, light change, colour shift, hands",
+    "license": "commercial=conditional: LTX-2 Community License (2026-01-05), OK under US$10M group revenue; Gemma Terms of Use for the text encoder"
+   }
+  },
+  {
+   "file": "gardner-01.mp4",
+   "group": "charcoal drawing",
+   "seconds": 8.0,
+   "size": "1920x1080",
+   "still": {
+    "file": "work/stills/J1-1003-image.png",
+    "model": "MOSS-Image SFT",
+    "workflow": "moss-t2i",
+    "seed": 1003,
+    "prompt": "A large charcoal drawing on rough cream paper, made with the side of a stick of willow charcoal, rubbed with a thumb and lifted out with an eraser, visible paper tooth, smudges and fingerprints. A 1940s office at night. A thin man in shirtsleeves sits hunched at a wooden desk under a single hanging lamp, seen from behind and slightly above, only the back of his head and shoulders, bent over a sheet of paper. Directly behind his chair, much too close, stands another man, big, in a dark suit, hands in his pockets, also seen from behind, looking down over the sitting man's shoulder. No faces are visible. The standing man is the blackest mass in the drawing. The lamp is bare white paper. The room round them dissolves into quick strokes. In the upper right corner one tiny dot of red chalk, a lamp on the wall, is the only colour. No lettering, no signature.",
+    "license": "Apache-2.0, commercial=yes"
+   },
+   "post": "gardner.py: tight crop of the man at the desk, widens from 2.4 to 5.0 s; lines redraw 8 times a second; the red lampshade replaced by a red point",
+   "verdict": "Keep. Neither face is seen. Opens on a 2.2x enlargement of the still, so the first 2.4 s are a little soft.",
+   "clip": {
+    "model": "none: animated from the still by our own script",
+    "license": "our own code"
+   }
+  }
+ ]
+}

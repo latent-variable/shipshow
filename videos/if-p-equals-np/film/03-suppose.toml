@@ -1,0 +1,281 @@
+# HARVEST, section 3, Suppose, and Intermission B. Same rules as cut.toml.   ./build.sh 03-suppose.toml [draft] [shot ids]
+# Three doors, one hall. Whichever is open says which "suppose" this is:
+#   the first, white: it works. Electric light.   the second, amber: it works and is no use. Brass and walnut.   the third, grey: it isn't true. Drawn by hand.
+
+[film]
+title = "HARVEST, section 3, Suppose, and Intermission B"
+out = "03-suppose"
+sounds = "suppose"
+end = "3-10:end +18.9"
+voice = "voice"
+line = 48
+size = [1920, 1080]
+
+[places]
+HARVEST_GEN = "../gen"
+HARVEST_NOIR = "../noir"
+HARVEST_FOOTAGE = "footage"
+HARVEST_MUSIC = "music"
+
+[[voice]]
+id = "3-01"
+at = 5.0
+[[voice]]
+id = "3-02"
+at = "3-01:end +2.2"
+rests = [[1, 0.4]]
+[[voice]]
+id = "3-03"
+at = "3-02:end +1.7"
+rests = [[2, 0.5]]
+[[voice]]
+id = "3-04"
+at = "3-03:end +1.5"
+[[voice]]
+id = "3-05"
+at = "3-04:end +11.5"
+rests = [[1, 3.0]]
+[[voice]]
+id = "3-06"
+at = "3-05:end +1.8"
+rests = [[2, 0.3]]
+[[voice]]
+id = "3-07"
+at = "3-06:end +1.6"
+rests = [[1, 0.6], [2, 0.9]]
+[[voice]]
+id = "3-08"
+at = "3-07:end +2.0"
+rests = [[1, 0.3]]
+[[voice]]
+id = "3-09"
+at = "3-08:end +2.3"
+rests = [[1, 0.5]]
+[[voice]]
+id = "3-10"
+at = "3-09:end +10.6"
+rests = [[1, 0.5]]
+[[shot]]            # PART THREE. three doors, all shut
+id = "301-hall"
+at = 0
+make = "doors"
+args = { title = true, dur = 5.6, open = [99, 99, 99], eye = [[[0.0, 1.5, 8.6], [0.0, 2.0, 0.0]], [[0.0, 1.5, 7.5], [0.0, 1.95, 0.0]]], lamp = [0.9, 0.12] }
+[[shot]]
+id = "302-locks"
+at = "3-01:start -0.3"
+subs = 0.955
+make = "padlocks"
+args = { at = [0.5, "3-01:both"], lamp = [1820, 110] }
+[[shot]]            # the first door
+id = "303-white"
+at = "3-01:Now -0.4"
+make = "doors"
+args = { title = true, dur = 9.0, open = ["3-01:fast +0.1", 99, 99], eye = [[[1.7, 0.5, 5.4], [-1.5, 1.45, 0.0]], [[-0.7, 0.75, 3.9], [-2.2, 1.25, 0.0]]], roll = 0.05, lamp = [0.93, 0.8] }
+[[shot]]            # all 256, and still
+id = "304-flips"
+at = "3-02:start -0.4"
+make = "flipdots"
+args = { out = "3-02:out", dur = 5.6, lamp = [120, 970] }
+[[shot]]
+id = "305-night"
+at = "3-02:Your -0.3"
+make = "night"
+args = { file = "$HARVEST_GEN/phone-01.mp4", in = 0.9, speed = 0.9 }
+[[shot]]            # the maker is invented
+id = "306-update"
+at = "3-02:update +0.25"
+subs = [0.56, 0.895]
+make = "handset"
+args = { mode = "update", bar = [-1.2, 1.2], check = 0.9, done = "3-02:perfect", dur = 5.5, lamp = [1810, 960] }
+[[shot]]            # from outside
+id = "307-archive"
+at = "3-03:start -0.7"
+make = "glide"
+cap = [["Invented scene", 0.4, "3-03:It#2 -0.4"]]
+args = { file = "$HARVEST_NOIR/move-1.mp4", in = 1.2, speed = 0.8 }
+[[shot]]            # the published words
+id = "308-clause"
+at = "3-03:It#2 -0.35"
+make = "clause"
+cap = [["NSA section 702 procedures, July 2024", 0.0, "3-04:start -0.6"]]
+foot = true
+subs = "top"
+args = { mark = ["3-03:long -0.1", "3-03:break +0.4"], dur = 4.0, lamp = [1830, 985] }
+[[shot]]            # the harvest, put up
+id = "309-jars"
+at = "3-04:start -0.6"
+subs = 0.565
+make = "jars"
+args = { dur = 4.2, lamp = [280, 650] }
+[[shot]]
+id = "309b-red"
+at = "3-04:Harvest -0.25"
+make = "glide"
+args = { file = "$HARVEST_NOIR/move-5-racks.mp4", in = 1.4, speed = 0.32, hold = 2.62 }
+[[shot]]            # it turns white; then all of them. nobody speaks
+id = "309c-white"
+at = "3-04:end +0.75"
+make = "glide"
+args = { file = "$HARVEST_NOIR/move-5-racks.mp4", in = 2.62, speed = 1 }
+[[shot]]            # what was in them
+id = "310-blinds"
+at = "3-04:end +6.5"
+make = "blinds"
+args = { go = 0.0, dur = 5.3, lamp = [964, 56] }
+[[shot]]            # the good of it: an argument that arrives
+id = "311-proof"
+at = "3-05:start -0.5"
+make = "proof"
+args = { grow = 2.0, find = "3-05:mathematicians +0.3", dur = 5.0, lamp = [110, 110] }
+[[shot]]            # and a part nobody would have drawn
+id = "311b-part"
+at = "3-05:centuries +1.3"
+make = "gyroid"
+args = { dur = 3.0, lamp = [0.9, 0.88] }
+[[shot]]
+id = "312-boxes"
+at = "3-05:It -0.35"
+make = "boxes"
+args = { dur = 3.2, go = "3-05:open -0.4", lamp = [0.08, 0.85] }
+[[shot]]            # it survives
+id = "313-pad"
+at = "3-06:start -0.5"
+make = "desk"
+args = { mode = "pad", cold = true, dur = 5.8, tear = "3-06:need", eye = [[[-1.5, 1.15, 1.7], [0.0, 0.16, 0.0]], [[-1.2, 1.25, 1.75], [0.0, 0.2, 0.0]]], roll = -0.08, wood = [0.30, 0.33, 0.35], lamp = [0.5, 0.07] }
+[[shot]]            # one page a message, by hand
+id = "314-courier"
+at = "3-06:Embassies -0.35"
+subs = 0.955
+make = "courier"
+args = { lamp = [1800, 90] }
+[[shot]]            # the second door
+id = "315-amber"
+at = "3-07:start -0.9"
+make = "doors"
+args = { title = true, dur = 5.6, open = [99, "3-07:P +0.1", 99], eye = [[[0.5, 3.75, 5.0], [0.0, 0.95, 0.0]], [[0.2, 3.3, 3.9], [0.0, 1.05, 0.0]]], roll = -0.04, lamp = [0.1, 0.86] }
+[[shot]]            # the last wheel moves one tooth
+id = "316-train"
+at = "3-07:Quick -0.4"
+make = "brass"
+args = { mode = "train", dur = 4.6, click = "3-07:grows +0.45", lamp = [90, 980] }
+[[shot]]            # a cost that grows like the square, times ten to the hundred
+id = "317-work"
+at = "3-07:It -0.4"
+subs = 0.955
+make = "brass"
+args = { mode = "work", dur = 6.4, n = [[0, 1], ["3-07:grow", 2], ["3-07:and#2", 3], ["3-07:still", 4]], age = "3-07:age -0.1", lamp = [1840, 80] }
+[[shot]]
+id = "318-prize"
+at = "3-08:start -0.5"
+subs = 0.955
+make = "brass"
+args = { mode = "prize", dur = 3.4, lamp = [1700, 930] }
+[[shot]]
+id = "319-usual"
+at = "3-08:Your -0.35"
+subs = 0.955
+make = "usual"
+args = { dur = 3.2, lamp = [110, 960] }
+[[shot]]            # the third door
+id = "320-grey"
+at = "3-09:start -1.0"
+make = "doors"
+args = { title = true, dur = 6.0, open = [99, 99, "3-09:they're +0.1"], eye = [[[4.1, 1.6, 4.9], [2.0, 1.35, 0.0]], [[3.0, 1.5, 3.4], [2.3, 1.2, 0.0]]], lamp = [0.94, 0.42] }
+[[shot]]            # some are hard. nobody says which
+id = "321-locks"
+at = "3-09:Then -0.5"
+make = "charcoal"
+subs = "top"
+args = { mode = "locks", dur = 7.5, hard = "3-09:problems", yours = "3-09:your", lamp = [500, 1000] }
+[[shot]]            # two men, parked. nobody real
+id = "322-car"
+at = "3-09:end +1.3"
+make = "glide"
+cap = [["Invented scene", 0.1, "3-09:end +7"]]
+args = { file = "$HARVEST_NOIR/move-3-car.mp4", in = 0.9, speed = 1 }
+[[shot]]            # the door is open
+id = "323-house"
+at = "3-09:end +5.3"
+make = "glide"
+cap = [["Invented scene", -1, "3-09:end +8.3"]]
+args = { file = "$HARVEST_GEN/house-01.mp4", in = 0.3, speed = 0.8, zoom = [[0, 0.5, 0.5, 1.0], [3.4, 0.47, 0.5, 0.9]] }
+[[shot]]            # redrawn in chalk, so that it cannot pass for a photograph of the case
+id = "324-chair"
+at = "3-09:end +8.3"
+make = "charcoal"
+args = { mode = "chalk", dur = 4.6, file = "$HARVEST_GEN/chair-01.mp4", in = 1.4, speed = 0.6, zoom = [[0, 0.5, 0.5, 0.95], [4.8, 0.46, 0.5, 0.82]], lamp = [1720, 900] }
+[[shot]]            # forty-seven
+id = "325-years"
+at = "3-10:start +1.0"
+make = "charcoal"
+args = { mode = "tally", dur = 12.0, from = 0.5, to = "3-10:end", out = "3-10:end +0.9", lamp = [1800, 960] }
+[[shot]]            # a breath
+id = "328-black"
+at = "3-10:end +1.4"
+make = "black"
+[[shot]]            # INTERMISSION B. the writing on the cheque is ours
+id = "329-card"
+at = "3-10:end +3.4"
+make = "interval"
+args = { style = "gala", dur = 1.6, lamp = [1800, 110] }
+[[shot]]
+id = "330-cheque"
+at = "3-10:end +5.0"
+make = "cheque"
+args = { file = "$HARVEST_GEN/gala-01.mp4", speed = 0.95, quad = [[672, 308], [1264, 308], [1280, 780], [644, 772]] }
+[[shot]]
+id = "331-buzz"
+at = "3-10:end +8.0"
+make = "cheque"
+args = { file = "$HARVEST_GEN/gala-06.mp4", speed = 0.9, quad = [[387, 196], [1542, 208], [1570, 1028], [356, 1026]], zoom = [[0, 0.5, 0.5, 1.0], [2.6, 0.5, 0.5, 0.92]] }
+[[shot]]            # the bank is invented. it reaches nothing, and stays there
+id = "332-balance"
+at = "3-10:end +10.4"
+make = "handset"
+args = { mode = "balance", falls = [[0, 1000214.09], [0.5, 638500.61], [0.85, 212047.12], [1.15, 4310.55], [1.45, 0.0]], dur = 3.2, lamp = [90, 1000] }
+[[shot]]            # nobody wants to be first to stop
+id = "334-blue"
+at = "3-10:end +13.6"
+make = "glide"
+args = { file = "$HARVEST_GEN/gala-04.mp4", in = 0.3, speed = 1.3, fade = [0, 4.4, 5.0] }
+
+[[music]]           # the drone
+file = "$HARVEST_MUSIC/c.wav"
+at = 1.0
+until = "3-01:end +1.2"
+in = 10.0
+lufs = -31
+up = 3.0
+down = 0.8
+[[music]]           # the bass; it stops when the light turns
+file = "$HARVEST_MUSIC/a.wav"
+at = "3-02:start -0.2"
+until = "3-04:end +0.6"
+in = 34.0
+lufs = -30
+up = 1.0
+down = 0.05
+[[music]]
+file = "$HARVEST_MUSIC/c.wav"
+at = "3-04:end +6.8"
+until = "3-05:It -0.3"
+in = 60.0
+lufs = -29
+up = 2.0
+down = 0.2
+[[music]]           # brushes, for a machine nobody needs. after this, nothing until the gala
+file = "$HARVEST_MUSIC/b.wav"
+at = "3-06:start +1.5"
+until = "3-08:end +0.9"
+in = 20.0
+lufs = -31
+up = 1.5
+down = 0.4
+[[music]]           # the band, until the balance
+file = "$HARVEST_MUSIC/a.wav"
+at = "3-10:end +4.9"
+until = "3-10:end +11.9"
+in = 60.0
+lufs = -27
+up = 1.0
+down = 0.06
