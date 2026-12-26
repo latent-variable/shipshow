@@ -17,12 +17,13 @@ export function footageLength(file) {
 }
 
 /** Expand footage figures using the same cue clock and seekable video tracks as moving memes. */
-export function footageScene(html, dir, scene, { start, end, at }) {
+export function footageScene(html, dir, scene, { start, end, at, inputs = null }) {
   return html.replace(/<figure([^>]*\bdata-footage="[^"]*"[^>]*)>([\s\S]*?)<\/figure>/g, (_, attrs, _inner, offset) => {
     const src = un(attr(attrs, "data-footage"));
     try {
       if (/^(?:[a-z][a-z\d+.-]*:|\/\/)/i.test(src)) throw new Error("a URL is refused; footage must be a local recording");
       const file = localClipFile(src, dir);
+      inputs?.add(file);
       const length = footageLength(file);
       const fromText = attr(attrs, "data-from");
       const from = fromText === undefined ? 0 : Number(fromText);

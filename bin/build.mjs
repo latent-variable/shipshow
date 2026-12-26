@@ -23,7 +23,7 @@ import { footageScene } from "./footage.mjs";
 import { portraitScene } from "./portrait.mjs";
 import { shotScene } from "./shot.mjs";
 import { picturesCache, restorePictures, storePictures } from "./pictures.mjs";
-import { REPO, config, die, dropsIn, unbalancedTags, flairCss, musicBed, norm, round, seedFor, themeCss, videoDir, recordStep, missingLocalFiles, renderSettings } from "./lib.mjs";
+import { REPO, config, die, dropsIn, unbalancedTags, flairCss, musicBed, norm, round, seedFor, themeCss, videoDir, recordStep, missingLocalFiles, fileSnapshot, renderSettings } from "./lib.mjs";
 import { cssTokens, resolveMoods } from "./moods.mjs";
 import { cueTime, heardAts } from "./cue.mjs";
 import { blenderInputs, blenderScenes } from "./blender.mjs";
@@ -134,6 +134,7 @@ const lifted = liftFrames(src, (qualified, where, kind) => {
   return cueTime(scene, qualified.slice(colon + 1), where);
 });
 const seen = new Set(), bodies = [];
+const mediaSources = new Set();
 const sections = await Promise.all([...lifted.scenes.matchAll(/<section([^>]*)>([\s\S]*?)<\/section>/g)].map(async (m) => {
   const id = (m[1].match(/data-scene="([^"]+)"/) || [])[1];
   if (!id) die(`scenes.html has a <section> with no data-scene: <section${m[1]}>`);
@@ -143,8 +144,8 @@ const sections = await Promise.all([...lifted.scenes.matchAll(/<section([^>]*)>(
   if (off.length) die(`scene ${id}: ${off.map((t) => `<${t.tag}> opened ${t.opened} times, closed ${t.closed}${t.early ? ", one closed before it was opened" : ""}`).join("; ")}. An unclosed or extra tag ends the page early and the kit makes no timeline (D97)`);
   seen.add(id);
   // bin/shot.mjs: a screenshot of a real page; bin/portrait.mjs: a Commons photo and its credit; bin/meme.mjs: a meme figure's picture and text boxes; an animated one is a video that starts at its cue and runs to the scene's end
-  const withMemes = await memeScene(await portraitScene(await shotScene(m[2], dir, id), dir, id), dir, id, { start: scene.start, end: round(scene.start + scene.duration - 0.01), at: (cue) => cueTime(scene, cue, `scene ${id}`) });
-  const withFootage = footageScene(withMemes, dir, id, { start: scene.start, end: round(scene.start + scene.duration - 0.01), at: (cue) => cueTime(scene, cue, `scene ${id}`) });
+  const withMemes = await memeScene(await portraitScene(await shotScene(m[2], dir, id, mediaSources), dir, id), dir, id, { start: scene.start, end: round(scene.start + scene.duration - 0.01), at: (cue) => cueTime(scene, cue, `scene ${id}`), inputs: mediaSources });
+  const withFootage = footageScene(withMemes, dir, id, { start: scene.start, end: round(scene.start + scene.duration - 0.01), at: (cue) => cueTime(scene, cue, `scene ${id}`), inputs: mediaSources });
   const body = withFootage.replace(/data-cue="([^"]+)"/g, (_, cue) => `data-cue="${cue}" data-at="${cueTime(scene, cue, `scene ${id}`)}"`);
   // 10 ms short of the next scene: scenes share a track, and touching ends read as an overlap.
   const attrs = m[1].replace(/\s*class="([^"]*)"/, "");
@@ -184,7 +185,7 @@ const html = readFileSync(join(REPO, "kit", "shell.html"), "utf8")
   .replace("{{script}}", () => script);
 writeFileSync(join(dir, "index.html"), html);
 // the theme is recorded so a later change of video.json "theme" is seen as a stale page (pageProblem, #263)
-writeFileSync(join(dir, "meta.json"), JSON.stringify({ id: basename(dir), name: cfg.title, theme: cfg.theme, ...(blenderUsed.length ? { blender: blenderUsed.map((u) => ({ scene: u.id, quality: u.quality, reads: blenderInputs(u.scene.script).map((f) => relative(dir, f)) })) } : {}),
+writeFileSync(join(dir, "meta.json"), JSON.stringify({ id: basename(dir), name: cfg.title, theme: cfg.theme, mediaSources: fileSnapshot(mediaSources), ...(blenderUsed.length ? { blender: blenderUsed.map((u) => ({ scene: u.id, quality: u.quality, reads: blenderInputs(u.scene.script).map((f) => relative(dir, f)) })) } : {}),
   renderSettings: renderSettings(dir, [...(sfx?.inputs || []), ...blenderUsed.flatMap((u) => blenderInputs(u.scene.script))]) }, null, 2) + "\n");
 
 // GSAP from this repo's own install, so a render needs no network.
