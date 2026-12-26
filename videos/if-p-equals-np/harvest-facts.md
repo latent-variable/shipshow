@@ -61,6 +61,7 @@ Saved copies: harvest-dl/docs/ beside this file. US government text is quoted; o
 
 **December news the film cannot ignore: REPORTED.**
 - NYT, 7 Dec (read via Decrypt): Anthropic and OpenAI models found a serious classical (no quantum computer) weakness in elliptic-curve cryptography. Severity and curves not public; one source said only a weaker form. https://decrypt.co/384794/anthropic-openai-found-flaw-in-weaker-version-of-elliptic-curve-cryptography-report
+- The labs' joint statement credits people: "while testing unreleased models, researchers at OpenAI and Anthropic separately found weaknesses". Do not say the models found them.
 - The labs' joint statement of 5 Dec confirms unnamed "weaknesses in some of the cryptography that protects the internet" (CONFIRMED, saved in ../../pnp-primary/raw/oai.txt). It does not mention elliptic curves or Bitcoin.
 
 ## 6. Bitcoin price
@@ -78,6 +79,7 @@ Saved copies: harvest-dl/docs/ beside this file. US government text is quoted; o
 
 **Causes: REPORTED.** Timing is solid; no one can prove why a price moved.
 - 2-3 Dec: NSA and agency warnings; analysts and CNBC tie the fall to them; more than $2B liquidated. https://www.cnbc.com/amp/2026/12/03/bitcoin-btc-crypto-quantum-security-risks.html
+- The old coins (CONFIRMED, The Block): 189 untouched 50 BTC block rewards, mined 4 Dec 2009 to 24 June 2010, 9,450 BTC. The first moved at 11:27 p.m. Eastern on Wednesday 2 December, which is 3 December in UTC. Owner unknown; no theft shown.
 - 3 Dec: an unverified social post (Martin Shkreli) claiming a bigger proof. 4-5 Dec: 2009 coins moved and an explorer (Arkham) labelled an address Satoshi's, then withdrew the label. https://www.theblock.co/newsletters/data-and-insights/2026-12-09-cryptos-quantum-selloff-452615
 - Alongside: ETF outflows (record $6.2B in November, nearly $2B in December); Fed raised a quarter point on 9 Dec and signalled more. https://uk.finance.yahoo.com/news/bitcoin-rebound-50-000-falters-063947905.html
 - Recovery: calmer quantum fears, lower oil, tech rebound, Anthropic research on wallet defences. https://uk.finance.yahoo.com/news/bitcoin-climbs-above-48-000-111344547.html
@@ -193,6 +195,8 @@ Sources:
 
 **Court, to December 2026: REPORTED (docket not readable to me).**
 - 10 Mar 2026: Chen moved to dismiss the forfeiture. No ruling on it found.
+- CONFIRMED (read, Case 1:25-cv-05745, document 317, filed 10 Mar 2026, page 5): his lawyers say the coins came "from legitimate business operations" and that in late December 2020 all of them were "stolen by persons unknown". Page 6: the transfer took about two hours and the coins then sat still for nearly 43 months; page 6 also says the ledger messages came from his side's wallets, asking for the coins back. These are one party's claims.
+- The film therefore gives his answer aloud, next to the charge.
 - Around 25 Sep 2026: Judge Kovner struck claims by nine alleged fraud victims for lack of standing. https://www.kucoin.com/news/flash/judge-blocks-9-alleged-fraud-victims-from-contesting-127-271-bitcoin-forfeiture
 - Jan 2026: Cambodia sent Chen to China, not to the US. https://www.theblock.co/news/regulation/2026-01-07-alleged-crypto-scam-boss-linked-15-billion-bitcoin-deported-china-cambodia-arrest-384674
 - NOT SUPPORTED: any final forfeiture judgment, or any finding about who took the coins. Check PACER on the day of release.
