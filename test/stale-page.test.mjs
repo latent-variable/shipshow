@@ -61,11 +61,12 @@ test("package refuses a render of a page built before a scene was edited, even w
 
 test("edited local media stales render and package, and local screenshot bytes change the cache key (#285)", () => {
   const { dir, out } = video({});
-  const screenshot = join(dir, "page.html"), footage = join(dir, "footage.mp4");
+  const screenshot = join(dir, "page.html"), footage = join(dir, "footage.mp4"), clip = join(dir, "clip.gif");
+  cpSync(join(REPO, "test", "fixtures", "clips", "band.gif"), clip);
   writeFileSync(screenshot, "<html>before</html>");
   const encoded = spawnSync("ffmpeg", ["-v", "error", "-f", "lavfi", "-i", "color=red:size=64x48:rate=30:duration=1", "-c:v", "libx264", "-pix_fmt", "yuv420p", footage], { encoding: "utf8" });
   assert.equal(encoded.status, 0, encoded.stderr);
-  writeFileSync(join(dir, "scenes.html"), '<section data-scene="01-intro"><figure data-shot="page.html"></figure><figure data-footage="footage.mp4"></figure></section>');
+  writeFileSync(join(dir, "scenes.html"), '<section data-scene="01-intro"><figure data-shot="page.html"></figure><figure data-footage="footage.mp4"></figure><figure class="ss-meme" data-clip="clip.gif"></figure></section>');
 
   const cache = mkdtempSync(join(tmpdir(), "shipshow-local-shot-cache-"));
   const spec = shotSpec('data-shot="page.html"', dir);
@@ -78,8 +79,9 @@ test("edited local media stales render and package, and local screenshot bytes c
   const built = spawnSync(process.execPath, [join(REPO, "bin", "build.mjs"), dir], { cwd: REPO, encoding: "utf8", env: { ...process.env, SHIPSHOW_SHOTS_CACHE: cache } });
   assert.equal(built.status, 0, built.stdout + built.stderr);
   const meta = JSON.parse(readFileSync(join(dir, "meta.json"), "utf8"));
-  assert.deepEqual(meta.mediaSources.map(({ path }) => path).sort(), [screenshot, footage].sort(), "build records both local sources");
+  assert.deepEqual(meta.mediaSources.map(({ path }) => path).sort(), [screenshot, footage, clip].sort(), "build records every local source");
 
+  const before = [screenshot, footage].map((f) => [f, readFileSync(f)]);
   writeFileSync(screenshot, "<html>edited after build</html>");
   writeFileSync(footage, "footage edited after build");
   for (const file of [screenshot, footage]) utimesSync(file, 900, 900);
@@ -90,15 +92,20 @@ test("edited local media stales render and package, and local screenshot bytes c
   const previous = process.env.SHIPSHOW_LOCAL;
   process.env.SHIPSHOW_LOCAL = local;
   try {
-    assert.match(pageProblem(dir), /footage or local screenshot sources changed after index\.html was built/);
-    assert.match(pageProblem(dir, { settings: false }), /footage or local screenshot sources changed after index\.html was built/);
+    assert.match(pageProblem(dir), /footage, clip or local screenshot sources changed after index\.html was built/);
+    assert.match(pageProblem(dir, { settings: false }), /footage, clip or local screenshot sources changed after index\.html was built/);
+    for (const [file, bytes] of before) writeFileSync(file, bytes);
+    for (const file of [screenshot, footage]) utimesSync(file, 900, 900);
+    writeFileSync(clip, "clip edited after build");
+    utimesSync(clip, 900, 900);
+    assert.match(pageProblem(dir), /footage, clip or local screenshot sources changed after index\.html was built/, "a clip alone is noticed");
   } finally {
     if (previous === undefined) delete process.env.SHIPSHOW_LOCAL;
     else process.env.SHIPSHOW_LOCAL = previous;
   }
   const r = pack(dir, out, local);
   assert.equal(r.status, 1, r.stdout + r.stderr);
-  assert.match(r.stderr, /footage or local screenshot sources changed after index\.html was built/);
+  assert.match(r.stderr, /footage, clip or local screenshot sources changed after index\.html was built/);
 });
 
 test("package refuses a render when a script represented in timing.json was deleted (#270)", () => {

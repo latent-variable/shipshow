@@ -85,9 +85,9 @@ export function pageProblem(dir, { settings = true } = {}) {
   if (newer) return `${relative(dir, newer)} changed after index.html was built, so the page is out of date: node bin/build.mjs first`;
   const currentMedia = fileSnapshot(localMediaPaths(readFileSync(page, "utf8"), dir));
   if (!Array.isArray(recorded.mediaSources)) {
-    if (currentMedia.length) return "footage or local screenshot sources were not recorded when index.html was built; run node bin/build.mjs first";
+    if (currentMedia.length) return "footage, clip or local screenshot sources were not recorded when index.html was built; run node bin/build.mjs first";
   } else if (JSON.stringify(recorded.mediaSources) !== JSON.stringify(currentMedia)) {
-    return "footage or local screenshot sources changed after index.html was built, so the page is out of date: node bin/build.mjs first";
+    return "footage, clip or local screenshot sources changed after index.html was built, so the page is out of date: node bin/build.mjs first";
   }
   const timingFile = join(dir, "timing.json");
   if (existsSync(timingFile)) {
@@ -128,6 +128,8 @@ function localMediaPaths(html, dir) {
     if (shot && !/^(?:https?:\/\/|[a-z]+:|\/\/)/i.test(shot)) paths.add(resolve(dir, shot));
     const footage = unescape(htmlAttr(attrs, "data-footage") || "");
     if (footage && !/^(?:[a-z][a-z\d+.-]*:|\/\/)/i.test(footage)) paths.add(isAbsolute(footage) ? footage : resolve(dir, footage));
+    const clip = htmlAttr(attrs, "data-clip") || "";   // as written: meme.mjs opens it without unescaping
+    if (clip && !/^https?:\/\//i.test(clip)) paths.add(resolve(dir, clip));
   }
   return paths;
 }

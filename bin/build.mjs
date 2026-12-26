@@ -144,7 +144,7 @@ const sections = await Promise.all([...lifted.scenes.matchAll(/<section([^>]*)>(
   if (off.length) die(`scene ${id}: ${off.map((t) => `<${t.tag}> opened ${t.opened} times, closed ${t.closed}${t.early ? ", one closed before it was opened" : ""}`).join("; ")}. An unclosed or extra tag ends the page early and the kit makes no timeline (D97)`);
   seen.add(id);
   // bin/shot.mjs: a screenshot of a real page; bin/portrait.mjs: a Commons photo and its credit; bin/meme.mjs: a meme figure's picture and text boxes; an animated one is a video that starts at its cue and runs to the scene's end
-  const withMemes = await memeScene(await portraitScene(await shotScene(m[2], dir, id, mediaSources), dir, id), dir, id, { start: scene.start, end: round(scene.start + scene.duration - 0.01), at: (cue) => cueTime(scene, cue, `scene ${id}`) });
+  const withMemes = await memeScene(await portraitScene(await shotScene(m[2], dir, id, mediaSources), dir, id), dir, id, { start: scene.start, end: round(scene.start + scene.duration - 0.01), at: (cue) => cueTime(scene, cue, `scene ${id}`), inputs: mediaSources });
   const withFootage = footageScene(withMemes, dir, id, { start: scene.start, end: round(scene.start + scene.duration - 0.01), at: (cue) => cueTime(scene, cue, `scene ${id}`), inputs: mediaSources });
   const body = withFootage.replace(/data-cue="([^"]+)"/g, (_, cue) => `data-cue="${cue}" data-at="${cueTime(scene, cue, `scene ${id}`)}"`);
   // 10 ms short of the next scene: scenes share a track, and touching ends read as an overlap.

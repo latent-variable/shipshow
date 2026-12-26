@@ -394,6 +394,7 @@ export async function memeScene(html, dir, sceneId, ctx = { start: 0, end: 10, a
       let file, video, band;
       try {
         file = await clipFile(clip, dir);
+        if (!isUrl(clip)) ctx.inputs?.add(file);
         const crop = attrOf(attrs, "data-crop");
         video = encodeClip(file, crop === undefined ? null : parseCrop(crop), window, dir, once(attrs));
         band = clipLines(inner, where);
