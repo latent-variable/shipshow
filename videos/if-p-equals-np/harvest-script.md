@@ -76,7 +76,7 @@ Two true stories cut against each other, and one question under both. Present te
 
 *Timetable, circuit board, protein, key. A single thread pulls through all four.*
 
-> You wouldn't have to break the locks one by one. The hardest problems in NP are tied together. A quick method for timetables, if it worked every time, could be turned into a quick method for everything in NP. Including the number.
+> You wouldn't have to break the locks one by one. The hardest problems in NP are tied together. Anything you can check quickly can be rewritten as a timetable. A strange, enormous one. Fill it in, and you can read off the answer. So a quick method for timetables, if it worked every time, is a quick method for everything in NP. Including the number.
 
 *Back in the machine room.*
 
@@ -144,7 +144,7 @@ Night, desert, headlights. A man in a good suit buries a small steel box. He pat
 
 *Charcoal. Gardner at the desk. The frame widens. There is a man behind his chair.*
 
-> Gardner remembers a colleague watching him do it, William Weisband. He's a Soviet agent.
+> Gardner remembers a colleague watching him do it, William Weisband. Later, he's identified as a Soviet agent. He always denies it. He's never charged with spying.
 
 > So Moscow probably finds out. It can fix the next message. It can't touch the ones in Virginia.
 
@@ -212,7 +212,7 @@ A gala. A mathematician is handed a cheque the size of a door: $1,000,000. Appla
 
 *A price chart falls through the bottom of the television, through the table, and through the floor.*
 
-> Hours before that statement, bitcoin had touched forty-one thousand dollars. It was already falling. Coins untouched since 2010 had started to move, too. No theft has been shown. Owners get nervous too.
+> Hours before that statement, bitcoin had touched forty-one thousand dollars. It was already falling. Coins untouched since 2010 had started to move, too. No theft has been shown.
 
 *The corridor. One door opens. Then several. Then every door, all the way down.*
 
@@ -230,7 +230,7 @@ A gala. A mathematician is handed a cheque the size of a door: $1,000,000. Appla
 
 > October, 2025. A court filing in Brooklyn lists a hundred and twenty-seven thousand bitcoin. Analysts match them to the mining company's missing coins. On that day, they're worth about fifteen billion dollars.
 
-> Prosecutors say they're the proceeds of a fraud empire run from Cambodia, now in the custody of the United States.
+> Prosecutors say they're the proceeds of a fraud empire run from Cambodia, and that the mining company was part of it. The man they accuse denies the charges. The coins are now in the custody of the United States.
 
 *The page of the filing. The sentence, underlined. The next line is white space.*
 

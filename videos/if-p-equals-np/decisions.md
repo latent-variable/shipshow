@@ -32,5 +32,8 @@ Newest last. The general lessons live in `docs/agent/crosscut-format.md`.
 | 26 | Statement, then price, then old coins | "Hours before that statement, bitcoin had touched..." | The real order was the reverse. Two true facts in the wrong order make a false one |
 | 27 | Intermissions of 30 and 25 s | About 15 s each, opened by a card that says INTERMISSION | A first-time viewer took the first one for padding: a joke with no words needs a frame and a short run |
 | 28 | The first viewer would cut the white hat and the last message | Both stay | The hat is the film's first dry joke; the message is meant to be anybody's |
+| 29 | "The hardest problems are tied together", and move on | One more step: anything you can check quickly can be rewritten as a timetable; fill it in and read off the answer | A second first-time viewer could repeat every idea but this one, and took it on trust. It is the reason one method would open everything |
+| 30 | What the accused deny, in small captions | Fen says it aloud, for Weisband and for the mining company | A voice that accuses while small print denies is not even-handed |
+| 31 | "We don't know who had the number" straight after "in the custody of the United States" | A caption with what the filing does allege, and that nobody has shown who moved the coins | The order hinted at an answer the evidence does not give |
 
 **Still open:** how strongly to separate fact from fiction on screen; the final YouTube title; how often a style may return.

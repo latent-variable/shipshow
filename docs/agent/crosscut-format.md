@@ -52,6 +52,12 @@ lamp that always sits in the same corner stops being noticed.
 own words and the moment they would have left. The first answer tests the teaching, the second the pace. Fix what they missed;
 judge what they disliked.
 
+**A denial is spoken.** When the voice says what somebody is accused of, the voice also says they deny it. Small print under
+an accusation is not balance, and it puts text over the picture.
+
+**When the viewer can repeat the claim but not the reason, the scene is missing a step.** Labels do not fix it. Write the step,
+in one plain sentence, and make the picture be that sentence.
+
 **A cut is a claim.** Give an outside fact checker the pictures with their times, not only the words. In the first film every
 number was right, and two edits were still false: events shown in the wrong order, and two places joined on screen as if one had
 robbed the other.
