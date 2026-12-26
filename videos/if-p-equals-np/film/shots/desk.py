@@ -197,7 +197,7 @@ class Shot:
         L = Layer(2000, 1125); X = (430, 960, 1490); h = Layer(2000, 1125)
         for x in X[:2]: h.rect(x - 165, 290, 330, 420, 10)
         L.rect(690 - 58, 488, 116, 24).rect(690 - 12, 442, 24, 116).rect(1225 - 58, 460, 116, 22).rect(1225 - 58, 518, 116, 22)
-        L.text("secret", "book", 58, X[0], 800, "mm").text("page", "book", 58, X[1], 800, "mm").text("sent", "book", 58, X[2], 800, "mm").text("8", "typed", 470, X[2], 500, "mm")
+        L.text("9 + 9 is 18: keep the 8", "hand", 92, 860, 905, "mm") if self.a.get("note") else None; L.text("secret", "book", 58, X[0], 800, "mm").text("page", "book", 58, X[1], 800, "mm").text("sent", "book", 58, X[2], 800, "mm").text("8", "typed", 470, X[2], 500, "mm")
         self.S[2] = sheet(2000, 1125, (.030, .031, .034), [("white", soft(L, 3, .2, .8) * .85)], 17, alpha=1 - h.f()), (0, .10, 0, 0), (0, 1.6, .9, 1)
         for i, (f, b, k) in enumerate((("hand", BONE, "ink"), ("typed", PAD, "black"))):
             q = Layer(330, 4200); u = 1080 / 4200

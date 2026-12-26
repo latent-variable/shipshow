@@ -1,4 +1,4 @@
-"""The price as a flight of stairs: each step as high as bitcoin stood that day, and a brass ball going down. Heights are the real prices. args: touch, back, dur, lamp"""
+"""The price as a flight of stairs: each step as high as bitcoin stood that day, and a brass ball going down. Heights are the real prices. args: first (down from January), touch (down from December 1), back, dur, lamp"""
 import cv2
 import numpy as np
 from kit import gl, typeset
@@ -23,18 +23,23 @@ class Shot:
         lab = np.concatenate([typeset.mask(1024, 512, [(f"${p:,}", "print", 196, 512, 190, "mm"), *[(l, "print", 112 if i == 0 else 88, 512, 372 + 104 * i, "mm") for i, l in enumerate(d.split("\n"))]]) for p, d in PRICE]); self.H = [p * U for p, _ in PRICE]; self.a = a; self.s = gl.Scene(SRC.replace("HH", ",".join(f"{v:.4f}" for v in self.H)), w, h, dict(lab=lab)); self.look = dict(exposure=1.05, vignette=.34, grain_=.022, bloom=.06, halation=.03)
 
     def ball(self, t):
-        r, H, T = .085, self.H, self.a["touch"]; y2, y3 = H[2] + r, H[3] + r; x2, x3 = 2 * W, 3 * W + .05; f = .42                 # rolls off, falls, bounces twice
+        f, T = self.a.get("first", -9.), self.a["touch"]; return self.step(t, 1, f) if t < (f + T) / 2 else self.step(t, 2, T)
+
+    def step(self, t, i, T):
+        """Off step i, and down on to the next one at T: rolls off, falls, bounces twice."""
+        r, H, f = .085, self.H, .42; y2, y3 = H[i] + r, H[i + 1] + r; x2, x3 = i * W, (i + 1) * W + (.05 if i == 2 else -.03)
         if t < T - f - .5: return x2 - .10, y2
         if t < T - f: k = ease((t - T + f + .5) / .5) ** 1.5; return x2 - .10 + .33 * k, y2
-        if t < T: k = (t - T + f) / f; return x2 + .23 + (x3 - x2 - .30) * k, y2 + (y3 - y2) * k * k
+        e = x3 - .07
+        if t < T: k = (t - T + f) / f; return x2 + .23 + (e - x2 - .23) * k, y2 + (y3 - y2) * k * k
         u, y = t - T, y3
         for d, a in ((.36, .16), (.24, .07), (.16, .025)):
             if u < d: y = y3 + 4 * a * (u / d) * (1 - u / d); break
             u -= d
-        return x3 - .07 + .10 * float(ease((t - T) / 1.6)), y
+        return e + (.10 if i == 2 else 0) * float(ease((t - T) / 1.6)), y
 
     def cam(self, t):
-        k = float(ease((t - self.a["back"]) / 2.0)); p, q = np.array([2.05, 1.12, 2.35]), np.array([.55, 1.75, 4.55]); g, h = np.array([1.62, .58, 0]), np.array([.86, .80, 0]); return dict(pos=p + (q - p) * k + drift(t, .005, 2), at=g + (h - g) * k, fov=36, focus=2.4 + 2.4 * k, ap=.012, roll=-.05 + .05 * k)
+        k = float(ease((t - self.a["back"]) / 2.0)); j = float(ease((t - self.a.get("first", -9.) + .4) / 1.8)); p, q = np.array([2.05, 1.12, 2.35]) + np.array([-.12, .02, .20]) * (1 - j), np.array([.55, 1.75, 4.55]); g, h = np.array([1.62, .58, 0]) + np.array([-.12, .02, 0]) * (1 - j), np.array([.86, .80, 0]); return dict(pos=p + (q - p) * k + drift(t, .005, 2), at=g + (h - g) * k, fov=36, focus=2.4 + 2.4 * k, ap=.012, roll=-.05 + .05 * k)
 
     def frame(self, t, dt, spp, n):
         x = self.s.render(self.cam, t, dt, spp, [((4.4, 4.6, 3.4), .30, (62, 54, 44), None, -1), ((-3, 3, 4), 1.4, (9, 9, 12), None, -1)], p=lambda u: list(self.ball(u)), seed=n); return gl.lamp_at(x, self.cam(t), *self.a["lamp"], 0, 1.3)

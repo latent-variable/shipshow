@@ -24,6 +24,6 @@ class Shot:
         x = self.base.copy(); s, w, h = self.s, self.w, self.h; g = np.zeros_like(x)
         for k, b, im in self.win:
             u = t - self.a["go"] - self.on[k]
-            if u > 0: v = im * (1 if u > .16 else (.7 if int(u * 30) % 3 else .15)); x[b] = v; g[b] = v
+            if u > 0: v = im * float(np.clip(u / .20, 0, 1)) ** 1.5; x[b] = v; g[b] = v
         q = 4; G = cv2.resize(g, (self.W // q, self.H // q), interpolation=cv2.INTER_AREA); x += cv2.resize(blur(G, 40 * s / q * 1.0), (self.W, self.H)) * .10; k = float(ease(t / self.a["dur"])); Z = 1.03 - .05 * k; cx, cy = .5005 * self.W, .5025 * self.H; M = np.float32([[Z, .05 * Z, w / 2 - Z * cx - .05 * Z * cy], [-.035 * Z, Z, h / 2 - Z * cy + .035 * Z * cx]])
         x = cv2.warpAffine(x, M, (w, h), flags=cv2.INTER_AREA if Z < .7 else cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT); red(x, *self.a["lamp"], h / 1080, .9, 5); return x.astype("f4")

@@ -80,9 +80,19 @@ def room(x, size=.5, wet=.2, bright=4000, seed=3):
     return x + wet * w
 
 
+ROOMS = {                                                    # size, wet, how bright its walls are, where the source stops (Hz)
+    "desk": (.38, .24, 3200, 5200), "void": (2.2, .60, 1700, 4200), "servers": (1.1, .50, 2300, 4600), "shop": (.62, .32, 2900, 5000),
+    "archive": (.85, .42, 2500, 4600), "school": (.70, .36, 2700, 4800), "office": (.50, .28, 3000, 5000), "street": (1.5, .30, 1900, 4400),
+    "cloth": (.30, .20, 2300, 4200), "vault": (1.3, .48, 2300, 4600), "press": (1.4, .46, 2100, 4400), "ballroom": (1.6, .50, 3000, 5200),
+    "bedroom": (.40, .24, 2300, 4200), "desert": (1.8, .22, 1500, 4200), "gallery": (1.7, .48, 2600, 4800), "court": (1.2, .40, 2400, 4600)}
+FAR = dict(dry=.45, near=1., hall=1.7)                       # how much of the room each bus hears
+
+
 class Bus:
+    """Effects are kept one by one until the end, so that each can be given the room of the shot it starts in (see stage)."""
+
     def __init__(self, n):
-        self.x = np.zeros((n, 2))
+        self.x = np.zeros((n, 2)); self.put_ = []
 
     def put(self, y, at, gain, pan=0.):
         """gain is the peak, in dBFS."""
@@ -94,8 +104,40 @@ class Bus:
         i = int(round(at * R))
         if i < 0:
             y, i = y[-i:], 0
-        y = y[:max(0, len(self.x) - i)]
-        self.x[i:i + len(y)] += y
+        self.put_.append((i, y[:max(0, len(self.x) - i)]))
+
+
+def carry(y, lead, tail):
+    """A bed that is heard before its picture and after it: borrowed from its own middle, so the pitch and the grain are the same."""
+    x, L, Z = int(.3 * R), int(lead * R), int(tail * R)
+    if L and len(y) > 2 * x + L:
+        p = fade(y[x:x + L + x], lead * .9, .3); y = np.concatenate([p[:L], y]); y[L:L + x] += p[L:]
+    if Z and len(y) > 2 * x + Z + L:
+        p = fade(y[-x - Z - x:-x], .3, tail * .9); m = len(y); y = np.concatenate([y, p[x:]]); y[m - x:m] += p[:x]
+    return y
+
+
+def stage(cut, n, gain=2.5, **bus):
+    """The rooms. In the cut list: room = "archive" holds from that shot until another is named; lead / tail = seconds its bed runs over the cuts."""
+    out, now, spans = np.zeros((n, 2)), "desk", []
+    for s in cut.shots:
+        now = s.get("room", now); spans.append((s["f0"] * R // 30, s["f1"] * R // 30, now, s.get("lead", 0), s.get("tail", 0)))
+    byroom = {}
+    for k, b in bus.items():
+        out += b.x
+        for i, y in b.put_:
+            j = max(0, sum(i + R // 20 >= a for a, *_ in spans) - 1); a, z, r, lead, tail = spans[j]
+            if len(y) > 1.2 * R and (lead or tail):
+                head, foot = lead * (abs(i - a) < R // 8), tail * (abs(i + len(y) - z) < R // 8)
+                m = len(y); y = carry(y, head, foot); i -= int(head * R) if head and len(y) > m else 0
+                if i < 0: y, i = y[-i:], 0
+            if len(y): byroom.setdefault((j, r, k), []).append((i, y))
+    for (j, r, k), es in byroom.items():
+        size, wet, bright, top = ROOMS[r]; a = min(i for i, _ in es); z = max(i + len(y) for i, y in es); x = np.zeros((z - a + int(size * 2.4 * R), 2))
+        for i, y in es: x[i - a:i - a + len(y)] += y
+        if k != "dry": x = lp(x, top)                         # nothing is an inch from the ear
+        x = room(x, size, min(.9, wet * FAR[k]), bright, 8 + j % 7); m = min(len(x), n - a); out[a:a + m] += x[:m]
+    return out * db(gain)
 
 
 def fade(y, a, b):
@@ -121,206 +163,88 @@ def load(p):
 
 
 def voice(cut, n):
-    b = Bus(n)
+    from mix2 import dark                                    # the whole chain on his voice, one function: change it there
+    out = np.zeros((n, 2))
     for v in cut.voice.values():
-        x = load(v["file"])
-        x = hp(x, 75)
-        x = x + .10 * bp(x, 2500, 6000)
-        x = level(x, -15.0) * db(v["gain"])
-        e = np.sqrt(sosfiltfilt(butter(1, 12, "low", fs=R, output="sos"), (x ** 2).mean(1)).clip(1e-9))      # 2:1 above the knee: closer, not louder
-        g = np.minimum(1, (db(-17) / e)) ** .45
-        x = level(x * g[:, None], -15.0)
+        x = dark(np.concatenate([load(v["file"]), np.zeros((R // 2, 2))])) * db(v["gain"])
         for q, r in reversed(v.get("slips", [])):               # his rests, cut in the middle of the breath
             k, m = int(q * R), int(.02 * R)
             e = np.linspace(1, 0, m)[:, None]
             if r < 0: c = int(-r * R / 2); x = np.concatenate([x[:k - c - m], x[k - c - m:k - c] * e, x[k + c:k + c + m] * e[::-1], x[k + c + m:]]); continue          # or less rest than he took
             x = np.concatenate([x[:k - m], x[k - m:k] * e, np.zeros((int(r * R), 2)), x[k:k + m] * e[::-1], x[k + m:]])
         i = int(v["at"] * R)
-        b.x[i:i + len(x)] += x[:n - i]
-    return room(b.x, .18, .035, 3500, 5)
-
-
-def music(cut, n):
-    out = np.zeros((n, 2))
-    for m in cut.d.get("music", []):
-        x = load(cut.path(m["file"]))
-        i0, a, b = int(m.get("in", 0) * R), cut.t(m["at"]), cut.t(m["until"])
-        x = x[i0:i0 + int((b - a) * R)]
-        for t0, t1, g in m.get("trim", []):                 # even the bed out: dB between two of its own seconds
-            t = np.arange(len(x)) / R + m.get("in", 0)
-            x = x * db(g * np.clip((t1 - t) / 3, 0, 1) * (t >= t0))[:, None]
-        x = level(x, m["lufs"])
-        x = fade(x, m.get("up", 2.), m.get("down", 1.))
-        i = int(a * R)
         out[i:i + len(x)] += x[:n - i]
     return out
 
 
+def ride(x, target=-20., much=.6):
+    """A cue that was made with loud and quiet minutes, evened by a slow hand: 'much' of the way, never more than 10 dB."""
+    k = R // 10; e = np.sqrt(np.add.reduceat((x ** 2).mean(1), np.arange(0, len(x), k)) / k).clip(db(-60)); q = np.pad(20 * np.log10(e), 30, "edge")
+    w = np.hanning(41); q = np.convolve(q, w / w.sum(), "same")[30:-30]; g = np.clip((target - 3 - q) * much, -10, 10)
+    return x * db(np.interp(np.arange(len(x)), np.arange(len(g)) * k + k / 2, g))[:, None]
+
+
+def music(cut, n):
+    """[[music]] file, at, until, in, up, down, gain (dB against the other cues). blend() decides how loud it is from second to second."""
+    out = np.zeros((n, 2))
+    for m in cut.d.get("music", []):
+        a, b = cut.t(m["at"]), cut.t(m["until"]); i0 = int(m.get("in", 0) * R)
+        if not os.path.exists(cut.path(m["file"])): print("NO CUE YET:", m["file"]); continue
+        x = load(cut.path(m["file"]))[i0:i0 + int((b - a) * R)]
+        x = level(ride(x), -20. + m.get("gain", 0))
+        i = int(a * R); x = fade(x, m.get("up", 2.), m.get("down", 1.))[:n - i]
+        out[i:i + len(x)] += x
+    return out
+
+
+def talk(v):
+    """0 where he rests, 1 where he speaks: down in a third of a second, back up slowly."""
+    e = np.sqrt(sosfiltfilt(butter(1, 3, "low", fs=R, output="sos"), (v ** 2).mean(1)).clip(1e-10)); t = np.clip((20 * np.log10(e) + 46) / 14, 0, 1)
+    k = R // 100; q = t[::k].copy(); a, b, y = np.exp(-1 / 30.), np.exp(-1 / 110.), q[0]
+    for i, z in enumerate(q): y = z + (y - z) * (a if z > y else b); q[i] = y
+    return np.interp(np.arange(len(t)), np.arange(len(q)) * k, q)[:, None]
+
+
+HIS = (250, 3800)                                            # the band his words live in
+band = lambda x: sosfiltfilt(butter(2, HIS, "band", fs=R, output="sos"), x, axis=0)
+slow = lambda x, f: sosfiltfilt(butter(1, f, "low", fs=R, output="sos"), x)
+
+
+def blend(v, m, e, rest=-20., under=-30., fx_under=-9.):
+    """One thing at a time. The score gives way to a loud effect; both give way to him, most of all in his own band."""
+    t = talk(v); p = lambda x, f: np.sqrt(slow((x ** 2).mean(1), f).clip(1e-10)); m = m * db(rest + 20.)
+    busy = slow(np.clip((20 * np.log10(p(e, 1.5) / p(m, 1.5)) + 9) / 12, 0, 1), .8).clip(0, 1)[:, None]
+    m = m * db(-11 * busy) * db((under - rest) * t); m = m - .6 * t * band(m)
+    e = e * db(fx_under * t); return m, e - .6 * t * band(e)
+
+
+def words(cut):
+    return [(v["at"] + w["at"], max(v["at"] + w["end"], v["at"] + w["at"] + .14), w["w"], k) for k, v in cut.voice.items() for w in v["words"]]
+
+
+def clearance(cut, v, bed):
+    """For every word: how many dB he stands above everything else, in his own band."""
+    q, b = band(v), band(bed); f = lambda x, a, z: 20 * np.log10(np.sqrt((x[int(a * R):int(z * R)] ** 2).mean()) + 1e-7)
+    return [(round(f(q, a, z) - f(b, a, z), 1), w, k, round(a, 2)) for a, z, w, k in words(cut)]
+
+
+def clear(cut, v, parts, want=14.):
+    """Whatever is still too near a word is taken down, in his band only, for as long as the word lasts."""
+    n = len(v); need = np.zeros(n)
+    for d, w, k, a in clearance(cut, v, sum(parts)):
+        z = next(z for a_, z, *_ in words(cut) if round(a_, 2) == a); i, j = int((a - .05) * R), int((z + .05) * R); i = max(0, i); need[i:j] = np.maximum(need[i:j], max(0, want - d) * 1.3)
+    from scipy.ndimage import maximum_filter1d
+    g = np.convolve(np.pad(maximum_filter1d(need[::48], 180), 60, "edge"), np.hanning(121) / 60, "same")[60:-60]
+    g = 1 - db(-np.interp(np.arange(n), np.arange(len(g)) * 48, g))[:, None]
+    return [p - g * band(p) for p in parts]
+
+
 def effects(cut, n):
-    if cut.d["film"].get("sounds"):
-        import importlib
-        return importlib.import_module("sounds." + cut.d["film"]["sounds"]).effects(cut, n)
-    from shots.screen import TEXT, strokes
-    S = {s["id"]: (s["f0"] / 30, s["f1"] / 30) for s in cut.shots}
-    args = {s["id"]: s.get("args", {}) for s in cut.shots}
-    dry, near, hall = Bus(n), Bus(n), Bus(n)
-
-    # a room, very quiet, until the city takes it away: silence should be a place, except once
-    t_off = S["25b-city"][0] + args["25b-city"]["out"][1]
-    air = np.stack([lp(hp(nz(t_off), 60), 420) for _ in range(2)], 1)
-    dry.x[:len(air)] += fade(air / air.std() * db(-53), 1.5, .8)
-
-    # keys
-    a = args["01-date"]["type_at"]
-    for i, c in enumerate("JULY 2022"):
-        near.put(key(c == " "), a + i * .11 + (.10 if i > 4 else 0), -15 + rng.uniform(-3, 1), .05)
-    t0 = S["02-note-a"][0] - args["02-note-a"]["offset"]
-    for q, c in zip(strokes(0.), TEXT):
-        near.put(key(c in " \n"), t0 + q, -14 + rng.uniform(-4, 1), rng.uniform(-.15, .2))
-
-    # paper wind over the ledger
-    a, b = S["05-ledger"]
-    d = b - a + .5
-    w = bp(nz(d), 180, 1400) * (.6 + .4 * np.sin(2 * np.pi * .23 * T(d) + 1) * np.sin(2 * np.pi * .61 * T(d)))
-    dry.put(fade(w, 1.2, .5), a, -34, -.2)
-    for q in (1.2, 2.3, 3.9):                                # a sheet lifts
-        f = bp(nz(.35), 900, 6000) * np.exp(-((T(.35) - .12) / .05) ** 2) * (1 + .8 * np.sin(2 * np.pi * 47 * T(.35)))
-        near.put(f, a + q, -34 + rng.uniform(-2, 2), rng.uniform(-.6, .6))
-
-    # the hat is put down, softly, a little after we see it
-    a, b = S["06-hat"]
-    near.put(add(lp(nz(.25), 500) * np.exp(-T(.25) / .03), .4 * np.sin(2 * np.pi * 88 * T(.25)) * np.exp(-T(.25) / .05)), a + .10, -30, -.2)
-
-    # 127,000 of something, very small
-    a, b = S["08-field"]
-    d = b - a
-    g = np.zeros(int((d + .2) * R))
-    for q in rng.uniform(0, d, 900):
-        k = np.sin(2 * np.pi * rng.uniform(2600, 7800) * T(.02)) * np.exp(-T(.02) / .004)
-        i = int(q * R)
-        g[i:i + len(k)] += k[:len(g) - i] * rng.random() ** 3
-    dry.put(fade(g, .8, .2), a, -35, .1)
-    a, b = S["10-field-cut"][0], S["10c-field-out"][1]        # and then they go
-    d = b - a
-    k = np.linspace(0, 1, len(T(d)))
-    sw = (bp(nz(d), 900, 7000) * k ** 1.5 * (1 - k) ** .7 + .7 * bp(nz(d), 200, 900) * k * (1 - k))
-    pan = np.stack([sw * np.cos(k * np.pi / 2), sw * np.sin(k * np.pi / 2)], 1)
-    dry.put(pan, a, -25)
-
-    # the hall: four hundred small fans
-    def fans(d, down=None):
-        t = T(d)
-        s = np.ones(len(t)) if down is None else np.interp(t, [0, down[0], down[1], d], [1, 1, .16, .10])
-        y = np.zeros((len(t), 2))
-        for i in range(26):
-            f = rng.uniform(205, 262) * (1 + (i % 3 == 0))
-            p = 2 * np.pi * np.cumsum(f * s * (1 + .002 * np.sin(2 * np.pi * rng.uniform(.1, .5) * t))) / R
-            v = (np.sin(p) + .4 * np.sin(2 * p) + .2 * np.sin(3 * p)) * s ** 1.6
-            c = rng.uniform(0, 1)
-            y += np.stack([v * c, v * (1 - c)], 1) / 26
-        r = np.stack([bp(nz(d), 250, 3800) for _ in range(2)], 1)
-        return y * .55 + r / r.std() * .30 * (s ** 2)[:, None]
-    a, b = S["09-hall"]
-    hall.put(fade(fans(b - a), .02, .03), a, -22)
-    a, b = S["10b-fans"]
-    hall.put(fade(fans(b - a), .02, .03), a, -21)
-    a, b = S["12-hall-dark"]
-    o = [args["12-hall-dark"]["dark"] - .25, args["12-hall-dark"]["dark"] + .5]
-    hall.put(fade(fans(b - a, (o[0], min(o[1] + .7, b - a - .05))), .02, .02), a, -22)
-    for i, q in enumerate(np.linspace(o[0], o[1], 4)):        # breakers, down the row
-        hall.put(clunk(82, .6, .8), a + q, -27 - i * .8, -.7 + i * .22)
-
-    # the register: ticks that become a whirr, then the last wheels home
-    a, _ = S["11-sum"]
-    run = args["11-sum"]["run"]
-    u = np.linspace(0, 1, 4000)
-    v = (1 - (1 - u) ** 2.2) * 150
-    teeth = np.interp(np.arange(1, 150), v, u) * run
-    near.put(ratchet(teeth, run), a + .02, -19, .1)
-    near.put(fade(bp(nz(run), 500, 2600) * (1 - np.linspace(0, 1, len(T(run))) ** 3), .1, .15), a, -34, .3)
-    near.put(clunk(96, .8, 1.2), a + run, -17, -.35)
-    near.put(late(modes([2093, 5650], [1, .3], [.5, .2], 1.6), .0), a + run + .02, -33, -.2)
-
-    # the carrier goes
-    a, b = S["13-static"]
-    d = b - a
-    s = np.stack([hp(nz(d), 300) for _ in range(2)], 1) * (.5 + .5 * (rng.random(int(d * 30) + 2).repeat(1600)[:len(T(d))] > .3))[:, None]
-    s = s + .5 * np.sin(2 * np.pi * 120 * T(d))[:, None]
-    dry.put(fade(s, .002, .008), a, -10.5)
-    near.put(clunk(62, 1.1, .4), S["14-february"][0] + .09, -14, -.1)
-
-    # chalk
-    a, b = S["15-school"]
-    for q, l in ((.35, .16), (.62, .10), (.85, .22), (1.55, .13), (1.8, .28), (2.5, .12)):
-        c = bp(nz(l), 1900, 6500) * (.4 + .6 * np.abs(np.sin(2 * np.pi * 34 * T(l)))) * np.sin(np.pi * T(l) / l) ** .6
-        near.put(add(c, .5 * modes([1450], [1], [.01], .04)), a + q, -34, .3)
-
-    # a room full of typewriters, next door
-    a, b = S["16-arlington"][0], S["18-towers"][1]
-    for ty in range(5):
-        q, f, p = a + rng.uniform(0, .5), rng.uniform(.85, 1.15), rng.uniform(-.8, .8)
-        while q < b - .1:
-            t = T(.09)
-            k = add(modes([620 * f, 1480 * f, 2700 * f], [1, .7, .4], [.016, .009, .006], .09), .6 * bp(nz(.02), 800, 5000) * np.exp(-T(.02) / .002))
-            hall.put(lp(k, 2600), q, -33 + rng.uniform(-5, 1), p)
-            q += rng.choice([.10, .12, .15, .19, .5], p=[.3, .3, .2, .12, .08]) * rng.uniform(.9, 1.1)
-    a, b = S["21-years"]
-    dry.put(fade(bp(nz(b - a), 90, 500), .4, .2), a, -40)
-
-    # the drawer: runners, a jam, a second push, home
-    a, _ = S["22-drawer"]
-    def runners(l):
-        t = T(l)
-        return (bp(nz(l), 160, 1500) * (1 + .7 * np.sin(2 * np.pi * 43 * t)) + .3 * modes([233, 391, 640], [1, .7, .5], [1, 1, 1], l) * (1 + np.sin(2 * np.pi * 43 * t))) * np.sin(np.pi * t / l) ** .5
-    P = args["22-drawer"]["pushes"]
-    near.put(runners(.32), a + P[0][0], -21, .05)
-    hall.put(clunk(88, .9, .8), a + P[0][0] + .28, -16, .05)
-    near.put(bp(nz(.25), 700, 4000) * np.exp(-T(.25) / .07), a + P[0][0] + .30, -31, .05)     # paper giving
-    near.put(runners(.32), a + P[1][0], -19, .05)
-    hall.put(clunk(58, 1.3, 1.2), a + P[1][0] + .29, -11.5, .05)
-    near.put(modes([1720, 2680], [1, .6], [.03, .02], .15), a + P[1][0] + .37, -26, .1)
-
-    # the light table, and its switch
-    a, b = (S["23-pad"][0], S["23b-pad-close"][1])
-    off = S["23b-pad-close"][0] - a + args["23b-pad-close"]["light"][-1][0]
-    t = T(off)
-    dry.put(fade(np.sin(2 * np.pi * 120 * t) + .5 * np.sin(2 * np.pi * 240 * t) + .15 * np.sin(2 * np.pi * 1080 * t) + .02 * nz(off), .05, .01), a, -39)
-    near.put(add(modes([1650, 2900], [1, .6], [.012, .008], .08), .6 * np.sin(2 * np.pi * 190 * T(.08)) * np.exp(-T(.08) / .015)), a + off, -22, .25)
-
-    # two rooms: one in each ear
-    a, b = S["24-split"]
-    d = b - a
-    dry.put(fade(bp(nz(d), 180, 1200), .05, .05), a, -36, -.95)
-    dry.put(fade(add(bp(nz(d), 70, 300), .02 * np.sin(2 * np.pi * 60 * T(d))), .05, .05), a, -33, .95)
-
-    # the city: a long way off, then switched off
-    a = S["25-homes"][0]
-    o = [x + S["25b-city"][0] - a for x in args["25b-city"]["out"]]
-    d = o[1] + .05
-    t = T(d)
-    e = np.interp(t, [0, .8, o[0], o[1] - .35, o[1]], [0, 1, 1, .35, 0])
-    c = np.stack([lp(hp(nz(d), 45), 340) + .10 * bp(nz(d), 500, 1500) for _ in range(2)], 1) + (.10 * np.sin(2 * np.pi * 50 * t) + .06 * np.sin(2 * np.pi * 100 * t))[:, None]
-    dry.put(c * e[:, None], a, -27)
-    for i, u in enumerate(np.linspace(.12, 1, 9) ** .6):      # far breakers, closer together
-        dry.put(lp(clunk(54 - i, 1.2, .3), 420), a + o[0] + u * (o[1] - o[0]), -25 + i * .7, rng.uniform(-.7, .7))
-
-    # the title: a tube catches, and one low note that does not grow
-    a, b = S["26-title"]
-    up = args["26-title"]["up"]
-    for q in (0, .066, .13, .20, .27):
-        near.put(modes([3100, 4700], [1, .5], [.012, .008], .06), a + up + q, -34, .1)
-    t = T(b - a - up)
-    lo = sum(A * np.sin(2 * np.pi * f * t + p) for f, A, p in ((41.2, 1, 0), (61.7, .55, 1), (82.4, .5, 2), (123.5, .16, 3), (164.8, .10, 1)))
-    dry.put(fade(lo * np.exp(-t / 5.), .06, 1.2), a + up, -17)
-    out = dry.x + room(near.x, .35, .16, 4200, 8) + room(hall.x, 1.0, .5, 2600, 9)
-    q0, q1 = int((S["25-homes"][0] + o[1] + .25) * R), int(S["26-title"][0] * R)
-    n0 = int(.25 * R)
-    out[q0 - n0:q0] *= np.linspace(1, 0, n0)[:, None]
-    out[q0:q1] = 0                                           # the one real silence
-    return out * db(2.5)
+    import importlib
+    return importlib.import_module("sounds." + cut.d["film"].get("sounds", "opening")).effects(cut, n)
 
 
-def limit(x, ceil=-1.5):
+def limit(x, ceil=-2.):
     """Look-ahead limiter, 4x oversampled peaks."""
     from scipy.ndimage import maximum_filter1d, uniform_filter1d
     p = np.abs(resample_poly(x, 4, 1, axis=0)).max(1)
@@ -333,22 +257,18 @@ def limit(x, ceil=-1.5):
 
 
 def mix(cut, out):
-    n = int(cut.end / 30 * R)
-    parts = dict(voice=voice(cut, n), music=music(cut, n), effects=effects(cut, n))
-    x = sum(parts.values())
-    x = level(x, -14.2)
-    x, g = limit(x)
-    x = level(x, -14.0)
-    x, g = limit(x)
-    x[-int(.02 * R):] *= np.linspace(1, 0, int(.02 * R))[:, None]
+    n = int(cut.end / 30 * R); meter = pyloudnorm.Meter(R)
+    v, m, e = voice(cut, n), music(cut, n), effects(cut, n)[:n]
+    g = 3.
+    for _ in range(3):                                       # the score's own level is set in the finished film, so ask what the finish will add
+        M, E = clear(cut, v, clear(cut, v, clear(cut, v, blend(v, m, e, rest=-20. - g)))); x = v + M + E; g = -14. - meter.integrated_loudness(x)
+    x, _ = limit(level(x, -14.2)); x, gr = limit(level(x, -14.)); x[-int(.02 * R):] *= np.linspace(1, 0, int(.02 * R))[:, None]
     sf.write(out, x, R, subtype="PCM_24")
-    m = pyloudnorm.Meter(R)
-    r = dict(lufs=round(m.integrated_loudness(x), 2), true_peak=round(20 * np.log10(np.abs(resample_poly(x, 4, 1, axis=0)).max()), 2), most_limiting_db=round(20 * np.log10(g.min()), 2))
-    vm = np.zeros(n, bool)
-    for v in cut.voice.values():
-        for w in v["words"]:
-            vm[int((v["at"] + w["at"]) * R):int((v["at"] + w["end"]) * R)] = True
-    rms = lambda y: round(20 * np.log10(np.sqrt((y[vm] ** 2).mean()) + 1e-9), 1)
-    r["under_words_rms_db"] = {k: rms(p) for k, p in parts.items()}
-    json.dump(r, open(os.path.splitext(out)[0] + ".json", "w"), indent=1)
-    print(r)
+    c = sorted(clearance(cut, v, M + E)); d = np.array([q[0] for q in c]); t = talk(v)[:, 0]; on = np.abs(m).max(1) > 1e-4; h = 3 * R; rests = []
+    for i in range(0, n - h, R):                             # three seconds at a time where nobody speaks and a cue is running
+        if t[i:i + h].max() < .15 and on[i:i + h].mean() > .95: rests.append((round(i / R, 1), round(float(meter.integrated_loudness(M[i:i + h] * db(g))), 1)))
+    r = dict(lufs=round(meter.integrated_loudness(x), 2), true_peak=round(20 * np.log10(np.abs(resample_poly(x, 4, 1, axis=0)).max()), 2), most_limiting_db=round(20 * np.log10(gr.min()), 2),
+             words=len(c), clearance=dict(least=float(d[0]), five_percent=float(np.percentile(d, 5)), middle=float(np.median(d)), under_12=int((d < 12).sum())), nearest=c[:8], score_in_rests=rests)
+    json.dump(r, open(os.path.splitext(out)[0] + ".json", "w"), indent=1, default=float)
+    print({k: q for k, q in r.items() if k != "score_in_rests"}, "score in rests", [q for _, q in rests])
+    return dict(voice=v, music=M, effects=E)

@@ -23,5 +23,5 @@ class Shot:
         return L.f()
 
     def frame(self, t, dt, spp, n):
-        a = self.a; k = np.clip((t - a["go"]) / (a["stop"] - a["go"]), 0, 1); yr = int(a["a"] + (a["b"] - a["a"]) * k + 1e-6); m = self.seg(str(yr)); s = self.h / 1080; G = np.array([.10, .95, .62], "f4"); z = 1 + .05 * t / a["dur"]
+        a = self.a; k = np.clip((t - a["go"]) / (a["stop"] - a["go"]), 0, 1); yr = int(a["a"] + (a["b"] - a["a"]) * k + 1e-6); m = self.seg(str(yr)); self.p = m if t < dt / 2 or not hasattr(self, "p") else self.p + (m - self.p) * (1 - np.exp(-dt / a.get("glow", .09))); m = self.p; s = self.h / 1080; G = np.array([.10, .95, .62], "f4"); z = 1 + .05 * t / a["dur"]
         x = self.body + self.off[..., None] * .012 * G + (m * self.mesh)[..., None] * (G * .85 + .10) + (blur(m, 18 * s) * .30 + blur(m, 90 * s) * .30)[..., None] * G + self.sheen; M = cv2.getRotationMatrix2D((self.w / 2, self.h / 2), -3.5, .93 * z); x = cv2.warpAffine(x.astype("f4"), M, (self.w, self.h), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE); red(x, *a.get("lamp", (960, 985)), s, .9, 5); return x

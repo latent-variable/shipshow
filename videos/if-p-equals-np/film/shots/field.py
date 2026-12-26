@@ -3,7 +3,7 @@ import cv2
 import moderngl
 import numpy as np
 from kit import gl
-from kit.look import drift, keys
+from kit.look import drift, ease, keys
 
 V = """#version 410
 in vec4 a; uniform mat4 M; uniform vec4 q; uniform vec2 R; uniform float tm, cut; out vec3 col; out float hot;
@@ -35,7 +35,7 @@ class Shot:
 
     def cam(self, t):
         k = t / self.a.get("dur", 6.)
-        return dict(pos=np.array([-3.4 + 3.2 * k, 1.75 + 1.1 * k, 2.2 - 3.4 * k]) + drift(t, .02, 12), at=[.4 + 1.2 * k, -1.0 + 1.1 * k, -9.], fov=46, focus=5.2 + 2. * k, ap=.030, roll=.0)
+        return dict(pos=np.array([-3.4 + 3.2 * k, 1.75 + 1.1 * k, 2.2 - 3.4 * k]) + drift(t, .02, 12), at=[.4 + 1.2 * k, -1.0 + 1.1 * k + 3.7 * (1 - ease((t - .15) / 2.4)), -9.], fov=46, focus=5.2 + 2. * k, ap=.030, roll=.0)
 
     def frame(self, t, dt, spp, n):
         c, cam = gl.ctx(), self.cam(t)
@@ -51,7 +51,7 @@ class Shot:
             Pm = np.array([[k * self.h / self.w, 0, 0, 0], [0, k, 0, 0], [0, 0, -1.0001, -.01], [0, 0, -1, 0]])
             p = self.prog
             p["M"].write((Pm @ V4).T.astype("f4").tobytes()); p["q"].value = (k * self.h / 2, cam["ap"], cam["focus"], 0); p["R"].value = (self.w, self.h)
-            p["tm"].value = u; p["cut"].value = float(max(0, u - self.a.get("cut", 99)) * self.a.get("rate", 1.15))
+            p["tm"].value = u; p["cut"].value = float(max(0, u - self.a.get("cut", 99)) * (2.75 / (self.a["gone"] - self.a["cut"]) if "gone" in self.a else self.a.get("rate", 1.15)))
             self.fbo.use(); self.fbo.clear(); c.enable(moderngl.BLEND | moderngl.PROGRAM_POINT_SIZE); c.blend_func = moderngl.ONE, moderngl.ONE
             self.vao.render(moderngl.POINTS); c.finish()
             out = out + np.frombuffer(self.tex.read(), "f4").reshape(self.h, self.w, 4)[::-1, :, :3] / N

@@ -1,6 +1,6 @@
 """Section 1 by ear: a print shop, a lock, a thread, then a desert. All of it arithmetic."""
 import numpy as np
-from sound import R, T, Bus, add, bp, clunk, db, fade, hp, late, lp, modes, nz, ratchet, rng, room
+from sound import R, T, Bus, add, bp, clunk, db, fade, hp, late, lp, modes, nz, ratchet, rng, stage
 
 
 def ring(f=3100, d=.5):
@@ -109,11 +109,11 @@ def effects(cut, n):
     for i in range(9): near.put(ring(2900, .06), a + s1 + .10 * (1 - .82 ** i) / .18, -27 - 1.6 * i, .6)
     a, b = S["122"]; go = a + A["122"]["go"]
     near.put(ratchet(np.arange(0, d4 := 2 ** 32 / 1e9, 1 / 30.), d4), go, -15); turn(go + d4, -10)
-    o = go + d4 + A["122"]["open"]; near.put(modes([171, 263, 398, 611], [1, .7, .5, .3], [.3, .2, .2, .1], .8) * (1 + np.sin(2 * np.pi * 31 * T(.8))), o, -27); dry.put(fade(np.stack([bp(nz(b - o), 200, 2400)] * 2, 1), .5, .02), o, -32)
+    o = go + d4 + A["122"]["open"]; near.put(modes([171, 263, 398, 611], [1, .7, .5, .3], [.3, .2, .2, .1], .8) * (1 + np.sin(2 * np.pi * 31 * T(.8))), o, -27); dry.put(fade(np.stack([bp(nz(b - o), 200, 2400)] * 2, 1), min(.5, .8 * (b - o)), .02), o, -32)
     a, b = S["123"]
     for q in A["123"]["days"]:
         for k in (0, .16): near.put(slide(.13, 1300, 6000), a + q + k, -28, -.2)
-    near.put(slide(.9, 200, 2500), a + A["123"]["months"], -29)
+    a = S["116d"][0]; [near.put(bp(nz(.09), 1500, 6000) * np.sin(np.pi * T(.09) / .09), a + A["116d"]["check"] + .10 * i, -31, .5) for i in range(9)]; near.put(fade(bp(nz(1.1), 700, 3200) * (.5 + .5 * np.sin(2 * np.pi * 5 * T(1.1))), .1, .2), a + A["116d"]["find"], -36, -.1)      # nine ticks of a pencil, and a rubber
     near.put(thump(88), S["124"][0] + .12, -20)
     a = S["124b"][0]; g = A["124b"]["guess"]; near.put(ratchet(np.linspace(0, g[1] - g[0], 46), g[1] - g[0] + .1), a + g[0], -28, .1)
     for i, q in enumerate(A["124c"]["at"][1:]): near.put(thump(88), S["124c"][0] + q, -20, .3 - .5 * i)
@@ -132,4 +132,4 @@ def effects(cut, n):
     for q in (.3, .85): near.put(lp(add(nz(.12) * np.exp(-T(.12) / .02), np.sin(2 * np.pi * 95 * T(.12)) * np.exp(-T(.12) / .03)), 900), a + q, -29, .1)
     a, b = S["132"]; t = T(1.9); dry.put(fade(bp(nz(1.9), 300, 1500) + .8 * lp(nz(1.9), 160), .4, .5), a, -31, -.3)       # tyres turning on gravel
     a = S["134"][0]; spade(a + .9, -30, .3); spade(a + 2.5, -33, .3)
-    return (dry.x + room(near.x, .32, .14, 4200, 8) + room(hall.x, .9, .4, 2600, 9)) * db(2.5)
+    return stage(cut, n, dry=dry, near=near, hall=hall)

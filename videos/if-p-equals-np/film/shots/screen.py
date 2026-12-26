@@ -58,14 +58,14 @@ class Shot:
     """mode: 'date' or 'note'. The note's keys are at `keys` seconds from the start of the first note shot."""
 
     def __init__(self, w, h, a):
-        self.a = a
+        self.a = a = dict(a, offset=-a["keys"]) if "keys" in a else a          # keys = the moment the first one goes down
         self.s = gl.Scene(SRC, w, h, {})
         self.k = strokes(0.) if a["mode"] == "note" else None
         self.look = dict(exposure=1.25, bloom=.10, halation=.10, vignette=.5, grain_=.026, lift=(.0008, .0009, .0012))
         self.last = None
 
     def frame(self, t, dt, spp, n):
-        a, T = self.a, t + self.a.get("offset", 0)
+        a = self.a; T = min(t + a.get("offset", 0), a.get("stop", 1e9))          # stop: the typing, held at this second
         if a["mode"] == "date":
             s = "JULY 2022"
             k = [a["type_at"] + i * .11 + (.10 if i > 4 else 0) for i in range(len(s))]
@@ -131,4 +131,10 @@ def cam_saving(self, t, T, rows):
     return dict(pos=pos, at=p + [.06, -.01, 0], fov=36, focus=float(np.linalg.norm(pos - p)), ap=.020, roll=-.06), (-3.2, 2.9, 9., .05, 300)
 
 
-CAMS = dict(saving=cam_saving, date=cam_date, follow=cam_follow, low=cam_low, all=cam_all)
+def cam_hat(self, t, T, rows):
+    p = at(0, 23.9 + .10 * t)                                     # "whitehat", and nothing else in focus
+    pos = p + [.30 - .05 * t, -.30, 1.62 - .05 * t]
+    return dict(pos=pos, at=p + [0, -.02, 0], fov=36, focus=float(np.linalg.norm(pos - p)), ap=.034, roll=-.02), (-3.2, 2.9, 9., .05, 300)
+
+
+CAMS = dict(hat=cam_hat, saving=cam_saving, date=cam_date, follow=cam_follow, low=cam_low, all=cam_all)

@@ -14,8 +14,8 @@ class Shot:
         sh = np.zeros_like(H)
         for k in range(1, 12): q = 3 * s * k; sh = np.maximum(sh, np.roll(np.roll(H, int(q * .91), 1), int(q * .40), 0) - H - q * .40)
         lit = d * np.exp(-np.clip(cv2.GaussianBlur(sh, (0, 0), 1.2 * s), 0, 9) / (1.4 * s)); self.x = (lit[..., None] * np.array([1.55, 1.22, .92]) + np.array([.115, .20, .40]) * (.55 + .45 * N[..., 2:])) * .80; self.x = self.x.astype("f4")
-        r = np.random.default_rng(9); P = [(-60, 470)]                      # the crack
-        while P[-1][0] < 2000: P.append((P[-1][0] + r.uniform(9, 44), 470 + (P[-1][0] + 60) * .22 + 45 * np.sin(P[-1][0] / 300.) + r.normal(0, 15)))
+        r = np.random.default_rng(9); P = [(-60, 760)]                      # the crack
+        while P[-1][0] < 2000: P.append((P[-1][0] + r.uniform(9, 44), 760 + (P[-1][0] + 60) * .07 + 45 * np.sin(P[-1][0] / 300.) + r.normal(0, 15)))
         self.P = np.array(P); self.side = Layer(w, h).poly(list(P) + [(2100, 1200), (-100, 1200)]).f()
 
     def frame(self, t, dt, spp, n):

@@ -1,0 +1,218 @@
+# HARVEST, directed. One take per row: intention | words | silence after, in seconds, inside the line.
+# Accusations and denials are always level: no sneer, no doubt in the voice.
+@0-01
+remembering the exact date, as if it still bothers him | July, 2022. | 1.1
+quietly fascinated and trying to hide it, slowing down as he reaches the end | Somebody writes to a person they can't find. | 0
+@0-02
+matter of fact, setting down one card | It's in the bitcoin ledger. | .65
+light, almost a shrug | Anyone can read it. | .75
+lower and slower, this is the part that matters, a small threat in it | Nobody can delete it. | 0
+@0-03
+going back in time, drawing the listener closer, unhurried, leaving the thought hanging | Eighteen months earlier, a hundred and twenty-seven thousand bitcoin | .45
+dry, letting the size of it sink in, falling at the end | left a mining company's wallets. | 1.3
+very quiet, the faintest dark amusement | It took about two hours. | 0
+@0-04
+weary contempt, slow, each word set down with care | It's more than three years before anyone reports it. | 0
+@0-05
+opening an older, colder file, with quiet weight | February, 1943. | 1.0
+warm for a moment, fond of her | A few weeks ago Gene Grabeel was a schoolteacher. | .7
+the warmth going out of it, taking in the size of the room | Now she's at an army codebreaking station in Virginia, | .3
+wondering at it, almost pitying | with thousands of telegrams that nobody there can read. | 0
+@0-06
+giving away a secret, short and quiet | They're Soviet. | 1.0
+dry, knowing exactly how that sounds about an ally | The army has been copying them since 1939. | 0
+@0-07
+respectful, as people spoke of it then | The system is thought to be unbreakable. | .9
+the faintest smile, a trap about to close | On paper, it is. | 0
+@0-08
+certain, quietly pleased to know how it ends | Both get opened, and neither takes a mathematical breakthrough. | .8
+leaning in, the real subject at last, the voice darkening | But there's one that could open almost every lock we use. | 1.0
+uneasy, slowing right down, almost a whisper by the end | Nobody has ever proved it's impossible. | 0
+@1-01
+simple and intimate, showing how small the thing is | A bitcoin wallet is a secret number. | .7
+plain, with a warning under it | Whoever has the number can move the money. | .8
+dry, a little amused at your expense | There's no bank to call. | 0
+@1-02
+inviting, playful, a coin already in his hand | You can make one by flipping a coin. | .9
+counting it off, easy | Ten flips, about a thousand possibilities. | .7
+enjoying what is about to happen, building | Every extra flip doubles it. | 0
+@1-03
+conspiratorial, giving the thief every advantage | Give a thief a machine that tries a billion numbers a second. | .9
+brisk and unimpressed | Thirty-two flips last four seconds. | .8
+slower, impressed in spite of himself | Sixty-four last over five hundred years. | 1.0
+hushed, awed, letting the number open up | A proper bitcoin key has two hundred and fifty-six. | 0
+@1-04
+deadpan, gentle, billions of years later, a tiny private joke | It's still looking. | 0
+@1-05
+patient, precise, interested | Hand it the right number and it knows at once. | .9
+slowly, savouring the first half, then quick and light on the second | Slow to find, quick to check. | 1.0
+serious again, bringing it home to the listener | Most of the locks you use online depend on that gap. | 0
+@1-06
+clear and calm, a good teacher late at night, unhurried | P is the problems a computer can solve quickly. | .9
+the same patience, leaning a little on the word check | NP is the problems where it can check an answer quickly. | .9
+light, getting the easy part out of the way | Everything in P is also in NP. | 1.0
+drawing closer, the question he has been waiting to ask | The question is whether they're the same, | .5
+curious, turning the thought over | whether everything quick to check also has a quick way to find it, | .5
+quiet, unsettled by it | and we've never noticed. | 0
+@1-07
+dry, amused by how reasonable that sounds | There's a million dollars for proving it either way. | 0
+@1-08
+confiding, a better way to do something bad | You wouldn't have to break the locks one by one. | .9
+intrigued, letting the listener in on it | The hardest problems in NP are tied together. | .9
+slow and clear, each step mattering | Anything you can check quickly can be rewritten as a timetable. | .6
+wry, admitting it | A strange, enormous one. | .8
+simple, almost tender with the idea | Fill it in, and you can read off the answer. | 1.0
+building, step by step, the danger dawning | So a quick method for timetables, if it worked every time, | .4
+certain now, dark, the trap shut | is a quick method for everything in NP. | 1.1
+very quiet, looking straight at you | Including the number. | 0
+@1-09
+turning on his heel, dry | Nobody did that to the mining company. | 0
+@1-10
+careful, incredulous underneath | Its software seems to have flipped the coin | .4
+quiet disbelief, one word at a time | thirty-two times. | 0
+@1-11
+fair-minded, granting the point | A real computer might need days. | .8
+low, bleak, the distance between the two sinking in | It was meant to take forever. | 0
+@1-12
+interested, picking the note up again | The note is signed LB. | 1.1
+thinking it through aloud, slow, suspicion growing | But if a stranger can work out your number, | .5
+soft and dangerous, leaving it with you | a stranger can sign your name. | 0
+@2-01
+admiring, reluctantly | Moscow has a better lock. | .9
+naming it with respect | It's called a one-time pad. | 0
+@2-02
+hushed and practical, teaching a spy | You turn your message into numbers, and add a page of random ones. | .9
+gentle, one small thing at a time | Say your secret is five, | .5
+the same, laying the next card beside it | and the page says three. | .7
+simple | You send eight. | 1.1
+calm, pleased by how neat it is | The other side has the same page, and takes away the three. | 0
+@2-03
+daring the listener, a glint in it | Now steal the eight. | 1.1
+trying one key, thoughtful | It could be five and three. | .7
+trying another, doubt creeping in | It could be one and seven. | .9
+the floor going out from under the thief, slow | Every secret fits. | 1.0
+quiet, final, almost admiring | There's nothing to check. | 0
+@2-04
+level, closing a door | So P equals NP wouldn't help you. | .7
+dismissing it, soft | Nor would any computer. | 1.2
+grave, a rule people died for | But there's a rule you can't break. | .9
+slow, every word its own step | Never use a page twice. | 0
+@2-05
+cold air, bad news coming, slow | In early 1942, | .5
+heavy, astonished under the calm | the Soviets print duplicates of more than thirty-five thousand pages. | 1.2
+puzzled, human, quiet | Nobody is certain why. | 0
+@2-06
+focused, hands already moving, showing you how | Put two messages on the same page, and you can subtract one from the other. | .8
+soft satisfaction, something vanishing | The page cancels out. | 1.0
+drawn in, almost whispering | What's left is two secrets tangled together, | .5
+the hunter's patience, the faintest thrill | and now a guess can be checked. | 0
+@2-07
+tired for them, respectful | Finding the pairs takes years. | 0
+@2-08
+a winter night, quiet, setting the scene | December, 1946. | 1.0
+close behind the man's shoulder, unhurried | A linguist named Meredith Gardner is working on a telegram sent to Moscow two years before. | 1.0
+breath held | Names come out. | 0
+@2-09
+the weight of it arriving | They're scientists on the atomic bomb. | .9
+fair, plain, making sure nobody misunderstands | They aren't spies. | 1.0
+low, the chill of what that means | Somebody sent Moscow a list. | 0
+@2-10
+quiet, as Gardner might have told it, unsettled | Gardner remembers a colleague watching him do it, William Weisband. | 1.0
+level and factual, for the record | Later, he's identified as a Soviet agent. | .8
+level and factual, given the same weight | He always denies it. | .7
+level and factual, fair | He's never charged with spying. | 0
+@2-11
+resigned, working it out | Moscow probably finds out. | .8
+granting them that | It can fix the next message. | .8
+quiet, inexorable, the past out of reach | It can't touch the ones in Virginia. | 0
+@2-12
+following a thread through the dark | The old telegrams point to a physicist in England named Klaus Fuchs. | 1.0
+sober, without triumph | In January 1950, he confesses. | 0
+@2-13
+long years passing, weary | The work goes on until 1980. | 1.0
+humbled by how little it was | Only about three thousand messages are ever read, | .4
+an afterthought, softer | even in part. | 0
+@3-01
+summing up, unhurried | Two locks opened, both because of a mistake. | 1.0
+turning darker, inviting you somewhere you shouldn't go | Now suppose nobody makes one. | 1.1
+slow, laying it down piece by piece | Suppose P equals NP, | .5
+quieter | somebody has the method, | .5
+almost a whisper, dread | and it's fast. | 0
+@3-02
+fair to the victim, who did everything right | Two hundred and fifty-six honest flips, | .5
+helpless, quiet | and the number still comes out. | 1.2
+ordinary, a small thing on an ordinary night | Your phone installs an update, | .5
+soothing, a little too smooth | and the signature is perfect, | .6
+low, the smile gone | and the phone's maker never wrote it. | 0
+@3-03
+lower, opening the bigger door | Then the recordings. | 1.1
+factual, carefully neutral | The NSA has rules for encrypted messages it collects and can't read. | .9
+slow, letting you hear exactly what it says | It may keep them long enough to break them. | 0
+@3-04
+quiet, coming to the title of all this | Storing what you can't read yet has a name. | 1.2
+slow, two halves, patient as a farmer, menacing for being so calm | Harvest now, decrypt later. | 0
+@3-05
+real wonder, a light coming on | The same method could find proofs mathematicians have missed for centuries. | 1.0
+bringing you back down, dry | It would still open your bank. | 0
+@3-06
+quiet respect for the old thing | The one-time pad would survive. | .8
+practical, listing the trouble of it | You'd need a fresh page for everything you send, delivered by hand. | .9
+dry, one eyebrow up | Embassies can manage that. | 0
+@3-07
+mischievous, a different story now | Or P equals NP and the method is useless. | 1.0
+patient, a good teacher, interested in the oddness of it | Quick, in this subject, is about how the work grows. | .8
+building towards the absurd, slower and slower | It can grow slowly and still start out longer than the age of the universe. | 0
+@3-08
+wry, pleased for them | Somebody collects a million dollars. | .9
+deadpan | Your bank doesn't notice. | 0
+@3-09
+sober, the likeliest answer, no drama | Or they're different, which is what most experts expect. | .9
+careful, exact, unhurried | Then some problems have no quick method that always works. | .9
+gently taking the comfort away | It doesn't promise that your lock is one of them. | 0
+@3-10
+grave, restrained, no colour at all but sorrow | In 2024, an American court gives a man forty-seven years. | 1.1
+quiet, refusing to make a show of it, slower with each part | His crew broke into homes, tied people up at gunpoint, and took their crypto. | 0
+@4-01
+the present day, closer, something has shifted | In December, 2026, | .5
+quiet, uneasy | some of the mathematics did move. | 0
+@4-02
+alert, careful | On December second, the NSA puts out a warning. | 0.9
+fair, noticing what is missing | It names nobody, and shows no case. | 0
+@4-03
+tension rising, precise | Three days later, OpenAI and Anthropic make a statement. | .7
+careful, unhurried, each part clear | While testing unreleased models, their researchers found weaknesses | .4
+the size of it arriving | in some of the locks that protect the internet. | 1.0
+pointed, quiet | They don't say which. | .8
+level, fair, giving it its due | They say it isn't an immediate threat to the public. | 0
+@4-04
+watching something fall, quick and low | Hours before that statement, bitcoin had touched forty-one thousand dollars. | .8
+fair, correcting the easy story | It was already falling. | 1.0
+eerie, the dead stirring | Coins untouched since 2010 had started to move, too. | .9
+steady, putting a hand on your arm | No theft has been shown. | 0
+@4-05
+firm, clearing the air | None of this is P equals NP. | .9
+patient, clear | A flaw in one kind of lock weakens only that kind. | .8
+the stakes climbing, respectful of it | A big enough quantum computer would open several, bitcoin's included. | .9
+a breath of relief | There are new locks designed to stop it. | 1.1
+the relief draining out, slow | A fast method for NP would open those as well. | 0
+@4-06
+quiet, the thought he cannot shake | A new lock only helps with what you send next. | 0
+@5-01
+returning to the first story, daylight, cooler | October, 2025. | 1.0
+slow, recognising the number | A court filing in Brooklyn lists a hundred and twenty-seven thousand bitcoin. | .9
+methodical, the pieces meeting | Analysts match them to the mining company's missing coins. | .9
+soft, letting the figure hang | On that day, they're worth about fifteen billion dollars. | 0
+@5-02
+level and factual, reading what is alleged | Prosecutors say they're the proceeds of a fraud empire run from Cambodia, and that the mining company was part of it. | .9
+level and factual, given the same weight | The man they accuse denies the charges. | .8
+level and factual, given the same weight, unhurried | His lawyers say the coins were stolen in 2020, by persons unknown. | 1.1
+slow, noticing whose hands they are in, without comment | The coins are now in the custody of the United States. | 0
+@5-03
+quiet, his finger on the empty half of the page | The filing doesn't say how they got there. | 0
+@5-04
+tired, certain, almost gentle, slow | Whoever moved those coins had the number. | 1.4
+barely above a whisper, uneasy, as if he has just realised it himself | We don't know who had it first. | 0
+@5-05
+soft, wide open, looking at the horizon | We don't know if P equals NP, either. | 1.4
+intimate, the last thing he will tell you, slow | If somebody finds out, | .6
+barely there, a chill, letting it go | they don't have to tell you. | 0

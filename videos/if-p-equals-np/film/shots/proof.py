@@ -25,7 +25,7 @@ class Shot:
         p, q = self.pt(d - 1, i // 2), self.pt(d, i); a = self.ang[d - 1][i // 2]; m = p + (np.array([np.cos(a), -np.sin(a)])) * (self.R[d] - self.R[d - 1]) * .55; u = np.linspace(0, 1, 9)[:, None]; return (1 - u) ** 2 * p + 2 * u * (1 - u) * m + u ** 2 * q
 
     def frame(self, t, dt, spp, n):
-        a, s, w, h = self.a, self.s, self.w, self.h; g = float(ease(t / a["grow"])) * 1120; f = np.clip((g - self.rad) / 40, 0, 1)[..., None]; edge = np.exp(-((self.rad - g) / 22) ** 2)[..., None] * (g < 1090); k = float(ease((t - a["find"]) / 1.1)); x = self.bg + self.acc * f * (1 + 2.2 * edge) * (1 - .55 * k)
+        a, s, w, h = self.a, self.s, self.w, self.h; g = 560 + float(ease((t + .5) / (a["grow"] + .5))) * 560; f = np.clip((g - self.rad) / 40, 0, 1)[..., None]; edge = np.exp(-((self.rad - g) / 22) ** 2)[..., None] * (g < 1090); k = float(ease((t - a["find"]) / 1.1)); x = self.bg + self.acc * f * (1 + 2.2 * edge) * (1 - .55 * k)
         if k > 0:
             P = self.path[:max(2, int(len(self.path) * k))]; L = Layer(w, h).line(P, 8).f(); G = np.array([1., .74, .30], "f4"); x = x + (L * 1.7 + blur(L, 10 * s) * 1.6 + blur(L, 50 * s) * 1.5)[..., None] * G
             if k > .97: u = min(1., (t - a["find"] - 1.05) / .5); e = P[-1]; S = Layer(w, h).disc(*e, 13).f(); r2 = ((np.mgrid[0:h, 0:w][1] / s - e[0]) ** 2 + (np.mgrid[0:h, 0:w][0] / s - e[1]) ** 2).astype("f4"); x = x + (S * 5 + u * (.9 / (1 + r2 / 26 ** 2) + .16 / (1 + r2 / 220 ** 2)))[..., None] * np.array([1., .86, .58], "f4")
