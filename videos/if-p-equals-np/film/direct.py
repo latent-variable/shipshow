@@ -45,7 +45,7 @@ def jobs():
         for k in range(READ if r['id'] in MORE else 2):
             key = json.dumps(["perf", told, "fen", 1.0, k])
             wav = f"{P}/{r['id']}-{k}.wav"
-            if not os.path.exists(wav):
+            if not (os.path.exists(wav) and os.path.exists(wav[:-4] + ".check")):      # a take cut off half way is made again
                 s = [[{"w": q, "say": q} for q in x.split()] for x in re.split(r"(?<=[.?!]) ", r["w"])]
                 o.append(dict(text=told, plain=r["w"], written=r["w"], wav=wav, key=key, seed=int(hashlib.sha256(key.encode()).hexdigest()[:8], 16), parts=s, after=prev, anchor=first))
         prev = f"{P}/{r['id']}-0.wav"
