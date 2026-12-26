@@ -204,7 +204,7 @@ A gala. A mathematician is handed a cheque the size of a door: $1,000,000. Appla
 
 *Worn television. Four channels, no presenter. Then a corridor of locked doors, one long take, the red light at the far end.*
 
-> This month, some of the mathematics did move.
+> In December, 2026, some of the mathematics did move.
 
 > On December second, the NSA says adversaries are already collecting encrypted information, to read when they can. It names nobody, and shows no case.
 
@@ -212,11 +212,11 @@ A gala. A mathematician is handed a cheque the size of a door: $1,000,000. Appla
 
 *A price chart falls through the bottom of the television, through the table, and through the floor.*
 
-> Bitcoin touches forty-one thousand dollars. It was already falling. Coins untouched since 2010 start to move. No theft has been shown. Owners get nervous too.
+> Hours before that statement, bitcoin had touched forty-one thousand dollars. It was already falling. Coins untouched since 2010 had started to move, too. No theft has been shown. Owners get nervous too.
 
 *The corridor. One door opens. Then several. Then every door, all the way down.*
 
-> None of this is P equals NP. A flaw in one kind of lock opens that kind. A big enough quantum computer would open several, bitcoin's included. There are new locks designed to stop it. A fast method for NP would open those as well.
+> None of this is P equals NP. A flaw in one kind of lock weakens only that kind. A big enough quantum computer would open several, bitcoin's included. There are new locks designed to stop it. A fast method for NP would open those as well.
 
 *Behind the last door, the archive.*
 
@@ -236,7 +236,7 @@ A gala. A mathematician is handed a cheque the size of a door: $1,000,000. Appla
 
 > The filing doesn't say how they got there.
 
-*Six seconds. The machine room and the archive, side by side. The two red lights blink together. It is one light.*
+*Six seconds. The machine room goes dark. One red light is left. (Never beside the archive: that would say who took the coins, and nobody has shown it.)*
 
 *The note, one last time. To the whitehat who is saving our asset.*
 

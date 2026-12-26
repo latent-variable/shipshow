@@ -48,6 +48,10 @@ Put a frame every two seconds on one sheet. If neighbours share a material, an a
 however good each shot is. Do it per section: part two of the first film taught well and failed this. Check the motif too: a red
 lamp that always sits in the same corner stops being noticed.
 
+**A cut is a claim.** Give an outside fact checker the pictures with their times, not only the words. In the first film every
+number was right, and two edits were still false: events shown in the wrong order, and two places joined on screen as if one had
+robbed the other.
+
 ## Pace, measured on the reference
 
 22 minutes, about 15 cuts a minute, median shot 2.8 s, 53 shots under a second and 28 over eight. It opens slowly (6 cuts in the

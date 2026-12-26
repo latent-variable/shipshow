@@ -28,5 +28,7 @@ Newest last. The general lessons live in `docs/agent/crosscut-format.md`.
 | 22 | A photographed chair with cable ties | The same chair in chalk | The photo looked like evidence from a real case where people were hurt |
 | 23 | Three branches told in one place | A hall with three doors, and a world behind each | The viewer always knows which "suppose" they are in |
 | 24 | Trusting sampled frames | A one-frame flicker check on every section | A face went black for single frames that no sheet showed |
+| 25 | The mining hall and the archive side by side, their lights becoming one | The mining hall alone, going dark | The cut said a government took the coins; nobody has shown that. A picture is a claim too |
+| 26 | Statement, then price, then old coins | "Hours before that statement, bitcoin had touched..." | The real order was the reverse. Two true facts in the wrong order make a false one |
 
 **Still open:** how strongly to separate fact from fiction on screen; the final YouTube title; how often a style may return.
