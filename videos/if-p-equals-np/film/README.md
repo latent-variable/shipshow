@@ -11,7 +11,7 @@ in `docs/agent/crosscut-format.md`, and why this one is the way it is in `../dec
 | `cut.toml`, `01-number.toml` ... `05-december.toml` | The six sections: each shot starts on a word the narrator says |
 | `build.py`, `build.sh` | Draw the shots that changed, cut them to the voice, mix, subtitle: `./build.sh 02-page.toml final` |
 | `shots/` | One file per kind of shot. `kit/` holds the light, film finish, lettering and captions they share |
-| `sound.py`, `mix2.py`, `sounds/` | The mix and every sound effect, made in code. `mix2.py` keeps one thing at a time under the voice |
+| `sound.py`, `mix2.py`, `sounds/` | The mix and every sound effect, made in code. `mix2.py` holds the darker voice chain used by `sound.py` |
 | `subs.py`, `srt_join.py` | Subtitles as a separate file, timed to the voice. Nothing is burned into the picture |
 | `flash.py` | Counts flashes in a finished section, never more than three in any second: `python3 flash.py 02-page.toml out/02-page.mp4` |
 | `credits.py` | What each shot is made from and what lets us use it. A source with no entry stops the build |
