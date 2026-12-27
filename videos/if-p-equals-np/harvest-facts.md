@@ -250,7 +250,7 @@ Sources:
 
 ## Weak wallets (1-10b)
 - **Four billion starting points, 25,000 bitcoin in April 2019. CONFIRMED (research):** 2^32 starts; 24,999 bitcoin into four guessable wallets. https://milksad.info/posts/research-update-7/ and https://milksad.info/posts/research-update-15/
-- **"Every wallet those coins sat in began at one of them." Limited.** Every address in the US complaint is on the researchers' weak list. That does not cover every wallet the company had, or every wallet the coins passed through; some went to a company address not shown to be weak.
+- **"Every wallet on the government's list began at one of them." CONFIRMED (research).** The list is the table in the US complaint, and every address in it is on the researchers' weak list. That does not cover every wallet the company had, or every wallet the coins passed through; some went to a company address not shown to be weak.
 - **"Try all four billion, and you find every one."** Means these weak wallets, knowing how each start was turned into keys. It is not the software or the method of whoever moved the coins, which are unknown.
 
 ## The code book (2-07)

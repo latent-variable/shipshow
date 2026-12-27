@@ -81,8 +81,8 @@ careful, incredulous underneath | Its software seems to have flipped the coin | 
 quiet disbelief, one word at a time | thirty-two times. | 0
 @1-10b
 quick, a detective reading from his notes | Two to the thirty-two. | .2 | quick
-quick, working it out | About four billion places to start, and every wallet those coins sat in began at one of them. | .5 | quick
-quick, disbelieving | In one month of 2019, four of those wallets take in twenty-five thousand bitcoin. | .8 | quick
+quick, working it out | About four billion places to start, and every wallet on the government's list began at one of them. | .5 | quick
+quick, disbelieving | In one month of 2019, four wallets like these take in twenty-five thousand bitcoin. | .8 | quick
 slower, the trap closing | Try all four billion, and you find every one of them. | 0
 @1-11
 fair-minded, granting the point | Each guess takes a computer some extra work. Allow a few days. | .8
