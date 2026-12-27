@@ -3,10 +3,10 @@
 # rests: [[1, 0.8]] holds 0.8 s after his first sentence, so the picture can finish it.
 
 [film]
-title = "HARVEST, section 1, The Number, and Intermission A"
+title = "HARVEST, section 1, The Number, and the desert"
 out = "01-number"
 sounds = "number"
-end = "1-12:end +20.9"
+end = "1-12:end +19.3"
 voice = "voice"         # word times come from here; every time below hangs on a word
 line = 48                # letters in a subtitle
 size = [1920, 1080]
@@ -302,45 +302,35 @@ room = "desk"
 make = "last"
 args = { out = 2.0, end = 3.6 }
 
-# ---- INTERMISSION A. No words but one
-[[shot]]
-id = "129-card"
-at = "1-12:end +4.4"
-room = "desert"
-make = "interval"
-args = { style = "desert", dur = 1.6, lamp = [1800, 960] }
+# ---- INTERMISSION A. No words, no card and no label: the audience sits with it
 [[shot]]
 id = "130-bury"
-at = "1-12:end +6.0"
+room = "desert"
+at = "1-12:end +4.4"
 lead = 0.8
 rise = [0.8, 0.98, 0.42, 0.07, 0.13]
 make = "glide"
-cap = [["Invented scene", 0.5, 99, 0.94]]
 args = { file = "$HARVEST_GEN/desert-01.mp4", speed = 0.9 }
 [[shot]]
 id = "131-pat"
-at = "1-12:end +8.4"
+at = "1-12:end +6.8"
 make = "glide"
-cap = [["Invented scene", -1, 99, 0.94]]
 args = { file = "$HARVEST_GEN/desert-02.mp4", in = 0.6, speed = 0.95 }
 [[shot]]
 id = "132-beams"
-at = "1-12:end +11.0"
+at = "1-12:end +9.4"
 rise = [0.5, 0.50, 0.75, 0.96, 0.42]
 make = "glide"
-cap = [["Invented scene", -1, 99, 0.94]]
 args = { file = "$HARVEST_GEN/desert-03.mp4", in = 1.45, speed = 0.9 }
 [[shot]]
 id = "133-nod"
-at = "1-12:end +14.0"
+at = "1-12:end +12.4"
 make = "glide"
-cap = [["Invented scene", -1, 99, 0.94]]
 args = { file = "$HARVEST_GEN/desert-06.mp4", in = 2.2, speed = 0.9 }
 [[shot]]
 id = "134-dig"
-at = "1-12:end +17.0"
+at = "1-12:end +15.4"
 make = "glide"
-cap = [["Invented scene", -1, 2.9, 0.94]]
 args = { file = "$HARVEST_GEN/desert-05.mp4", speed = 0.9, fade = [0, 2.9, 3.5] }
 
 [[music]]           # a sum being done
@@ -369,8 +359,8 @@ down = 0.6
 
 [[music]]           # the intermission
 file = "$HARVEST_CUES/dig-audio.flac"
-at = "1-12:end +5.2"
-until = "1-12:end +20.6"
+at = "1-12:end +3.6"
+until = "1-12:end +19.0"
 in = 9.0
 up = 2.0
 down = 3.0
