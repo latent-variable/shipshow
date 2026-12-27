@@ -154,7 +154,7 @@ is short. Skills point at `AGENTS.md`.
 only warning, and the only thing `--strict` rejects, is the missing `version`, which is deliberate
 (below). Install (Claude Code 2.1.275 or later):
 `claude plugin install shipshow --marketplace latent-variable/shipshow` (the form `claude plugin install --help`
-lists; it installs the plugin from the current `main` branch into other repositories and gets updates from the marketplace).
+lists; not run here, since installing changes the user's settings). It installs from `main`.
 **Why.** It installs in other repositories, with updates from the marketplace. Setting `version`
 pins users to it until someone bumps it, so it is omitted and the commit SHA versions the plugin.
 **Facts from the docs that shaped it.** Only `name` is required, in kebab-case, and may not start
