@@ -60,5 +60,6 @@ The first cut ran 13:05. Its pictures were liked; the voice, the sound, some tra
 | 47 | "Their unreleased models have found weaknesses" | "While testing unreleased models, their researchers found weaknesses" | It is what the two companies said |
 | 48 | "There's one rule. Never use a page twice" | "But there's a rule you can't break" | The page must also be random and secret |
 | 49 | Fast strobing on the title and the coins | No more than three flashes in any second, measured over the whole film | It is unpleasant, and a risk to some viewers |
+| 50 | 45 of the 162 phrases lost up to 0.22 s of their last word, "a billion numbers a second" and "check an answer quickly" among the worst | Each phrase laid again from its whole decode, its ending falling into the silence after it. Same readings, same picture | The trim took a soft ending for silence, and hear-back passed every one: a transcriber guesses the rest of a word. The owner heard it in the finished film |
 
 **Still open:** the final YouTube title; how often a style may return.

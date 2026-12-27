@@ -356,6 +356,24 @@ print(fault, round(len(a) / sr, 1))
   assert.match(clean, /^None 2\.\d$/, `a clean seed is taken as soon as it comes: ${clean}`);
 });
 
+test("drama: a take keeps the soft end of its last word, and still loses the hiss after it", { skip: !numeric && "no python with numpy and soundfile" }, () => {
+  const r = python(numeric, `
+import numpy as np, drama
+sr = 24000; rng = np.random.default_rng(3)
+def voice(s, db): t = np.arange(int(sr * s)) / sr; return 10 ** (db / 20) * np.sin(2 * np.pi * 120 * t)
+room = lambda s, db: rng.standard_normal(int(sr * s)) * 10 ** (db / 20)
+def kept(a): return round(((drama.voiced(a, sr)[1] + 1) * int(sr * .01)) / sr, 2)
+# "quickly": the voice, the shut mouth of a stop consonant, a soft last syllable, then the room
+print(kept(np.concatenate([voice(1.5, -14), room(.07, -75), voice(.15, -36), room(1.5, -75)])))
+# a clone's hiss close under the voice is not a soft ending
+print(kept(np.concatenate([voice(1.5, -14), room(2.0, -36)])))
+`);
+  assert.equal(r.status, 0, r.stderr);
+  const [soft, hiss] = r.stdout.trim().split("\n").map(Number);
+  assert.ok(soft >= 1.71 && soft <= 1.75, `the last syllable ends at 1.72 s; kept to ${soft}`);
+  assert.ok(hiss <= 1.8, `the voice ends at 1.5 s; of the 2 s of hiss after it only EDGE_BACK (0.25 s) may stay; kept to ${hiss}`);
+});
+
 test("drama: each line hears the video's first take and the take before it, as one long generate() call would (D83)", { skip: !numeric && "no python with numpy and soundfile" }, () => {
   const dir = mkdtempSync(join(tmpdir(), "heard-"));
   mkdirSync(join(dir, "model"));

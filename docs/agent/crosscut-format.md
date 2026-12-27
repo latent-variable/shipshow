@@ -81,6 +81,8 @@ Pace and spacing matter more than tone, and no effect replaces them.
 - **Record two or more readings** of each phrase. Keep one with every word right, then the one whose pitch moves most.
 - **Slow a reading by a sixth at most.** More takes the tune out of it.
 - **Accusations and denials are read level**, with equal weight.
+- **Listen to the last word of every phrase**, or measure how it stops. Hear-back passes a word cut in half, because it guesses the
+  rest: 45 of the first film's 162 phrases were clipped and all of them passed (D123).
 - A line can be redone alone. The first film's phrases, as written, are in `videos/if-p-equals-np/film/direct.txt`.
 
 ## The mix
