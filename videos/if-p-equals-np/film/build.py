@@ -64,6 +64,7 @@ def draw(s, size, spp):
 
 def main():
     os.makedirs('out', exist_ok=True)
+    os.makedirs('cache', exist_ok=True)
     a = sys.argv[1:]
     final = "draft" not in a
     for x in [x for x in a if x.endswith(".toml")]:
