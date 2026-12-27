@@ -1,4 +1,6 @@
-"""Sections 4 and 5 by ear. December has a sound for each room. After the filing there is almost nothing, and then a message goes."""
+"""Sections 4 and 5 by ear. December has a sound for each room. After the filing there is almost nothing, and then a message goes.
+Third cut: the falling price is gone, and its sound with it. Left silent on purpose: 505b and 505c (what is claimed, and what is denied, with nothing beside them),
+512 (black), and the cards 601 to 603, where the music is alone. The lamp goes out with a click on 604."""
 import numpy as np
 from sound import R, T, Bus, add, bp, clunk, fade, hp, late, lp, modes, nz, rng, stage
 from sounds.suppose import door, hum, ring, tick
@@ -18,10 +20,6 @@ def effects(cut, n):
         near.put(tick(.8), q + .13 * i, -27, .3)
         for _ in range(7): hall.put(add(ring(rng.uniform(1500, 3600), .035), .5 * tick(.7)), q + .13 * i + .82 + rng.uniform(0, .13), -25, rng.uniform(-.1, .6))
     air("405", -44, 400); hall.put(ring(3100, .05), S["405"][0] + .9, -31)
-    a = S["406"][0]; u = a + A["406"]["touch"]; near.put(fade(lp(nz(.5), 500) * (.6 + .4 * np.sin(2 * np.pi * 14 * T(.5))), .1, .02), u - .92, -34, -.1)
-    for d, g in ((0, -14), (.36, -20), (.60, -25), (.76, -30)): near.put(add(clunk(210, .8, .7), .5 * ring(1240, .16)), u + d, g, .1)
-    near.put(fade(lp(nz(1.4), 420), .05, .7), u + .8, -38, .1)
-    for d, g in ((0, -25), (.36, -31), (.60, -36)): near.put(add(clunk(230, .8, .6), .4 * ring(1320, .14)), a + A["406"]["first"] + d, g, -.1)      # the step before, quieter: he is speaking
     a, b = S["407"]; dry.put(fade(lp(nz(b - a), 300), .2, .2), a, -42)
     for i, g in enumerate(A["407"]["go"]): d = min(2.6, b - a - g); near.put(fade(add(bp(nz(d), 1200, 4200), .30 * np.sin(2 * np.pi * 2960 * T(d)) * (rng.random(int(d * R)) < .3)), .15, .6), a + g, -31 - i, (-.1, .7, -.6, .5, -.4)[i]); near.put(ring(3150 + 140 * i, .10), a + g + min(d, 1.7), -30, (.3, .6, -.7, .6, -.5)[i])
     a, b = S["408"]; hall.put(hum(b - S["407b"][0], 100, .2, .05), S["407b"][0], -39); w = A["408"]["play"]; k = max(range(len(w)), key=lambda i: (w[i][1] if i < len(w) - 2 else 0, i)); m = next(i for i in range(k, len(w)) if w[i][1] < 1)      # doors: opened as far as k, shut again by m, then all of them

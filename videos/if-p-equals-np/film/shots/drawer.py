@@ -44,8 +44,8 @@ class Shot:
         self.a = a
         r = np.random.default_rng(4)
         it = []
-        for i in range(36):                                                                  # a column is a year, 1939 to 1945 from the right; down it, the quarters
-            if 4 <= i < 32: it += [(f"{1938 + i // 4}", "typed", 92, 256, i * 160 + 56, "mm"), (("Jan - Mar", "Apr - Jun", "Jul - Sep", "Oct - Dec")[i % 4], "typed", 50, 256, i * 160 + 122, "mm")]
+        for i in range(36):                                                                  # a column is a year, from 1939 at the right; down it, the quarters. It is February 1943: nothing later has a label yet
+            if 4 <= i <= 20: it += [(f"{1938 + i // 4}", "typed", 92, 256, i * 160 + 56, "mm"), (("Jan - Mar", "Apr - Jun", "Jul - Sep", "Oct - Dec")[i % 4], "typed", 50, 256, i * 160 + 122, "mm")]
         from shots.cipher import groups
         k = typeset.typed(1024, 1024, groups(18, 7, 12), 32, 70, 60, 54, 12)
         self.s = gl.Scene(SRC, w, h, dict(cd=(typeset.ink(typeset.mask(512, 5760, it), 2, .3, .8, 1.8) * 255).astype("u1"), ti=(typeset.ink(k, 3, .3, 1., 1.8) * 255).astype("u1")))

@@ -36,6 +36,7 @@ class Cut:
         self.shots = self.d["shot"]
         for s in self.shots:
             s["f0"] = round(self.t(s["at"]) * FPS)
+        assert self.shots[0]["f0"] == 0, "the first shot starts late: every picture would run ahead of the voice"
         self.end = round(self.t(self.d["film"]["end"]) * FPS)
         for a, b in zip(self.shots, self.shots[1:] + [dict(f0=self.end)]):
             a["f1"] = b["f0"]

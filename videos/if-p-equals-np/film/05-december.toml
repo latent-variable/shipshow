@@ -1,11 +1,11 @@
-# HARVEST, section 4, December; section 5, Custody; and the end credits. Same rules as cut.toml.   ./build.sh 04-december.toml [draft] [shot ids]
+# HARVEST, section 4, December; section 5, Custody; and the end credits. Same rules as cut.toml.   ./build.sh 05-december.toml [draft] [shot ids]
 # Each December fact has a world of its own: snow, steel, glass, tile, plaster, copper. Section 5 is daylight and few shots.
 
 [film]
 title = "HARVEST, section 4, December, section 5, Custody, and end credits"
-out = "04-december"
+out = "05-december"
 sounds = "december"
-end = "5-05:end +34.1"
+end = "5-05:end +38.9"
 voice = "voice"         # word times come from here; every time below hangs on a word
 line = 48
 size = [1920, 1080]
@@ -15,6 +15,7 @@ HARVEST_GEN = "../gen"
 HARVEST_NOIR = "../noir"
 HARVEST_FOOTAGE = "footage"
 HARVEST_MUSIC = "music"
+HARVEST_CUES = "../aud/music"
 
 [[voice]]
 id = "4-01"
@@ -26,7 +27,7 @@ gaps = [["warning", 5.5]]
 [[voice]]
 id = "4-03"
 at = "4-02:end +1.6"
-gaps = [["internet", 2.0]]
+gaps = [["internet", 1.2]]
 [[voice]]
 id = "4-04"
 at = "4-03:end +1.5"
@@ -36,10 +37,10 @@ at = "4-04:end +2.0"
 gaps = [["kind#2", 3.4]]
 [[voice]]
 id = "4-06"
-at = "4-05:end +2.0"
+at = "4-05:end +1.9"
 [[voice]]
 id = "5-01"
-at = "4-06:end +3.8"
+at = "4-06:end +3.0"
 [[voice]]
 id = "5-02"
 at = "5-01:end +1.4"
@@ -91,7 +92,7 @@ room = "court"
 rise = [0.5, 0.50, 0.60]
 land = ["4-03:models -0.1", 0.50, 0.50, 0.50, 0.80, 1.7]
 make = "azulejo"
-args = { crack = "4-03:internet +1.0", fall = "4-03:they +0.3", dur = 11, lamp = [110, 900] }
+args = { crack = "4-03:weaknesses -0.1", fall = "4-03:which -0.15", dur = 11, lamp = [110, 900] }
 
 [[shot]]
 id = "405-ceiling"
@@ -100,25 +101,14 @@ make = "detector"
 args = { dur = 2.4 }
 
 # heights are the prices, to scale
-[[shot]]
-id = "406-stairs"
-at = "4-04:start -0.5"
-subs = 0.955
-room = "gallery"
-lead = 0.4
-make = "stairs"
-cap = [["Back near $50,000 by December 25", "4-04:It -0.4", "4-04:Coins -0.35"]]
-args = { first = "4-04:statement +0.7", touch = "4-04:It -0.60", back = "4-04:It -0.1", dur = 5.6, lamp = [0.93, 0.10] }
 
-[[shot]]
+[[shot]]            # KEPT, new cues, no caption: coins under fifteen years of dust, and five of them move
 id = "407-wake"
-at = "4-04:Coins -0.35"
+at = "4-04:start -0.45"
 room = "shop"
 make = "wake"
-cap = [["Each disc is one block reward: 50 bitcoin,\nmined between December 2009 and June 2010.", 0.4, "4-04:end +0.6", 0.88, 50]]
-args = { go = ["4-04:had#2", "4-04:started", "4-04:to", "4-04:move", "4-04:too"], dur = 8, lamp = [1810, 100] }
+args = { go = ["4-04:had", "4-04:started", "4-04:to", "4-04:move", "4-04:too"], dur = 8, lamp = [1810, 100] }
 
-# one take, played by the voice. All shut; one; several; shut again; all of them, and in at the last
 [[shot]]
 id = "407b-shut"
 at = "4-05:start -0.8"
@@ -126,14 +116,12 @@ room = "court"
 lead = 0.6
 rise = [0.6, 0.50, 0.40]
 make = "takes"
-cap = [["Reported: a weakness in elliptic curve cryptography, the family bitcoin uses.\nOne source says it affects only a weaker form.\nNo break of bitcoin has been shown.", 0.2, 99, 0.86, 52]]
 args = { file = "$HARVEST_GEN/corridor-01.mp4", play = [[0, 0.875], [6, 0.875]], zoom = [[0, 0.5, 0.5, 1.0], [6, 0.5, 0.49, 0.93]] }
 
 [[shot]]
 id = "408-corridor"
 at = "4-05:A -0.35"
 make = "takes"
-cap = [["Reported: a weakness in elliptic curve cryptography, the family bitcoin uses.\nOne source says it affects only a weaker form.\nNo break of bitcoin has been shown.", -1, "4-05:computer -0.75", 0.86, 52]]
 args = { file = "$HARVEST_GEN/corridor-01.mp4", play = [[0, 0.875], [0.4, 0.92], [1.36, 2.12], ["4-05:computer -0.4", 2.42], ["4-05:computer +1.264", 4.5], ["4-05:There -0.1", 4.5], ["4-05:There +1.7", 0.9], ["4-05:fast -0.2", 0.9], ["4-05:fast +2.2", 6.4]], zoom = [[0, 0.62, 0.52, 0.62], ["4-05:kind#2 +0.5", 0.62, 0.52, 0.58], ["4-05:computer -0.2", 0.5, 0.5, 0.96], ["4-05:There -0.1", 0.5, 0.49, 0.90], ["4-05:fast#1", 0.5, 0.48, 0.90], ["4-05:end +0.2", 0.5, 0.48, 0.84], ["4-05:end +1.6", 0.495, 0.452, 0.045]], fade = [0, "4-05:end +0.9", "4-05:end +1.55"] }
 
 [[shot]]
@@ -193,7 +181,7 @@ id = "505b-scale"
 at = "5-02:that -0.3"
 room = "court"
 make = "scale"
-cap = [["No final ruling reported as of December 2026.", "5-02:denies -0.25", "5-02:His -0.4"]]
+cap = [["Prosecutors say he kept records of the wallets' secret phrases.\nNo final ruling reported as of December 2026.", "5-02:mining", "5-02:His -0.4", 0.90]]
 args = { left = ["accused", "5-02:mining"], right = ["denies", "5-02:denies"], dur = 8, lamp = [120, 960] }
 
 # what his lawyers say, with its own place: the same wire room, and only the mark where something lay
@@ -230,7 +218,6 @@ id = "507-answer"
 at = "5-03:end +8.6"
 room = "desk"
 make = "answer"
-cap = [["Prosecutors say the accused kept records of the wallets' seed phrases.\nHe says the coins were stolen. Nobody has shown who moved them.", 0.1, "5-04:end +1.3", 0.13, 54]]
 args = { dur = 8, lamp_at = [0.92, 0.2] }
 
 [[shot]]
@@ -272,33 +259,33 @@ make = "black"
 
 # ---- end credits, 20 s
 [[shot]]
-id = "601-voice"
+id = "601-title"
 at = "5-05:end +16.5"
-make = "credits"
-args = { card = "voice", dur = 5, lamp = [960, 1010] }
+make = "credits3"
+args = { card = "title", dur = 3.6, lamp = [960, 1010] }
 
 [[shot]]
 id = "602-papers"
-at = "5-05:end +20.9"
-make = "credits"
-args = { card = "papers", dur = 5, lamp = [960, 1040] }
+at = "5-05:end +20.1"
+make = "credits3"
+args = { card = "papers", dur = 6.0, lamp = [960, 1010] }
 
 [[shot]]
-id = "603-film"
-at = "5-05:end +25.3"
-make = "credits"
-args = { card = "film", dur = 5, lamp = [960, 1010] }
+id = "603-papers"
+at = "5-05:end +26.1"
+make = "credits3"
+args = { card = "papers2", dur = 6.0, lamp = [960, 1010] }
 
 [[shot]]
-id = "604-made"
-at = "5-05:end +29.7"
-make = "credits"
-args = { card = "made", dur = 5, out = 3.9, lamp = [960, 1010] }
+id = "604-archive"
+at = "5-05:end +32.1"
+make = "credits3"
+args = { card = "film", dur = 6.2, out = 5.6, lamp = [960, 1010] }
 
 [[music]]           # the news
 file = "$HARVEST_CUES/december-audio.flac"
 at = "4-02:start -0.5"
-until = "4-04:It +0.1"
+until = "4-04:start -0.3"
 in = 10.0
 up = 2.0
 down = 0.1
@@ -330,8 +317,8 @@ down = 1.5
 [[music]]           # the credits
 file = "$HARVEST_MUSIC/a.wav"
 at = "5-05:end +16.9"
-until = "5-05:end +33.6"
-in = 78.3                                              # so that it ends where the piece ends
+until = "5-05:end +38.3"
+in = 73.6                                              # so that it ends where the piece ends
 gain = -4
 up = 1.5
 down = 3.0

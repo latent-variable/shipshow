@@ -1,5 +1,5 @@
-"""A sudoku out of a newspaper: filled in, and checked row by row in a second; then rubbed out, and to be found again.
-Last, a low light shows that the answer was pressed into the paper all along. args: check, find, seen, dur, lamp"""
+"""A sudoku out of a newspaper, with exactly one answer: empty; filled in, and checked row by row in a second; then rubbed out, and to be found again.
+Last, a low light shows that the answer was pressed into the paper all along. args: fill (from, to), check, find, seen, dur, lamp"""
 import cv2
 import numpy as np
 from kit import typeset
@@ -7,12 +7,14 @@ from kit.look import blur, ease
 from kit.riso import Layer, red
 
 C, X0, Y0 = 104, 492, 72
+CLUES = "000003045250008760036200108005001400400050000618007000500809000360070809092000000"          # 32 of them, and a solver that counts every answer finds one
+ANSWER = "189763245254198763736245198925681437473952681618437952547829316361574829892316574"
 
 
 class Shot:
     def __init__(self, w, h, a):
         self.w, self.h, self.a = w, h, a; s = self.s = h / 1080; self.look = dict(exposure=1.05, vignette=.36, grain_=.022, bloom=.05, halation=.02); r = np.random.default_rng(81); n = typeset.noise
-        g = np.array([[(3 * (i % 3) + i // 3 + j) % 9 for j in range(9)] for i in range(9)]); p = lambda: np.concatenate([3 * b + r.permutation(3) for b in r.permutation(3)]); g = (r.permutation(9) + 1)[g[p()][:, p()]]; given = np.zeros(81, bool); given[r.permutation(81)[:27]] = True; given = given.reshape(9, 9); self.grid = g
+        g, given = (np.array([int(c) for c in x]).reshape(9, 9) for x in (ANSWER, CLUES)); given = given > 0; self.grid = g
         L = Layer(w, h)
         for i in range(10): k = 9 if i % 3 == 0 else 3; L.line([(X0 - 3, Y0 + C * i), (X0 + 9 * C + 3, Y0 + C * i)], k).line([(X0 + C * i, Y0 - 3), (X0 + C * i, Y0 + 9 * C + 3)], k)
         self.rows, every = [], Layer(w, h)
@@ -27,8 +29,8 @@ class Shot:
         self.rel = (np.clip((gx * .95 + gy * .35) * 5.5 * s, -1, 1) * F.f() * (h / 1080) ** 0)[..., None]; y, x = np.mgrid[0:h, 0:w].astype("f4") / s; self.x = x; self.warm = (.62 + .55 * np.exp(-((x - 760) / 900) ** 2 - ((y - 400) / 700) ** 2))[..., None]; self.rake = np.exp(-x / 1500)[..., None]
 
     def frame(self, t, dt, spp, n):
-        a, s, w, h = self.a, self.s, self.w, self.h; e = float(ease((t - a["seen"]) / .8)); lead = 0
+        a, s, w, h = self.a, self.s, self.w, self.h; e = float(ease((t - a["seen"]) / .8)); lead = 0; u = float(np.clip((t - a["fill"][0]) / (a["fill"][1] - a["fill"][0]), 0, 1)) * 1.01
         for i, (R, T) in enumerate(self.rows):
-            out = 1 - .95 * float(ease((t - a["find"] - .07 * i) / .5)); lead = lead + R * out * .80 + T * out * float(np.clip((t - a["check"] - .10 * i) / .10, 0, 1)) * .9
+            out = 1 - .95 * float(ease((t - a["find"] - .07 * i) / .5)); lead = lead + R * out * .80 * np.clip((X0 + 9 * C * (u * 9 - i) - self.x[..., None]) / 14, 0, 1) + T * out * float(np.clip((t - a["check"] - .10 * i) / .10, 0, 1)) * .9
         X = self.pap * (self.warm * (1 - .62 * e) + e * .95 * self.rake) * (1 + 1.5 * e * self.rel); X = X * (1 - .93 * self.L); X = X * (1 - np.clip(lead, 0, 1) * .86 * np.clip(self.g1, .5, 1)) + np.clip(lead, 0, 1) * np.array([.02, .022, .03], "f4")
         k = t / a["dur"]; M = cv2.getRotationMatrix2D((w / 2, h / 2), 5.5 - 1.5 * k, .98 + .05 * k); X = cv2.warpAffine(X.astype("f4"), M, (w, h), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT); red(X, *a["lamp"], s, .9, 5); return X

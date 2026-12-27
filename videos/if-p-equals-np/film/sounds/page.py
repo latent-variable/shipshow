@@ -1,4 +1,5 @@
-"""Section 2 by ear: a room at night, paper, a pen, one press, one fire. All of it arithmetic."""
+"""Section 2 by ear, third cut: a room at night, paper, a pen, one press, one fire, one clay tablet. All of it arithmetic.
+Left silent on purpose: 101 after the lamp has been dragged, 122b (a shadow makes no noise), and the test film."""
 import numpy as np
 from sound import R, T, Bus, add, bp, clunk, db, fade, hp, lp, modes, nz, rng, stage
 
@@ -74,9 +75,23 @@ def effects(cut, n):
     for i, (q, _) in enumerate(A["114"]["guess"]): near.put(pen(.45), S["114"][0] + q, -33, -.1); [near.put(tick(.55), S["114"][0] + q + .55 + j / 30 * 1., -31, .1) for j in range(10)]
     near.put(clunk(104, .9, 1.4), S["114"][0] + A["114"]["guess"][1][0] + 1.0, -20)
 
+    a, w = S["114b"][0], A["114b"]; near.put(paper(.5, 400, 2600), a, -34, -.2); near.put(paper(1.05), a + w["peel"], -25, .25); near.put(paper(.6, 300, 2400), a + w["shut"] + .05, -29, -.2)      # a sheet off; the cover coming over
+    near.put(add(clunk(92, 1., .25)[:int(.4 * R)] * np.exp(-T(.4) / .08), .6 * bp(nz(.08), 200, 1600) * np.exp(-T(.08) / .016)), a + w["shut"] + .70, -17)                                                 # and shut
+    a = S["114c"][0]; d = .32; t = T(d); y = np.sign(np.sin(2 * np.pi * np.cumsum(104 + 26 * t / d + 5 * np.sin(31 * t)) / R)) * .5 + .4 * nz(d); hall.put(fade(bp(y, 180, 1500), .02, .12), a, -28, -.5)     # one chair, and nobody in it
+    a = S["114d"][0]
+    for q, p in ((0, -.3), (.42, .35)): near.put(paper(.16, 700, 5200), a + max(0, q - .10), -31, p); near.put(add(lp(nz(.09), 1500) * np.exp(-T(.09) / .015), clunk(120, .4, .2)[:int(.09 * R)]), a + q, -24, p)      # a sheet laid down, and its twin
+    a, w = S["114e"][0], A["114e"]; d = w["over"] - w["turn"]     # a fingertip on fired clay, and a small give in it for every column that turns into a number
+    for q in np.sort(rng.uniform(0, max(.3, w["turn"]), 16)): near.put(tick(rng.uniform(1.2, 2.)), a + q, rng.uniform(-41, -36), rng.uniform(-.5, .5))
+    near.put(bp(nz(.30), 500, 3200) * np.exp(-T(.30) / .07), a, -29, -.4)
+    t = T(d); y = bp(nz(d), 450, 2600) * (.5 + .5 * np.sin(2 * np.pi * (3.2 * t + .5 * np.sin(2.1 * t))) ** 2) * np.sin(np.pi * t / d) ** .5; p = (t / d * 1.2 - .6 + 1) * np.pi / 4; near.put(np.stack([y * np.cos(p), y * np.sin(p)], 1), a + w["turn"], -33)
+    e = np.linspace(0, 1, 2000); X = (-1.95 + 3.9 * e * e * (3 - 2 * e)) * .98                                            # where the light is, as the picture has it
+    for g in range(3):
+        for c in range(5): x = ((g - 1) * 450 + (c - 2) * 84) / 1524.7 * 3.337; near.put(add(modes([640, 1130, 1810], [1, .6, .3], [.010, .006, .004], .05), .5 * bp(nz(.02), 500, 3500) * np.exp(-T(.02) / .004)), a + w["turn"] + d * float(np.interp(x, X, e)), -30, x * .4)
+
     a, b = S["115"]; d = b - a; t = T(d); u = t / d           # leaves, then wind, then nearly nothing
     for lo, hi, g, e in ((1800, 5200, -38, np.clip(1.6 - 4 * u, 0, 1)), (250, 1500, -32, np.exp(-((u - .5) / .16) ** 2)), (120, 420, -30, np.clip(4 * u - 2.4, 0, 1))): near.put(fade(bp(nz(d), lo, hi) * (.65 + .35 * np.sin(3.1 * t)) * e, .3, .5), a, g)
-    for q in (.8, 2.7, 4.6): near.put(pen(.9), a + q, -36, -.3); near.put(paper(.3), a + q + 1.1, -34, -.3)
+    for q in (.06 * d, .50 * d): near.put(pen(.9), a + q, -36, -.3); near.put(paper(.3), a + q + 1.1, -34, -.3)      # a page a season
+    a = S["115b"][0]; near.put(paper(.35), a + .05, -33, -.2); [near.put(pen(.6), a + q, -29, (-.3, .3)[i % 2]) for i, q in enumerate(A["115b"]["fill"])]      # one word at a time
     a, b = S["117"]; w = T(b - a); dry.put(fade(np.stack([bp(nz(b - a), 180, 700) * (.6 + .4 * np.sin(.9 * w + p)) for p in (0, 1.4)], 1), .3, .3), a, -36); near.put(pen(.6), a + 3.0, -42, .3)
     for q in A["118"]["turns"]: near.put(tick(.6), S["118"][0] + q, -31); near.put(clunk(170, .7, .5), S["118"][0] + q + .40, -26, rng.uniform(-.3, .3))
     near.put(paper(.5), S["119"][0] + .1, -29); near.put(paper(.7), S["119"][0] + A["119"]["light"][3][0] + .3, -33, .2)

@@ -1,0 +1,542 @@
+# HARVEST, section 3, Suppose. Same rules as cut.toml.   ./build.sh 03-doors.toml [draft] [shot ids]
+[film]
+title = "HARVEST, section 3, Suppose"
+out = "03-doors"
+sounds = "doors"
+end = "3-09d:end +1.6"
+voice = "voice"
+size = [1920, 1080]
+
+[places]
+HARVEST_GEN = "../gen"
+HARVEST_NOIR = "../noir"
+HARVEST_FOOTAGE = "footage"
+HARVEST_MUSIC = "music"
+HARVEST_CUES = "../aud/music"
+
+[[voice]]
+id = "3-01"
+at = 5.0
+[[voice]]
+id = "3-01b"
+at = "3-01:end +1.9"
+[[voice]]
+id = "3-01c"
+at = "3-01b:end +1.4"
+[[voice]]
+id = "3-01d"
+at = "3-01c:end +2.6"
+[[voice]]
+id = "3-01e"
+at = "3-01d:end +0.8"
+[[voice]]
+id = "3-02"
+at = "3-01e:end +2.0"
+[[voice]]
+id = "3-02b"
+at = "3-02:end +1.3"
+[[voice]]
+id = "3-03"
+at = "3-02b:end +2.4"
+[[voice]]
+id = "3-04"
+at = "3-03:end +1.5"
+[[voice]]
+id = "3-05"
+at = "3-04:end +11.5"
+[[voice]]
+id = "3-05b"
+at = "3-05:end +1.7"
+[[voice]]
+id = "3-06"
+at = "3-05b:end +1.8"
+[[voice]]
+id = "3-07"
+at = "3-06:end +1.1"
+[[voice]]
+id = "3-07b"
+at = "3-07:end +0.9"
+[[voice]]
+id = "3-07c"
+at = "3-07b:end +0.8"
+[[voice]]
+id = "3-07d"
+at = "3-07c:end +0.8"
+[[voice]]
+id = "3-08"
+at = "3-07d:end +0.9"
+[[voice]]
+id = "3-09"
+at = "3-08:end +1.2"
+[[voice]]
+id = "3-09b"
+at = "3-09:end +0.8"
+[[voice]]
+id = "3-09c"
+at = "3-09b:end +1.2"
+[[voice]]
+id = "3-09d"
+at = "3-09c:end +0.9"
+
+# HARVEST, third cut: the three doors, 3-01 to 3-09d. Artist: doors.
+# [[shot]] entries in film order, times on the words he says.
+# Entries named 301 to 321 are the present shots, kept, their cues moved to the new words. Everything else is new.
+
+[[shot]]            # PART THREE. three doors, all shut   SOUND: a big stone room, nobody in it
+id = "301-hall"
+at = 0
+room = "gallery"
+make = "doors"
+args = { title = true, dur = 5.6, open = [99, 99, 99], eye = [[[0.0, 1.5, 8.6], [0.0, 2.0, 0.0]], [[0.0, 1.5, 7.5], [0.0, 1.95, 0.0]]], lamp = [0.9, 0.12] }
+[[shot]]            # two locks, a mistake in each   SOUND: two shackles, one after the other
+id = "302-locks"
+at = "3-01:start -0.3"
+subs = 0.955
+room = "shop"
+fall = [0.6, 0.25, 0.55]
+rise = [0.6, 0.50, 0.60, 0.95, 0.10]
+make = "padlocks"
+args = { plain = true, at = ["3-01:locks", "3-01:mistake"], lamp = [1820, 110] }
+[[shot]]            # a third lock: no keyhole, no seam, nobody there. it closes, and the join is gone   SOUND: no room at all; one soft, exact click on "one", and nothing after it
+id = "302a-nobodys"
+room = "cloth"
+at = "3-01:Now -0.45"
+make = "nobodys"
+args = { shut = "3-01:one", dur = 3.6, lamp = [0.07, 0.13] }
+
+# ---- 3-01b, 3-01c: the letter
+[[shot]]            # we are behind the paper: the light comes through it, and a pen writes from the other side   SOUND: a steel nib, very close, from the wrong side of the sheet
+id = "302b-overleaf"
+room = "desk"
+at = "3-01b:start -0.5"
+make = "overleaf"
+args = { write = [0.3, "3-01b:He -0.1"], dur = 9.0, lamp = [0.92, 0.12] }
+[[shot]]            # the friend is ill: only the light of the window on the wall   SOUND: snow quiet, a far trolley
+id = "302c-ward"
+room = "school"
+at = "3-01b:He -0.2"
+make = "ward"
+args = { dur = 4.6, dim = 99, lamp = [0.10, 0.14] }
+[[shot]]            # his machine. the first answer takes its time; after "If it's fast" they come as quick as the cards go in   SOUND: card into slot, relays thinking, one heavy lamp switch; then card, switch, card, switch
+id = "302d-oracle"
+room = "shop"
+at = "3-01b:How -0.25"
+make = "oracle"
+args = { cards = [0.7, "3-01b:he#3", "3-01b:any -0.3", "3-01b:question#2 +0.1", "3-01b:machine#2 +0.4", "3-01b:do +0.5", "3-01b:thinking +0.2"], says = [["3-01b:proof +0.1", 1], ["3-01b:then#2 -0.2", 0], ["3-01b:yes", 1], ["3-01b:no", 0], ["3-01b:machine#2 +0.8", 1], ["3-01b:do +0.9", 0], ["3-01b:He#4 -0.15", 1]], dur = 14, lamp = [0.93, 0.08] }
+[[shot]]            # the modern computer he helped design, in the dots of its first tubes. they go out   SOUND: a high electrical whine that loses its voices one by one
+id = "302e-phosphor"
+room = "servers"
+at = "3-01c:start -0.6"
+make = "phosphor"
+args = { out = "3-01c:dies -0.2", last = "3-01c:winter +0.4", dur = 8.6, lamp = [0.90, 0.86] }
+[[shot]]            # no reply   SOUND: a house with the clock stopped. the flap does not move
+id = "302f-mailhall"
+room = "bedroom"
+at = "3-01c:No -0.25"
+make = "mailhall"
+args = { dur = 4.0, lamp = [0.12, 0.30] }
+
+# ---- the first door
+[[shot]]            # three doors, still shut   SOUND: the stone room again
+id = "302g-doors"
+at = "3-01d:start -0.5"
+room = "gallery"
+make = "doors"
+args = { title = true, dur = 5.0, open = [99, 99, 99], eye = [[[1.2, 0.7, 7.0], [0.0, 1.75, 0.0]], [[0.3, 0.8, 6.0], [-0.4, 1.65, 0.0]]], lamp = [0.9, 0.12] }
+[[shot]]            # the first door   SOUND: as now: the door, and white light with a hum in it
+id = "303-white"
+at = "3-01e:somebody -0.15"
+room = "gallery"
+make = "doors"
+args = { title = true, dur = 5.0, open = ["3-01e:fast +0.1", 99, 99], eye = [[[1.7, 0.5, 5.4], [-1.5, 1.45, 0.0]], [[-0.7, 0.75, 3.9], [-2.2, 1.25, 0.0]]], roll = 0.05, lamp = [0.93, 0.8] }
+[[shot]]            # all 256, and still
+id = "304-flips"
+at = "3-02:start -0.4"
+room = "shop"
+make = "flipdots"
+args = { out = "3-02:out", dur = 5.6, lamp = [120, 970] }
+[[shot]]
+id = "305-night"
+at = "3-02:Your -0.3"
+room = "bedroom"
+make = "night"
+args = { file = "$HARVEST_GEN/phone-01.mp4", in = 0.9, speed = 0.9 }
+[[shot]]            # the maker is invented
+id = "306-update"
+at = "3-02:update +0.25"
+subs = [0.56, 0.895]
+rise = [0.4, 0.50, 0.50]
+make = "handset"
+args = { mode = "update", bar = [-1.2, 1.2], check = 0.9, done = "3-02:perfect", dur = 5.5, lamp = [1810, 960] }
+
+# ---- 3-02b: one ordinary day, hard cuts
+[[shot]]            # EIGHT. a shadow holds out a key, and a frosted car that is not his answers   SOUND: frost, one bird; two chirps of a car on "answers"
+id = "306b-wrongcar"
+room = "street"
+samples = 64
+at = "3-02b:start -0.2"
+make = "wrongcar"
+args = { go = "3-02b:answers", dur = 3.8, lamp = [0.08, 0.12] }
+[[shot]]            # NINE. flat print, four inks   SOUND: cafe, a milk steamer; the till's happy two-note on "payment"
+id = "306c-terminal"
+room = "office"
+at = "3-02b:Nine -0.1"
+make = "terminal"
+args = { tap = "3-02b:buys +0.4", ok = "3-02b:code +0.1", dur = 5.0, lamp = [946, 606] }
+[[shot]]            # NOON. the new lock: a lattice on its face. it goes dark, and opens   SOUND: hard sun, cicadas; a soft electronic falling note, then a very good spring on "Those too"
+id = "306d-newlock"
+room = "desert"
+at = "3-02b:Noon -0.1"
+make = "newlock"
+args = { go = "3-02b:Those", dur = 5.5, lamp = [0.42, 0.34, 0.19] }
+[[shot]]            # NIGHT. the coins leave as the windows go out   SOUND: a city thinning to nothing, a stream of small coins going away from us
+id = "306e-coinsout"
+room = "street"
+at = "3-02b:By -0.12"
+make = "coinsout"
+args = { go = 0.3, over = "3-02b:taken +0.2", dur = 6.0, lamp = [0.80, 0.10] }
+
+[[shot]]            # from outside
+id = "307-archive"
+at = "3-03:start -0.7"
+room = "desert"
+make = "glide"
+args = { file = "$HARVEST_NOIR/move-1.mp4", in = 1.2, speed = 0.8 }
+[[shot]]            # the published words
+id = "308-clause"
+at = "3-03:may -0.45"
+room = "office"
+rise = [0.6, 0.60, 0.62]
+make = "clause"
+subs = "top"
+args = { mark = ["3-03:long -0.1", "3-03:break +0.4"], dur = 4.0, lamp = [1830, 985] }
+[[shot]]            # the harvest, put up
+id = "309-jars"
+at = "3-04:start -0.6"
+subs = 0.565
+room = "shop"
+fall = [0.7, 0.60, 0.44]
+make = "jars"
+args = { dur = 4.2, lamp = [280, 650] }
+[[shot]]
+id = "309b-red"
+at = "3-04:Harvest -0.25"
+room = "servers"
+lead = 0.6
+make = "glide"
+args = { file = "$HARVEST_NOIR/move-5-racks.mp4", in = 1.4, speed = 0.27, hold = 2.62 }
+[[shot]]            # it turns white; then all of them. nobody speaks
+id = "309c-white"
+at = "3-04:end +0.75"
+fall = [0.35, 0.50, 0.60]
+make = "glide"
+args = { file = "$HARVEST_NOIR/move-5-racks.mp4", in = 2.62, speed = 1 }
+[[shot]]            # what was in them
+id = "310-blinds"
+at = "3-04:end +6.5"
+room = "street"
+make = "blinds"
+args = { go = 0.0, dur = 5.3, lamp = [964, 56] }
+
+# ---- 3-05: the one warm place
+[[shot]]            # honest work: a part nobody would have drawn   SOUND: a workshop with the doors open, warm
+id = "311b-part"
+room = "shop"
+at = "3-05:start -0.5"
+make = "gyroid"
+args = { dur = 3.8, lamp = [0.9, 0.88] }
+[[shot]]            # a string across a town of pegs, tangled; then the shortest loop. it is the shortest: worked out exactly, not drawn to look it   SOUND: a street morning; a string plucked tight, once per move, rising, and one clean note on "truck"
+id = "311c-routes"
+room = "street"
+at = "3-05:If -0.2"
+make = "routes"
+args = { go = "3-05:find -0.1", over = "3-05:truck", dur = 6.6, lamp = [1812, 960] }
+[[shot]]            # a chip's wiring combs itself out   SOUND: a harp of tiny wires, combed, landing in tune
+id = "311d-chipwire"
+room = "desk"
+at = "3-05:The#2 -0.12"
+make = "chipwire"
+args = { go = 0.25, over = "3-05:chip -0.05", dur = 2.1, lamp = [0.10, 0.12] }
+[[shot]]            # an argument that arrives
+id = "311-proof"
+at = "3-05:The#3 -0.2"
+room = "gallery"
+make = "proof"
+args = { grow = 1.2, find = "3-05:mathematicians +0.3", dur = 5.6, lamp = [110, 110] }
+[[shot]]            # examples; two rules that nearly do; the one that does. the line runs on, and marks a place; the ball itself comes down it, and lands there on "learning"   SOUND: soft ticks, one per dot; a line drawn; then a real ball on boards: knock, knock, knock, and the fourth on "learning"
+id = "311e-strobe"
+room = "school"
+at = "3-05:Give -0.2"
+make = "strobe"
+args = { dots = [0.1, "3-05:examples +0.3"], tries = ["3-05:could#2 -0.2", "3-05:find#3"], find = "3-05:shortest", on = "3-05:explains", land = "3-05:learning", dur = 9.6, lamp = [1810, 110] }
+
+# ---- 3-05b
+[[shot]]            # the pen is laid down, and the letter goes on in the same hand   SOUND: a nib writing; the pen set down on wood; the nib goes on writing
+id = "311f-penless"
+room = "desk"
+at = "3-05b:start -0.4"
+make = "penless"
+args = { write = 0.1, stop = "3-05b:write", end = "3-05b:you +0.9", dur = 5.4, lamp = [0.92, 0.12] }
+[[shot]]            # one lit chair, empty. the wall says somebody is on it   SOUND: a lamp's hum; a chair takes a weight, creaks, and nobody breathes
+id = "311g-oneseat"
+room = "archive"
+at = "3-05b:One -0.2"
+make = "oneseat"
+args = { come = "3-05b:no -0.1", dur = 6.8, lamp = [0.90, 0.12] }
+[[shot]]
+id = "312-boxes"
+at = "3-05b:still -0.75"
+room = "vault"
+make = "boxes"
+args = { dur = 3.2, go = "3-05b:open -0.4", lamp = [0.08, 0.85] }
+
+[[shot]]            # it survives
+id = "313-pad"
+at = "3-06:start -0.5"
+room = "desk"
+make = "desk"
+args = { mode = "pad", cold = true, dur = 5.8, tear = "3-06:need", eye = [[[-1.5, 1.15, 1.7], [0.0, 0.16, 0.0]], [[-1.2, 1.25, 1.75], [0.0, 0.2, 0.0]]], roll = -0.08, wood = [0.30, 0.33, 0.35], lamp = [0.5, 0.07] }
+[[shot]]            # one page a message, by hand
+id = "314-courier"
+at = "3-06:Embassies -0.35"
+subs = 0.955
+room = "street"
+fall = [0.4, 0.50, 0.60, 0.94, 0.09]
+make = "courier"
+args = { lamp = [1800, 90] }
+
+# ---- the second door
+[[shot]]
+id = "315-amber"
+at = "3-07:start -0.9"
+room = "gallery"
+lead = 0.4
+leave = [0.8, 0.50, 0.50, 0.52, 0.42, 3.6]
+make = "doors"
+args = { title = true, dur = 5.6, open = [99, "3-07:P +0.1", 99], eye = [[[0.5, 3.75, 5.0], [0.0, 0.95, 0.0]], [[0.2, 3.3, 3.9], [0.0, 1.05, 0.0]]], roll = -0.04, lamp = [0.1, 0.86] }
+[[shot]]            # the last wheel moves one tooth
+id = "316-train"
+at = "3-07:Quick -0.4"
+room = "vault"
+land = [0.7, 0.50, 0.50, 0.60, 0.30, 1.35]
+make = "brass"
+args = { mode = "train", dur = 4.6, click = "3-07:grows +0.45", lamp = [90, 980] }
+[[shot]]            # a cost that grows like the square, times ten to the hundred
+id = "317-work"
+at = "3-07:It -0.4"
+subs = 0.955
+make = "brass"
+args = { mode = "work", dur = 6.4, n = [[0, 1], ["3-07:grow", 2], ["3-07:and#2", 3], ["3-07:still", 4]], age = "3-07:age -0.1", lamp = [1840, 80] }
+[[shot]]            # a sum on paper; back, and it is a town; back, and it is a country, a planet, a galaxy, and it still runs out of the picture   SOUND: chalk or pencil digits at first; each step back a deeper room; at the end only wind and a faint scratch of writing
+id = "317b-longsum"
+room = "void"
+at = "3-07b:start -0.5"
+make = "longsum"
+args = { go = "3-07b:Their -0.8", dur = 15.0, lamp = [0.92, 0.10] }
+
+# ---- 3-07c: the program that runs every program
+[[shot]]            # one little machine gets one tick. then the next. then we go back, and there is no end of them   SOUND: one ratchet click, a paper flag dropping; a second; then thousands, a surf of clicks running away down a hall
+id = "317c-programs"
+room = "vault"
+samples = 64
+at = "3-07c:start -0.6"
+make = "programs"
+args = { eye = [[0, [5.62, 1.22, 0.42], [7, 1.13, 0.45]], ["3-07c:tonight", [5.55, 1.24, 0.55], [7, 1.12, 0.45]], ["3-07c:every +0.3", [2.6, 2.0, 3.5], [6.9, 1.4, -3]], ["3-07c:little", [-0.9, 3.4, 8.5], [1.2, 1.5, -20]], ["3-07c:If", [-1.1, 3.7, 8.0], [1.0, 1.6, -24]]], speed = [[0, 1.2], ["3-07c:runs", 2.0], ["3-07c:ever", 14], [12, 16]], phase = -1.0, blank = true, who = true }
+[[shot]]            # we travel down the hall, looking, and they all say NO. far off, one does not; we go to it, fast, and stay   SOUND: the surf of clicks; on "finds" one small bell, a long way off, and the clicks fall back to let us hear it
+id = "317d-yes"
+room = "vault"
+samples = 64
+at = "3-07c:If -0.15"
+make = "programs"
+args = { settle = 5, eye = [[0, [-2.4, 3.2, -13.0], [-5.0, 2.6, -24]], ["3-07c:exists", [-0.4, 3.7, -19], [4.8, 4.6, -30]], ["3-07c:somewhere +0.2", [0.7, 4.7, -26], [-2.6, 5.4, -44]], ["3-07c:NP", [-0.5, 4.6, -31.5], [1.2, 3.8, -52]], ["3-07c:finds -0.5", [-0.7, 4.3, -36.4], [4.0, 3.9, -56]], ["3-07c:finds +0.25", [-0.6, 4.3, -37.4], [5.0, 3.9, -57]], ["3-07c:finds +1.1", [5.64, 4.08, -56.38], [7.0, 4.04, -56.60]], ["3-07c:If#3", [5.70, 4.07, -56.44], [7.0, 4.04, -56.61]]], speed = [[0, 16]], yes = "3-07c:finds", lantern = [0.4, 2.8, -57.6] }
+[[shot]]            # and if there isn't one: NO, and NO, and NO   SOUND: only the clicks, dry, even, very close
+id = "317e-no"
+room = "shop"
+samples = 64
+at = "3-07c:If#3 -0.12"
+make = "programs"
+args = { eye = [[0, [0.5, 4.0, -30], [6.9, 4.2, -34]], [4.1, [-2.5, 6.0, -30], [6.9, 5.2, -36]]], speed = [[0, 9], [3, 14]], moving = true, lantern = [5.6, 3.1, -37.0] }
+[[shot]]            # the bridge where somebody stood. only the lamp is there   SOUND: the clicks go on, but the room has no breath in it now
+id = "317f-gone"
+room = "vault"
+samples = 64
+at = "3-07c:Either -0.12"
+make = "programs"
+args = { eye = [[0, [-0.7, 1.9, -6.2], [0.1, 1.0, -11.5]], [5.4, [-0.9, 3.2, 1.5], [0.3, 1.7, -16]]], speed = [[0, 14]] }
+[[shot]]            # several volumes, and room for one more. a light is on, a long way in, behind the gap   SOUND: a library: a clock two rooms off; as we go in, the clock is left behind
+id = "317g-shelf"
+room = "archive"
+at = "3-07d:start -0.6"
+make = "shelf"
+args = { near = "3-07d:He#2", dur = 14.4, lamp = [0.92, 0.10] }
+
+[[shot]]
+id = "318-prize"
+room = "vault"
+at = "3-08:start -0.5"
+subs = 0.955
+make = "brass"
+args = { mode = "prize", dur = 3.4, lamp = [1700, 930] }
+[[shot]]
+id = "319-usual"
+at = "3-08:Your -0.35"
+subs = 0.955
+room = "street"
+make = "usual"
+args = { dur = 3.2, lamp = [110, 960] }
+[[shot]]            # the same sign. nobody touches it, it turns over: CLOSED   SOUND: the street drops out; a little chain, a wooden tap on glass, then stillness
+id = "319b-signturn"
+at = "3-08:Until -0.1"
+subs = 0.955
+make = "signturn"
+args = { turn = "3-08:finds -0.1", dur = 4.0, lamp = [110, 960] }
+
+# ---- the third door
+[[shot]]
+id = "320-grey"
+at = "3-09:start -1.0"
+room = "gallery"
+lead = 0.4
+leave = [0.9, 0.50, 0.50, 0.51, 0.42, 4.2]
+make = "doors"
+args = { title = true, dur = 6.0, open = [99, 99, "3-09:they're +0.1"], eye = [[[4.1, 1.6, 4.9], [2.0, 1.35, 0.0]], [[3.0, 1.5, 3.4], [2.3, 1.2, 0.0]]], lamp = [0.94, 0.42] }
+[[shot]]            # exactly 124 lanterns on black water. 109 drift one way, 15 the other. then nobody can prove it, and every one goes out   SOUND: night water, wicks; on "Nobody" one breath and they are out, water only
+id = "320b-votes"
+room = "desert"
+at = "3-09:A -0.4"
+make = "votes"
+args = { on = 0.2, split = "3-09:A#2 -0.2", out = "3-09:Nobody", dur = 10.6, lamp = [0.95, 0.69] }
+
+# ---- 3-09b: one week, hard cuts
+[[shot]]            # exactly a hundred pages   SOUND: one sheet, two, then a flock of them slapping down, square on "pages"
+id = "320c-hundred"
+room = "press"
+at = "3-09b:start -0.2"
+make = "hundred"
+args = { from = 0.25, to = "3-09b:done", dur = 4.8, lamp = [1810, 100] }
+[[shot]]            # twenty bundles of ten thousand   SOUND: a card room; heavy paper sliding on felt, stops dead
+id = "320d-stake"
+room = "cloth"
+at = "3-09b:Another -0.12"
+make = "stake"
+args = { push = [0.15, "3-09b:thousand"], dur = 3.7, lamp = [0.10, 0.14] }
+[[shot]]            # the red pencils arrive   SOUND: one pencil, then thirty, scratching; all stop together on "week"
+id = "320e-redpencil"
+room = "school"
+at = "3-09b:The -0.12"
+make = "redpencil"
+args = { from = 0.1, to = "3-09b:week", dur = 5.0, lamp = [110, 110] }
+
+# ---- 3-09c, 3-09d
+[[shot]]            # a page headed PROOF that this lock can never be opened. back: the page is locked inside that very lock. back: so are all the others   SOUND: a sheet of paper; a heavy lock turning somewhere in front of us; down the row, nine more
+id = "320f-selfproof"
+room = "vault"
+at = "3-09c:start -0.6"
+make = "selfproof"
+args = { eye = [[0, [-0.20, 0.13, 0.43], [-0.02, 0.02, -0.18], 72], ["3-09c:hard +0.5", [-0.22, 0.13, 0.50], [-0.02, 0.01, -0.18], 70], ["3-09c:exist +0.2", [-0.60, 0.24, 1.75], [0.0, 0.0, 0.1], 42], ["3-09c:family +0.8", [-2.2, 1.10, 5.2], [0.55, -0.15, 0.0], 38], ["3-09c:Any", [-1.9, 1.05, 4.9], [0.55, -0.15, 0.0], 38]], family = "3-09c:whole", lamp = [0.93, 0.90] }
+[[shot]]            # the page has left its safe. it turns into a key, and the key opens the lock it was about   SOUND: stiff paper folding; four pins; two bolts drawn back
+id = "320g-paperkey"
+room = "vault"
+at = "3-09c:Any -0.15"
+make = "selfproof"
+args = { eye = [[0, [0.50, 0.24, 2.45], [0.0, 0.0, 0.5], 40], ["3-09c:pick", [0.95, 0.42, 1.95], [0.0, -0.02, 0.62], 38], [6, [0.88, 0.38, 1.80], [0.0, -0.02, 0.60], 38]], family = -9, pick = ["3-09c:double +0.1", "3-09c:pick", "3-09c:them +0.05"], lamp = [0.08, 0.88] }
+[[shot]]            # the page is back inside, and the bolts go home over it   SOUND: the bolt
+id = "320h-boltshome"
+room = "vault"
+at = "3-09c:The -0.12"
+make = "selfproof"
+args = { eye = [[0, [-1.5, 0.75, 3.6], [0.35, -0.08, 0.1], 38], ["3-09c:proving", [0, 0.05, 1.75], [0, 0.0, 0.3], 38], [6, [0, 0.02, 1.55], [0, 0.0, 0.3], 38]], family = -9, shut = "3-09c:proving", lamp = [0.93, 0.90] }
+[[shot]]            # some are hard. nobody says which
+id = "321-locks"
+at = "3-09d:start -0.5"
+room = "desk"
+make = "charcoal"
+subs = "top"
+args = { mode = "locks", dur = 13.0, hard = "3-09d:problems", yours = "3-09d:your", lamp = [500, 1000] }
+[[shot]]            # drilled, burned, scratched, hit; shut   SOUND: a cold corridor; as the light rakes over, the ghost of each old tool, very faint: a drill, a hammer, a file. then the door, saying nothing
+id = "321b-scarred"
+room = "press"
+at = "3-09d:We -0.3"
+make = "scarred"
+args = { rake = [0.2, "3-09d:failed"], dur = 6.4, lamp = [0.90, 0.10] }
+
+[[music]]
+file = "$HARVEST_CUES/letter.wav"
+at = "3-01b:start -0.6"
+until = "3-01c:end +1.6"
+in = 0.0
+up = 1.5
+down = 1.5
+
+[[music]]
+file = "$HARVEST_CUES/suppose-audio.flac"
+at = "3-01d:start -0.2"
+until = "3-02:end +0.9"
+in = 38.0
+up = 2.0
+down = 0.05
+
+[[music]]
+file = "$HARVEST_CUES/day.wav"
+at = "3-02b:start -0.15"
+until = "3-02b:end +0.5"
+in = 0.0
+up = 0.05
+down = 0.05
+
+[[music]]
+file = "$HARVEST_CUES/suppose-audio.flac"
+at = "3-03:start -0.3"
+until = "3-04:end +0.6"
+in = 62.0
+up = 2.0
+down = 0.05
+
+[[music]]
+file = "$HARVEST_CUES/honest.wav"
+at = "3-05:start -0.4"
+until = "3-05:That -0.4"
+in = 0.0
+up = 0.6
+down = 1.2
+
+[[music]]
+file = "$HARVEST_CUES/void-audio.flac"
+at = "3-05:That -0.6"
+until = "3-05b:still -0.5"
+in = 68.5
+up = 1.5
+down = 0.4
+
+[[music]]
+file = "$HARVEST_CUES/brass-audio.flac"
+at = "3-06:start +1.5"
+until = "3-07b:end +0.8"
+in = 15.5
+up = 1.5
+down = 1.2
+
+[[music]]
+file = "$HARVEST_CUES/engine.wav"
+at = "3-07c:start +0.6"
+until = "3-07d:end +1.0"
+in = 0.0
+up = 3.0
+down = 2.0
+
+[[music]]
+file = "$HARVEST_CUES/rush.wav"
+at = "3-09b:start -0.15"
+until = "3-09b:end +0.05"
+in = 0.0
+up = 0.05
+down = 0.03
+
+[[music]]
+file = "$HARVEST_CUES/names-audio.flac"
+at = "3-09c:start +0.5"
+until = "3-09d:end +0.6"
+in = 20.0
+up = 2.5
+down = 1.5
+
