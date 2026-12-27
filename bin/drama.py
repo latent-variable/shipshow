@@ -66,6 +66,11 @@ GAP_BELOW_VOICE = 18.0
 # clone's hiss swings from -33 to -37 dBFS, inside 18 dB of a voice near -17: a take opened on 2 s of it and kept it all (the
 # DHH line, 2026-10-27). Checked against Whisper's first word on all 62 takes: the start found is never 0.15 s late.
 EDGE_BELOW_VOICE, EDGE_RUN, EDGE_BACK = 15.0, 5, 25
+# A word's end is softer than its start, and a stop consonant is silent before it is let go, so the end found above cut
+# "quickly", "a second" and 43 more of one film's 162 phrases while they still sounded, by up to 0.22 s, and hear-back passed
+# every one (HARVEST, 2026-12-26). So the end walks on, over a hush of up to END_HUSH windows, for as long as anything is
+# louder than END_BELOW_VOICE dB under the voice and than the take's own background, and never further than END_MAX windows.
+END_BELOW_VOICE, END_HUSH, END_MAX = 38.0, 12, 60
 # Takes compared with the text, when faster-whisper is installed. Drama 3 drops words often enough that this is the check
 # that makes it usable (measured 2026-10-27 on the owner's clone, one line three seeds each: a short last sentence was
 # dropped on 1 of 3 seeds with no direction at all, a direction in the middle of a line dropped the rest of it on 5 of 6,
@@ -140,7 +145,21 @@ def voiced(audio, sr):
     for _ in range(EDGE_BACK):
         if first > 0 and lv[first - 1] > q - 6: first -= 1
         if last < len(lv) - 1 and lv[last + 1] > q - 6: last += 1
-    return first, last
+    return first, ending(lv, last, q)
+
+
+def ending(lv, last, q):
+    """The last window of the final word's soft end (END_BELOW_VOICE), from the last loud one."""
+    floor = float(np.percentile(lv, 10))   # over q the take is voice throughout, and has no background to read
+    background = floor + voicecheck.QUIET_OVER_FLOOR if floor < q else -np.inf
+    soft = min(q, max(background, float(np.percentile(lv, 90)) - END_BELOW_VOICE))
+    stop = min(len(lv) - 1, last + END_MAX)
+    i = last
+    while i < stop and i - last < END_HUSH:
+        i += 1
+        if lv[i] > soft:
+            last = i
+    return last
 
 
 def longest_gap(audio, sr, span):

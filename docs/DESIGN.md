@@ -1717,6 +1717,14 @@ worker's `voice turn:` lines as they come. **Rejected.** Sharing the Blender loc
 Holding the turn while a first model download runs. **Costs.** A forgotten job blocks others for up to 30 minutes, by name.
 OmniVoice (about 1.5 GB) has no memory check of its own. Kokoro is small and takes no turn. **Tested.** `test/voiceturn.test.mjs`.
 
+### D123. A take keeps the soft end of its last word (2026-12-26)
+The Drama 3 trim looked for the last 50 ms run within 15 dB of the voice and kept 0.12 s after it. A final syllable is often softer
+than that, and follows a stop consonant's silence, so "quickly" and "a second" were cut while they still sounded: 138 of one
+film's 378 takes lost more than 20 ms, up to 0.23 s. Hear-back passed them all, since a transcriber guesses the rest of a word,
+and the owner heard it in the finished film. The end now walks on while anything is louder than 38 dB under the voice and than
+the take's own background: 3 of the same 378 lose anything, 0.11 s at most, and the longest quiet left out is 0.15 s. Hiss after a voice is still
+cut (test). Takes already made keep their old edges; `endings.py` in the HARVEST film shows how to restore one from its saved codes.
+
 ## Behaviour
 
 What an agent or person observes. Each line is checkable against the cited file.

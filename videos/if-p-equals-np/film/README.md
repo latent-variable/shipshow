@@ -18,6 +18,7 @@ in `docs/agent/crosscut-format.md`, and why this one is the way it is in `../dec
 | `flicker.py` | Finds single wrong frames that sampled stills miss: `python3 flicker.py 02-page.toml out/02-page.mp4` |
 | `preview.py`, `peek.py`, `peek1.py`, `sheet.py`, `strip.py`, `gaps.py` | Look at stills, contact sheets and silences before a build |
 | `direct.txt`, `direct.py` | The performance, phrase by phrase: an intention, the words, the silence after. `direct.py jobs` writes the list for ShipShow's `bin/drama.py`; `direct.py join` lays the takes together |
+| `endings.py` | Puts back the word endings the voice step trimmed off this film's takes, with no word or picture moved |
 | `join.sh` | Joins finished sections: `sh join.sh harvest cold-open 01-number 02-page 03-suppose 04-december` |
 | `scenes3d/` | The Blender scenes (corridor, hall, car, racks, snow) and the passes that ink or paint them. The shell files are the batches as they were run |
 

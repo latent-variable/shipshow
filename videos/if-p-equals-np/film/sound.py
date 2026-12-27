@@ -219,7 +219,7 @@ def blend(v, m, e, rest=-20., under=-30., fx_under=-9.):
 
 
 def words(cut):
-    return [(v["at"] + w["at"], max(v["at"] + w["end"], v["at"] + w["at"] + .14), w["w"], k) for k, v in cut.voice.items() for w in v["words"]]
+    return [(v["at"] + w["at"], max(v["at"] + w["end"] + w.get("ring", 0), v["at"] + w["at"] + .14), w["w"], k) for k, v in cut.voice.items() for w in v["words"]]
 
 
 def clearance(cut, v, bed):
