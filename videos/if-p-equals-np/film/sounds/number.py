@@ -26,7 +26,7 @@ def effects(cut, n):
     S = {s["id"].split("-")[0]: (s["f0"] / 30, s["f1"] / 30) for s in cut.shots}
     A = {s["id"].split("-")[0]: s.get("args", {}) for s in cut.shots}
     dry, near, hall = Bus(n), Bus(n), Bus(n)
-    des = S["129"][0]
+    des = S["130"][0]
     air = np.stack([lp(hp(nz(des), 60), 420) for _ in range(2)], 1)
     dry.x[:len(air)] += fade(air / air.std() * db(-54), .6, 1.)
 
@@ -128,7 +128,6 @@ def effects(cut, n):
     def spade(at, g, p):
         near.put(bp(nz(.30), 700, 5200) * np.exp(-((T(.30) - .10) / .07) ** 2), at, g, p); near.put(bp(nz(.35), 400, 3000) * np.exp(-T(.35) / .10), at + .75, g - 5, p)
     a = S["131"][0]
-    near.put(clunk(70, .7, .8), S["129"][0] + .02, -24)
     for q in (.3, .85): near.put(lp(add(nz(.12) * np.exp(-T(.12) / .02), np.sin(2 * np.pi * 95 * T(.12)) * np.exp(-T(.12) / .03)), 900), a + q, -29, .1)
     a, b = S["132"]; t = T(1.9); dry.put(fade(bp(nz(1.9), 300, 1500) + .8 * lp(nz(1.9), 160), .4, .5), a, -31, -.3)       # tyres turning on gravel
     a = S["134"][0]; spade(a + .9, -30, .3); spade(a + 2.5, -33, .3)

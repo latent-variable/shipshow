@@ -23,7 +23,8 @@ film on the ILOVEYOU worm). We take craft from there: never footage, bumps, joke
 2. **Story A, part one**, which teaches the easy half of the idea and leaves on a discovery, never a summary.
 3. **Story B, part one**, which teaches the hard half and leaves on a person.
 4. **Intermission.** 8 to 15 seconds, no words, in a style used nowhere else. A complete small idea, strange or darkly funny.
-5. **Suppose.** The idea's branches taken seriously, each in its own style. Marked as imagined, so it can go all the way.
+   No card and no label: the viewer sits with the confusion.
+5. **Suppose.** The idea's branches taken seriously, each in its own style. The voice says "suppose", and that is the only mark it gets.
 6. **Now.** What is true today, who said it, and what is hype. The driest and funniest part.
 7. **The stories meet.** A fact, not a moral. End on something of the viewer's.
 
@@ -43,7 +44,8 @@ film on the ILOVEYOU worm). We take craft from there: never footage, bumps, joke
   and nothing else.
 - **No captions in the picture.** Subtitles are a separate file the viewer can switch on.
 - **Mix the sources:** archive film, our 3D, generated clips, type, screens. No two neighbours from the same source.
-- **Fact and invention never look alike** when a viewer could mistake one for the other.
+- **Never label a scene "invented", and never announce an intermission.** Keep fact and invention apart by their look and by the words around them,
+  and say what was made up in the description, with the platform's altered-content answer.
 
 ## Checking a cut
 
