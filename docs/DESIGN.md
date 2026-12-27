@@ -1767,6 +1767,9 @@ What an agent or person observes. Each line is checkable against the cited file.
   the source; exit 1 on a mismatch, an empty excerpt or an
   ambiguous or wrong range; exit 2 on bad usage or input. It lists each gap with a preview and flags
   guards, branches, decorators and early exits.
+- `videos/if-p-equals-np/film/build.py` creates `out/` and `cache/` before opening its section lock;
+  `videos/if-p-equals-np/film/join.sh` creates `cache/` before FFmpeg writes the joined intermediate.
+  Both directories are ignored generated output.
 - `sandbox-run.sh <dir> <cmd>` runs with no network, writes confined to `<dir>` (paths are profile parameters, not
   text), the clipboard and preference daemons denied, and credential folders under the real home unreadable; it refuses (exit 3) where it cannot sandbox
   and exits 2 for `$HOME`, `/`, a directory holding `.git`, or bad usage.
