@@ -1,5 +1,5 @@
 {
- "notes": "No H3 model used. LTX-2.5 not used: its licence (2026-08-11) adds disclosure, metadata and watermark duties that 2.3's does not.",
+ "notes": "No H3 model used. LTX-2.5 not used: its licence (2026-08-11) adds disclosure, metadata and watermark duties that 2.3's does not. The robbery records: stills from MOSS-Image SFT and clips from LTX-2.3, redrawn in ink before they are shown.",
  "clips": [
   {
    "file": "city-01.mp4",
@@ -516,6 +516,337 @@
     "model": "none: animated from the still by our own script",
     "license": "our own code"
    }
+  },
+  {
+   "file": "clip/watch-video.mp4",
+   "group": "robbery, clip",
+   "seconds": 8.04,
+   "size": "1920x1080",
+   "still": {
+    "file": "src/takes/watch-12-image.png",
+    "model": "MOSS-Image SFT",
+    "workflow": "moss-t2i",
+    "seed": 12,
+    "prompt": "A frame from a night thriller. Inside a parked car at night in the rain, seen from the middle of the back seat, looking forward between the two front seats. Exactly two men sit in the front seats with their backs to us: only the backs of their heads and shoulders show, one wearing a plain knitted cap and the other a plain baseball cap, both as solid black silhouettes against the windscreen, looking straight ahead. Through the wet windscreen, streaked with rain, a quiet dark street of small single-storey houses, one of them straight ahead with a single window glowing warm orange, and cold pale blue light from a street lamp shining on the wet road and on the glass, bright enough to outline the two men sharply. The steering wheel and the dashboard are black, with nothing lit on them. The inside mirror is dark and shows nothing. The rest of the car is solid black. Very high contrast, hard-edged shadows, simple uncluttered shapes, everything in sharp focus. No lettering, no logos.",
+    "license": "commercial=yes: Apache-2.0 (gpubox show moss-t2i)"
+   },
+   "clip": {
+    "model": "LTX-2.3 22B",
+    "workflow": "ltx23-i2v-1080p",
+    "seed": 22,
+    "prompt": "Night, inside a parked car in the rain, seen from the back seat. Nothing inside the car moves. The two men in the front seats are asleep: they sit absolutely motionless, like statues, with their backs to the camera, the backs of their caps towards us, for the whole shot. Only the rain moves: drops run slowly down the windscreen and the side windows, and the wet road and the light of the street lamp shimmer behind them. The orange window in the house ahead glows steadily. The camera is locked off on a tripod and does not move at all. One continuous shot, natural speed, no cuts, no slow motion, no zoom, no new objects, no text. Steady rain on a car roof, no music, no speech.",
+    "negative": "workflow default",
+    "license": "commercial=conditional: LTX-2 Community License (2026-01-05), OK under US$10M group revenue; Gemma Terms of Use for the text encoder (gpubox show ltx23-i2v-1080p)"
+   },
+   "post": "redrawn in ink, shots/robclip.py",
+   "verdict": "In the film, shots 341-car."
+  },
+  {
+   "file": "clip/street-video.mp4",
+   "group": "robbery, clip",
+   "seconds": 7.04,
+   "size": "1920x1080",
+   "still": {
+    "file": "src/takes/street-11-image.png",
+    "model": "MOSS-Image SFT",
+    "workflow": "moss-t2i",
+    "seed": 11,
+    "prompt": "A frame from a home security camera at night, high under the roof of a front porch, looking down over a dark lawn and a short pale driveway to a wet road that runs straight across the middle of the picture from the left edge to the right edge. On the left part of the road stands one large plain dark sport utility vehicle, seen exactly from the side, whole, facing right, its headlights on and their beams stretching along the wet road ahead of it. The rest of the road is empty. Across the road three single-storey houses with dark pitched roofs, one window lit orange, two bare trees, deep blue sky above. On the far right edge one pale porch post. Nobody in sight. The picture is lit by only two lights, one cold pale blue and one small warm orange, with large areas falling into solid black. Very high contrast, hard-edged shadows, simple uncluttered shapes, matte surfaces, everything in sharp focus, like a frame from a stark night thriller. No lettering, no logos.",
+    "license": "commercial=yes: Apache-2.0 (gpubox show moss-t2i)"
+   },
+   "clip": {
+    "model": "LTX-2.3 22B",
+    "workflow": "ltx23-i2v-1080p",
+    "seed": 21,
+    "prompt": "Night, a fixed security camera high under a porch roof. The large dark sport utility vehicle drives slowly along the wet road from left to right across the whole picture at walking pace, seen exactly from the side, its headlights sweeping along the wet road ahead of it, its reflection sliding under it. In the middle of the picture it slows down, its brake lights glow red-orange, and it rolls on slowly to the right. The houses, the trees and the lawn do not move. The camera is locked off on a tripod and does not move at all. One continuous shot, natural speed, no cuts, no slow motion, no zoom, no new objects, no text. A car rolling slowly past on a wet road, light rain, no music, no speech.",
+    "negative": "workflow default",
+    "license": "commercial=conditional: LTX-2 Community License (2026-01-05), OK under US$10M group revenue; Gemma Terms of Use for the text encoder (gpubox show ltx23-i2v-1080p)"
+   },
+   "post": "redrawn in ink, shots/robclip.py",
+   "verdict": "In the film, shots 343-first, 344-second, 345-third."
+  },
+  {
+   "file": "clip/path-video.mp4",
+   "group": "robbery, clip",
+   "seconds": 7.04,
+   "size": "1920x1080",
+   "still": {
+    "file": "src/takes/daypath-11-image.png",
+    "model": "MOSS-Image SFT",
+    "workflow": "moss-t2i",
+    "seed": 11,
+    "prompt": "A frame from a crime film. Early morning in April, plain dry daylight. The view from inside a dark hallway straight out through an open front door, along a narrow pale concrete garden path. Exactly two men walk towards the camera side by side on the path, both seen full length from cap to boots, about six metres away, in the middle of the picture. Each wears a dark work jacket and dark trousers, and over the jacket a bright orange reflective safety vest with two broad silver horizontal bands, and a dark plain baseball cap pulled low. The low morning sun is behind them, so the men are strongly backlit: their long shadows fall along the path towards us, and under the peaks of the caps their faces are completely black, with no features at all. The man on the left holds a clipboard flat against his chest. Behind them a low clipped hedge, a dry pale street, two single-storey houses with pale walls, bare spring trees and a clear, bright, pale blue morning sky, much brighter than everything else. The door frame and hallway on both sides are solid black. Very high contrast, hard-edged shadows, simple uncluttered shapes, matte surfaces, everything in sharp focus. No lamps are lit. No lettering, no logos.",
+    "license": "commercial=yes: Apache-2.0 (gpubox show moss-t2i)"
+   },
+   "clip": {
+    "model": "LTX-2.3 22B",
+    "workflow": "ltx23-i2v-1080p",
+    "seed": 22,
+    "prompt": "Early morning in dry daylight, seen from inside a dark hallway through an open front door. The two men in orange reflective vests and dark caps take four slow steps up the concrete path towards the camera, side by side, and then stop out on the path in the open air, still several metres away from the door, and stand there waiting, side by side, not moving, seen full length. They stay outside on the path in the sunlight for the whole shot and never reach the door and never come into the house. Their heads stay lowered, and their faces stay completely black in the shadow of their caps the whole time. The man on the left keeps the clipboard against his chest. The light, the door frame and the dark hallway do not change. The camera is locked off on a tripod and does not move at all. One continuous shot, natural speed, no cuts, no slow motion, no zoom, no new objects, no text. A quiet morning, four steps of two pairs of boots on concrete, no music, no speech.",
+    "negative": "workflow default",
+    "license": "commercial=conditional: LTX-2 Community License (2026-01-05), OK under US$10M group revenue; Gemma Terms of Use for the text encoder (gpubox show ltx23-i2v-1080p)"
+   },
+   "post": "redrawn in ink, shots/robclip.py",
+   "verdict": "In the film, shots 347-peep."
+  },
+  {
+   "file": "clip/stairs-video.mp4",
+   "group": "robbery, clip",
+   "seconds": 5.04,
+   "size": "1920x1080",
+   "still": {
+    "file": "src/takes/stairs-12-image.png",
+    "model": "MOSS-Image SFT",
+    "workflow": "moss-t2i",
+    "seed": 12,
+    "prompt": "A frame from a night thriller. Looking up a steep, narrow wooden staircase in a dark house from the bottom step. At the top one open door, with cold pale blue light pouring out of it over the landing and down the upper steps. Exactly three men climb the stairs away from the camera in single file, seen only from behind, one above the other, as dark figures against the light. The lowest man, nearest to us, and the highest man, near the door, each wear a dark cap and a bright orange reflective safety vest with silver bands. The man between them is bare-headed and wears only a plain dark shirt, with no vest. Their long shadows fall down the steps towards us. On the right a plain wooden banister casts striped shadows on the bare wall on the left. The picture is lit by only two lights, one cold pale blue and one small warm orange, with large areas falling into solid black. Very high contrast, hard-edged shadows, simple uncluttered shapes, matte surfaces, everything in sharp focus, like a frame from a stark night thriller. No lettering, no logos.",
+    "license": "commercial=yes: Apache-2.0 (gpubox show moss-t2i)"
+   },
+   "clip": {
+    "model": "LTX-2.3 22B",
+    "workflow": "ltx23-i2v-1080p",
+    "seed": 21,
+    "prompt": "Night in a dark house, seen from the bottom of a steep wooden staircase. The three men, seen only from behind, climb the stairs slowly away from the camera in single file, one heavy step after another, all moving upward together. The man at the top walks through the lit doorway. Nobody turns round. The man in the middle in the dark shirt never wears a vest. Their long shadows move along the wall with them. The camera is locked off on a tripod and does not move at all. One continuous shot, natural speed, no cuts, no slow motion, no zoom, no new objects, no text. Slow heavy footsteps on wooden stairs, no music, no speech.",
+    "negative": "workflow default",
+    "license": "commercial=conditional: LTX-2 Community License (2026-01-05), OK under US$10M group revenue; Gemma Terms of Use for the text encoder (gpubox show ltx23-i2v-1080p)"
+   },
+   "post": "redrawn in ink, shots/robclip.py",
+   "verdict": "In the film, shots 350-stairs."
+  },
+  {
+   "file": "clip/keys-video.mp4",
+   "group": "robbery, clip",
+   "seconds": 6.04,
+   "size": "1920x1080",
+   "still": {
+    "file": "src/takes/keys-12-image.png",
+    "model": "MOSS-Image SFT",
+    "workflow": "moss-t2i",
+    "seed": 12,
+    "prompt": "A frame from a night thriller. A very close, low view across a dark desk at a plain black computer keyboard, lit from the left by the cold pale blue light of a monitor just out of the picture. A man's two hands rest on the keys, typing: seen from the front and slightly to the left, both hands complete, side by side and clearly apart from each other, each with four fingers curved down onto the keys and one thumb, natural relaxed adult hands with plain short nails. The backs of the hands and the knuckles catch the hard blue light; the wrists disappear at once into the cuffs of a black sweater, and the arms and everything behind them are solid black. In the left foreground on the empty desk lies one white plastic cable tie that has been cut through, a sprung-open loop with a straight tail, casting a sharp shadow. In the far right background one small warm orange glow on the corner of the desk. The keys are blank. The picture is lit by only two lights, one cold pale blue and one small warm orange, with large areas falling into solid black. Very high contrast, hard-edged shadows, simple uncluttered shapes, matte surfaces, everything in sharp focus, like a frame from a stark night thriller. No lettering, no logos.",
+    "license": "commercial=yes: Apache-2.0 (gpubox show moss-t2i)"
+   },
+   "clip": {
+    "model": "LTX-2.3 22B",
+    "workflow": "ltx23-i2v-1080p",
+    "seed": 21,
+    "prompt": "Night, a dark desk lit by a cold blue monitor. A man's two hands rest on a black keyboard and type slowly and carefully, one key at a time: one finger lifts a little and presses a key down, a pause, then a finger of the other hand presses, a pause. The hands stay where they are over the keys, with four fingers and a thumb each, and keep their shape. The arms stay in black shadow. The white cable tie on the desk lies perfectly still. The small orange lamp glows steadily. The camera is locked off on a tripod and does not move at all. One continuous shot, natural speed, no cuts, no slow motion, no zoom, no new objects, no text. A quiet room, a few slow key presses, no music, no speech.",
+    "negative": "workflow default",
+    "license": "commercial=conditional: LTX-2 Community License (2026-01-05), OK under US$10M group revenue; Gemma Terms of Use for the text encoder (gpubox show ltx23-i2v-1080p)"
+   },
+   "post": "redrawn in ink, shots/robclip.py",
+   "verdict": "In the film, shots 352-keys."
+  },
+  {
+   "file": "clip/porch-video.mp4",
+   "group": "robbery, clip",
+   "seconds": 6.04,
+   "size": "1920x1080",
+   "still": {
+    "file": "src/takes/morning-11-image.png",
+    "model": "MOSS-Image SFT",
+    "workflow": "moss-t2i",
+    "seed": 11,
+    "prompt": "A frame from a crime film. Early morning in April, plain dry daylight. The front door of a small single-storey house seen straight on from a few steps away, filling the picture: smooth white painted walls, bright and pale in the flat morning light, a closed dark blue front door in the middle, one low step, a pale dry concrete path, a clipped dark hedge on each side, and a strip of clear pale blue sky above a dark roof edge at the very top. On the path in front of the door, to the left of the middle, two people stand close together with their backs to us, seen full length: a man and a woman in dark clothes, his arm round her shoulders. They are plain black figures without any detail, cut out sharply against the white wall. A thin line of warm orange light shows along the bottom of the door, and one small pane of glass in the door glows warm orange. Nobody's face can be seen. Very high contrast, hard-edged simple shapes, matte surfaces, everything in sharp focus. No lamps outside, no house number, no lettering, no logos.",
+    "license": "commercial=yes: Apache-2.0 (gpubox show moss-t2i)"
+   },
+   "clip": {
+    "model": "LTX-2.3 22B",
+    "workflow": "ltx23-i2v-1080p",
+    "seed": 21,
+    "prompt": "Early morning in dry daylight, a white house front seen from the garden path. Two people stand close together on the path with their backs to the camera, black silhouettes. The dark front door in front of them swings open inwards, slowly and steadily, all the way, and warm orange light from the hallway floods out through the doorway. Nobody is seen in the hallway. The two people stay standing with their backs to us and do not turn round. The camera is locked off on a tripod and does not move at all. One continuous shot, natural speed, no cuts, no slow motion, no zoom, no new objects, no text. A quiet morning, a door unlatching and opening, no music, no speech.",
+    "negative": "workflow default",
+    "license": "commercial=conditional: LTX-2 Community License (2026-01-05), OK under US$10M group revenue; Gemma Terms of Use for the text encoder (gpubox show ltx23-i2v-1080p)"
+   },
+   "post": "redrawn in ink, shots/robclip.py",
+   "verdict": "In the film, shots 358-neighbor."
+  },
+  {
+   "file": "src/man-image.png",
+   "group": "robbery, still",
+   "seconds": 0,
+   "size": "1920x1088",
+   "still": {
+    "file": "src/man-image.png",
+    "model": "MOSS-Image SFT",
+    "workflow": "moss-t2i",
+    "seed": 11,
+    "prompt": "A flat black silhouette on a plain, completely even, pale yellow background, like a paper cut-out. One man of ordinary build in a work jacket and a close-fitting knitted cap, seen exactly from behind, standing upright and perfectly symmetrical in the middle of the picture, from the top of his head down to his thighs. His round head sits on a clearly visible neck above broad, sloping shoulders; his arms hang straight down close to his body and slightly away from it, his hands at his sides. The whole figure is one solid flat pure black shape with crisp clean edges, with no detail inside it at all, no light on it and no shadow behind it. His head is in the upper part of the picture with plenty of empty pale yellow above it. There is nothing else in the picture: no ground, no furniture, no lettering, no logos.",
+    "license": "commercial=yes: Apache-2.0 (gpubox show moss-t2i)"
+   },
+   "clip": null,
+   "post": "redrawn in ink, shots/robflat.py or shots/robdraw.py",
+   "verdict": "In the film, shots 340-lock, 359c-other."
+  },
+  {
+   "file": "src/other-image.png",
+   "group": "robbery, still",
+   "seconds": 0,
+   "size": "1920x1088",
+   "still": {
+    "file": "src/other-image.png",
+    "model": "MOSS-Image SFT",
+    "workflow": "moss-t2i",
+    "seed": 12,
+    "prompt": "A flat black silhouette on a plain, completely even, pale yellow background, like a paper cut-out. One man of ordinary build in a work jacket and a close-fitting knitted cap, seen exactly from behind, standing upright and perfectly symmetrical in the middle of the picture, from the top of his head down to his thighs. His round head sits on a clearly visible neck above broad, sloping shoulders; his arms hang straight down close to his body and slightly away from it, his hands at his sides. The whole figure is one solid flat pure black shape with crisp clean edges, with no detail inside it at all, no light on it and no shadow behind it. His head is in the upper part of the picture with plenty of empty pale yellow above it. There is nothing else in the picture: no ground, no furniture, no lettering, no logos.",
+    "license": "commercial=yes: Apache-2.0 (gpubox show moss-t2i)"
+   },
+   "clip": null,
+   "post": "redrawn in ink, shots/robflat.py or shots/robdraw.py",
+   "verdict": "In the film, shots 359c-other."
+  },
+  {
+   "file": "src/laptop-image.png",
+   "group": "robbery, still",
+   "seconds": 0,
+   "size": "1920x1088",
+   "still": {
+    "file": "src/laptop-image.png",
+    "model": "MOSS-Image SFT",
+    "workflow": "moss-t2i",
+    "seed": 11,
+    "prompt": "A frame from a night thriller. A dark, empty kitchen, wide shot, camera at the height of the table top, straight on. In the middle of the picture an open laptop stands on a bare wooden table and faces the camera squarely, so that its whole screen is visible as one plain, flat, empty pale blue rectangle, the brightest thing in the room. Its cold light spills over the table top. To the right of the table one empty wooden chair is pushed back, and its hard shadow climbs the pale wall behind. On the left a window shows deep blue night with one small distant orange lit window. A coat hangs on a hook, a plain mug stands beside the laptop. There is nobody in the room. The picture is lit by only two lights, one cold pale blue and one small warm orange, with large areas falling into solid black. Very high contrast, hard-edged shadows, simple uncluttered shapes, matte surfaces, everything in sharp focus, like a frame from a stark night thriller. No lettering, no logos.",
+    "license": "commercial=yes: Apache-2.0 (gpubox show moss-t2i)"
+   },
+   "clip": null,
+   "post": "redrawn in ink, shots/robflat.py or shots/robdraw.py",
+   "verdict": "In the film, shots 342-inbox."
+  },
+  {
+   "file": "src/till-image.png",
+   "group": "robbery, still",
+   "seconds": 0,
+   "size": "1920x1088",
+   "still": {
+    "file": "src/till-image.png",
+    "model": "MOSS-Image SFT",
+    "workflow": "moss-t2i",
+    "seed": 11,
+    "prompt": "A frame from a night thriller. Looking steeply down from above on the wide, bare, pale grey metal counter of a small closed shop at night. The counter fills the whole picture and is completely empty across its left and middle two thirds: one clean, smooth, even surface. One broad, hard-edged beam of cold pale blue light from a shop window on the left falls right across the empty counter and lights nearly all of it brightly; at the top left and along the bottom edge the light ends in a straight, sharp line and everything beyond it is solid black. In the upper right corner stands one small plain receipt printer with a short blank strip of white paper curling out of it, lit from the right by one small warm orange lamp just outside the picture, which leaves a small orange glow on that corner of the counter. Nobody is there, and nothing else lies on the counter. The picture is lit by only these two lights. Very high contrast, hard-edged shadows, simple uncluttered shapes, matte surfaces, everything in sharp focus, like a frame from a stark night thriller. No lettering, no logos.",
+    "license": "commercial=yes: Apache-2.0 (gpubox show moss-t2i)"
+   },
+   "clip": null,
+   "post": "redrawn in ink, shots/robflat.py or shots/robdraw.py",
+   "verdict": "In the film, shots 346-goods."
+  },
+  {
+   "file": "src/shade-image.png",
+   "group": "robbery, still",
+   "seconds": 0,
+   "size": "1920x1088",
+   "still": {
+    "file": "src/shade-image.png",
+    "model": "MOSS-Image SFT",
+    "workflow": "moss-t2i",
+    "seed": 11,
+    "prompt": "A solid flat black silhouette of one man against a perfectly even, plain pale yellow background, like a cut-paper shadow. He stands facing us, seen from the thighs up, centred, his whole outline inside the frame with empty space on both sides. He wears a loose work jacket with a collar and slightly rumpled sleeves; both hands are pushed into the jacket pockets, so there is a gap of yellow between each bent elbow and his body. His head is turned to his left, in clean profile towards the right side of the picture, under a baseball cap with a short curved peak; nose, chin and neck read clearly in the outline. His shoulders slope naturally, one slightly lower than the other. He is one completely black shape with no detail, no features and no shading inside. The background is one single flat colour with nothing else in it. Nothing written.",
+    "license": "commercial=yes: Apache-2.0 (gpubox show moss-t2i)"
+   },
+   "clip": null,
+   "post": "redrawn in ink, shots/robflat.py or shots/robdraw.py",
+   "verdict": "In the film, shots 346-goods (a shadow)."
+  },
+  {
+   "file": "src/shade2-image.png",
+   "group": "robbery, still",
+   "seconds": 0,
+   "size": "1920x1088",
+   "still": {
+    "file": "src/shade2-image.png",
+    "model": "MOSS-Image SFT",
+    "workflow": "moss-t2i",
+    "seed": 12,
+    "prompt": "A solid flat black silhouette of one man against a perfectly even, plain pale yellow background, like a cut-paper shadow. He stands facing us, seen from the thighs up, centred, his whole outline inside the frame with empty space on both sides. He wears a loose work jacket with a collar and slightly rumpled sleeves; both hands are pushed into the jacket pockets, so there is a gap of yellow between each bent elbow and his body. His head is turned to his left, in clean profile towards the right side of the picture, under a baseball cap with a short curved peak; nose, chin and neck read clearly in the outline. His shoulders slope naturally, one slightly lower than the other. He is one completely black shape with no detail, no features and no shading inside. The background is one single flat colour with nothing else in it. Nothing written.",
+    "license": "commercial=yes: Apache-2.0 (gpubox show moss-t2i)"
+   },
+   "clip": null,
+   "post": "redrawn in ink, shots/robflat.py or shots/robdraw.py",
+   "verdict": "In the film, shots 346-goods (a shadow)."
+  },
+  {
+   "file": "src/clip-image.png",
+   "group": "robbery, still",
+   "seconds": 0,
+   "size": "1920x1088",
+   "still": {
+    "file": "src/clip-image.png",
+    "model": "MOSS-Image SFT",
+    "workflow": "moss-t2i",
+    "seed": 11,
+    "prompt": "A single plain clipboard lying flat on a perfectly black surface, seen from directly above, upright and centred, its whole outline visible with black space around it. A brown hardboard back, a plain steel spring clip at the top, and one blank sheet of white paper under the clip, slightly crooked with one corner lifting. Lit from the upper left by one hard cold light. The surface around the clipboard is pure black, completely empty, with no visible texture. Very high contrast, sharp focus everywhere, no writing, no logo, no label.",
+    "license": "commercial=yes: Apache-2.0 (gpubox show moss-t2i)"
+   },
+   "clip": null,
+   "post": "redrawn in ink, shots/robflat.py or shots/robdraw.py",
+   "verdict": "In the film, shots 346-goods."
+  },
+  {
+   "file": "src/vest-image.png",
+   "group": "robbery, still",
+   "seconds": 0,
+   "size": "1920x1088",
+   "still": {
+    "file": "src/vest-image.png",
+    "model": "MOSS-Image SFT",
+    "workflow": "moss-t2i",
+    "seed": 11,
+    "prompt": "A single crumpled high-visibility safety vest, bright orange, dropped flat on a perfectly black surface and seen from directly above, filling most of the frame. It has two broad pale silver horizontal reflective bands and two silver shoulder bands. The cloth is folded over at one corner, with deep, hard-edged creases. Lit from the upper left by one hard cold light so the silver bands flare almost white, and the folds throw solid black shadows. The surface around the vest is pure black, completely empty, with no visible texture. Very high contrast, sharp focus everywhere, matte cloth, no writing, no logo, no label.",
+    "license": "commercial=yes: Apache-2.0 (gpubox show moss-t2i)"
+   },
+   "clip": null,
+   "post": "redrawn in ink, shots/robflat.py or shots/robdraw.py",
+   "verdict": "In the film, shots 346-goods."
+  },
+  {
+   "file": "src/handle-image.png",
+   "group": "robbery, still",
+   "seconds": 0,
+   "size": "1920x1088",
+   "still": {
+    "file": "src/handle-image.png",
+    "model": "MOSS-Image SFT",
+    "workflow": "moss-t2i",
+    "seed": 11,
+    "prompt": "A frame from a night thriller. A straight-on close view of the inside of a closed front door in a dark hallway. The door is flat dark painted wood with two shallow recessed panels and fills the left two thirds of the picture. Near its right edge, in the centre of the picture, one plain steel lever door handle on a small square steel plate: the straight lever is perfectly horizontal and points left, about a sixth of the picture wide. Above it, separate, one simple round deadbolt disc. Along the right edge of the door a thin perfectly vertical crack between door and frame runs from the top of the picture to the bottom, and cold pale blue dawn light shines through it, the brightest thing in the picture. To the right of the crack the door frame and wall are almost black. The picture is lit by only two lights, one cold pale blue and one small warm orange, with large areas falling into solid black. Very high contrast, hard-edged shadows, simple uncluttered shapes, matte surfaces, everything in sharp focus, like a frame from a stark night thriller. No lettering, no logos.",
+    "license": "commercial=yes: Apache-2.0 (gpubox show moss-t2i)"
+   },
+   "clip": null,
+   "post": "redrawn in ink, shots/robflat.py or shots/robdraw.py",
+   "verdict": "In the film, shots 348-handle."
+  },
+  {
+   "file": "src/phone-image.png",
+   "group": "robbery, still",
+   "seconds": 0,
+   "size": "1920x1088",
+   "still": {
+    "file": "src/phone-image.png",
+    "model": "MOSS-Image SFT",
+    "workflow": "moss-t2i",
+    "seed": 11,
+    "prompt": "Looking down at a steep angle onto a dark wooden desk in a home office. One plain black smartphone lies face up exactly in the middle of the frame, its screen a plain blank pale blue rectangle glowing upwards. Around it, spread out to the edges of the frame and lit by it with long shadows pointing outwards: a pair of folded spectacles, a mug, a pencil, a bunch of house keys, the corner of a keyboard at the top, a small framed photograph lying face down, a cut white cable tie. A large empty margin of bare desk surrounds the phone. Nobody is in the picture. The phone is generic, with no logo and nothing on its screen. The picture is lit by only two lights, one cold pale blue and one small warm orange, with large areas falling into solid black. Very high contrast, hard-edged shadows, simple uncluttered shapes, matte surfaces, sharp focus everywhere, like a frame from a stark night thriller. No lettering, no logos.",
+    "license": "commercial=yes: Apache-2.0 (gpubox show moss-t2i)"
+   },
+   "clip": null,
+   "post": "redrawn in ink, shots/robflat.py or shots/robdraw.py",
+   "verdict": "In the film, shots 353-voice."
+  },
+  {
+   "file": "src/hold-image.png",
+   "group": "robbery, still",
+   "seconds": 0,
+   "size": "1920x1088",
+   "still": {
+    "file": "src/hold-image.png",
+    "model": "MOSS-Image SFT",
+    "workflow": "moss-t2i",
+    "seed": 11,
+    "prompt": "A frame from a night thriller, very close. One man's left hand in a dark fabric work glove holds a plain black smartphone upright, squarely facing the camera, in a completely black room. The phone stands tall in the centre of the picture, nearly as high as the picture. Its whole front is one plain, flat, empty dark navy blue rectangle that glows faintly at the edges, with nothing on it at all. Four gloved fingers wrap round the left edge of the phone, stacked one above the other; the thumb lies along the right edge. A thin pale blue rim of light outlines the glove and the sleeve. Low on the right, far behind the hand, one small out-of-focus orange lamp glows. The picture is lit by only two lights, one cold pale blue and one small warm orange, with large areas falling into solid black. Very high contrast, hard-edged shadows, simple uncluttered shapes, matte surfaces, everything in sharp focus, like a frame from a stark night thriller. No lettering, no logos.",
+    "license": "commercial=yes: Apache-2.0 (gpubox show moss-t2i)"
+   },
+   "clip": null,
+   "post": "redrawn in ink, shots/robflat.py or shots/robdraw.py",
+   "verdict": "In the film, shots 356-code."
   }
  ]
 }

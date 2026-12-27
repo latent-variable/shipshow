@@ -18,6 +18,7 @@ from scipy.signal import resample_poly
 H = os.path.dirname(os.path.abspath(__file__))
 V, P = H + "/voice", H + "/voice/p"
 BASE = "low and close to the microphone, almost under his breath"
+QUICK = "low and close to the microphone, but quick and light on his feet, one thought running straight into the next"      # a fourth column in direct.txt
 READ = 4
 MORE = json.load(open(H + "/data/more.json")) if os.path.exists(H + "/data/more.json") else []      # phrases that get a third and fourth reading
 
@@ -29,8 +30,8 @@ def rows():
         if l.startswith("@"):
             k, n = l[1:], 0
         elif l and l[0] != "#":
-            d, w, g = [x.strip() for x in l.split("|")]
-            o.append(dict(line=k, id=f"{k}.{n}", d=d, w=w, gap=float(g)))
+            d, w, g, *q = [x.strip() for x in l.split("|")]
+            o.append(dict(line=k, id=f"{k}.{n}", d=d, w=w, gap=float(g), quick=bool(q)))
             n += 1
     return o
 
@@ -41,7 +42,7 @@ def jobs():
     J = dict(voice=dict(name="fen", wav=L + "/voices/fen.wav", text=open(L + "/voices/fen.txt").read().strip()), model=dict(path=json.load(open(L + "/config.json"))["dramaModel"]), hearback=True, min=.9)
     o, prev, first = [], None, None
     for r in rows():
-        told = f"[{BASE}, {r['d']}] {r['w']}"
+        told = f"[{QUICK if r['quick'] else BASE}, {r['d']}] {r['w']}"
         for k in range(READ if r['id'] in MORE else 2):
             key = json.dumps(["perf", told, "fen", 1.0, k])
             wav = f"{P}/{r['id']}-{k}.wav"
@@ -95,11 +96,12 @@ def join():
             ck = json.load(open(f[:-4] + ".check"))
             mv, hz, d = life(f)
             wpm = len(r["w"].split()) / d * 60
-            c.append((-100 * (ck["score"] < .95) - 30 * bool(ck.get("faults")) + min(mv, 9) - max(0, wpm - 160) / 7 - max(0, hz - 125) / 6, k, f, ck, mv, hz, wpm))
+            pace = min(wpm, 200) / 12 if r["quick"] else -max(0, wpm - 160) / 7
+            c.append((-100 * (ck["score"] < .95) - 30 * bool(ck.get("faults")) + min(mv, 9) + pace - max(0, hz - 125) / 6, k, f, ck, mv, hz, wpm))
         if not c:
             raise SystemExit("no take of " + r["id"])
         b = max(c) if r["id"] not in pin else [x for x in c if x[1] == pin[r["id"]]][0]
-        q = max(.84, min(1., 145 / b[6])) if len(r["w"].split()) > 3 else 1.                     # a light hand: stretching irons the tune out
+        q = 1. if len(r["w"].split()) <= 3 else min(1.12, max(1., 185 / b[6])) if r["quick"] else max(.84, min(1., 145 / b[6]))                     # a light hand: stretching irons the tune out
         by.setdefault(r["line"], []).append((r, b, q))
         rep.append((r["id"], b[1], round(b[3]["score"], 2), round(b[4], 1), round(b[5]), round(b[6] * q), b[3].get("faults")))
     txt = {k: " ".join(r["w"] for r, _, _ in ps) for k, ps in by.items()}

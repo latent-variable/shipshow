@@ -228,3 +228,74 @@ These are inferences from the definition (anything quick to check becomes quick 
 | One-time pad | No | Every plaintext of that length fits some key |
 
 Cook's Clay statement supports the general point ("devastating consequences for cryptography"); it does not list these three.
+
+---
+
+# E. The third cut (checked 2026-12-26)
+New spoken lines only, by take number. CONFIRMED and REPORTED as above; INFERENCE follows from definitions, not from a test.
+
+Sources:
+- [GL] Gödel's letter, original and translation: https://www.cs.princeton.edu/~chazelle/courses/BIB/goedel-letter.pdf
+- [AAR] Aaronson's survey: https://www.scottaaronson.com/papers/pnp.pdf
+- [IMP] Impagliazzo, 1995: https://www.cs.columbia.edu/~tal/3261/Impagliazzo5worlds.pdf
+- [FORT] Fortnow: https://lance.fortnow.com/papers/files/pnp-cacm.pdf
+- [FA] FBI affidavit with criminal complaint, 2023: United States v. St. Felix, M.D.N.C. Not linked here: its pages name private details of the victims.
+- [DS] DOJ sentencing release, 13 Sep 2024: https://www.justice.gov/archives/opa/pr/twelve-defendants-sentenced-violent-home-invasion-robberies-steal-cryptocurrency
+
+## Puzzles (1-08b)
+- **Exams into hours, boxes onto trucks. CONFIRMED for timetables (abstract only):** https://doi.org/10.1137/0205048 . Packing is REPORTED: https://en.wikipedia.org/wiki/Bin_packing_problem . Overstated if: every timetable or load is hard.
+- **Sudoku, Tetris, Candy Crush.** Hard only with boards of any size. Sudoku REPORTED: https://en.wikipedia.org/wiki/Mathematics_of_Sudoku . Tetris CONFIRMED with all pieces known and a prepared board: https://arxiv.org/pdf/cs/0210020 . Candy Crush CONFIRMED for reaching a score in set swaps: https://arxiv.org/pdf/1403.1911 . Overstated if: said of the phone games or a 9 by 9 Sudoku.
+- **1972, twenty-one problems. REPORTED** (paper not read): https://en.wikipedia.org/wiki/Karp%27s_21_NP-complete_problems . Overstated if: Sudoku, Tetris or Candy Crush are shown among the twenty-one.
+- **"The list has been growing ever since."** The later results above illustrate it; no count was checked.
+
+## Weak wallets (1-10b)
+- **Four billion starting points, 25,000 bitcoin in April 2019. CONFIRMED (research):** 2^32 starts; 24,999 bitcoin into four guessable wallets. https://milksad.info/posts/research-update-7/ and https://milksad.info/posts/research-update-15/
+- **"Every wallet on the government's list began at one of them." CONFIRMED (research).** The list is the table in the US complaint, and every address in it is on the researchers' weak list. That does not cover every wallet the company had, or every wallet the coins passed through; some went to a company address not shown to be weak.
+- **"Try all four billion, and you find every one."** Means these weak wallets, knowing how each start was turned into keys. It is not the software or the method of whoever moved the coins, which are unknown.
+
+## The code book (2-07)
+- **A second lock, doubts, years. CONFIRMED:** https://www.cia.gov/resources/csi/static/Venona-Soviet-Espionage-and-the-American-Response-1939-1957.pdf . A captured code book existed, but was not identified as usable until the 1950s.
+- **"Used to read clay tablets for a living." REPORTED:** Richard Hallock was an Assyriologist working on ancient tablets. https://en.wikipedia.org/wiki/Richard_Hallock and https://cdli.ox.ac.uk/wiki/hallock_richard_treadwell . NSA calls him an archaeologist; no record of him digging was found.
+
+## Gödel's letter (3-01b, 3-01c)
+- **March 1956, sorry, how fast, "quite possible". CONFIRMED** [GL]. His word is that it is within the realm of possibility. "Any yes or no question" means mathematical ones, and he excepts choosing the axioms. Overstated if: he "stated P versus NP", or believed it likely; or the scene is staged as a deathbed.
+- **Von Neumann, dies the next winter, no reply found. CONFIRMED** that he died in February 1957: https://en.wikipedia.org/wiki/John_von_Neumann (secondary). Whether he replied or even considered it is not known: https://www.cs.columbia.edu/~tal/3261/sipserpnp.pdf . Never say he did not answer.
+
+## If a fast method were known (3-02b, 3-05, 3-05b)
+All assume an explicit method that is fast in practice. A proof alone does none of this.
+- **Car, card, new locks, coins. INFERENCE** [AAR]. The car needs enough key presses overheard (https://en.wikipedia.org/wiki/Rolling_code , REPORTED). The card needs enough of its payment codes seen, and bank fraud checks still run (https://en.wikipedia.org/wiki/EMV , REPORTED). "Those too" covers lattice locks such as https://csrc.nist.gov/pubs/fips/203/final . Coins need a public key that has been seen. Overstated if: any of this is possible today, or "by night" is read as a measured time.
+- **Routes, chips, proofs, learning. CONFIRMED as these authors' arguments** [FORT] [IMP]. Best for the problem as modelled; proofs of reasonable length only; the rule must itself run quickly. "A lot of what we mean by learning" is opinion.
+- **Writing as you. CONFIRMED that one researcher argued it** [IMP]. It assumes a simple rule lies under the behaviour. "Open your bank" is INFERENCE.
+
+## A fast method that is no use (3-07 to 3-07d)
+- **How the work grows. CONFIRMED** as the definition [AAR]. "Longer than the age of the universe" says what such a method could do, not what one must do.
+- **Faster multiplication. CONFIRMED:** Harvey and van der Hoeven, https://www.texmacs.org/joris/nlogn/nlogn.pdf . The threshold is where their proof starts to hold. Overstated if: the idea can never be made practical below it.
+- **The program you could write tonight. CONFIRMED** (universal search) [AAR, footnote 4]. It needs answers that can be checked. With no answer it may run for ever, and the hidden factor is enormous. Overstated if: "we already have the fast algorithm".
+- **Knuth. CONFIRMED** as his opinion: https://www.informit.com/articles/article.aspx?p=2213858&seqNum=17 . He expects a method exists and doubts anyone will know how fast its work grows, or get a method from the proof. His books are on programming, not on this question.
+
+## If they are different (3-09 to 3-09d)
+- **The survey. CONFIRMED:** 109 of 124 who answered said different. https://www.cs.umd.edu/users/gasarch/BLOGPAPERS/pollpaper3.pdf . Self-selected, run in 2018, and not all of them experts. "Nobody can prove it" means nobody has; recheck before release.
+- **August 2010.** Posted 6 August, about a hundred pages (REPORTED: https://www.scientificamerican.com/article/million-dollar-problem-cracked/ ). The "bet" was a one-sided pledge of $200,000 added to the prize (CONFIRMED: https://scottaaronson.blog/?p=456 ). By 13 August the view was that it was fatally flawed (https://scottaaronson.blog/?p=458 ). Overstated if: "disproved in a day".
+- **The locks in the way. CONFIRMED** [AAR, on natural proofs]. It holds only if a certain kind of strong lock exists, and blocks one family of proofs, not all.
+- **A proof would not promise your lock. CONFIRMED** [AAR] [IMP]: it speaks of the hardest cases, and a lock needs randomly made ones to be hard. "We trust it because people have tried to break it" is a fair summary, not a proof of safety.
+
+## The robbery (3-10 to 3-10g)
+An affidavit is one officer's sworn account before trial, so 3-10 to 3-10f are told as its account. The money sat in an account held by a company: the robbers did not face bitcoin's own signature maths. The victims are private people; identify nobody and never show a page of the affidavit uncropped.
+
+| Spoken, in brief | Status | Limit: overstated if |
+|---|---|---|
+| April 2023; someone inside a couple's email | Affidavit [FA]; email access also CONFIRMED at trial [DS] | The affidavit says "believed" about whose email; do not say they read everything |
+| Same kind of car for three days | Affidavit only for the detail; days of surveillance at trial [DS] | It is apparent surveillance, not proof of one same car |
+| Clipboard and vest the day before | Affidavit only | Told as proved in court |
+| 7:30, "checking the pipes" | Affidavit only | Told as proved in court |
+| Both tied at gunpoint | Affidavit; guns and ties at trial [DS] | Adding detail beyond the line |
+| Taken upstairs, cut loose to type | Affidavit; forced access at trial [DS] | The cut tie is told as proved in court |
+| Speakerphone; he knows the account | Affidavit only | The caller is named, or merged with the crew leader |
+| A company holds the coins; log-in and phone code | Affidavit only for the steps | A bitcoin key or signature was broken |
+| Three transfers, $156,853, about 45 minutes, fourth refused | Affidavit only; trial says over $150,000 [DS] | It was cash: it was that value in cryptocurrency |
+| Free, and reach a neighbor | Affidavit only | Told as proved in court |
+| Same morning, an account opened with one man's license | Affidavit only | It took all the money: only part. Its stated intervals disagree, so give no count of minutes |
+
+- **3-10g, the jury, 47 years. CONFIRMED** [DS]. The verdict and sentence cover several robberies and schemes, not this morning alone. The man sentenced is the crew leader, not the voice on the phone.
+- **The witness. CONFIRMED:** he pleaded guilty and got more time in 2025. https://www.justice.gov/opa/pr/florida-man-sentenced-over-six-years-witness-retaliation-assault (read from an archive copy). The assault came after the first sentence.
+- **Appeal.** The convictions and 47 years were upheld on 19 October 2026: https://www.ca4.uscourts.gov/opinions/244578.U.pdf . The case may still be under appeal, so never say "final".

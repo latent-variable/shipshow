@@ -34,7 +34,8 @@ class Shot:
         for i, (s, u) in enumerate((("P = NP", ""), ("P = NP", "slowly"), ("P = NP", ""))):
             lab[:, i * 512:i * 512 + 512] = typeset.mask(512, 1024, [(s, "print", 112, 256, 262, "mm")] + ([(u, "book", 74, 256, 352, "mm")] if u else []))
         import cv2
-        cv2.line(lab, (1024 + 226, 306), (1024 + 262, 222), 1., 9, cv2.LINE_AA)
+        F = typeset.font("print", 112); x0 = 1024 + 256 - F.getlength("P = NP") / 2; e0, e1 = int(x0 + F.getlength("P ")), int(x0 + F.getlength("P =")); q = lab[180:345, e0:e1]; yy, xx = np.nonzero(q > .5); cx, cy = e0 + (xx.min() + xx.max()) / 2, 180 + (yy.min() + yy.max()) / 2
+        cv2.line(lab, (int(round(cx - 22)), int(round(cy + 46))), (int(round(cx + 22)), int(round(cy - 46))), 1., 9, cv2.LINE_AA)          # struck through the middle of its own equals sign
         T = typeset.mask(2048, 512, [("SUPPOSE", "print", 230, 1024, 200, "mm"), ("PART THREE", "book", 84, 1024, 385, "mm")]) if a.get("title") else np.zeros((512, 2048), "f4")
         self.a = a; self.s = gl.Scene(SRC, w, h, dict(lab=lab, ttl=T)); self.look = dict(exposure=1.15, vignette=.45, grain_=.030, bloom=.14, halation=.05)
 

@@ -1,0 +1,246 @@
+# HARVEST, section 3, the way in, and Intermission B. Same rules as cut.toml.   ./build.sh 04-robbery.toml [draft] [shot ids]
+[film]
+title = "HARVEST, section 3, the way in, and Intermission B"
+out = "04-robbery"
+sounds = "robbery"
+end = "3-10g:end +17.1"
+voice = "voice"
+size = [1920, 1080]
+
+[places]
+HARVEST_ROB = "../robbery/src"
+HARVEST_ROBCLIP = "../robbery/clip"
+HARVEST_GEN = "../gen"
+HARVEST_NOIR = "../noir"
+HARVEST_FOOTAGE = "footage"
+HARVEST_MUSIC = "music"
+HARVEST_CUES = "../aud/music"
+
+[[voice]]
+id = "3-09e"
+at = 1.4
+[[voice]]
+id = "3-10"
+at = "3-09e:end +1.5"
+[[voice]]
+id = "3-10b"
+at = "3-10:end +1.2"
+[[voice]]
+id = "3-10c"
+at = "3-10b:end +5.6"
+[[voice]]
+id = "3-10d"
+at = "3-10c:end +2.0"
+[[voice]]
+id = "3-10e"
+at = "3-10d:end +1.6"
+[[voice]]
+id = "3-10f"
+at = "3-10e:end +2.8"
+[[voice]]
+id = "3-10g"
+at = "3-10f:end +1.8"
+
+# The robbery, 3-09e to 3-10g. One hand: ink, three blues, one orange (shots/robink.py). Nothing in it is a photograph.
+# It opens on a keyhole that turns out to be a man, and ends the affidavit on the same man, on a card.
+# Needs in [places]:   HARVEST_ROB = "../robbery/src"     and     HARVEST_ROBCLIP = "../robbery/clip"   (or wherever the two folders are moved)
+# The rests this was drawn for, between the lines (the pictures stretch if they differ):
+#   3-10 at 3-09e:end +1.5   3-10b at 3-10:end +1.2   3-10c at 3-10b:end +5.6 (the handle)   3-10d at 3-10c:end +2.0 (he types)
+#   3-10e at 3-10d:end +1.6   3-10f at 3-10e:end +2.8 (nothing moves)   3-10g at 3-10f:end +1.8   and what follows at 3-10g:end +2.9
+
+[[shot]]            # the perfect lock, over the roofs, in the rain; its keyhole is a man.   sound: rain, wide and far off; on "Somebody" a light switch, and the rain is suddenly on a window
+id = "340-lock"
+room = "street"
+at = 0
+make = "robdraw"
+args = { mode = "lock", dur = 9.0, say = "3-09e:Say#2", way = "3-09e:Somebody", lamp = [150, 150] }
+[[shot]]            # two men, parked, from behind; what they are looking at, and creeping up on.   sound: rain on a car roof, a wiper, an idling engine
+id = "341-car"
+room = "cloth"
+at = "3-10:start -0.4"
+make = "robclip"
+args = { file = "$HARVEST_ROBCLIP/watch-video.mp4", in = 0.05, speed = 0.88, gain = [[0, 6.5, 1.6], [3, 7.5, 2.0], [8, 8.0, 2.4]], gamma = 1.35, warmth = 0.62, zoom = [[0, 0.5, 0.42, 0.84], [9, 0.5, 0.37, 0.66]], lamp = [150, 940] }
+[[shot]]            # a kitchen; a screen that wakes, and reads.   sound: a fridge hum, one soft chime, then eight small ticks
+id = "342-inbox"
+room = "bedroom"
+at = "3-10:Somebody -0.35"
+make = "robflat"
+args = { mode = "inbox", wake = 0.3, go = "3-10:inside -0.2", dur = 3.0, lamp = [170, 965] }
+[[shot]]            # the first night.   sound: a car going by slowly in the wet; the same car, cut off three times
+id = "343-first"
+room = "cloth"
+at = "3-10:For -0.15"
+make = "robclip"
+args = { file = "$HARVEST_ROBCLIP/street-video.mp4", mode = "fisheye", bulge = 0.55, zoom = [[0, 0.44, 0.50, 0.74]], hide = [[1430, 0], [1790, 110], [1826, 130], [1848, 300], [1850, 520], [1828, 760], [1780, 960], [1700, 1000], [1400, 1080], [1920, 1080], [1920, 0]], in = 0.9, speed = 1.0, gain = [5.0, 1.4], gamma = 1.3, sky = [0.035, 0.10, 340], rain = 0.7, lamp = [420, 930] }
+[[shot]]            # the next, at first light
+id = "344-second"
+at = "3-10:neighbor's -0.2"
+make = "robclip"
+args = { file = "$HARVEST_ROBCLIP/street-video.mp4", mode = "fisheye", bulge = 0.55, zoom = [[0, 0.44, 0.50, 0.74]], hide = [[1430, 0], [1790, 110], [1826, 130], [1848, 300], [1850, 520], [1828, 760], [1780, 960], [1700, 1000], [1400, 1080], [1920, 1080], [1920, 0]], in = 2.4, speed = 1.0, look = "dawn", gain = [4.0, 1.2], gamma = 1.2, sky = [0.2, 0.75, 340], lamp = [420, 930] }
+[[shot]]            # the third, at sundown. it has nearly stopped
+id = "345-third"
+at = "3-10:same -0.15"
+make = "robclip"
+args = { file = "$HARVEST_ROBCLIP/street-video.mp4", mode = "fisheye", bulge = 0.55, zoom = [[0, 0.44, 0.50, 0.74]], hide = [[1430, 0], [1790, 110], [1826, 130], [1848, 300], [1850, 520], [1828, 760], [1780, 960], [1700, 1000], [1400, 1080], [1920, 1080], [1920, 0]], in = 4.1, speed = 0.9, look = "dusk", gain = [6.0, 2.0], gamma = 1.25, sky = [0.2, 1.1, 340], lamp = [420, 930] }
+[[shot]]            # two shadows at a till.   sound: a flat slap, then cloth, and a till roll feeding
+id = "346-goods"
+room = "shop"
+at = "3-10:day -0.35"
+make = "robflat"
+args = { mode = "goods", clip = "3-10:clipboard +0.05", vest = "3-10:vest +0.05", dur = 5.2, lamp = [1640, 240] }
+[[shot]]            # through the peephole.   sound: inside a house: a clock, and boots on concrete, muffled, that stop
+id = "347-peep"
+room = "bedroom"
+at = "3-10b:start -0.7"
+make = "robclip"
+args = { file = "$HARVEST_ROBCLIP/path-video.mp4", mode = "peep", map = [[0, 0.1], ["3-10b:pipes +0.7", 6.4]], warmth = 0.62, gain = [1.7, 1.3], gamma = 1.5, zoom = [[0, 0.515, 0.46, 0.84], [3.6, 0.522, 0.45, 0.90], [6.5, 0.522, 0.42, 0.78]], lamp = [240, 860] }
+[[shot]]            # nobody speaks. somebody stands against the light.   sound: nothing at all; then the lever, twice
+id = "348-handle"
+at = "3-10b:end +0.8"
+make = "robflat"
+args = { mode = "handle", shade = 0.7, turn = [2.0, 4.1], dur = 4.6, lamp = [1730, 170] }
+[[shot]]            # two of them.   sound: a ratchet, close, no room round it; the second one further off
+id = "349-ties"
+room = "cloth"
+at = "3-10c:start -0.25"
+make = "robdraw"
+args = { mode = "tie", pull = ["3-10c:tie", "3-10c:both +0.1"], lamp = [260, 190] }
+[[shot]]            # up.   sound: three men's weight on wooden stairs
+id = "350-stairs"
+room = "school"
+at = "3-10c:They#2 -0.3"
+make = "robclip"
+args = { file = "$HARVEST_ROBCLIP/stairs-video.mp4", in = 0.2, speed = 0.95, gain = [3.5, 1.8], gamma = 1.5, warmth = 0.4, zoom = [[0, 0.53, 0.35, 0.70], [2.4, 0.53, 0.30, 0.60]], lamp = [1690, 880] }
+[[shot]]            # sound: one snip
+id = "351-snip"
+room = "cloth"
+at = "3-10c:cut -0.15"
+make = "robdraw"
+args = { mode = "cut", snip = "3-10c:cut +0.08", lamp = [1690, 880] }
+[[shot]]            # so he can type.   sound: a chair, a breath, keys, slow
+id = "352-keys"
+room = "office"
+at = "3-10c:so -0.25"
+make = "robclip"
+args = { file = "$HARVEST_ROBCLIP/keys-video.mp4", map = [[0, 0.1], ["3-10c:type", 1.8], [4.2, 5.3]], gain = [3.2, 1.3], gamma = 1.5, warmth = 0.62, gap = [[0, 296, 666, 30], [0.67, 299, 666, 30], [1.33, 321, 669, 30], [2, 338, 672, 30], [3.33, 349, 680, 30], [4.67, 353, 689, 30], [6, 366, 698, 30]], zoom = [[0, 0.44, 0.44, 0.84], [4, 0.45, 0.42, 0.76]], lamp = [1700, 170] }
+[[shot]]            # the voice goes over everything; at "knows" all it has touched turns.   sound: a phone speaker's room tone, no words; it thickens on "knows"
+id = "353-voice"
+room = "bedroom"
+at = "3-10d:start -0.5"
+make = "robflat"
+args = { mode = "rings", speak = "3-10d:man", knows = "3-10d:already", dur = 5.4, lamp = [1560, 1010] }
+[[shot]]            # what the company holds.   sound: a strongroom, its air
+id = "354-coins"
+room = "vault"
+at = "3-10d:company -0.6"
+make = "robdraw"
+args = { mode = "coins", dur = 2.6, lamp = [952, 455] }
+[[shot]]            # sound: eleven dull keys
+id = "355-login"
+room = "desk"
+at = "3-10d:All -0.25"
+make = "robflat"
+args = { mode = "login", dots = "3-10d:wants +0.1", dur = 2.2, lamp = [130, 1010] }
+[[shot]]            # sound: a phone buzzing once in a glove
+id = "356-code"
+at = "3-10d:a#4 -0.15"
+make = "robflat"
+args = { mode = "code", digits = "3-10d:code", dur = 2.4, lamp = [210, 200] }
+[[shot]]            # he says it, and then it goes: each column falls in the rest after its word.   sound: each goes like sand down a shaft; on "refuses" a steel plate, and then nothing at all
+id = "357-bars"
+at = "3-10e:start -0.6"
+make = "robdraw"
+args = { mode = "bars", drop = ["3-10e:transfer +0.70", "3-10e:Two +0.42", "3-10e:Three +0.40"], pan = ["3-10e:A", "3-10e:minutes +0.6"], stop = "3-10e:refuses", lamp = [1800, 960] }
+[[shot]]            # the neighbor's door.   sound: a dry quiet morning, a latch, a warm room
+id = "358-neighbor"
+room = "street"
+at = "3-10f:start -0.5"
+make = "robclip"
+args = { file = "$HARVEST_ROBCLIP/porch-video.mp4", map = [[0, 0.0], ["3-10f:and", 0.6], ["3-10f:reach +0.1", 1.9], ["3-10f:neighbor +1.4", 4.2]], gain = [1.9, 1.5], gamma = 1.6, dark = [[0, 1170, 429, 1], [1.7, 1170, 429, 1], [1.8, 1170, 429, 22], [2.2, 1156, 430, 23], [3.0, 1129, 436, 23], [3.8, 1125, 427, 23], [4.5, 1084, 428, 23]], zoom = [[0, 0.47, 0.5, 0.88], [5.4, 0.49, 0.45, 0.66]], lamp = [190, 905] }
+[[shot]]            # somewhere else, a new column goes up, and some of it arrives.   sound: the same sand, a thin stream, stopping
+id = "359-fill"
+room = "vault"
+at = "3-10f:That -0.4"
+make = "robdraw"
+args = { mode = "fill", open = "3-10f:account", pour = ["3-10f:take -0.45", "3-10f:money +0.2"], dur = 5.5, lamp = [330, 860] }
+[[shot]]            # the man in the window, on a card.   sound: plastic on glass, a scanner's motor, one low note on "one of the men"
+id = "359b-card"
+room = "office"
+at = "3-10f:driver's -0.5"
+make = "robflat"
+args = { mode = "card", slide = 0.05, scan = ["3-10f:it's", "3-10f:belongs +0.5"], man = "3-10f:one", dur = 6.2, lamp = [1800, 120] }
+[[shot]]            # the licence was the first man's; the jury's was the other. the light goes from one to the other.   sound: a lamp swung round on its stand
+id = "359c-other"
+room = "office"
+at = "3-10g:start -0.6"
+make = "robflat"
+args = { mode = "pair", other = "3-10g:other -0.12", dur = 7.0, lamp = [1800, 960] }
+[[shot]]            # forty-seven, and nearly four more.   sound: chalk on stone, slowing; then three strokes and most of a fourth
+id = "360-years"
+room = "office"
+at = "3-10g:For -0.35"
+make = "robflat"
+args = { mode = "tally", from = "3-10g:this", to = "3-10g:years +0.9", more = "3-10g:gets#2 -0.05", dur = 9.8, lamp = [1800, 960] }
+[[shot]]            # a full breath.   sound: none
+id = "361-black"
+room = "desk"
+at = "3-10g:end +1.0"
+make = "black"
+
+[[shot]]
+id = "330-cheque"
+at = "3-10g:end +3.20"
+lead = 0.7
+make = "cheque"
+args = { file = "$HARVEST_GEN/gala-01.mp4", speed = 0.95, quad = [[672, 308], [1264, 308], [1280, 780], [644, 772]] }
+[[shot]]
+id = "331-buzz"
+at = "3-10g:end +6.20"
+make = "cheque"
+args = { file = "$HARVEST_GEN/gala-06.mp4", speed = 0.9, quad = [[387, 196], [1542, 208], [1570, 1028], [356, 1026]], zoom = [[0, 0.5, 0.5, 1.0], [2.6, 0.5, 0.5, 0.92]] }
+[[shot]]            # the bank is invented. it reaches nothing, and stays there
+id = "332-balance"
+at = "3-10g:end +8.60"
+room = "desk"
+make = "handset"
+args = { mode = "balance", falls = [[0, 1000214.09], [0.5, 638500.61], [0.85, 212047.12], [1.15, 4310.55], [1.45, 0.0]], dur = 3.2, lamp = [90, 1000] }
+[[shot]]            # nobody wants to be first to stop
+id = "334-blue"
+at = "3-10g:end +11.80"
+room = "ballroom"
+make = "glide"
+args = { file = "$HARVEST_GEN/gala-04.mp4", in = 0.3, speed = 1.3, fade = [0, 4.4, 5.0] }
+
+
+[[music]]
+file = "$HARVEST_CUES/robbery.wav"
+at = "3-10:Somebody -0.35"
+until = "3-10b:end +0.75"
+in = 4.0
+up = 2.0
+down = 0.05
+
+[[music]]
+file = "$HARVEST_CUES/robbery.wav"
+at = "3-10c:end -0.6"
+until = "3-10e:start -0.05"
+in = 40.0
+up = 2.0
+down = 0.3
+
+[[music]]
+file = "$HARVEST_CUES/after.wav"
+at = "3-10f:start +0.2"
+until = "3-10g:end +0.6"
+in = 0.0
+up = 2.5
+down = 1.2
+
+[[music]]
+file = "$HARVEST_CUES/gala-audio.flac"
+at = "3-10g:end +3.1"
+until = "3-10g:end +10.1"
+in = 31.5
+up = 0.8
+down = 0.06
+

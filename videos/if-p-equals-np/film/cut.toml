@@ -13,6 +13,7 @@ HARVEST_GEN = "../gen"
 HARVEST_NOIR = "../noir"
 HARVEST_FOOTAGE = "footage"
 HARVEST_MUSIC = "music"
+HARVEST_CUES = "../aud/music"
 
 [[voice]]
 id = "0-01"

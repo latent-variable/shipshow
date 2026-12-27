@@ -57,6 +57,10 @@ def write(cut, out):
             e.update(source=seen + n, licence="see picture and movement", **made(a.get("from", n), make == "still"))
         elif make in ("glide", "still", "dawn", "another", "mended", "lastlamp"):
             e.update(source="our own 3D" + (", painted over in oil by our own code" if "move-2" in a["file"] else "") + ", " + os.path.basename(a["file"]))
+        elif make in ("robdraw", "robflat", "robclip"):
+            e.update(source="our own ink drawing over pictures generated for this film", picture=dict(model="MOSS-Image SFT", licence="Apache-2.0"), note="no real person, place or evidence is shown; told from an FBI affidavit and court records")
+            if make == "robclip":
+                e["movement"] = dict(model="LTX-2.3 22B", licence="LTX-2 Community License")
         elif make == "stencil":
             e.update(source="NSA press release, December 2, 2026; the sentence is quoted, the steel is ours", page="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/", licence="US government text; the picture is original")
         elif make == "azulejo":

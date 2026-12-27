@@ -3,7 +3,7 @@
 # rests: [[1, 0.8]] holds 0.8 s after his first sentence, so the picture can finish it.
 
 [film]
-title = "HARVEST, section 1, The Number, and the desert"
+title = "HARVEST, section 1, The Number, and Intermission A"
 out = "01-number"
 sounds = "number"
 end = "1-12:end +19.3"
@@ -16,6 +16,7 @@ HARVEST_GEN = "../gen"
 HARVEST_NOIR = "../noir"
 HARVEST_FOOTAGE = "footage"
 HARVEST_MUSIC = "music"
+HARVEST_CUES = "../aud/music"
 
 [[voice]]
 id = "1-01"
@@ -38,6 +39,7 @@ gaps = [["once", 1.7], ["check", 2.7]]
 [[voice]]
 id = "1-06"
 at = "1-05:end +1.5"
+gaps = [["quickly", 1.5], ["quickly#2", 1.5], ["same", 2.0]]          # room to take P and NP in, and an empty sudoku held in silence
 [[voice]]
 id = "1-07"
 at = "1-06:end +1.5"
@@ -45,14 +47,23 @@ at = "1-06:end +1.5"
 id = "1-08"
 at = "1-07:end +1.1"
 [[voice]]
+id = "1-08b"
+at = "1-08:end +0.9"
+[[voice]]
+id = "1-08c"
+at = "1-08b:end +1.8"
+[[voice]]
 id = "1-09"
-at = "1-08:end +1.9"
+at = "1-08c:end +1.9"
 [[voice]]
 id = "1-10"
 at = "1-09:end +1.0"
 [[voice]]
+id = "1-10b"
+at = "1-10:end +0.9"
+[[voice]]
 id = "1-11"
-at = "1-10:end +8.0"
+at = "1-10b:end +3.4"
 [[voice]]
 id = "1-12"
 at = "1-11:end +1.2"
@@ -147,7 +158,7 @@ args = { grow = 2.7 }
 id = "110-256"
 at = "1-03:proper -0.25"
 rise = [0.45, 0.08, 0.12, 0.95, 0.11]
-make = "key256"
+make = "key256b"
 args = { mode = "need", marks = [[0, 0], ["1-03:has", 40], ["1-03:fifty-six +0.2", 256]], big = "1-03:end +0.35" }
 
 # ---- no voice
@@ -204,10 +215,10 @@ light = "1-06:quick -0.2"
 args = { enter = [0.2, "1-06:also +0.1"], close = "1-06:question", stop = "1-06:they're -0.1", same = ["1-06:they're -0.2", "1-06:same +0.35"], dur = 10, lamp = [90, 80] }
 [[shot]]            # the question itself, in pencil: filled in it is checked in a second; empty it has to be found
 id = "116d-sudoku"
-at = "1-06:whether#2 -0.3"
+at = "1-06:whether#2 -1.7"
 room = "office"
-make = "sudoku"
-args = { check = "1-06:quick -0.1", find = "1-06:also#2 -0.05", seen = "1-06:never -0.35", dur = 6, lamp = [1800, 90] }
+make = "sudoku1"
+args = { fill = ["1-06:whether#2 -0.1", "1-06:quick -0.2"], check = "1-06:quick -0.1", find = "1-06:also#2 -0.05", seen = "1-06:never -0.35", dur = 6, lamp = [1800, 90] }
 [[shot]]
 id = "117-prize"
 at = "1-07:start -0.15"
@@ -222,23 +233,85 @@ at = "1-08:start -0.4"
 subs = 0.945
 room = "cloth"
 rise = [0.6, 0.30, 0.25, 0.96, 0.05]
-make = "weave"
+make = "weave3"
 args = { mode = "tie", at = [-0.7, 0.75, 1.8, 2.85], join = "1-08:tied -0.1", view = [[0, 500, 420, 1.35], [1.0, 960, 578, 0.92], [7, 960, 577, 0.925]], lamp = [1850, 60] }
+[[shot]]            # exams into hours. History wants the hour that Math already has   SOUND: paper slapped on a pinboard, once per landing; a school clock
+id = "118c-exams"
+at = "1-08b:start -0.15"
+make = "examwall"
+args = { land = [0.06, 0.24, 0.46], swap = 99, dur = 1.0, lamp = [1826, 984] }
+
+[[shot]]            # closer: so Math moves to twelve   SOUND: the pin out, a flutter, the pin in on "hour"
+id = "118d-hour"
+at = "1-08b:in -0.1"
+make = "examwall"
+args = { land = [-1.0, -0.8, -0.6], swap = "1-08b:which#2 -0.05", dur = 1.2, view = [[[0.30, -0.30, 2.75], [0.86, 0.10, 0]], [[0.42, -0.28, 2.60], [0.92, 0.10, 0]], 44], roll = 0.03, lamp = [1846, 1000] }
+
+[[shot]]            # boxes into two trucks, in the rain   SOUND: cardboard thumps in a hollow steel body, rain, a diesel idling
+id = "118e-trucks"
+at = "1-08b:Which#3 -0.1"
+make = "loadtruck"
+args = { go = 0.12, step = 0.11, dur = 1.0 }
+
+[[shot]]            # closer: the last ones find their place
+id = "118f-fit"
+at = "1-08b:on -0.1"
+make = "loadtruck"
+args = { go = "1-08b:Which#3 +0.02", step = 0.11, dur = 1.0, view = [[[2.35, 1.30, 4.0], [1.55, 1.72, 0]], [[2.25, 1.30, 3.7], [1.55, 1.75, 0]], 41], roll = -0.03 }
+
+[[shot]]            # a sudoku, and a pencil   SOUND: a pencil writing, very close
+id = "118g-sudoku"
+at = "1-08b:Sudoku -0.1"
+make = "bigsudoku"
+args = { go = 0.0, fast = 7, dur = 1.0, view = [[[-3.3, 2.5, 5.4], [-0.6, 0, 1.3]], [[-3.1, 2.8, 5.6], [-0.5, 0, 1.2]], 46], roll = 0.05, lamp = [1770, 100] }
+
+[[shot]]            # as big as you like: it has no far side   SOUND: the same pencil, now hundreds of them, thinning out into wind
+id = "118h-floor"
+at = "1-08b:as -0.1"
+make = "bigsudoku"
+args = { go = "1-08b:Sudoku +0.3", dur = 1.1, lamp = [150, 130] }
+
+[[shot]]            # our own glass shapes, any size of pit; the full rows go   SOUND: glass set down on glass, then one soft low chime as the rows go. No game tune
+id = "118i-fallers"
+at = "1-08b:Tetris -0.1"
+make = "fallers"
+args = { go = 0.04, clear = 0.52, up = 99, dur = 0.9, lamp = [0.08, 0.12] }
+
+[[shot]]            # and every shape that is still to come   SOUND: the room opens out: a long glassy hum, one tick per step down
+id = "118j-coming"
+at = "1-08b:even -0.1"
+make = "fallers"
+args = { go = -0.9, clear = -0.4, up = 0.05, dur = 2.6, lamp = [0.92, 0.12] }
+
+[[shot]]            # our own sweets: two change places, three go   SOUND: two clicks of boiled sugar on marble, a small pop, a rattle
+id = "118k-sweets"
+samples = 96
+at = "1-08b:Candy -0.1"
+make = "sweets"
+args = { swap = 0.12, pop = "1-08b:Crush +0.05", slide = "1-08b:Crush +0.24", dur = 1.5, lamp = [1800, 96] }
+
+[[shot]]            # exactly twenty-one things, none like another; from one place they are a key. Then it grows out of the picture
+samples = 96
+id = "118l-twenty-one"      # SOUND: near silence, threads creaking, small knocks of wood; on "one problem" all of them ring one note; then soft knocks running off to the right
+at = "1-08b:In#2 -0.1"
+make = "twentyone"
+args = { line = "1-08b:one#2 +0.1", more = "1-08b:list -0.1", dur = 10, lamp = [0.94, 0.9] }
+
 [[shot]]            # each is unpicked, and sewn again as rows of one timetable
 id = "118b-turn"
-at = "1-08:Anything -0.2"
+at = "1-08c:Anything -0.2"
 make = "weave"
-args = { mode = "turn", at = [["1-08:check -0.2", "1-08:be +0.1"], ["1-08:be -0.1", "1-08:timetable +0.1"], ["1-08:timetable -0.1", "1-08:timetable +1.3"]], grow = "1-08:strange -0.1", view = [[0, 960, 540, 1.0], ["1-08:strange -0.3", 960, 540, 1.0], ["1-08:one#3 +0.7", 900, 620, 0.44]], lamp = [1860, 60] }
+args = { mode = "turn", at = [["1-08c:check -0.2", "1-08c:be +0.1"], ["1-08c:be -0.1", "1-08c:timetable +0.1"], ["1-08c:timetable -0.1", "1-08c:timetable +1.3"]], grow = "1-08c:strange -0.1", view = [[0, 960, 540, 1.0], ["1-08c:strange -0.3", 960, 540, 1.0], ["1-08c:one +0.7", 900, 620, 0.44]], lamp = [1860, 60] }
 [[shot]]
 id = "119-fill"
-at = "1-08:Fill -0.35"
+at = "1-08c:Fill -0.35"
 make = "weave"
-args = { mode = "fill", fill = [0.3, "1-08:off"], view = [[0, 960, 540, 1.0], [3, 960, 530, 1.04]], lamp = [70, 90] }
+args = { mode = "fill", fill = [0.3, "1-08c:off"], view = [[0, 960, 540, 1.0], [3, 960, 530, 1.04]], lamp = [70, 90] }
 [[shot]]            # every time; and then the others, off the same thread
 id = "119b-out"
-at = "1-08:So -0.35"
+at = "1-08c:So -0.35"
 make = "weave"
-args = { mode = "out", again = ["1-08:method -0.1", "1-08:worked -0.1", "1-08:every -0.1"], at = [["1-08:quick#2 -0.5", "1-08:for#2 +0.1"], ["1-08:for#2", "1-08:NP#2 +0.2"], ["1-08:Including -0.5", "1-08:number +0.3"]], view = [[0, 480, 425, 1.42], ["1-08:time -0.1", 490, 425, 1.34], ["1-08:quick#2 -0.1", 960, 540, 1.0], ["1-08:Including -0.4", 960, 540, 1.0], ["1-08:number +0.1", 1370, 700, 1.6]], lamp = [70, 1000] }
+args = { mode = "out", again = ["1-08c:method -0.1", "1-08c:worked -0.1", "1-08c:every -0.1"], at = [["1-08c:quick#2 -0.5", "1-08c:for#2 +0.1"], ["1-08c:for#2", "1-08c:NP +0.2"], ["1-08c:Including -0.5", "1-08c:number +0.3"]], view = [[0, 480, 425, 1.42], ["1-08c:time -0.1", 490, 425, 1.34], ["1-08c:quick#2 -0.1", 960, 540, 1.0], ["1-08c:Including -0.4", 960, 540, 1.0], ["1-08c:number +0.1", 1370, 700, 1.6]], lamp = [70, 1000] }
 
 # ---- back to the machine room: what it really was
 [[shot]]
@@ -254,28 +327,55 @@ at = "1-10:start -0.3"
 subs = 0.965
 room = "shop"
 rise = [0.6, 0.05, 0.28, 0.94, 0.12]
-make = "key256"
+make = "key256b"
 args = { mode = "stop", from = 0.15, stop = "1-10:times" }
-[[shot]]
+[[shot]]            # 4,294,967,296 pinholes, sixteen by sixteen by sixteen by sixteen each way: from a few of them to the whole wall
+id = "121b-count"           # SOUND: one pin through paper; a rising, thinning hiss of pins as we pull back; stops dead on the wide
+at = "1-10b:start -0.15"
+make = "pinwall"
+args = { mode = "count", steps = ["1-10b:thirty-two +0.2", "1-10b:About +0.15", "1-10b:places -0.1"], dur = 4.0, lamp = [0.94, 0.1] }
+
+[[shot]]            # twenty-five wallets (as many as the court filing lists), and a light running back along each thread to where it began. Some share a beginning
+id = "121c-threads"         # SOUND: a taut string plucked, twenty-five times, running together; a held note at the wall
+at = "1-10b:every -0.15"
+make = "pinwall"
+args = { mode = "threads", run = "1-10b:wallet -0.1", dur = 3.5, lamp = [0.955, 0.93] }
+
+[[shot]]            # 5,000, 5,000, 5,000 and 9,999 grains: one for each bitcoin, all of them drawn
+id = "121d-gold"            # SOUND: sand into a jar, two streams and then four, the last one heavier; it runs out just after "bitcoin"
+at = "1-10b:In#1 -0.15"
+make = "goldrain"
+args = { pour = ["1-10b:one#2 -0.1", "1-10b:2019 +0.35"], stop = "1-10b:bitcoin +0.65", dur = 5.8, lamp = [1800, 110] }
+
+[[shot]]            # one pass of light over all of them, and every beginning answers
+id = "121e-sweep"           # SOUND: a slow bar of electric hum crossing left to right; a clear small bell each time a beginning lights
+at = "1-10b:Try -0.2"
+make = "pinwall"
+args = { mode = "sweep", go = "1-10b:Try +0.1", over = "1-10b:find +0.45", dur = 5.0, lamp = [0.06, 0.9] }
+
+[[shot]]            # KEPT from the present film. Only its place changes
 id = "122-real-time"
-at = "1-10:end +1.3"
+at = "1-10b:end +1.0"
 room = "vault"
 make = "lock"
 args = { mode = "run", go = 0.4, open = 0.75 }
-[[shot]]
+
+[[shot]]            # KEPT. "Allow a few days": a day crossed off on each of the three words
 id = "123-days"
-at = "1-11:start -0.85"
+at = "1-11:Allow -0.6"
 room = "office"
-land = [1.1, 0.50, 0.50, 0.50, 0.42, 1.35]
+land = [0.55, 0.50, 0.50, 0.50, 0.42, 1.35]
 make = "calendar"
-args = { days = ["1-11:need", "1-11:need +0.4", "1-11:need +0.8"], months = 99 }
-[[shot]]            # the sun again, from the first time we looked for a number
+args = { days = ["1-11:Allow", "1-11:few", "1-11:days"], months = 99 }
+
+[[shot]]            # KEPT
 id = "123b-forever"
 at = "1-11:It -0.45"
 room = "desert"
 lead = 0.4
 make = "glide"
 args = { file = "$HARVEST_GEN/sun-01.mp4", in = 2.0, speed = 0.9 }
+
 [[shot]]
 id = "124-signed"
 at = "1-12:start -0.25"
@@ -352,7 +452,7 @@ down = 1.0
 [[music]]           # the cloth: patterns joining one by one
 file = "$HARVEST_CUES/loom-audio.flac"
 at = "1-06:start -0.6"
-until = "1-08:end +1.4"
+until = "1-08:end +0.75"
 in = 4.5
 up = 2.5
 down = 0.6
@@ -365,4 +465,29 @@ in = 9.0
 up = 2.0
 down = 3.0
 gain = 1
+
+
+[[music]]
+file = "$HARVEST_CUES/rush.wav"
+at = "1-08b:start -0.15"
+until = "1-08b:Crush +0.7"
+in = 8.0
+up = 0.03
+down = 0.05
+
+[[music]]
+file = "$HARVEST_CUES/loom-audio.flac"
+at = "1-08c:start -0.3"
+until = "1-08c:end +1.4"
+in = 45.0
+up = 1.5
+down = 0.6
+
+[[music]]
+file = "$HARVEST_CUES/rush.wav"
+at = "1-10b:start -0.15"
+until = "1-10b:end +0.9"
+in = 36.0
+up = 0.05
+down = 0.03
 

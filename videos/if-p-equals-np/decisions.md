@@ -63,4 +63,30 @@ The first cut ran 13:05. Its pictures were liked; the voice, the sound, some tra
 | 50 | 45 of the 162 phrases lost up to 0.22 s of their last word, "a billion numbers a second" and "check an answer quickly" among the worst | Each phrase laid again from its whole decode, its ending falling into the silence after it. Same readings, same picture | The trim took a soft ending for silence, and hear-back passed every one: a transcriber guesses the rest of a word. The owner heard it in the finished film |
 | 51 | The INTERMISSION card, and "Invented scene" under twelve shots | Both gone; the desert comes straight out of the dark | The owner: "Just let the audience sit with the confusion." What is imagined is said in the description |
 
+**The third cut (2026-12-26).** The owner watched the second to the end: much better, but "very surface level", its pace "very uniform", the three doors
+left him wanting to know what was behind them, and the robbery "could have gone way harder". About 1,100 spoken words became 1,900.
+
+| # | Tried | Decided | Why |
+|---|---|---|---|
+| 52 | One steady pace, slow and close, for fifteen minutes | A second register: 21 phrases in short runs, about 185 words a minute, each run cut on its words and followed by a slow line | Slow only feels slow beside something fast. A run is where detail goes: five puzzles in eight seconds, one ordinary day in fifteen |
+| 53 | Speeding the slow readings up | The quick phrases directed as quick and recorded so; at most an eighth faster afterwards | A stretched reading sounds stretched |
+| 54 | A door, a sentence, the next door | Each door answers the question a stranger asked on reading it: why one method does all this; am I safe here; why trust a lock nobody can prove. One question behind each is left open on purpose | Depth is not more facts. It is the next question, answered |
+| 55 | Telling the viewer that proofs of hardness run into the locks themselves | The picture is the argument: a certificate reading "Proof that this lock can never be opened", locked inside that lock | The hardest idea in the film. The words alone lost a reader; the picture took one look |
+| 56 | "The program may already exist", then "we will never know it" | He can write it tonight; it keeps running if there is no answer; Knuth says we will never know how quick a method is | Both reviewers caught it from different sides: it sounded like a contradiction, and it was not what he said |
+| 57 | The robbery in six sentences: a car, a house, a chair, a count of years | Two minutes, one hand, one ink style, told in ordinary objects: a clipboard, a peephole, a door handle, a tie, a phone lying on a desk | Dread is in the object and the silence before it. No blood, no struggle, no weapon at the viewer, no victim's face |
+| 58 | A photographic house and chair | Everything in the sequence is drawn | Next to a real case, a generated photograph can pass for evidence |
+| 59 | "Say the lock is perfect", then straight to the robbery | "A company holds the coins. All it wants is a log-in, and a code from a phone" | Without it, viewers would think the thieves had faced bitcoin's own mathematics |
+| 60 | "Nobody broke a code" as the robbery's last word | Cut. It ends on the transfer that was refused | The line explained what had just been seen |
+| 61 | Music under the three transfers | The score stops; each column falls in his silence, a steel plate, then nothing | The quietest place in the film is its worst moment |
+| 62 | The codebreaker who "used to dig up ruins" | "Used to read clay tablets" | Called an archaeologist in the agency's own history, but he read ancient texts. Found by a second look at the source |
+| 63 | "One survey asked a hundred and twenty-four" experts | "A hundred and twenty-four people in the field answered" | That is how many answered, and not all were experts |
+| 64 | Credits naming the voice, music, models and tools | A title, the documents and the archive film | The owner: leave out how it was made. Licences that ask for a credit get it in the description |
+| 65 | One artist for the whole film | Three at once, each with a sequence, a written brief and the finished voice; each then made the sound for their own pictures | Whoever drew the shot knows when it lands. The brief held them together: every scene its own style, one red lamp, cues on words |
+| 66 | A first-time viewer lost at three joins | Three bridging lines: rebuilding the code book word by word; a quick method, if there is one, is inside the program that tries them all; a proof of that kind would also pick the locks | Each step was true, and the viewer could not get from one to the next |
+| 67 | The robbery's two men told apart by nothing | The jury "convicts the other man, the one who led the crew", and a lamp swings from one man to the other | The cut implied they were one man |
+| 68 | The bitcoin key tied to the timetable, the lorry and the sudoku | The thread joins only those three | Nobody has shown the key is among the hardest problems |
+| 69 | Captions explaining what a picture shows | Removed. The ones that keep it fair stay | The narration explains; a caption is needed where a viewer could take a picture for something it is not |
+| 70 | Robbery pictures from a model whose licence did not cover the film | Remade with models whose licence does | Found only when the credits were written |
+| 71 | A section whose first shot started late, so all of it ran 0.8 s ahead of the voice | The build refuses a first shot that does not start at the first frame | Joined sections drift in silence, and no still shows it |
+
 **Still open:** the final YouTube title; how often a style may return.
