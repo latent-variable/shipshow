@@ -237,6 +237,33 @@ test("a Kokoro take levelled by the rules before the knee was removed is voiced 
   assert.doesNotMatch(r.stdout, /every sentence already voiced/);
 });
 
+test("a stale Kokoro take whose re-voice fails no longer looks current, so the next run voices it again", () => {
+  const dir = join(mkdtempSync(join(tmpdir(), "kx-test-")), "demo");
+  cpSync(join(REPO, "template"), dir, { recursive: true });
+  mkdirSync(join(dir, "assets", "voice"), { recursive: true });
+  const cfg = JSON.parse(readFileSync(join(dir, "video.json"), "utf8"));
+  const speed = Math.round(BASE_PACE * 1.25 * 1000) / 1000;
+  const takes = ["01-intro", "02-idea"].flatMap((id) => sentences(readFileSync(join(dir, "script", `${id}.txt`), "utf8").trim()).map((text, i) => ({ id, i, text })));
+  // only the first take is stale: levelled by version 1, so it is the one voice.mjs sends to Kokoro
+  takes.forEach(({ id, i, text }, n) => {
+    const wav = join(dir, "assets", "voice", `${id}-${String(i + 1).padStart(2, "0")}.wav`);
+    writeWav(wav, { rate: 24000, channels: 1, samples: Int16Array.from({ length: 24000 }, (_, k) => Math.round(Math.sin(k / 9) * 30000)) });
+    const key = JSON.stringify({ say: text, voice: cfg.voice, speed });
+    writeFileSync(wav.replace(/\.wav$/, ".key"), key);
+    writeFileSync(wav.replace(/\.wav$/, ".lvl"), n === 0 ? `v1:${createHash("sha256").update(key).digest("hex").slice(0, 12)}` : levelStamp(key));
+  });
+  const keyFile = join(dir, "assets", "voice", "01-intro-01.key"), key = JSON.stringify({ say: takes[0].text, voice: cfg.voice, speed });
+  // Kokoro cannot run from this Python, so the re-voice of the stale take fails part way, as an interrupted run would
+  const env = { ...process.env, SHIPSHOW_LOCAL: local(), HYPERFRAMES_PYTHON: join(dir, "no-such-python") };
+  const first = spawnSync(process.execPath, [join(BIN, "voice.mjs"), dir, "--no-hearback"], { encoding: "utf8", env });
+  assert.notEqual(first.status, 0, "the re-voice failed");
+  assert.ok((first.stdout + first.stderr).includes(`Kokoro failed on: ${takes[0].text}`), "the stale take was the one sent to Kokoro");
+  assert.notEqual(readFileSync(keyFile, "utf8"), key, "the half-voiced take no longer carries the key that marks it current");
+  // so the next run sends it to Kokoro again, rather than levelling the squashed wav in place
+  const second = spawnSync(process.execPath, [join(BIN, "voice.mjs"), dir, "--no-hearback"], { encoding: "utf8", env });
+  assert.ok((second.stdout + second.stderr).includes(`Kokoro failed on: ${takes[0].text}`), "the next run sends it to Kokoro again");
+});
+
 test("a bare python command in HYPERFRAMES_PYTHON counts as present: Kokoro takes are still levelled", { skip: spawnSync("python3", ["-c", "import numpy, soundfile"], { stdio: "ignore" }).status !== 0 && "python3 on PATH has no numpy and soundfile" }, () => {
   const dir = join(mkdtempSync(join(tmpdir(), "kx-test-")), "demo");
   cpSync(join(REPO, "template"), dir, { recursive: true });
