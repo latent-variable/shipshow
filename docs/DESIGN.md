@@ -1741,6 +1741,9 @@ the few kept with a repeat, and those are already listed to listen to. **Tested*
 reads them back from the audio (`test/voicecheck.test.mjs`): the cut, and each case that is left whole, fails with its rule
 removed. Not tried on a real Drama 3 take.
 
+### D125. Packaging refuses a folder that holds a retired thumbnail (2026-12-28)
+**Decision.** `npm run package` stops, before it writes or renders anything, when the destination already holds a generated thumbnail PNG (`<name>-thumbnail.png`, `<name>-thumbnail-b.png` or `<name>-thumbnail-c.png`) that this run would not write, naming the files and asking for a fresh folder with `--to` (`bin/package.mjs`). **Why.** The documented fix-and-repackage workflow reuses the default folder; a variant dropped since the last package stayed there, so an operator choosing thumbnails could upload a retired one the instructions no longer list (#300). **Costs.** The owner moves the old files aside or packages to a new folder; nothing is deleted. **Tested** in `test/stale-page.test.mjs`: a retired PNG beside the current set is refused by name and left in place, and with `bin/package.mjs` reverted the test fails.
+
 ## Behaviour
 
 What an agent or person observes. Each line is checkable against the cited file.
