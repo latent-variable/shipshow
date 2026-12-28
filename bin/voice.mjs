@@ -116,8 +116,10 @@ if (cache) process.on("exit", () => {
 });
 
 async function voiceOne({ say, wav, key, keyFile }) {
-  writeFileSync(wav.replace(/\.wav$/, ".lvl"), "");   // this take is not levelled yet (a wav voiced again under the same key)
-  writeFileSync(keyFile, "");   // and its key is not this take's until tts succeeds: a run stopped here voices it again, and storeTake keeps it out of the cache
+  // Unmark the take before anything else: its key is not this take's until tts succeeds, so a run stopped at any point here voices it again
+  // and storeTake keeps it out of the cache. Then its level is not known yet (a wav voiced again under the same key).
+  writeFileSync(keyFile, "");
+  writeFileSync(wav.replace(/\.wav$/, ".lvl"), "");
   await run(HF, ["tts", say, "-v", cfg.voice, "-s", String(cfg.kokoroSpeed), "-o", wav, "--json"], { env: ttsEnv() });
   writeFileSync(keyFile, key);
 }

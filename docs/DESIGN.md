@@ -1568,7 +1568,7 @@ re-voices only the new one (it re-voiced every later one in the scene before). D
 `after` and `anchor` come from the video's order, never from what was restored, and the `.turns.npz` they are read from comes with
 each take. Neighbor take identities are deliberately not key inputs (D83): editing a line does not re-voice later lines.
 **Costs.** Entries are never pruned (a take is some hundreds of kilobytes; the folder is the person's to trash). A Kokoro
-take stored before it is levelled carries an empty `.lvl` and is levelled on its next restore. Generated pictures have their own
+take stored before it is levelled carries an empty `.lvl` and is levelled on its next restore. A Kokoro re-voice first empties the take's `.key` (`voiceOne` in `bin/voice.mjs`), so a run stopped mid-re-voice (Ctrl-C, or another take's failure) leaves a take that is voiced again and is never stored in the cache; before this, its old key still matched and the squashed wav was levelled in place. Generated pictures have their own
 cache (D112). **Tested.** `test/pipeline.test.mjs` checks shared cache restores, edits and Drama's D83 context; `test/drama-cache.test.mjs`
 checks that an override misses default-model takes while the default key bytes stay unchanged. The pipeline test uses fake workers that write a different take each time, a
 fresh checkout (no `assets/`) voices nothing and has every take byte for byte; an edited sentence voices only itself; an inserted one
