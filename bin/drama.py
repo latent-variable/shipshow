@@ -30,6 +30,8 @@ The model loads once (about 22 GB, peaking near 35 GB), so it waits for this mac
     kept: one missing a whole sentence, or spelling out letters the script never spells (hearback.spelled_out: the
     respelling "en" read as "E N"), or that drawls (over 2.5 s between two words of one sentence,
     hearback.drawled), is made again; bin/wordtime.py puts each sentence and written word on what was heard, in the `.check` file as `timing`.
+  A take kept after HEAR_TRIES that opens by saying another line again is cut at the pause before its own first word
+  (without_head, D124).
   A take still under `min` after HEAR_TRIES is kept, never refused: its score is in the `.check` file, and the voice step
   and the review packet list it to listen to, as for OmniVoice (D44). Whisper misspelling a name is the usual cause (both
   such takes of never-about-the-code's 52 were "Karpathy" and "56%" with every word said), so refusing would block on
@@ -77,6 +79,7 @@ END_BELOW_VOICE, END_HUSH, END_MAX = 38.0, 12, 60
 # and [pause], [long pause] and [slowly] stalled into seconds of silence on every seed). A take is cheap (about real time).
 HEAR_TRIES = 5
 EDGES = (0.06, 0.12)  # seconds of quiet kept before and after the voice
+HEAD_PAUSE = 0.1      # seconds of silence there must be before a line's first word to cut a repeated line off the take there (D124)
 
 
 def available_gb():
@@ -287,6 +290,72 @@ def one_take(model, job, round_, ref, heard=(None, None)):
     return worst_kept[1:]
 
 
+def hear_take(job, audio, sr):
+    """What a take says against its line: (words with their times, score, what was heard, sentences gone, letters spelled
+    out, words added)."""
+    heard, words = hearback.hear_words(hearback.samples_from(audio, sr))
+    return (words, hearback.agreement(job["plain"], heard), heard,
+            hearback.vanished(job["plain"], heard),   # a dropped punchline barely moves the letter score
+            hearback.spelled_out(job.get("written", job["plain"]), job["plain"], heard),   # "n" said "E N"
+            hearback.added(job["plain"], heard))   # part of a take it heard, said again
+
+
+def drawl_fault(job, words, audio, sr):
+    """A sentence dragged apart, which no silence check sees through hiss."""
+    slow = hearback.drawled(wordtime.align(job["parts"], words, len(audio) / sr)["sentences"]) if job.get("parts") and words else None
+    return f"drawled: {slow}" if slow else None
+
+
+def opens_on_line(parts, words):
+    """Whether the first thing heard in `words` is the line's first word."""
+    heard = " ".join(w["w"] for w in words[:8])
+    for years in hearback.READINGS:
+        first = next((l for l in (wordtime.letters(w["say"], years) for part in parts for w in part) if l), None)
+        if first and wordtime.letters(heard, years).startswith(first):
+            return True
+    return False
+
+
+def line_start(parts, words, audio, sr):
+    """The sample to cut a take at so that it opens on its line: in the pause before the line's first word, when other words
+    were heard before it. None when that is not clear: no word times, nothing before the line, or no HEAD_PAUSE of silence to
+    cut in."""
+    if not parts or not words:
+        return None
+    start = wordtime.align(parts, words, len(audio) / sr)["sentences"][0]["start"]
+    i = min(range(len(words)), key=lambda k: abs(words[k]["start"] - start))
+    if i == 0:
+        return None
+    # Whisper's word edges drift into a pause from either side, so look from the middle of the word before to the end of this one.
+    lv, win = levels(audio, sr)
+    before = words[i - 1]
+    lo, hi = int((before["start"] + before["end"]) / 2 * sr / win), min(len(lv), int(words[i]["end"] * sr / win))
+    quiet, best, run = silence_level(lv), (0, 0), 0
+    for k in range(lo, hi):
+        run = run + 1 if lv[k] <= quiet else 0
+        best = max(best, (run, k + 1))
+    length, end = best
+    if length * win < HEAD_PAUSE * sr:
+        return None
+    return (end - min(length, int(EDGES[1] * sr / win))) * win   # a soft first sound sits in the end of the pause: keep EDGES[1] of it
+
+
+def without_head(job, audio, sr, words, floor):
+    """(the take cut to open on its line, what hear_take hears in it) for a take that says another line before its own, or None
+    to keep it whole. The cut take is heard again, and used only when it opens on the line's first word, adds nothing, misses
+    no sentence and scores at least `floor`: a cut that would lose part of the line is never made (D124)."""
+    at = line_start(job.get("parts"), words, audio, sr)
+    if at is None:
+        return None
+    cut = np.array(audio[at:], dtype=np.float32)
+    n = min(len(cut), int(sr * voicecheck.FADE_IN))
+    cut[:n] *= np.linspace(0, 1, n, dtype=np.float32)
+    cut = voicecheck.level(cut, sr)   # its level was set with the other line in it
+    result = hear_take(job, cut, sr)
+    words, got, _, gone, _, extra = result
+    return (cut, result) if opens_on_line(job["parts"], words) and not extra and not gone and got >= floor else None
+
+
 def main(spec_path):
     from mlx_audio.tts.utils import load_model
 
@@ -324,14 +393,9 @@ def main(spec_path):
             final = voicecheck.level(stretch(audio, sr, spec["speed"]), sr)
             words, got, heard, gone, spelled, extra = [], None, "", [], [], []
             if hear_on:
-                heard, words = hearback.hear_words(hearback.samples_from(final, sr))
-                got = hearback.agreement(job["plain"], heard)
-                gone = hearback.vanished(job["plain"], heard)   # a dropped punchline barely moves the letter score
-                spelled = hearback.spelled_out(job.get("written", job["plain"]), job["plain"], heard)   # "n" said "E N"
-                extra = hearback.added(job["plain"], heard)   # part of a take it heard, said again
-            slow = hearback.drawled(wordtime.align(job["parts"], words, len(final) / sr)["sentences"]) if run and words else None
-            if slow and fault is None:
-                fault = f"drawled: {slow}"   # a sentence dragged apart, which no silence check sees through hiss
+                words, got, heard, gone, spelled, extra = hear_take(job, final, sr)
+            silence = fault   # one_take's, before what was heard is judged
+            fault = fault or drawl_fault(job, words, final, sr)
             if extra and fault is None:
                 fault = f'said more than its line: "{extra[0]}"'
             if extra and before != (None, None):
@@ -340,10 +404,18 @@ def main(spec_path):
             ok = (got is None or got >= floor) and not gone and not spelled and fault is None
             rank = hearback.take_rank(ok, gone, spelled, extra, fault is None, got)   # a take that repeated another line never beats one that did not (D105)
             if best is None or rank > best[0]:
-                best = (rank, final, sr, got, heard, words, gone, spelled, fault, turns)
+                best = (rank, final, sr, got, heard, words, gone, spelled, fault, turns, extra, silence)
             if ok:
                 break
-        _, final, sr, got, heard, words, gone, spelled, fault, turns = best
+        _, final, sr, got, heard, words, gone, spelled, fault, turns, extra, silence = best
+        cut = without_head(job, final, sr, words, floor) if extra else None
+        if cut:
+            print(f"take kept opened by saying another line; cut {(len(final) - len(cut[0])) / sr:.1f} s off its start: {extra[0]}", file=sys.stderr, flush=True)
+            final, (words, got, heard, gone, spelled, extra) = cut   # everything the .check says is of the take as cut
+            if silence and silence.startswith("stalled"):   # the stall may have been in what was cut off
+                gap = longest_gap(final, sr, voiced(final, sr)) * spec["speed"]   # GAP_DROP is at the model's pace
+                silence = f"stalled for {gap:.1f} s mid-line" if gap > GAP_DROP else None
+            fault = silence or drawl_fault(job, words, final, sr)
         sf.write(job["wav"], final, sr, subtype="PCM_16")
         if turns:
             save_turns(job["wav"], turns)   # before the next job reads it: jobs come in the video's order

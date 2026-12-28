@@ -1725,6 +1725,22 @@ and the owner heard it in the finished film. The end now walks on while anything
 the take's own background: 3 of the same 378 lose anything, 0.11 s at most, and the longest quiet left out is 0.15 s. Hiss after a voice is still
 cut (test). Takes already made keep their old edges; `endings.py` in the HARVEST film shows how to restore one from its saved codes.
 
+### D124. A kept Drama 3 take that opens by repeating another line is cut to start on its own (2026-12-28)
+**Decision.** When every round of a line repeats another line and the take kept says the repeat first, `bin/drama.py` (`without_head`)
+cuts it in the pause before the line's first word. This is the cut D105 left undone. **Why.** Three of one 30-run video's takes
+opened with the line before after all five rounds, the cold ones included, and the narration said each line twice (#283). The word
+times that were missing for D105 are there now, and the same cut made by hand heard back at 0.996, 0.985 and 1.0. **When it is not
+clear, the take stays whole with its fault.** That is: no word times, nothing heard before the line's first word, under 0.1 s of
+silence to cut in, or a cut take that does not open on the line's first word, still says more than its line, misses a sentence
+or scores under the hear-back floor. **What the `.check` says.** The cut take is levelled and heard again, so its score, words, faults and word
+times are read from the audio in the file, never shifted by arithmetic. A stall is measured again, since it may have been in the
+part cut off; letters spelled out and a drawl in the line are still listed. **Costs.** One more hearing, only for such a take. The
+saved turns (`<take>.turns.npz`) still hold the whole take, so the next line hears what it heard before this decision. Why a cold
+round repeats a line is not known. `DRAMA_RULES` is not raised: that would voice every Drama 3 take of every video again to reach
+the few kept with a repeat, and those are already listed to listen to. **Tested** with tones for words and a pretend Whisper that
+reads them back from the audio (`test/voicecheck.test.mjs`): the cut, and each case that is left whole, fails with its rule
+removed. Not tried on a real Drama 3 take.
+
 ## Behaviour
 
 What an agent or person observes. Each line is checkable against the cited file.
@@ -1735,7 +1751,7 @@ What an agent or person observes. Each line is checkable against the cited file.
   a stale take is voiced: a new worktree re-voices nothing, and inserting a sentence re-voices only the new one.
 - A music file `video.json` names as `local/...` is looked for beside the video, then in the person's local layer (`SHIPSHOW_LOCAL`, D75), then in the repo (`musicFile` in `bin/lib.mjs`); before, a worktree rendering with `SHIPSHOW_LOCAL` set found none of it and qwen-phones-home lost five of its seven beds (2026-10-29).
 - A bracketed stage direction in a script line reaches only the Drama 3 engine; captions, cues, `timing.json` and the other engines get the line without it, and a line's direction moves with the line, never to the next one (`directedSentences`, D55).
-- A Drama 3 line is generated hearing the video's first take and the take kept for the line before it, and every kept take has a `<take>.turns.npz` beside it (`bin/drama.py` `speak`, D83). A take heard saying five or more words in a row that its line does not have is retaken, and the rest of that line's rounds hear nothing; one kept with it lists `said more than its line` in its `.check` faults (`hearback.added`).
+- A Drama 3 line is generated hearing the video's first take and the take kept for the line before it, and every kept take has a `<take>.turns.npz` beside it (`bin/drama.py` `speak`, D83). A take heard saying five or more words in a row that its line does not have is retaken, and the rest of that line's rounds hear nothing; one kept with it is cut to start on its own first word when the extra words come before it and the cut take, heard again, says the whole line (`without_head`, D124); otherwise it is kept whole and lists `said more than its line` in its `.check` faults (`hearback.added`).
 - A sentence timed from a run carries `words: [{"w", "at"}]` in `timing.json`; `build` places cues and caption lines on those times (`bin/build.mjs`, `heardAts`), and on the letter share for a sentence without.
 - `build` writes `index.html` from `scenes.html` and the timing. It stops on a cue word its
   scene never says and warns when a bare cue word occurs more than once in its scene. A cue

@@ -502,6 +502,110 @@ print(json.dumps([calls, json.load(open(d + "/b.check"))["heard"], json.load(ope
   assert.match(r.stderr, /voicing it again without hearing them/);
 });
 
+test("drama: a kept take that opens by repeating another line is cut at its own first word, and left whole when that is not clear (D124)", { skip: !numeric && "no python with numpy and soundfile" }, () => {
+  const dir = mkdtempSync(join(tmpdir(), "head-"));
+  mkdirSync(join(dir, "model"));
+  writeFileSync(join(dir, "model", "config.json"), "{}");
+  // Every word is a tone of its own pitch and the pretend Whisper reads the pitches back out of the audio, so what is
+  // "heard" after a cut is what the file really holds.
+  const r = spawnSync(numeric, ["-c", `import sys; sys.path.insert(0, ${JSON.stringify(BIN)})
+import json, types, numpy as np, soundfile as sf
+sys.modules["mlx"] = types.ModuleType("mlx"); core = types.ModuleType("mlx.core"); core.random = types.SimpleNamespace(seed=lambda s: None); core.set_cache_limit = lambda n: None; core.clear_cache = lambda: None; core.get_active_memory = lambda: 0; core.get_peak_memory = lambda: 0
+sys.modules["mlx.core"] = core; sys.modules["mlx"].core = core
+SR = 24000
+BEFORE = "and studies of people judging work are not encouraging"
+LINE = "In a recent trial, two engineers built the same tool. Nobody noticed."
+BODY = "In a recent trial two engineers built the same tool . Nobody noticed"
+UNLIKE = "the scores dropped for all of them"   # shares no letter with "In", so only the check on the first word can refuse the cut
+VOCAB = sorted(set((BEFORE + " " + UNLIKE + " " + BODY + " EN").replace(".", "").split()))
+def tone(word):
+    t = np.arange(int(0.2 * SR)) / SR
+    return 0.14 * np.sin(2 * np.pi * (300 + 60 * VOCAB.index(word)) * t)
+def say(text):   # "." is a pause of 0.4 s, "~" one of 2.3 s; words are 0.05 s apart
+    out = []
+    for w in text.split():
+        if w in ".~": out.append(np.zeros(int({".": 0.4, "~": 2.3}[w] * SR)))
+        else: out += [tone(w), np.zeros(int(0.05 * SR))]
+    return np.concatenate(out).astype(np.float32)
+now = {}
+class Model:
+    def generate(self, text, **_): return [types.SimpleNamespace(audio=say(now["says"]), sample_rate=SR)]
+utils = types.ModuleType("mlx_audio.tts.utils"); utils.load_model = lambda p: Model()
+for m in ("mlx_audio", "mlx_audio.tts"): sys.modules[m] = types.ModuleType(m)
+sys.modules["mlx_audio.tts.utils"] = utils
+import drama, hearback
+hearback.available = lambda: True
+hearback.samples_from = lambda a, sr: a
+def hear_words(a):
+    win, words = 240, []
+    for k in range(len(a) // win):
+        seg = a[k * win:(k + 1) * win]
+        if np.sqrt((seg ** 2).mean()) < 0.01: continue
+        w = VOCAB[int(np.clip(round((np.argmax(np.abs(np.fft.rfft(seg * np.hanning(win), 2400))) * 10 - 300) / 60), 0, len(VOCAB) - 1))]
+        if words and words[-1]["w"] == w and k * 0.01 - words[-1]["end"] < 0.02: words[-1]["end"] = (k + 1) * 0.01
+        else: words.append({"w": w, "start": k * 0.01, "end": (k + 1) * 0.01})
+    words = [w for w in words if w["end"] - w["start"] > 0.05]
+    return " ".join(w["w"] for w in words), words if now["timed"] else []
+hearback.hear_words = hear_words
+d = sys.argv[1]
+sf.write(d + "/ref.wav", np.zeros(48000, dtype=np.float32), SR)
+parts = [[{"w": w, "say": w} for w in s.split()] for s in ("In a recent trial, two engineers built the same tool.", "Nobody noticed.")]
+def run(name, says, timed=True, floor=0.9):
+    now.update(says=says, timed=timed)
+    job = {"text": LINE, "plain": LINE, "written": LINE, "wav": f"{d}/{name}.wav", "key": "k", "seed": 1, "parts": parts}
+    json.dump({"speed": 1.0, "voice": {"name": "x", "wav": d + "/ref.wav", "text": "hello"}, "model": {"path": d + "/model"}, "hearback": True, "min": floor, "jobs": [job]}, open(d + "/spec.json", "w"))
+    drama.main(d + "/spec.json")
+    c = json.load(open(f"{d}/{name}.check"))
+    a, _ = sf.read(f"{d}/{name}.wav", dtype="float32")
+    now["timed"] = True
+    text, words = hear_words(a)
+    print(json.dumps({"name": name, "file": text, "times": [w["start"] for w in words], "heard": c["heard"], "score": c["score"], "faults": c["faults"], "rounds": c["rounds"],
+                      "at": [w["at"] for s in c["timing"]["sentences"] for w in s["words"]]}))
+run("clean", BODY)
+run("head", BEFORE + " . " + BODY)
+run("stallInHead", "and studies of people ~ judging work are not encouraging . " + BODY)
+run("stallInLine", BEFORE + " . " + BODY.replace("trial", "trial ~"))
+run("spelled", BEFORE + " . " + BODY + " EN")
+run("tail", BODY + " . " + BEFORE)
+run("bothEnds", BEFORE + " . " + BODY + " . " + BEFORE, floor=0.3)   # a low floor, so the score is not what refuses the cut
+run("noPause", BEFORE + " " + BODY)
+run("firstWordGone", UNLIKE + " . " + BODY.replace("In ", ""))
+run("sentenceGone", BEFORE + " . " + BODY.replace(" . Nobody noticed", ""), floor=0.3)
+run("wordsGone", BEFORE + " . " + BODY.replace("engineers built the same ", ""))
+run("untimed", BEFORE + " . " + BODY, timed=False)
+`, dir], { encoding: "utf8", env: { ...process.env, SHIPSHOW_DRAMA_FORCE: "1" } });
+  assert.equal(r.status, 0, r.stderr);
+  const got = Object.fromEntries(r.stdout.trim().split("\n").filter((l) => l.startsWith("{")).map((l) => JSON.parse(l)).map((x) => [x.name, x]));
+  const before = "and studies of people judging work are not encouraging", line = got.clean.file;
+  assert.equal(line, "In a recent trial two engineers built the same tool Nobody noticed");
+  assert.equal(got.clean.rounds, 1, "a clean take is kept at once");
+
+  const near = (x) => x.at.forEach((t, i) => assert.ok(Math.abs(t - x.times[i]) < 0.03, `${x.name}: word ${i} is timed ${t} and sounds at ${x.times[i]}`));
+  assert.equal(got.head.rounds, 5, "every round repeated the line before, so the cut is what fixed it");
+  assert.equal(got.head.file, line, "the file says the line once");
+  assert.equal(got.head.heard, line, "the .check holds what is in the file");
+  assert.equal(got.head.score, 1);
+  assert.deepEqual(got.head.faults, [], "the repeat is gone, so its fault is too");
+  assert.ok(got.head.times[0] > 0.05 && got.head.times[0] < 0.2, `a little quiet is kept before the first word: ${got.head.times[0]}`);
+  near(got.head);
+
+  assert.equal(got.stallInHead.file, line);
+  assert.deepEqual(got.stallInHead.faults, [], "a stall in what was cut off is not in the file");
+  assert.equal(got.stallInLine.file, line);
+  assert.match(got.stallInLine.faults.join(), /^stalled for 2\.\d s mid-line$/, "a stall in the line itself is still listed");
+  assert.equal(got.spelled.file, `${line} EN`);
+  assert.deepEqual(got.spelled.faults, ['spelled out: heard the letters "EN"'], "another fault of the take is still listed");
+
+  for (const [name, says] of Object.entries({
+    tail: `${line} ${before}`, bothEnds: `${before} ${line} ${before}`, noPause: `${before} ${line}`, firstWordGone: `the scores dropped for all of them ${line.replace("In ", "")}`,
+    sentenceGone: `${before} ${line.replace(" Nobody noticed", "")}`, wordsGone: `${before} ${line.replace("engineers built the same ", "")}`, untimed: `${before} ${line}`,
+  })) {
+    assert.equal(got[name].file, says, `${name}: the take is left whole`);
+    assert.equal(got[name].heard, says, name);
+    assert.match(got[name].faults.join(), /said more than its line/, `${name}: and still listed to listen to`);
+  }
+});
+
 test("hear-back reads numbers as the script says them, and a name Whisper writes in capitals is not spelled out (2026-10-29)", { skip: !plain && "no python3" }, () => {
   const r = python(plain, `
 import hearback as h, json
