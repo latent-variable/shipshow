@@ -223,9 +223,15 @@ if (isEntry(import.meta.url)) {
   for (const w of repoWarned) console.warn(`WARNING ${w}`);
 
   const to = resolve(flag("to") || join(outDir(), "publish", name));
-  mkdirSync(to, { recursive: true });
   // thumbnail.html becomes <name>-thumbnail.png; thumbnail-b.html becomes <name>-thumbnail-b.png.
   const thumbs = thumbPages.map((p) => join(to, `${name}-${p.replace(/\.html$/, ".png")}`));
+  // A folder packaged before can hold a variant this version no longer makes (a dropped thumbnail-b.html, repackaged
+  // into the same folder): refused by name, never deleted, so the upload folder never offers a retired thumbnail (#300).
+  const generated = new RegExp(`^${name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}-thumbnail(-[bc])?\\.png$`);
+  const current = thumbs.map((t) => basename(t));
+  const retired = existsSync(to) ? readdirSync(to).filter((f) => generated.test(f) && !current.includes(f)) : [];
+  if (retired.length) die(`not packaged: ${to} holds thumbnails this version no longer makes (${retired.join(", ")}); package into a fresh folder with --to <folder>`);
+  mkdirSync(to, { recursive: true });
   const { chromePath } = await import("./shot.mjs");
   const { default: puppeteer } = await import("puppeteer-core");
   const browser = await puppeteer.launch({ executablePath: chromePath(), headless: true, args: ["--hide-scrollbars", "--allow-file-access-from-files"] });

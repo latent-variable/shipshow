@@ -276,3 +276,19 @@ test("package refuses when a configured local sound kit changed after render", (
   assert.equal(r.status, 1, r.stdout + r.stderr);
   assert.match(r.stderr, /render-affecting inputs changed after index\.html was built/);
 });
+
+test("package refuses to repackage into a folder holding a thumbnail this version no longer makes (#300)", () => {
+  // the video dropped thumbnail-b.html since its last package; the old PNG must not sit beside the current set
+  const { dir, out } = video({});
+  // dated after the page, so the theme (dated now) is older than it and the page reads as current
+  utimesSync(join(dir, "index.html"), 4e9, 4e9);
+  utimesSync(join(out, "stale-video.mp4"), 5e9, 5e9);
+  writeFileSync(join(dir, "thumbnail.html"), "<html></html>");
+  const to = join(out, "publish", "stale-video");
+  mkdirSync(to, { recursive: true });
+  writeFileSync(join(to, "stale-video-thumbnail-b.png"), "png");
+  const r = spawnSync(process.execPath, [join(REPO, "bin", "package.mjs"), dir, "--to", to], { cwd: REPO, encoding: "utf8", env: { ...process.env, SHIPSHOW_OUT: out, SHIPSHOW_LOCAL: join(out, "..", "local") } });
+  assert.equal(r.status, 1, r.stdout + r.stderr);
+  assert.match(r.stderr, /holds thumbnails this version no longer makes \(stale-video-thumbnail-b\.png\)/);
+  assert.ok(existsSync(join(to, "stale-video-thumbnail-b.png")), "the old file is named, never deleted");
+});
