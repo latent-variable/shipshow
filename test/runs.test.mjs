@@ -34,6 +34,7 @@ for (const j of spec.jobs) {
   const take = new Int16Array(24000 * 4);
   (j.parts || []).forEach((_, k) => { for (let f = Math.round((2 * k + 0.1) * 24000); f < Math.min(take.length, Math.round((2 * k + 1.9) * 24000)); f++) take[f] = Math.round(Math.sin(f / 4) * 8000); });
   writeWav(j.wav, { rate: 24000, channels: 1, samples: take });
+  if (process.env.FAKE_STOPS_AFTER_ONE) process.exit(1);
   if (!spec.hearback) continue;
   const sentences = (j.parts || []).map((part, k) => ({ start: 2 * k + 0.1, end: 2 * k + 1.9, words: part.map((w, i) => ({ w: w.w, at: 2 * k + 0.1 + i * 0.1, end: 2 * k + 0.2 + i * 0.1 })) }));
   const n = (j.parts || []).flat().length;
@@ -97,6 +98,26 @@ test("omnivoice with hear-back voices runs, each cached by its own text, and say
   const sentenceJobs = jobsLog(dir).at(-1).jobs;
   assert.equal(sentenceJobs.length, 8, "the script's six + two sentences, one take each");
   assert.ok(sentenceJobs.every((j) => j.parts === undefined && /-\d\d\.wav$/.test(j.wav)));
+});
+
+test("an OmniVoice run that stops after overwriting a take leaves it stale, even when the text goes back", () => {
+  const dir = longVideo(), py = fakeRunner();
+  const script = join(dir, "script", "01-intro.txt"), before = readFileSync(script, "utf8");
+  assert.equal(voice(dir, py, "--engine", "omnivoice").status, 0);
+  const first = jobsLog(dir)[0].jobs[0];
+  writeFileSync(script, before.replace("Sentence 1 has", "Sentence one now has"));
+  process.env.FAKE_STOPS_AFTER_ONE = "1";
+  try {
+    assert.notEqual(voice(dir, py, "--engine", "omnivoice").status, 0, "the run failed");
+  } finally {
+    delete process.env.FAKE_STOPS_AFTER_ONE;
+  }
+  assert.deepEqual(jobsLog(dir).at(-1).jobs.map((j) => j.wav), [first.wav], "the edited take was the one sent, and overwritten");
+  writeFileSync(script, before);
+  const r = voice(dir, py, "--engine", "omnivoice");
+  assert.equal(r.status, 0, r.stderr + r.stdout);
+  assert.equal(jobsLog(dir).length, 3, "the worker was called again after the stopped run");
+  assert.deepEqual(jobsLog(dir).at(-1).jobs.map((j) => j.wav), [first.wav], "the reverted text is voiced again, not left with the edited text's audio");
 });
 
 test("a run's sentences and words are placed where the take says they are, at the run's place on the track", () => {

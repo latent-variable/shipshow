@@ -138,6 +138,8 @@ async function voiceAllOmni() {
     pace: RUNS ? PACE : "stretch",
     jobs: jobs.map((j) => ({ text: j.say, written: j.text, wav: j.wav, key: j.key, parts: j.parts, seed: parseInt(createHash("sha256").update(j.key).digest("hex").slice(0, 8), 16) })),
   }));
+  // As in voiceOne: the worker overwrites each take as it goes, so no take keeps its old key while it runs.
+  for (const j of jobs) writeFileSync(j.keyFile, "");
   try {
     await run(py, [join(REPO, "bin", "omnivoice.py"), spec], sayTurn);
   } catch (e) {
