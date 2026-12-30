@@ -3,7 +3,7 @@ Third cut: the falling price is gone, and its sound with it. Left silent on purp
 512 (black), and the cards 601 to 603, where the music is alone. The lamp goes out with a click on 604."""
 import numpy as np
 from sound import R, T, Bus, add, bp, clunk, fade, hp, late, lp, modes, nz, rng, stage
-from sounds.suppose import door, hum, ring, tick
+from sounds.doors import door, hum, ring, tick
 
 
 def effects(cut, n):
