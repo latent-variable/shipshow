@@ -39,11 +39,17 @@ film on the ILOVEYOU worm). We take craft from there: never footage, bumps, joke
 - **Each scene has its own style, light and pace**, chosen for what it means. Only the narrator and one small motif run through.
   Inside a scene, still change the picture: a wide, an object, something abstract. A place may come back, changed: that is memory.
 - **Rooms, not performances.** An empty room with one thing wrong in it is stronger than an actor, and easier to make.
-- **The voice stops and the screen finishes the sentence**: the sum, the name, the reply. The best device there is.
+- **The voice stops and the screen finishes the sentence**: the sum, the name, the reply. The best device there is, when what the
+  screen shows is plain at once.
 - **The motif carries the cuts.** One object or colour, in every scene, however different.
-- **Narration:** present tense, short, dated. Silence and picture carry turns.
-- **Trust the viewer.** Cut the line that says what the picture shows, or why a joke is one. The voice explains the hard idea
-  and nothing else.
+- **Narration is clear first.** The test for every line, heard once: do I know who did what, and why it matters? Whole sentences
+  with the actor named ("We don't know if the leak had anything to do with that", never "Nobody's shown the leak is why"). Say the
+  point, don't hint at it: a question is good when it is a clear one, and a clever last line that has to be decoded is cut. Explain a
+  term the first time ("a credential is what you log in with"). Present tense and dates still help; short is not a goal of its own.
+  Before recording, a reader who has not seen the film reads the script once, as a viewer, and lists every line that fails.
+  (The third film's first script failed this, 2026-12-30: "just be more straightforward".)
+- **Trust the viewer.** Cut the line that only describes the picture, or says why a joke is one. Never cut the line that says what
+  a fact means.
 - **No captions in the picture.** Subtitles are a separate file the viewer can switch on.
 - **Mix the sources:** archive film, our 3D, generated clips, type, screens. No two neighbours from the same source.
 - **Never label a scene "invented", and never announce an intermission.** Keep fact and invention apart by their look and by the words around them,
