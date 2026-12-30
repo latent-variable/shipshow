@@ -39,8 +39,8 @@ film on the ILOVEYOU worm). We take craft from there: never footage, bumps, joke
 - **Each scene has its own style, light and pace**, chosen for what it means. Only the narrator and one small motif run through.
   Inside a scene, still change the picture: a wide, an object, something abstract. A place may come back, changed: that is memory.
 - **Rooms, not performances.** An empty room with one thing wrong in it is stronger than an actor, and easier to make.
-- **The voice stops and the screen finishes the sentence**: the sum, the name, the reply. The best device there is, when what the
-  screen shows is plain at once.
+- **The voice stops and the screen finishes the sentence**: the sum, the name, the reply. The one exception to
+  whole sentences below: use it once or twice a film, only where the screen shows the missing words plainly at once.
 - **The motif carries the cuts.** One object or colour, in every scene, however different.
 - **Narration is clear first.** The test for every line, heard once: do I know who did what, and why it matters? Whole sentences
   with the actor named ("We don't know if the leak had anything to do with that", never "Nobody's shown the leak is why"). Say the
