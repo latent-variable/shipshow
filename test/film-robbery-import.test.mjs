@@ -17,10 +17,10 @@ test("every kit and shot module the film imports is in the repo", () => {
       read += 1;
       if (!isModule(...from.split("."))) missing.push(`${file}: ${from}`);
     }
-    for (const [, name] of code.matchAll(/^\s*from shots import (.+)$/gm)) {
+    for (const [, folder, name] of code.matchAll(/^\s*from (kit|shots) import (.+)$/gm)) {
       for (const one of name.replace(/[#;].*/, "").split(",").map((n) => n.trim().split(" ")[0]).filter(Boolean)) {
         read += 1;
-        if (!isModule("shots", one)) missing.push(`${file}: shots.${one}`);
+        if (!isModule(folder, one)) missing.push(`${file}: ${folder}.${one}`);
       }
     }
   }

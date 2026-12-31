@@ -5,7 +5,7 @@ in the same change (`AGENTS.md`, *Docs that stay current*). How it is built and 
 [DESIGN.md](DESIGN.md). Dates are absolute. Status is one of **done**, **in progress**,
 **planned**, **open**.
 
-Last reviewed: 2026-12-31 (F57: a folder holding a retired thumbnail is refused, D125; the robbery ink module is restored, open question 4).
+Last reviewed: 2026-12-31 (F57: a folder holding a retired thumbnail is refused, D125; the P versus NP film's missing robbery ink module is in the repo).
 
 ## Problem
 
@@ -190,5 +190,3 @@ dropped (F19 stays open). The sample therefore speaks to an adtech company's pai
    environment) be installed by the plugin, for example under `${CLAUDE_PLUGIN_DATA}`, or stay a repo the
    user clones? Until it is decided the pipeline skills, `critic-loop`, the critics and `tailor` need a
    clone (DESIGN D13).
-4. The film's robbery ink module (`videos/if-p-equals-np/film/shots/robink.py`) was restored from a copy on this Mac,
-   identical to three other committed copies. Does its maker confirm it is the version the robbery was inked with?
