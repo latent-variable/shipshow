@@ -5,7 +5,7 @@ in the same change (`AGENTS.md`, *Docs that stay current*). How it is built and 
 [DESIGN.md](DESIGN.md). Dates are absolute. Status is one of **done**, **in progress**,
 **planned**, **open**.
 
-Last reviewed: 2026-12-28 (F57: a folder holding a retired thumbnail is refused, D125).
+Last reviewed: 2026-12-31 (F57: a folder holding a retired thumbnail is refused, D125; the robbery ink module is restored, open question 4).
 
 ## Problem
 
