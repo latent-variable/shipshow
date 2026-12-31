@@ -1,21 +1,29 @@
 import assert from "node:assert/strict";
-import { spawnSync } from "node:child_process";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
 import { REPO } from "../bin/lib.mjs";
 
-// The robbery shots all draw with shots/robink.py. Without it, build.py cannot
-// draw a robbery shot on a cold cache, so the section fails to build.
-test("the robbery shot modules import their shared ink module", () => {
+// shots/robink.py was left out of the first commit, so no robbery shot could be drawn.
+// Read, not run: the film's own code needs OpenCV, which the tests do without.
+test("every kit and shot module the film imports is in the repo", () => {
   const film = join(REPO, "videos/if-p-equals-np/film");
-  const code = [
-    "import importlib, sys",
-    "sys.path.insert(0, '.')",
-    "for m in ('shots.robink', 'shots.robclip', 'shots.robdraw', 'shots.robflat'):",
-    "    importlib.import_module(m)",
-    "print('ok')",
-  ].join("\n");
-  const run = spawnSync("python3", ["-I", "-c", code], { cwd: film, encoding: "utf8" });
-  assert.equal(run.status, 0, run.stderr);
-  assert.equal(run.stdout.trim(), "ok");
+  const isModule = (...at) => existsSync(`${join(film, ...at)}.py`) || existsSync(join(film, ...at));
+  const missing = [];
+  let read = 0;
+  for (const file of readdirSync(film, { recursive: true }).filter((f) => f.endsWith(".py"))) {
+    const code = readFileSync(join(film, file), "utf8");
+    for (const [, from] of code.matchAll(/^\s*(?:from|import) ((?:kit|shots)(?:\.\w+)+)/gm)) {
+      read += 1;
+      if (!isModule(...from.split("."))) missing.push(`${file}: ${from}`);
+    }
+    for (const [, name] of code.matchAll(/^\s*from shots import (.+)$/gm)) {
+      for (const one of name.replace(/[#;].*/, "").split(",").map((n) => n.trim().split(" ")[0]).filter(Boolean)) {
+        read += 1;
+        if (!isModule("shots", one)) missing.push(`${file}: shots.${one}`);
+      }
+    }
+  }
+  assert.ok(read > 100, `only ${read} imports read, so this proves little`);
+  assert.deepEqual(missing, []);
 });
