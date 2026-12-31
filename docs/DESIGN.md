@@ -1789,6 +1789,9 @@ What an agent or person observes. Each line is checkable against the cited file.
 - `videos/if-p-equals-np/film/build.py` creates `out/` and `cache/` before opening its section lock;
   `videos/if-p-equals-np/film/join.sh` creates `cache/` before FFmpeg writes the joined intermediate.
   Both directories are ignored generated output.
+- `videos/if-p-equals-np/film/shots/robink.py` is the shared ink module that `robclip.py`, `robdraw.py` and `robflat.py`
+  import, so a cold or invalidated robbery draw needs it committed. `test/film-robbery-import.test.mjs` checks that the
+  import resolves and that the three modules name it, without running OpenCV, which the default CI job does not install.
 - `sandbox-run.sh <dir> <cmd>` runs with no network, writes confined to `<dir>` (paths are profile parameters, not
   text), the clipboard and preference daemons denied, and credential folders under the real home unreadable; it refuses (exit 3) where it cannot sandbox
   and exits 2 for `$HOME`, `/`, a directory holding `.git`, or bad usage.

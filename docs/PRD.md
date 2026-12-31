@@ -190,3 +190,5 @@ dropped (F19 stays open). The sample therefore speaks to an adtech company's pai
    environment) be installed by the plugin, for example under `${CLAUDE_PLUGIN_DATA}`, or stay a repo the
    user clones? Until it is decided the pipeline skills, `critic-loop`, the critics and `tailor` need a
    clone (DESIGN D13).
+4. The film's robbery ink module (`videos/if-p-equals-np/film/shots/robink.py`) was restored from a copy on this Mac,
+   identical to three other committed copies. Does its maker confirm it is the version the robbery was inked with?
